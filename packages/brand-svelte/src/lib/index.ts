@@ -205,6 +205,19 @@ export { default as FileDrop } from "./components/file-drop.svelte";
 export { default as LineTabs } from "./components/line-tabs.svelte";
 export { default as NotificationList } from "./components/notification-list.svelte";
 export { default as LegalDocument } from "./blocks/content/legal-document.svelte";
+export { default as ContactPage } from "./blocks/content/contact-page.svelte";
+export { default as AboutPage } from "./blocks/content/about-page.svelte";
+export { default as FaqDocument } from "./blocks/content/faq-document.svelte";
+export type { ContactMethod, ContactElsewhereLink, ContactPageData } from "@hmziqrs/brand-core/contact-page";
+export type {
+  AboutIcon,
+  AboutLink,
+  AboutCard,
+  AboutCardGroup,
+  AboutPrinciple,
+  AboutPageData,
+} from "@hmziqrs/brand-core/about-page";
+export type { FaqDocumentEntry, FaqDocumentData } from "@hmziqrs/brand-core/faq-document";
 export { default as Checks } from "./blocks/content/checks.svelte";
 export { default as InstallBlock } from "./blocks/content/install-block.svelte";
 export { default as OutlineCard } from "./blocks/site/outline-card.svelte";

@@ -1,0 +1,112 @@
+---
+import { ArrowUpRight } from "@lucide/astro";
+import { contactPageClasses } from "@hmziqrs/brand-core/contact-page";
+import type { ContactPageProps } from "@hmziqrs/brand-core/props";
+import * as recipes from "@hmziqrs/brand-core/recipes";
+import { platformOf } from "@hmziqrs/brand-core/social";
+import { cn } from "#brand/utils.ts";
+import { site } from "#brand/site.ts";
+import type { Root } from "#brand/types.ts";
+import SitePage from "#brand/blocks/site/site-page.astro";
+import Prose from "#brand/blocks/site/prose.astro";
+import ButtonLink from "#brand/blocks/site/button-link.astro";
+import CopyButton from "#brand/components/copy-button.astro";
+import IconTile from "#brand/components/icon-tile.astro";
+import SocialIcon from "#brand/components/social-icon.astro";
+
+type Props = Omit<Root<"section", ContactPageProps>, "title">;
+
+const { data, class: className, ...rest } = Astro.props;
+const c = contactPageClasses;
+const isExternal = (href: string, explicit?: boolean) =>
+  explicit ?? (/^https?:\/\//i.test(href) && site.isExternal(href));
+const channelPlatform = (name: string, platform?: (typeof data.channels)[number]["platform"]) =>
+  platform ?? platformOf(name) ?? "link";
+---
+
+<SitePage title={data.title} accent={data.accent} class={className} {...rest}>
+  <div data-slot="contact-page" class={c.body}>
+    {
+      data.paragraphs.length > 0 && (
+        <Prose size="page">
+          {data.paragraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </Prose>
+      )
+    }
+
+    {
+      data.channels.length > 0 && (
+        <ul class={c.grid}>
+          {data.channels.map((channel) => {
+            const tab = isExternal(channel.href, channel.external);
+            const platform = channelPlatform(channel.name, channel.platform);
+            return (
+              <li class={cn(c.card, channel.primary ? c.cardPrimary : c.cardDefault)}>
+                <span class={c.cardTop}>
+                  <IconTile class={c.tile}>
+                    <SocialIcon platform={platform} />
+                  </IconTile>
+                  <span class={channel.primary ? c.openPrimary : c.open}>
+                    {channel.openLabel ?? "Open"}
+                    {tab && <ArrowUpRight class="size-4" aria-hidden="true" />}
+                  </span>
+                </span>
+                <div class={c.cardBottom}>
+                  <div class={c.cardMeta}>
+                    <a
+                      href={channel.href}
+                      target={tab ? "_blank" : undefined}
+                      rel={tab ? "noopener noreferrer" : undefined}
+                      class={c.cardLink}
+                    >
+                      {channel.name}
+                      {tab && <span class="sr-only"> (opens in a new tab)</span>}
+                    </a>
+                    <span class={channel.primary ? c.valuePrimary : c.valueDefault}>
+                      {channel.value}
+                    </span>
+                  </div>
+                  {channel.copyText && (
+                    <CopyButton
+                      text={channel.copyText}
+                      label={channel.copyLabel ?? "Copy"}
+                      class="relative z-10"
+                    />
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )
+    }
+
+    {
+      data.elsewhere && data.elsewhere.length > 0 && (
+        <section aria-labelledby="contact-elsewhere" class={c.elsewhere}>
+          <h2 id="contact-elsewhere" class={recipes.type.label}>
+            {data.elsewhereHeading ?? "Elsewhere"}
+          </h2>
+          <div class={c.elsewhereList}>
+            {data.elsewhere.map((item) => (
+              <ButtonLink
+                href={item.href}
+                variant="outline"
+                size="sm"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {item.platform && <SocialIcon platform={item.platform} />}
+                {item.label}
+                {!item.platform && <ArrowUpRight class="size-4" aria-hidden="true" />}
+              </ButtonLink>
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </div>
+  <slot name="after" slot="after" />
+</SitePage>

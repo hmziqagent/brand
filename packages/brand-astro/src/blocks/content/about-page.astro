@@ -1,0 +1,139 @@
+---
+import { BookOpen, Bookmark, Compass, FileText, Layers, PenLine, Rows3 } from "@lucide/astro";
+import { aboutPageClasses, type AboutIcon } from "@hmziqrs/brand-core/about-page";
+import type { AboutPageProps } from "@hmziqrs/brand-core/props";
+import * as recipes from "@hmziqrs/brand-core/recipes";
+import { cn } from "#brand/utils.ts";
+import { site } from "#brand/site.ts";
+import type { Root } from "#brand/types.ts";
+import SitePage from "#brand/blocks/site/site-page.astro";
+import Prose from "#brand/blocks/site/prose.astro";
+import OutlineCard from "#brand/blocks/site/outline-card.astro";
+import IconTile from "#brand/components/icon-tile.astro";
+import Marker from "#brand/components/marker.astro";
+import RichBlocks from "./rich-blocks.astro";
+
+type Props = Omit<Root<"section", AboutPageProps>, "title">;
+
+const { data, class: className, ...rest } = Astro.props;
+const c = aboutPageClasses;
+const ICONS: Record<AboutIcon, typeof BookOpen> = {
+  book: BookOpen,
+  bookmark: Bookmark,
+  compass: Compass,
+  file: FileText,
+  layers: Layers,
+  pen: PenLine,
+  rows: Rows3,
+};
+const external = (href: string) => /^https?:\/\//i.test(href) && site.isExternal(href);
+---
+
+<SitePage title={data.title} accent={data.accent} class={className} {...rest}>
+  <div data-slot="about-page" class={c.stack}>
+    {
+      data.paragraphs.length > 0 && (
+        <Prose size="page" class={recipes.measure}>
+          {data.paragraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </Prose>
+      )
+    }
+
+    {
+      data.groups?.map((group, gi) => {
+        const headingId = group.heading ? `about-group-${group.id ?? gi}` : undefined;
+        return (
+          <section aria-labelledby={headingId} class={group.cols === 3 ? c.sectionWide : c.section}>
+            {group.heading && (
+              <h2 id={headingId} class={cn(recipes.type.section, "text-foreground")}>
+                {group.heading}
+              </h2>
+            )}
+            <ul class={group.cols === 3 ? c.grid3 : c.grid2}>
+              {group.items.map((item) => {
+                const CardIcon = item.icon ? ICONS[item.icon] : undefined;
+                return (
+                  <li class="flex">
+                    <OutlineCard class={c.card}>
+                      {CardIcon && (
+                        <IconTile>
+                          <CardIcon />
+                        </IconTile>
+                      )}
+                      {item.title && (
+                        <h3 class={cn(CardIcon && "mt-4", recipes.type.item)}>{item.title}</h3>
+                      )}
+                      {item.body && (
+                        <p class={cn(CardIcon && !item.title && "mt-2", recipes.type.small)}>
+                          {item.body}
+                        </p>
+                      )}
+                      {item.links && item.links.length > 0 && (
+                        <ul class={c.links}>
+                          {item.links.map((link) => (
+                            <li>
+                              {link.href ? (
+                                <a
+                                  class={c.link}
+                                  href={link.href}
+                                  target={external(link.href) ? "_blank" : undefined}
+                                  rel={external(link.href) ? "noopener noreferrer" : undefined}
+                                >
+                                  {link.label}
+                                </a>
+                              ) : (
+                                link.label
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </OutlineCard>
+                  </li>
+                );
+              })}
+            </ul>
+            {group.note && <p class={recipes.type.small}>{group.note}</p>}
+          </section>
+        );
+      })
+    }
+
+    {
+      data.principles && data.principles.length > 0 && (
+        <section aria-labelledby="about-principles" class={c.section}>
+          {data.principlesHeading && (
+            <h2 id="about-principles" class={cn(recipes.type.section, "text-foreground")}>
+              {data.principlesHeading}
+            </h2>
+          )}
+          <div class={c.principles}>
+            {data.principles.map((principle) => (
+              <div class={c.principleRow}>
+                <h3 class={c.principleTitle}>
+                  <Marker class="text-primary" />
+                  {principle.title}
+                </h3>
+                <p class={recipes.type.small}>{principle.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      data.closing && data.closing.length > 0 && (
+        <div class={c.closing}>
+          <Prose size="page">
+            <RichBlocks blocks={data.closing} />
+          </Prose>
+        </div>
+      )
+    }
+
+    <slot name="after" />
+  </div>
+</SitePage>

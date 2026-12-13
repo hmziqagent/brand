@@ -1,6 +1,9 @@
+import type { AboutPageData } from "../about-page.ts";
 import type { ChangeRelease, ChangeSpots } from "../changelog.ts";
+import type { ContactPageData } from "../contact-page.ts";
 import type { ChangeKind, ChannelData, InstallCommand, PostSection, ReleasePictureInfo, TopicTone } from "../data.ts";
 import type { DocsBlock, DocsMenuGroup, DocsSiteData } from "../docs-reference.ts";
+import type { FaqDocumentData } from "../faq-document.ts";
 import type { FaqPageData } from "../faq-search.ts";
 import type { LegalDoc, LegalDocument } from "../legal-page.ts";
 import type { LineArtKind } from "../motion/line-art.ts";
@@ -297,6 +300,18 @@ export type LegalDocumentProps = {
   doc: LegalDocument;
   lede?: string;
   note?: string;
+};
+
+export type ContactPageProps = {
+  data: ContactPageData;
+};
+
+export type AboutPageProps = {
+  data: AboutPageData;
+};
+
+export type FaqDocumentProps = {
+  data: FaqDocumentData;
 };
 
 export type ChecksProps = {

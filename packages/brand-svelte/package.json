@@ -1,6 +1,6 @@
 {
   "name": "@hmziqrs/brand-svelte",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "license": "SEE LICENSE IN LICENSE",
   "description": "The hmziq brand kit for SvelteKit: the brand pieces and the site blocks, on shadcn-svelte.",
   "homepage": "https://brand.hmziq.rs",

@@ -6,6 +6,19 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-12-13
+
+### Added
+
+- `ContactPage`, `AboutPage`, and `FaqDocument` data-driven page blocks in `@hmziqrs/brand-svelte` and `@hmziqrs/brand-astro`, backed by shared schemas and class maps in `@hmziqrs/brand-core/contact-page`, `@hmziqrs/brand-core/about-page`, and `@hmziqrs/brand-core/faq-document`.
+- `tiktok` social platform in `@hmziqrs/brand-core/social`.
+- `copyText` support on `ContactChannels` (Svelte and Astro) with `CopyButton`, and `cols: 2 | 3 | 4`.
+- Source-level `above-h1` rule and locked `--text-*` / `--radius-*` token override guard in `@hmziqrs/brand-check`.
+
+### Fixed
+
+- `brand-astro` `SitePage` and `PageIntro` no longer emit an empty `actions` wrapper `<div>` when the `actions` slot is unused, eliminating 32px of phantom vertical space below the page heading.
+
 ## [0.2.4] - 2026-12-12
 
 ### Changed

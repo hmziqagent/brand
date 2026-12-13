@@ -1,0 +1,38 @@
+---
+import { faqDocumentClasses } from "@hmziqrs/brand-core/faq-document";
+import type { FaqDocumentProps } from "@hmziqrs/brand-core/props";
+import type { Root } from "#brand/types.ts";
+import SitePage from "#brand/blocks/site/site-page.astro";
+import Prose from "#brand/blocks/site/prose.astro";
+import Questions from "#brand/components/questions.astro";
+import Question from "#brand/components/question.astro";
+import RichBlocks from "./rich-blocks.astro";
+
+type Props = Omit<Root<"section", FaqDocumentProps>, "title">;
+
+const { data, class: className, ...rest } = Astro.props;
+const c = faqDocumentClasses;
+---
+
+<SitePage title={data.title} accent={data.accent} class={className} {...rest}>
+  <div data-slot="faq-document" class={c.stack}>
+    <Questions>
+      {
+        data.entries.map((entry, i) => (
+          <Question id={entry.id} number={i + 1} question={entry.q} open={i === 0}>
+            <p class={c.answer}>{entry.a}</p>
+          </Question>
+        ))
+      }
+    </Questions>
+
+    {
+      data.closing && data.closing.length > 0 && (
+        <Prose size="page">
+          <RichBlocks blocks={data.closing} />
+        </Prose>
+      )
+    }
+  </div>
+  <slot name="after" slot="after" />
+</SitePage>

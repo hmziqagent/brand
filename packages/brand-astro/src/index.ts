@@ -3,6 +3,9 @@ import type BackLinkPiece from "./blocks/site/back-link.astro";
 import type BrandDevCheckPiece from "./blocks/site/brand-dev-check.astro";
 import type ConsentBannerPiece from "./components/consent-banner.astro";
 import type LegalDocumentPiece from "./blocks/content/legal-document.astro";
+import type ContactPagePiece from "./blocks/content/contact-page.astro";
+import type AboutPagePiece from "./blocks/content/about-page.astro";
+import type FaqDocumentPiece from "./blocks/content/faq-document.astro";
 import type NewsletterBandPiece from "./blocks/sections/newsletter-band.astro";
 import type NewsletterFormPiece from "./components/newsletter-form.astro";
 import type SectionPiece from "./blocks/site/section.astro";
@@ -25,6 +28,9 @@ export { default as BackLink } from "./blocks/site/back-link.astro";
 export { default as ThemedImage } from "./components/themed-image.astro";
 export { default as NewsletterBand } from "./blocks/sections/newsletter-band.astro";
 export { default as LegalDocument } from "./blocks/content/legal-document.astro";
+export { default as ContactPage } from "./blocks/content/contact-page.astro";
+export { default as AboutPage } from "./blocks/content/about-page.astro";
+export { default as FaqDocument } from "./blocks/content/faq-document.astro";
 export { default as NewsletterForm } from "./components/newsletter-form.astro";
 export type { NewsletterMessage } from "./components/newsletter-form.astro";
 export { default as ConsentBanner } from "./components/consent-banner.astro";
@@ -42,6 +48,16 @@ export type { MenuItem as NavMenuItem } from "./components/nav-bar-menu.astro";
 export type { Props as SiteFooterProps } from "./components/site-footer.astro";
 export type { FooterSocial } from "./components/footer-ui.ts";
 export type { LegalDocument as LegalDocumentData } from "@hmziqrs/brand-core/legal-page";
+export type { ContactMethod, ContactElsewhereLink, ContactPageData } from "@hmziqrs/brand-core/contact-page";
+export type {
+  AboutIcon,
+  AboutLink,
+  AboutCard,
+  AboutCardGroup,
+  AboutPrinciple,
+  AboutPageData,
+} from "@hmziqrs/brand-core/about-page";
+export type { FaqDocumentEntry, FaqDocumentData } from "@hmziqrs/brand-core/faq-document";
 
 export type SectionProps = ComponentProps<typeof SectionPiece>;
 export type SitePageProps = ComponentProps<typeof SitePagePiece>;
@@ -49,6 +65,9 @@ export type BackLinkProps = ComponentProps<typeof BackLinkPiece>;
 export type ThemedImageProps = ComponentProps<typeof ThemedImagePiece>;
 export type NewsletterBandProps = ComponentProps<typeof NewsletterBandPiece>;
 export type LegalDocumentProps = ComponentProps<typeof LegalDocumentPiece>;
+export type ContactPageProps = ComponentProps<typeof ContactPagePiece>;
+export type AboutPageProps = ComponentProps<typeof AboutPagePiece>;
+export type FaqDocumentProps = ComponentProps<typeof FaqDocumentPiece>;
 export type NewsletterFormProps = ComponentProps<typeof NewsletterFormPiece>;
 export type ConsentBannerProps = ComponentProps<typeof ConsentBannerPiece>;
 export type SocialIconProps = ComponentProps<typeof SocialIconPiece>;

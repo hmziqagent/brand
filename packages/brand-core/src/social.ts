@@ -12,6 +12,7 @@ import {
   siSubstack,
   siTelegram,
   siThreads,
+  siTiktok,
   siTwitch,
   siX,
   siYcombinator,
@@ -26,6 +27,7 @@ export type SocialPlatform =
   | "bluesky"
   | "mastodon"
   | "threads"
+  | "tiktok"
   | "youtube"
   | "twitch"
   | "instagram"
@@ -129,6 +131,12 @@ export const socialPlatforms: Readonly<Record<SocialPlatform, SocialPlatformInfo
     aliases: ["fb"],
     tone: "blue",
     share: ({ url }) => `https://www.facebook.com/sharer/sharer.php?u=${e(url)}`,
+  },
+  tiktok: {
+    label: "TikTok",
+    glyph: logo(siTiktok.path),
+    hosts: ["tiktok.com"],
+    aliases: ["tik tok"],
   },
   hackernews: {
     label: "Hacker News",
