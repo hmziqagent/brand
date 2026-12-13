@@ -12,6 +12,7 @@ const { title, accent, lede, note, size = "title", layout = "stack", back, class
 
 const aside = Astro.slots.has("aside");
 const body = Astro.slots.has("default");
+const actionsHtml = Astro.slots.has("actions") ? (await Astro.slots.render("actions")).trim() : "";
 const split = layout === "split" && aside;
 ---
 
@@ -19,7 +20,7 @@ const split = layout === "split" && aside;
   <div class={cn("flex flex-col gap-12", split && "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start lg:gap-16")}>
     <div class="flex min-w-0 flex-col gap-12">
       <PageIntro title={title} accent={accent} lede={lede} note={note} size={size}>
-        {Astro.slots.has("actions") && <slot name="actions" slot="actions" />}
+        {actionsHtml && <div class="flex flex-wrap gap-3 pt-2" set:html={actionsHtml} />}
       </PageIntro>
       {body && <div data-slot="site-page-body" class="min-w-0"><slot /></div>}
     </div>

@@ -9,12 +9,14 @@ type Props = Root<"div", PageIntroProps>;
 
 const { title, accent, lede, note, size = "title", class: className, ...rest } = Astro.props;
 const heading = recipes.type[size];
+const ledeHtml = !lede && Astro.slots.has("lede") ? (await Astro.slots.render("lede")).trim() : "";
+const actionsHtml = Astro.slots.has("actions") ? (await Astro.slots.render("actions")).trim() : "";
 ---
 
 <div data-slot="page-intro" class={cn("flex max-w-[46rem] flex-col gap-6", className)} {...rest}>
   {title !== undefined ? <AccentTitle as="h1" title={title} accent={accent} class={heading} /> : <h1 class={heading}><slot name="title" /></h1>}
-  {lede ? <p data-slot="page-intro-lede" class={recipes.type.lede}>{lede}</p> : Astro.slots.has("lede") && <p data-slot="page-intro-lede" class={recipes.type.lede}><slot name="lede" /></p>}
+  {lede ? <p data-slot="page-intro-lede" class={recipes.type.lede}>{lede}</p> : ledeHtml && <p data-slot="page-intro-lede" class={recipes.type.lede} set:html={ledeHtml} />}
   {note && <p data-slot="page-intro-note" class={recipes.type.small}>{note}</p>}
-  {Astro.slots.has("actions") && <div class="flex flex-wrap gap-3 pt-2"><slot name="actions" /></div>}
+  {actionsHtml && <div class="flex flex-wrap gap-3 pt-2" set:html={actionsHtml} />}
   <slot />
 </div>
