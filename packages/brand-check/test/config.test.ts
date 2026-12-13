@@ -241,7 +241,7 @@ describe("scope resolution", () => {
       since: "HEAD~1",
     });
     expect(scope?.rules).toEqual(profiles.core);
-    expect(scope?.sourceRules).toEqual(["colors", "motion", "classes", "suppressions"]);
+    expect(scope?.sourceRules).toEqual(["colors", "motion", "above-h1", "classes", "suppressions"]);
     expect(scope?.htmlRules).toEqual(["above-h1"]);
     expect(scope?.exempt.colors).toEqual(["src/palette.css"]);
   });
