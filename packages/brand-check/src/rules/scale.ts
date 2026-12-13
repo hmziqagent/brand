@@ -12,6 +12,7 @@ const messages = {
   tracking: "letter spacing comes from the text style",
   weight: "weight is font-normal, font-medium or font-semibold",
   weightTokens: "weight tokens are 300, 400, 500 or 600, the same in every theme",
+  lockedToken: "locked brand scale token; keep the values from @hmziqrs/brand-core/system.css",
   family:
     "font is font-sans, font-heading or font-mono (code only), and weight font-normal, font-medium or font-semibold",
   radius: "radius is a role: rounded-button, -control, -card, -overlay, -pill or -none",
@@ -208,9 +209,30 @@ function scanCssBlocks(file: string, source: string, text: string, css: boolean)
   return found;
 }
 
+const isSystemCss = (file: string) => /brand-core[/\\]system\.css$/.test(file);
+const lockedToken =
+  /(?<![\w-])(--(?:text-(?:xs|sm|base|lg|xl|[2-9]xl|code|body|lede|section|headline|title|figure|display)|radius-(?:button|control|card|overlay|pill)))\s*:\s*([^;{}]+)/g;
+
+function scanLockedTokens(file: string, source: string, at: number, body: string): Finding[] {
+  if (isSystemCss(file)) return [];
+  const found: Finding[] = [];
+  for (const m of body.matchAll(lockedToken)) {
+    const value = (m[2] ?? "").replace(/\s+/g, " ").trim();
+    found.push({
+      rule: "scale",
+      file,
+      line: lineAt(source, at + (m.index ?? 0)),
+      message: messages.lockedToken,
+      snippet: `${m[1] ?? ""}: ${value}`,
+    });
+  }
+  return found;
+}
+
 function scanTypeRegions(file: string, source: string, text: string): Finding[] {
   const found: Finding[] = [];
   for (const { at, body } of cssRegions(file, text)) {
+    found.push(...scanLockedTokens(file, source, at, body));
     for (const m of body.matchAll(weightToken)) {
       const value = (m[2] ?? "").replace(/\s+/g, " ").trim();
       if (!weightValue.test(value))
