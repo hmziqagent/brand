@@ -189,7 +189,7 @@ export type KindTagProps = {
 export type ContactChannelsProps = {
   note?: string;
   variant?: "list" | "cards";
-  cols?: 2 | 4;
+  cols?: 2 | 3 | 4;
   channels: ChannelData[];
 };
 

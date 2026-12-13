@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { changedSince, collect, commentExtensions, exemption, isBin, sourceAt, sourceExtensions } from "./src/files.ts";
+import { aboveH1Source } from "./src/rules/above-h1.ts";
 import { classes, harvest, loadTailwind, type Tailwind } from "./src/rules/classes.ts";
 import { colors } from "./src/rules/colors.ts";
 import { comments } from "./src/rules/comments.ts";
@@ -27,7 +28,7 @@ export {
 } from "./src/config.ts";
 export type { BrandConfig, LegacyConfig, LoadedConfig, Profile, ResolvedScope, ScopeConfig } from "./src/config.ts";
 
-const scanners = { colors, motion, labels };
+const scanners = { colors, motion, labels, "above-h1": aboveH1Source };
 const gates = { comments, suppressions };
 
 type ScannerKey = keyof typeof scanners;

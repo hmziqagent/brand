@@ -83,6 +83,7 @@ export type Channel<Icon = unknown> = {
   platform?: SocialPlatform;
   icon?: Icon;
   handle?: string;
+  copyText?: string;
   oxide?: boolean;
 };
 

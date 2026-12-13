@@ -2,6 +2,7 @@ export type SourceRule =
   | "colors"
   | "motion"
   | "labels"
+  | "above-h1"
   | "scale"
   | "scale-names"
   | "classes"
