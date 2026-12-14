@@ -15,7 +15,7 @@ const messages = {
   lockedToken: "locked brand scale token; keep the values from @hmziqrs/brand-core/system.css",
   family:
     "font is font-sans, font-heading or font-mono (code only), and weight font-normal, font-medium or font-semibold",
-  radius: "radius is a role: rounded-button, -control, -card, -overlay, -pill or -none",
+  radius: "radius is a role: rounded-button, -control, -control-inner, -card, -overlay, -pill or -none",
   shadow: "shadow is shadow-none, shadow-raised or shadow-overlay",
   names:
     "stock radius or shadow name; use the role (rounded-button, -control, -card, -overlay, -pill; shadow-raised, -overlay)",
@@ -40,7 +40,9 @@ const weight = /^font-(?:thin|extralight|light|bold|extrabold|black|\[\d[^\]]*\]
 const font =
   /^font-(?!stretch-|features-|(?:family|size|weight|style|variant|kerning|synthesis|display|optical-sizing|feature-settings|variation-settings)$)[\w[(]/;
 const brandFont = /^font-(?:normal|medium|semibold|sans|heading|mono)$/;
-const radiusRole = new RegExp(`^rounded${side}-(?:button|control|card|overlay|pill|none|full|\\(--[\\w-]+\\))$`);
+const radiusRole = new RegExp(
+  `^rounded${side}-(?:button|control|control-inner|card|overlay|pill|none|full|\\(--[\\w-]+\\))$`,
+);
 const roundedAny = new RegExp(`^rounded${side}-[\\w[(]`);
 const shadowRole = /^shadow-(?:none|raised|overlay)$/;
 const typeProperty = /^\[(?:font-size|line-height|letter-spacing|font-weight):(.+)\]$/;
@@ -49,7 +51,7 @@ const arbitraryRadius = new RegExp(`^rounded${side}-\\[(.+)\\]$`);
 const namedRadius = new RegExp(`^rounded${side}-(?:xs|sm|md|lg|xl|2xl|3xl|4xl)$`);
 const namedShadow = /^shadow-(?:2xs|xs|sm|md|lg|xl|2xl)$/;
 const shapeProperty = /^\[(border-radius|box-shadow):(.+)\]$/;
-const roleRadius = /var\(--radius-(?:button|control|card|overlay|pill)\)/;
+const roleRadius = /var\(--radius-(?:button|control|control-inner|card|overlay|pill)\)/;
 const stockRadius = /var\(--radius-(?:xs|sm|md|lg|xl|2xl|3xl|4xl)\)/;
 
 const looksLikeClasses = (text: string) => {

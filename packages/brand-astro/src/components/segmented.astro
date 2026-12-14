@@ -8,7 +8,7 @@ type Props = SegmentedProps & Omit<HTMLAttributes<"div">, "children" | keyof Seg
 const { label, options, value, class: className, ...rest } = Astro.props;
 ---
 
-<div data-slot="segmented" role="group" aria-label={label} data-value={value} class={cn("inline-flex w-fit flex-wrap gap-1 rounded-card border p-1", className)} {...rest}>
+<div data-slot="segmented" role="group" aria-label={label} data-value={value} class={cn("inline-flex h-9 w-fit flex-wrap items-center gap-1 rounded-control border p-1", className)} {...rest}>
   {
     options.map((o) => (
       <button
@@ -16,7 +16,7 @@ const { label, options, value, class: className, ...rest } = Astro.props;
         data-segmented-option
         data-value={o.value}
         aria-pressed={o.value === value}
-        class="h-8 rounded-control px-3 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-primary/10 aria-pressed:text-brand-ink dark:aria-pressed:bg-primary/20"
+        class="inline-flex h-full items-center justify-center rounded-control-inner px-3 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-primary/10 aria-pressed:text-brand-ink dark:aria-pressed:bg-primary/20"
       >
         {o.label}
       </button>

@@ -75,6 +75,7 @@
 @theme static {
   --radius-button: 0.5rem;
   --radius-control: 0.5rem;
+  --radius-control-inner: max(2px, calc(var(--radius-control) - 4px));
   --radius-card: 0.875rem;
   --radius-overlay: 0.875rem;
   --radius-pill: calc(infinity * 1px);
