@@ -1,6 +1,6 @@
 {
   "name": "@hmziqrs/brand-check",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "license": "SEE LICENSE IN LICENSE",
   "description": "The hmziq brand rules as a check: theme colors only, no movement on hover, no mono or tracked uppercase labels, nothing above a page's h1. Runs on source files and on built HTML.",
   "homepage": "https://brand.hmziq.rs",

@@ -6,6 +6,16 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.2.6] - 2026-12-14
+
+### Added
+
+- `--radius-control-inner` concentric inner radius token (`max(2px, calc(var(--radius-control) - 4px))`) in `@hmziqrs/brand-core/system.css` and `rounded-control-inner` role in `@hmziqrs/brand-check`.
+
+### Fixed
+
+- `Segmented` in `@hmziqrs/brand-svelte` and `@hmziqrs/brand-astro` now uses `h-9 rounded-control border p-1` with `h-full rounded-control-inner` options so its height (36px) and corner radius align with `Button` in toolbars.
+
 ## [0.2.5] - 2026-12-13
 
 ### Added

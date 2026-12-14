@@ -1,6 +1,6 @@
 {
   "name": "@hmziqrs/brand-core",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "description": "The hmziq brand, framework-free: theme tokens, color math, the logo recipe, ring art, the Shiki code theme, the Markdown plugins, shared app logic, the site config and opt-in presets. Shared by the Svelte kit and the Astro kit.",
   "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://brand.hmziq.rs",
