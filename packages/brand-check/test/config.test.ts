@@ -273,6 +273,7 @@ describe("scope resolution", () => {
     expect(scope?.rules).toEqual([
       "colors",
       "motion",
+      "controls",
       "labels",
       "scale",
       "scale-names",

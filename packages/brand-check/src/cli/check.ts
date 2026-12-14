@@ -466,6 +466,7 @@ async function runScope(run: ScopeRun): Promise<Finding[]> {
         cwd: run.scope.dir,
         stylesheet: run.stylesheet.length > 0 ? run.stylesheet : undefined,
         defines: run.scope.defines.length > 0 ? run.scope.defines : undefined,
+        ban: run.scope.ban.length > 0 ? run.scope.ban : undefined,
         since: run.since,
       })),
     );

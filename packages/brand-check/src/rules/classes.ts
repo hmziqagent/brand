@@ -147,6 +147,7 @@ type ClassContext = {
   text: string;
   tailwind: Tailwind;
   declared: { defined: Set<string>; vars: Set<string> };
+  ban: ReadonlySet<string> | undefined;
   found: Finding[];
   custom: (u: string) => boolean;
   variantName: (token: string) => boolean;
@@ -175,6 +176,17 @@ function literalPasses(tokens: RegExpMatchArray[], tailwind: Tailwind): boolean 
 
 function reportToken(ctx: ClassContext, token: string, line: number, kind: ClassList["kind"], count: number) {
   const u = utilityOf(token);
+  const base = u.split("/")[0] ?? u;
+  if (ctx.ban?.has(base)) {
+    ctx.found.push({
+      rule: "classes",
+      file: ctx.file,
+      line,
+      message: `banned class "${base}" in this scope`,
+      snippet: token,
+    });
+    return;
+  }
   if (ctx.custom(u)) return;
   if (ctx.tailwind.known(token)) {
     for (const name of ctx.undeclared(token))
@@ -205,6 +217,7 @@ export function classes(
   source: string,
   tailwind: Tailwind,
   declared: { defined: Set<string>; vars: Set<string> },
+  ban?: ReadonlySet<string>,
 ): Finding[] {
   const text = blankComments(file, source);
   const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -214,6 +227,7 @@ export function classes(
     text,
     tailwind,
     declared,
+    ban,
     found: [],
     custom: (u) => declared.defined.has(u) || tailwind.defined.has(u) || /^(?:group|peer)(?:\/[\w-]+)?$/.test(u),
     variantName: (token) => new RegExp(`(?:["'\\x60]|[\\s{,])${escape(token)}["'\\x60]?\\s*:`).test(text),

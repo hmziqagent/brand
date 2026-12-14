@@ -3,6 +3,7 @@ import type { HtmlRule, SourceRule } from "./types.ts";
 export const sourceRules: readonly SourceRule[] = [
   "colors",
   "motion",
+  "controls",
   "labels",
   "above-h1",
   "scale",
@@ -16,6 +17,7 @@ export const htmlRules: readonly HtmlRule[] = ["above-h1", "labels", "footer-for
 export const allRules = [
   "colors",
   "motion",
+  "controls",
   "labels",
   "scale",
   "scale-names",

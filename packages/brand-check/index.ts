@@ -4,6 +4,7 @@ import { aboveH1Source } from "./src/rules/above-h1.ts";
 import { classes, harvest, loadTailwind, type Tailwind } from "./src/rules/classes.ts";
 import { colors } from "./src/rules/colors.ts";
 import { comments } from "./src/rules/comments.ts";
+import { controls } from "./src/rules/controls.ts";
 import { checkPage } from "./src/rules/html.ts";
 import { labels } from "./src/rules/labels.ts";
 import { motion } from "./src/rules/motion.ts";
@@ -28,7 +29,7 @@ export {
 } from "./src/config.ts";
 export type { BrandConfig, LegacyConfig, LoadedConfig, Profile, ResolvedScope, ScopeConfig } from "./src/config.ts";
 
-const scanners = { colors, motion, labels, "above-h1": aboveH1Source };
+const scanners = { colors, motion, controls, labels, "above-h1": aboveH1Source };
 const gates = { comments, suppressions };
 
 type ScannerKey = keyof typeof scanners;
@@ -41,7 +42,11 @@ const isScaleRule = (rule: Rule): rule is ScaleKey => rule === "scale" || rule =
 const isHtmlRule = (rule: Rule): rule is HtmlRule => htmlRules.some((candidate) => candidate === rule);
 
 type RunCtx = { roots: readonly string[]; options: SourceOptions; cwd: string };
-type ClassCtx = { tailwind: Tailwind; declared: { defined: Set<string>; vars: Set<string> } };
+type ClassCtx = {
+  tailwind: Tailwind;
+  declared: { defined: Set<string>; vars: Set<string> };
+  ban?: ReadonlySet<string>;
+};
 
 async function readFiles(files: readonly string[]): Promise<Map<string, string>> {
   const entries = await Promise.all(
@@ -110,7 +115,7 @@ async function prepareClasses(
     const source = contents.get(file) ?? extraContents.get(file) ?? "";
     harvest(file, source, declared.defined, declared.vars);
   }
-  return { tailwind, declared };
+  return { tailwind, declared, ban: new Set(ctx.options.ban) };
 }
 
 type BrandScan = {
@@ -129,7 +134,7 @@ function scanBrandFile(file: string, source: string, scan: BrandScan): Finding[]
       if (activeScale.some((rule) => rule === finding.rule)) findings.push(finding);
   }
   if (scan.classCtx !== null && !scan.exempt(file, "classes"))
-    findings.push(...classes(file, source, scan.classCtx.tailwind, scan.classCtx.declared));
+    findings.push(...classes(file, source, scan.classCtx.tailwind, scan.classCtx.declared, scan.classCtx.ban));
   return findings;
 }
 

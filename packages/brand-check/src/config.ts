@@ -13,6 +13,7 @@ export interface ScopeConfig {
   html?: string;
   stylesheet?: string | readonly string[];
   defines?: string | readonly string[];
+  ban?: readonly string[];
   profile?: Profile;
   enable?: readonly Rule[];
   rules?: readonly Rule[];
@@ -48,6 +49,7 @@ export interface ResolvedScope {
   html?: string;
   stylesheet: readonly string[];
   defines: readonly string[];
+  ban: readonly string[];
   rules: readonly Rule[];
   classesExplicit: boolean;
   sourceRules: readonly SourceRule[];
@@ -164,7 +166,7 @@ function readScope(value: unknown, at: string, file: string): ScopeConfig {
   if (!isRecord(value)) throw new ConfigError(file, `${at} must be an object`);
   unknownKeys(
     value,
-    ["name", "paths", "html", "stylesheet", "defines", "profile", "enable", "rules", "exempt", "warn", "since"],
+    ["name", "paths", "html", "stylesheet", "defines", "ban", "profile", "enable", "rules", "exempt", "warn", "since"],
     at,
     file,
   );
@@ -173,6 +175,7 @@ function readScope(value: unknown, at: string, file: string): ScopeConfig {
   const html = optionalString(value.html, `${at}.html`, file);
   const stylesheet = optionalList(value.stylesheet, `${at}.stylesheet`, file);
   const defines = optionalList(value.defines, `${at}.defines`, file);
+  const ban = optionalList(value.ban, `${at}.ban`, file);
   const profile = expectProfile(value.profile, `${at}.profile`, file);
   const enable = expectEnable(value.enable, `${at}.enable`, file);
   const rules = expectRules(value.rules, `${at}.rules`, file);
@@ -185,6 +188,7 @@ function readScope(value: unknown, at: string, file: string): ScopeConfig {
     ...(html !== undefined ? { html } : {}),
     ...(stylesheet !== undefined ? { stylesheet } : {}),
     ...(defines !== undefined ? { defines } : {}),
+    ...(ban !== undefined ? { ban } : {}),
     ...(profile !== undefined ? { profile } : {}),
     ...(enable !== undefined ? { enable } : {}),
     ...(rules !== undefined ? { rules } : {}),
@@ -344,6 +348,7 @@ export function resolveScopes(loaded: LoadedConfig): ResolvedScope[] {
       ...(scope.html !== undefined ? { html: resolve(loaded.dir, scope.html) } : {}),
       stylesheet,
       defines: listOf(scope.defines).map((path) => resolve(loaded.dir, path)),
+      ban: scope.ban ?? [],
       rules,
       classesExplicit,
       sourceRules: rules.filter((rule): rule is SourceRule => sourceRules.some((candidate) => candidate === rule)),

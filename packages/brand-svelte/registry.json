@@ -16,7 +16,7 @@
 			"title": "about-essay",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -46,7 +46,7 @@
 			"title": "accent-title",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -83,7 +83,7 @@
 			"title": "account-app-blocks-shared",
 			"description": "Files from \"account-app-blocks-shared\" the pieces roster does not list yet; they become their own items when their plan finishes and this script is re-run.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:shell-app-blocks-shared"
@@ -135,7 +135,7 @@
 			"title": "app-mock",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -155,7 +155,7 @@
 			"title": "app-page",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -174,7 +174,7 @@
 			"title": "app-page-header",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -195,7 +195,7 @@
 			"title": "app-shell",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -230,7 +230,7 @@
 			"title": "app-table-frame",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -272,7 +272,7 @@
 			"title": "auth-app-blocks-shared",
 			"description": "Files from \"auth-app-blocks-shared\" the pieces roster does not list yet; they become their own items when their plan finishes and this script is re-run.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [],
 			"files": [
@@ -294,7 +294,7 @@
 			"title": "auth-layout",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -330,7 +330,7 @@
 			"title": "back-link",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -351,7 +351,7 @@
 			"title": "band-arcs",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -370,7 +370,7 @@
 			"title": "bento",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -389,7 +389,7 @@
 			"title": "big-numbers",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -408,7 +408,7 @@
 			"title": "blog-index",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:container",
@@ -433,7 +433,7 @@
 			"title": "book",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -452,7 +452,7 @@
 			"title": "book-steps",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -478,7 +478,7 @@
 			"title": "brand-dev-check",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [],
 			"files": [
@@ -495,7 +495,7 @@
 			"title": "brand-hero",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:accent-title",
@@ -517,7 +517,7 @@
 			"title": "brand-icon",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -536,7 +536,7 @@
 			"title": "bulk-action-bar",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -555,7 +555,7 @@
 			"title": "bullets",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:marker",
@@ -575,7 +575,7 @@
 			"title": "button-link",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:ui-button"
@@ -594,7 +594,7 @@
 			"title": "byline",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:mark",
@@ -617,7 +617,7 @@
 			"title": "calm-footer",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:site-footer"
@@ -636,7 +636,7 @@
 			"title": "carbon-tweaker",
 			"description": "Brand tool from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -674,7 +674,7 @@
 			"title": "catalog-card",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:brand-icon",
@@ -696,7 +696,7 @@
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
 				"@fontsource/doto@^5.3.0",
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:catalog-card",
@@ -718,7 +718,7 @@
 			"title": "check-list",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:marker",
@@ -738,7 +738,7 @@
 			"title": "checks",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:marker"
@@ -757,7 +757,7 @@
 			"title": "code-block",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"shiki@4.4.3"
 			],
 			"registryDependencies": [
@@ -794,7 +794,7 @@
 			"title": "code-lines",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"shiki@4.4.3"
 			],
 			"registryDependencies": [
@@ -844,7 +844,7 @@
 			"title": "collection-toolbar",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -866,7 +866,7 @@
 			"title": "command",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [],
 			"files": [
@@ -893,7 +893,7 @@
 			"title": "command-bar",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:command",
@@ -914,7 +914,7 @@
 			"title": "command-box",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:command",
@@ -935,7 +935,7 @@
 			"title": "command-palette",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0",
 				"bits-ui@^2.18.0"
 			],
@@ -958,7 +958,7 @@
 			"title": "comment-thread",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:tag",
@@ -981,7 +981,7 @@
 			"title": "commitment-cards",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:corner-rings",
@@ -1005,7 +1005,7 @@
 			"title": "confirm-action",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0",
 				"svelte-sonner@^1.2.1"
 			],
@@ -1030,7 +1030,7 @@
 			"title": "consent-banner",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -1054,7 +1054,7 @@
 			"title": "contact-channels",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -1081,7 +1081,7 @@
 			"title": "contact-direct",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -1110,7 +1110,7 @@
 			"title": "container",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -1129,7 +1129,7 @@
 			"title": "content-blocks-shared",
 			"description": "Files from \"content-blocks-shared\" the pieces roster does not list yet; they become their own items when their plan finishes and this script is re-run.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [],
 			"files": [
@@ -1151,7 +1151,7 @@
 			"title": "copy-button",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -1174,7 +1174,7 @@
 			"title": "corner-rings",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -1198,7 +1198,7 @@
 			"title": "crypto-donate",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -1308,7 +1308,7 @@
 			"title": "cv-page",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -1337,7 +1337,7 @@
 			"title": "data-state",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:app-blocks-shared",
@@ -1357,7 +1357,7 @@
 			"title": "data-table",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:ui-table",
@@ -1377,7 +1377,7 @@
 			"title": "detail-list",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:copy-button",
@@ -1398,7 +1398,7 @@
 			"title": "detail-section",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -1450,7 +1450,7 @@
 			"title": "diagonal-hatch",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -1469,7 +1469,7 @@
 			"title": "dither-name",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -1488,7 +1488,7 @@
 			"title": "docs",
 			"description": "Files from \"docs\" the pieces roster does not list yet; they become their own items when their plan finishes and this script is re-run.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -1530,7 +1530,7 @@
 			"title": "docs-blocks",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:bullets",
@@ -1554,7 +1554,7 @@
 			"title": "docs-nav",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -1574,7 +1574,7 @@
 			"title": "docs-pager",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -1595,7 +1595,7 @@
 			"title": "docs-reference",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -1625,7 +1625,7 @@
 			"title": "docs-search",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -1645,7 +1645,7 @@
 			"title": "docs-title",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -1666,7 +1666,7 @@
 			"title": "donate-components",
 			"description": "Files from \"donate-components\" the pieces roster does not list yet; they become their own items when their plan finishes and this script is re-run.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:ui-button",
@@ -1701,7 +1701,7 @@
 			"title": "dot-field",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -1720,7 +1720,7 @@
 			"title": "dot-footer",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:container",
@@ -1747,7 +1747,7 @@
 			"title": "dot-name",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -1766,7 +1766,7 @@
 			"title": "drag-window",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -1787,7 +1787,7 @@
 			"title": "empty-note",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:marker",
@@ -1807,7 +1807,7 @@
 			"title": "empty-state",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -1830,7 +1830,7 @@
 			"title": "error-state",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -1853,7 +1853,7 @@
 			"title": "experience-rail",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -1872,7 +1872,7 @@
 			"title": "faq-page",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0",
 				"simple-icons@16.32.0"
 			],
@@ -1908,7 +1908,7 @@
 			"title": "faq-section",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:question",
@@ -1929,7 +1929,7 @@
 			"title": "file-drop",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -1951,7 +1951,7 @@
 			"title": "filter-chip",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -1971,7 +1971,7 @@
 			"title": "fit-wordmark",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils",
@@ -1991,7 +1991,7 @@
 			"title": "flow-steps",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -2010,7 +2010,7 @@
 			"title": "footer-columns",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:mark",
@@ -2036,7 +2036,7 @@
 			"title": "footer-family",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:mark",
@@ -2061,7 +2061,7 @@
 			"title": "footer-socials",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:mark",
@@ -2082,7 +2082,7 @@
 			"title": "forgot-password-form",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -2111,7 +2111,7 @@
 			"title": "form-actions",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -2134,7 +2134,7 @@
 			"title": "glass",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -2153,7 +2153,7 @@
 			"title": "glass-band",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:container",
@@ -2175,7 +2175,7 @@
 			"title": "glyph-footer",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:container",
@@ -2201,7 +2201,7 @@
 			"title": "hatch-footer",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:container",
@@ -2229,7 +2229,7 @@
 			"title": "heat-field",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -2248,7 +2248,7 @@
 			"title": "heat-footer",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:command-box",
@@ -2277,7 +2277,7 @@
 			"title": "hero",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:container",
@@ -2303,7 +2303,7 @@
 			"title": "hero-actions",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -2322,7 +2322,7 @@
 			"title": "hero-lede",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -2341,7 +2341,7 @@
 			"title": "hero-note",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:marker",
@@ -2361,7 +2361,7 @@
 			"title": "hero-notes",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -2380,7 +2380,7 @@
 			"title": "hero-title",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -2414,7 +2414,7 @@
 			"title": "horizon-rings",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -2433,7 +2433,7 @@
 			"title": "icon-tile",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -2487,7 +2487,7 @@
 			"title": "inline-code",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [],
 			"files": [
@@ -2504,7 +2504,7 @@
 			"title": "install-block",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:checks",
@@ -2526,7 +2526,7 @@
 			"title": "kind-tag",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:tag"
@@ -2545,7 +2545,7 @@
 			"title": "kit",
 			"description": "The kit barrel and stylesheet. Depends on every other item, so installing it installs the whole kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0",
 				"shadcn-svelte@^1.7.0",
 				"shiki@4.4.3"
@@ -2924,7 +2924,7 @@
 			"title": "lattice-tweaker",
 			"description": "Brand tool from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0",
 				"simple-icons@16.32.0",
 				"three@^0.184.0"
@@ -2974,7 +2974,7 @@
 			"title": "legal-document",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -3003,7 +3003,7 @@
 			"title": "legal-page",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:legal-document",
@@ -3025,7 +3025,7 @@
 			"title": "legal-section",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -3044,7 +3044,7 @@
 			"title": "line-art",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -3063,7 +3063,7 @@
 			"title": "line-tabs",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"bits-ui@^2.18.0"
 			],
 			"registryDependencies": [
@@ -3083,7 +3083,7 @@
 			"title": "link-bar",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:copy-button",
@@ -3104,7 +3104,7 @@
 			"title": "live-activity",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:live-widget"
@@ -3123,7 +3123,7 @@
 			"title": "live-bento-card",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -3145,7 +3145,7 @@
 			"title": "live-demo",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:live-activity",
@@ -3166,7 +3166,7 @@
 			"title": "live-notification",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:live-widget"
@@ -3185,7 +3185,7 @@
 			"title": "live-pages",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:bento",
@@ -3223,7 +3223,7 @@
 			"title": "live-widget",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -3247,7 +3247,7 @@
 			"title": "logo-tweaker",
 			"description": "Brand tool from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -3292,7 +3292,7 @@
 			"title": "magazine-index",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:container",
@@ -3320,7 +3320,7 @@
 			"title": "mark",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -3359,7 +3359,7 @@
 			"title": "marker",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -3378,7 +3378,7 @@
 			"title": "material-card",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:glass",
@@ -3399,7 +3399,7 @@
 			"title": "material-footer",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -3428,7 +3428,7 @@
 			"title": "material-grid",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:shader-material",
@@ -3448,7 +3448,7 @@
 			"title": "material-stage",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:shader-material",
@@ -3468,7 +3468,7 @@
 			"title": "material-text",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -3487,7 +3487,7 @@
 			"title": "material-text-tweaker",
 			"description": "Brand tool from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -3532,7 +3532,7 @@
 			"title": "material-wash",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:shader-material",
@@ -3552,7 +3552,7 @@
 			"title": "metric-trend",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -3593,7 +3593,7 @@
 			"title": "metrics-app-blocks-shared",
 			"description": "Files from \"metrics-app-blocks-shared\" the pieces roster does not list yet; they become their own items when their plan finishes and this script is re-run.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [],
 			"files": [
@@ -3610,7 +3610,7 @@
 			"title": "nav-bar",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0",
 				"simple-icons@16.32.0"
 			],
@@ -3640,7 +3640,7 @@
 			"title": "newsletter-band",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:button-link",
@@ -3662,7 +3662,7 @@
 			"title": "newsletter-form",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:mark",
@@ -3684,7 +3684,7 @@
 			"title": "no-results",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -3705,7 +3705,7 @@
 			"title": "not-found-page",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -3733,7 +3733,7 @@
 			"title": "notice",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -3754,7 +3754,7 @@
 			"title": "notification-list",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:marker",
@@ -3775,7 +3775,7 @@
 			"title": "outline-card",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -3794,7 +3794,7 @@
 			"title": "page-intro",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:accent-title",
@@ -3814,7 +3814,7 @@
 			"title": "password-input",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -3837,7 +3837,7 @@
 			"title": "past-releases",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:release-head",
@@ -3857,7 +3857,7 @@
 			"title": "person-card",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:brand-icon",
@@ -3878,7 +3878,7 @@
 			"title": "personal-hero",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:dot-name",
@@ -3899,7 +3899,7 @@
 			"title": "picture-card",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -3922,7 +3922,7 @@
 			"title": "picture-grid",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:picture-card",
@@ -3942,7 +3942,7 @@
 			"title": "picture-section",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:container",
@@ -3964,7 +3964,7 @@
 			"title": "pixel-name",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -3983,7 +3983,7 @@
 			"title": "post-article",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -4017,7 +4017,7 @@
 			"title": "post-card",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -4041,7 +4041,7 @@
 			"title": "post-contents",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -4063,7 +4063,7 @@
 			"title": "post-header",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:byline",
@@ -4089,7 +4089,7 @@
 			"title": "post-list",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:content-blocks-shared",
@@ -4115,7 +4115,7 @@
 			"title": "post-meta",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:mark",
@@ -4136,7 +4136,7 @@
 			"title": "pricing-card",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:button-link",
@@ -4160,7 +4160,7 @@
 			"title": "pricing-compare",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -4185,7 +4185,7 @@
 			"title": "pricing-page",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:container",
@@ -4211,7 +4211,7 @@
 			"title": "product-hero",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:accent-title",
@@ -4233,7 +4233,7 @@
 			"title": "product-window",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:glass",
@@ -4254,7 +4254,7 @@
 			"title": "project-rows",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -4282,7 +4282,7 @@
 			"title": "projects-section",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:container",
@@ -4304,7 +4304,7 @@
 			"title": "prose",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:copy-button",
@@ -4324,7 +4324,7 @@
 			"title": "provider-buttons",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -4347,7 +4347,7 @@
 			"title": "pull-quote",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:marker",
@@ -4367,7 +4367,7 @@
 			"title": "question",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -4389,7 +4389,7 @@
 			"title": "questions",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -4408,7 +4408,7 @@
 			"title": "record-sheet",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -4432,7 +4432,7 @@
 			"title": "release-desk",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -4463,7 +4463,7 @@
 			"title": "release-filters",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -4487,7 +4487,7 @@
 			"title": "release-head",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:content-blocks-shared",
@@ -4508,7 +4508,7 @@
 			"title": "release-loop",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0",
 				"simple-icons@16.32.0"
 			],
@@ -4530,7 +4530,7 @@
 			"title": "release-notes",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -4555,7 +4555,7 @@
 			"title": "release-picture",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:tag",
@@ -4575,7 +4575,7 @@
 			"title": "release-timeline",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:content-blocks-shared",
@@ -4596,7 +4596,7 @@
 			"title": "release-timeline-page",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -4626,7 +4626,7 @@
 			"title": "reset-password-form",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -4655,7 +4655,7 @@
 			"title": "resolve-title",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -4674,7 +4674,7 @@
 			"title": "rich-blocks",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:code-block",
@@ -4700,7 +4700,7 @@
 			"title": "ring-field",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -4719,7 +4719,7 @@
 			"title": "ring-gauge",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -4738,7 +4738,7 @@
 			"title": "ring-tweaker",
 			"description": "Brand tool from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0",
 				"simple-icons@16.32.0"
 			],
@@ -4787,7 +4787,7 @@
 			"title": "rings",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -4811,7 +4811,7 @@
 			"title": "rolling-number",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -4830,7 +4830,7 @@
 			"title": "row-actions",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -4853,7 +4853,7 @@
 			"title": "row-checkbox",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:ui-checkbox",
@@ -4898,7 +4898,7 @@
 			"title": "scene",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0",
 				"three@^0.184.0"
 			],
@@ -4920,7 +4920,7 @@
 			"title": "scene-stage",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:scene",
@@ -4940,7 +4940,7 @@
 			"title": "search-box",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -4961,7 +4961,7 @@
 			"title": "section",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:band-arcs",
@@ -4983,7 +4983,7 @@
 			"title": "section-head",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -5003,7 +5003,7 @@
 			"title": "segmented",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -5022,7 +5022,7 @@
 			"title": "select-all-checkbox",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:ui-checkbox",
@@ -5042,7 +5042,7 @@
 			"title": "setting-row",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -5083,7 +5083,7 @@
 			"title": "settings-section",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -5102,7 +5102,7 @@
 			"title": "shader-material",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -5123,7 +5123,7 @@
 			"title": "shader-studio",
 			"description": "Brand tool from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -5158,7 +5158,7 @@
 			"title": "share-bar",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:copy-button",
@@ -5200,7 +5200,7 @@
 			"title": "shell-app-blocks-shared",
 			"description": "Files from \"shell-app-blocks-shared\" the pieces roster does not list yet; they become their own items when their plan finishes and this script is re-run.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [],
 			"files": [
@@ -5217,7 +5217,7 @@
 			"title": "sign-in-form",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -5248,7 +5248,7 @@
 			"title": "sign-up-form",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -5280,7 +5280,7 @@
 			"title": "site-blocks-shared",
 			"description": "Files from \"site-blocks-shared\" the pieces roster does not list yet; they become their own items when their plan finishes and this script is re-run.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:content-blocks-shared"
@@ -5304,7 +5304,7 @@
 			"title": "site-footer",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:container",
@@ -5336,7 +5336,7 @@
 			"title": "site-head",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:mark",
@@ -5356,7 +5356,7 @@
 			"title": "site-layout",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:brand-dev-check",
@@ -5380,7 +5380,7 @@
 			"title": "site-page",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:back-link",
@@ -5402,7 +5402,7 @@
 			"title": "skeleton-details",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:ui-skeleton",
@@ -5422,7 +5422,7 @@
 			"title": "skeleton-settings",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:ui-skeleton",
@@ -5442,7 +5442,7 @@
 			"title": "skeleton-stats",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:ui-skeleton",
@@ -5462,7 +5462,7 @@
 			"title": "skeleton-table",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:ui-skeleton",
@@ -5482,7 +5482,7 @@
 			"title": "skeleton-text",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:ui-skeleton",
@@ -5502,7 +5502,7 @@
 			"title": "social-icon",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -5523,7 +5523,7 @@
 			"title": "sort-menu",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -5545,7 +5545,7 @@
 			"title": "sortable-head",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -5566,7 +5566,7 @@
 			"title": "stat-card",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:error-state",
@@ -5589,7 +5589,7 @@
 			"title": "stat-grid",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -5609,7 +5609,7 @@
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
 				"@fontsource/doto@^5.3.0",
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:corner-rings",
@@ -5654,7 +5654,7 @@
 			"title": "status-panel",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:icon-tile",
@@ -5674,7 +5674,7 @@
 			"title": "status-ring",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -5693,7 +5693,7 @@
 			"title": "step-cards",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -5712,7 +5712,7 @@
 			"title": "steps-section",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:container",
@@ -5766,7 +5766,7 @@
 			"title": "summary-box",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:marker",
@@ -5786,7 +5786,7 @@
 			"title": "surface-bento",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:app-mock",
@@ -5810,7 +5810,7 @@
 			"title": "surface-tile",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -5832,7 +5832,7 @@
 			"title": "system-overview",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -5901,7 +5901,7 @@
 			"title": "table-pagination",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -5922,7 +5922,7 @@
 			"title": "table-skeleton-rows",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:ui-skeleton",
@@ -5942,7 +5942,7 @@
 			"title": "table-state-row",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:ui-table",
@@ -5962,7 +5962,7 @@
 			"title": "tag",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -5981,7 +5981,7 @@
 			"title": "templates",
 			"description": "Files from \"templates\" the pieces roster does not list yet; they become their own items when their plan finishes and this script is re-run.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@internationalized/date@^3.12.0",
 				"@lucide/svelte@^1.52.0",
 				"simple-icons@16.32.0"
@@ -6067,7 +6067,7 @@
 			"title": "terminal-body",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -6086,7 +6086,7 @@
 			"title": "terminal-line",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -6115,7 +6115,7 @@
 			"title": "terminal-window",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -6135,7 +6135,7 @@
 			"title": "theme-init",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:mark"
@@ -6154,7 +6154,7 @@
 			"title": "theme-toggle",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -6175,7 +6175,7 @@
 			"title": "themed-image",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:mark",
@@ -6195,7 +6195,7 @@
 			"title": "toc",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:marker",
@@ -6215,7 +6215,7 @@
 			"title": "topic-cards",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:content-blocks-shared",
@@ -6237,7 +6237,7 @@
 			"title": "topic-chips",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:marker"
@@ -9206,7 +9206,7 @@
 			"title": "usage-meter",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -9227,7 +9227,7 @@
 			"title": "user-menu",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -9251,7 +9251,7 @@
 			"title": "utils",
 			"description": "The kit's shared utilities: cn() and styleText(), plus the files every piece imports (the Astro kit's types, base paths and site config).",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"cn@^0.4.0"
 			],
 			"registryDependencies": [],
@@ -9269,7 +9269,7 @@
 			"title": "verify-email",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -9293,7 +9293,7 @@
 			"title": "voxel-field",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -9312,7 +9312,7 @@
 			"title": "voxel-footer",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -9341,7 +9341,7 @@
 			"title": "wash-glow",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:shader-material",
@@ -9361,7 +9361,7 @@
 			"title": "wordmark",
 			"description": "Brand piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:utils"
@@ -9395,7 +9395,7 @@
 			"title": "workspace-switcher",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.6",
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [

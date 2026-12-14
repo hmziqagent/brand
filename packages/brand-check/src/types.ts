@@ -1,6 +1,7 @@
 export type SourceRule =
   | "colors"
   | "motion"
+  | "controls"
   | "labels"
   | "above-h1"
   | "scale"
@@ -41,6 +42,7 @@ export interface SourceOptions {
   cwd?: string;
   stylesheet?: string | readonly string[];
   defines?: readonly string[];
+  ban?: readonly string[];
   since?: string;
 }
 

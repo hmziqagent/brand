@@ -6,6 +6,13 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+## [0.2.7] - 2026-12-14
+
+### Added
+
+- `controls` rule in `@hmziqrs/brand-check` banning `rounded-pill` on button/input/select/textarea controls (switches excluded).
+- Per-scope `ban` class list in `@hmziqrs/brand-check` (`brand.config.ts`) so projects can block legacy surface/motion tokens per scope.
+
 ## [0.2.6] - 2026-12-14
 
 ### Added
