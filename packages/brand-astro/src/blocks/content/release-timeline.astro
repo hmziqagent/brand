@@ -1,7 +1,7 @@
 ---
-import { cn } from "#brand/utils.ts";
 import type { Root } from "#brand/types.ts";
 import type { ReleaseTimelineProps } from "@hmziqrs/brand-core/props";
+import Timeline from "#brand/components/timeline.astro";
 import PastReleases from "./past-releases.astro";
 
 type Props = Root<"ol", ReleaseTimelineProps>;
@@ -10,86 +10,16 @@ const { releases, skip = 0, rail = false, latest, class: className, ...rest } = 
 
 const list = releases.slice(skip);
 const custom = Astro.slots.has("default");
-const items = custom ? await Promise.all(list.map((release, i) => Astro.slots.render("default", [release, i]))) : [];
+const bodies = custom ? await Promise.all(list.map((release, i) => Astro.slots.render("default", [release, i]))) : [];
+const flags = list.map((release) => release.v === latest);
 ---
 
-{
-  rail ? (
-    <ol data-slot="release-timeline" data-variant="rail" class={cn("relative", className)} {...rest}>
-      <span aria-hidden="true" data-rail="track" class="absolute left-[calc(0.40625rem-0.5px)] w-px bg-border" style="top:0px;height:0px" />
-      <span aria-hidden="true" data-rail="fill" class="absolute left-[calc(0.40625rem-0.5px)] w-px bg-primary" style="top:0px;height:0px" />
-      {list.map((release, i) => (
-        <li data-release={release.v} class="group/release relative pb-16 pl-8 last:pb-0 data-[last]:pb-0 md:pb-24 md:pl-12">
-          <span
-            data-node
-            aria-hidden="true"
-            class={cn(
-              "absolute top-[0.42rem] left-0 z-10 size-3.25 rounded-full border bg-background transition-colors duration-200 motion-reduce:transition-none",
-              release.v === latest ? "border-primary bg-primary" : "border-foreground/35 data-[passed]:border-primary",
-            )}
-          />
-          {custom ? <Fragment set:html={items[i]} /> : <PastReleases release={release} />}
-        </li>
-      ))}
-    </ol>
-  ) : (
-    <ol data-slot="release-timeline" class={cn("flex flex-col", className)} {...rest}>
-      {list.map((release, i) => (
-        <li
-          class={cn(
-            "relative pb-12 pl-8 last:pb-0",
-            "before:absolute before:top-[0.42rem] before:left-0 before:z-10 before:size-3.25 before:rounded-full before:border-[1.75px] before:border-primary before:bg-background",
-            i < list.length - 1 && "after:absolute after:top-[1.45rem] after:bottom-1 after:left-[calc(0.4rem-0.5px)] after:w-px after:bg-border",
-          )}
-        >
-          {custom ? <Fragment set:html={items[i]} /> : <PastReleases release={release} />}
-        </li>
-      ))}
-    </ol>
-  )
-}
-
-<script>
-  import { mountEach } from "@hmziqrs/brand-core/page";
-
-  function measure(ol: HTMLElement) {
-    const nodes = [...ol.querySelectorAll<HTMLElement>("[data-node]")].filter((n) => n.getClientRects().length > 0);
-    if (!nodes.length) return;
-    const box = ol.getBoundingClientRect();
-    const ys = nodes.map((n) => {
-      const r = n.getBoundingClientRect();
-      return r.top + r.height / 2 - box.top;
-    });
-    const first = ys[0];
-    const last = ys[ys.length - 1];
-    const reading = window.innerHeight * 0.45 - box.top;
-    const track = ol.querySelector<HTMLElement>("[data-rail='track']");
-    const fill = ol.querySelector<HTMLElement>("[data-rail='fill']");
-    for (const el of [track, fill]) if (el) el.style.top = `${first}px`;
-    if (track) track.style.height = `${Math.max(0, last - first)}px`;
-    if (fill) fill.style.height = `${Math.max(0, Math.min(last - first, reading - first))}px`;
-    nodes.forEach((n, i) => n.toggleAttribute("data-passed", ys[i] <= reading));
+<Timeline {...rest} items={list} variant={rail ? "rail" : "stack"} current={(_, i) => Boolean(flags[i])} data-slot="release-timeline" class={className}>
+  {
+    list.map((release, i) => (
+      <Fragment slot={`item-${i}`}>
+        {custom ? <Fragment set:html={bodies[i]} /> : <PastReleases release={release} />}
+      </Fragment>
+    ))
   }
-
-  mountEach<HTMLElement>("[data-slot='release-timeline'][data-variant='rail']", (ol) => {
-    let raf = 0;
-    const kick = () => {
-      if (!raf)
-        raf = requestAnimationFrame(() => {
-          raf = 0;
-          measure(ol);
-        });
-    };
-    const ro = new ResizeObserver(kick);
-    ro.observe(ol);
-    window.addEventListener("scroll", kick, { passive: true });
-    window.addEventListener("resize", kick);
-    kick();
-    return () => {
-      ro.disconnect();
-      cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", kick);
-      window.removeEventListener("resize", kick);
-    };
-  });
-</script>
+</Timeline>

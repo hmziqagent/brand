@@ -105,7 +105,7 @@
 <Story name="Grid, demo cards" asChild>
 	<div class="max-w-4xl">
 		<StatGrid>
-			{#each cards as stat (stat.label)}
+			{#each cards as stat, i (i)}
 				<StatCard label={stat.label} value={stat.value} trend={{ change: stat.change, good: stat.good, format: stat.format, comparison: stat.comparison }} />
 			{/each}
 		</StatGrid>
@@ -115,7 +115,7 @@
 <Story name="Grid, two columns" asChild>
 	<div class="max-w-xl">
 		<StatGrid columns={2}>
-			{#each cards.slice(0, 2) as stat (stat.label)}
+			{#each cards.slice(0, 2) as stat, i (i)}
 				<StatCard label={stat.label} value={stat.value} trend={{ change: stat.change, good: stat.good, format: stat.format }} />
 			{/each}
 		</StatGrid>
@@ -125,7 +125,7 @@
 <Story name="Grid, three columns" asChild>
 	<div class="max-w-2xl">
 		<StatGrid columns={3}>
-			{#each cards.slice(0, 3) as stat (stat.label)}
+			{#each cards.slice(0, 3) as stat, i (i)}
 				<StatCard label={stat.label} value={stat.value} trend={{ change: stat.change, good: stat.good, format: stat.format }} />
 			{/each}
 		</StatGrid>
@@ -202,7 +202,7 @@
 <Story name="Mobile" parameters={{ viewport: { defaultViewport: 'phone360' } }} asChild>
 	<div class="flex flex-col gap-6">
 		<StatGrid>
-			{#each cards as stat (stat.label)}
+			{#each cards as stat, i (i)}
 				<StatCard label={stat.label} value={stat.value} trend={{ change: stat.change, good: stat.good, format: stat.format }} />
 			{/each}
 		</StatGrid>

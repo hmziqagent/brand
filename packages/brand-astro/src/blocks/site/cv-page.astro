@@ -1,9 +1,10 @@
 ---
+import type { HTMLAttributes } from "astro/types";
 import { Printer, Download } from "@lucide/astro";
 import { socialIcon, type SocialPlatform } from "@hmziqrs/brand-core/social";
 import { cvLatest, cvProjectItems, cvProjectsLine, cvRoleKey, type CvData } from "@hmziqrs/brand-core/cv-page";
 import { type } from "@hmziqrs/brand-core/recipes";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import Container from "#brand/blocks/site/container.astro";
 import ButtonLink from "#brand/blocks/site/button-link.astro";
 import { Button } from "#brand/starwind/button/index.ts";
@@ -14,12 +15,26 @@ import PictureGrid from "#brand/components/picture-grid.astro";
 import ReleaseTimeline from "#brand/blocks/content/release-timeline.astro";
 import type { Release } from "#brand/blocks/content/types.ts";
 import type { CvPageProps } from "@hmziqrs/brand-core/props";
+import { brandkit_cv_contact } from "$paraglide/messages/brandkit_cv_contact.js";
+import { brandkit_cv_experience } from "$paraglide/messages/brandkit_cv_experience.js";
+import { brandkit_cv_print } from "$paraglide/messages/brandkit_cv_print.js";
+import { brandkit_cv_projects } from "$paraglide/messages/brandkit_cv_projects.js";
+import { brandkit_cv_projects_kind } from "$paraglide/messages/brandkit_cv_projects_kind.js";
+import { brandkit_cv_skills } from "$paraglide/messages/brandkit_cv_skills.js";
+import { brandkit_cv_stack } from "$paraglide/messages/brandkit_cv_stack.js";
 
-interface Props extends CvPageProps {
+interface Props extends CvPageProps, Omit<HTMLAttributes<"div">, keyof CvPageProps | "class"> {
   class?: string;
 }
 
-const { data: cv, class: className } = Astro.props;
+const { data: cv, labels, class: className, ...rest } = Astro.props;
+const contactLabel = labels?.contact ?? brandkit_cv_contact();
+const experienceLabel = labels?.experience ?? brandkit_cv_experience();
+const skillsLabel = labels?.skills ?? brandkit_cv_skills();
+const projectsLabel = labels?.projects ?? brandkit_cv_projects();
+const printLabel = labels?.print ?? brandkit_cv_print();
+const kindLabel = labels?.kind ?? brandkit_cv_projects_kind();
+const stackLabel = (org: string) => labels?.stack?.(org) ?? brandkit_cv_stack({ org });
 const platformFor = (id: CvData["contact"][number]["id"]): SocialPlatform => (id === "email" ? "mail" : id);
 const named = (id: CvData["contact"][number]["id"]) => socialIcon(platformFor(id)).kind === "name";
 const rail: Release[] = cv.roles.map((r) => ({ v: cvRoleKey(r), date: "", groups: [] }));
@@ -28,7 +43,7 @@ const projects = cvProjectItems(cv.projects);
 const head = "text-section font-semibold text-foreground print:break-after-avoid print:text-[20pt]";
 ---
 
-<div data-slot="cv-page" class={cn("cv pb-24 md:pb-32 print:pb-0", className)}>
+<div {...rest} data-slot="cv-page" class={cn("cv pb-24 md:pb-32 print:pb-0", className)}>
   <Container size="wide" class="grid items-start gap-x-16 gap-y-12 pt-16 md:pt-24 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] print:grid-cols-[minmax(0,1.6fr)_minmax(0,0.6fr)] print:gap-x-8 print:pt-0">
     <header class="min-w-0">
       <h1 class="text-title font-semibold text-foreground print:mt-2 print:text-[30pt]">{cv.name}</h1>
@@ -39,7 +54,7 @@ const head = "text-section font-semibold text-foreground print:break-after-avoid
       </div>
     </header>
 
-    <aside aria-label="Contact" class="flex min-w-0 flex-col gap-8 lg:pt-12 print:gap-3 print:pt-6">
+    <aside aria-label={contactLabel} class="flex min-w-0 flex-col gap-8 lg:pt-12 print:gap-3 print:pt-6">
       <ul class="flex flex-col">
         {
           cv.contact.map((c) => (
@@ -62,7 +77,7 @@ const head = "text-section font-semibold text-foreground print:break-after-avoid
         <p class={type.label}>{cv.download.title}</p>
         <div class="flex flex-wrap gap-2">
           {cv.download.files.map(([label, href]) => <ButtonLink href={href} variant="outline" target="_blank" rel="noreferrer"><Download class="lucide" data-icon="inline-start" />{label}</ButtonLink>)}
-          <Button type="button" data-cv-print><Printer class="lucide" data-icon="inline-start" />Print this page</Button>
+          <Button type="button" data-cv-print><Printer class="lucide" data-icon="inline-start" />{printLabel}</Button>
         </div>
       </div>
     </aside>
@@ -71,7 +86,7 @@ const head = "text-section font-semibold text-foreground print:break-after-avoid
   <Container size="wide" class="mt-32 md:mt-32 print:mt-8">
     <section aria-labelledby="cv-experience" class="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,0.5fr)_minmax(0,1.5fr)] print:block">
       <div class="lg:sticky lg:top-[calc(var(--pages-top,0px)+2rem)] lg:self-start">
-        <h2 id="cv-experience" class={head}>Experience</h2>
+        <h2 id="cv-experience" class={head}>{experienceLabel}</h2>
         <p class={cn(type.small, "mt-4 print:mt-1 print:mb-4")}>{cv.span}</p>
       </div>
       <ReleaseTimeline releases={rail} rail latest={latest} class="min-w-0">
@@ -96,7 +111,7 @@ const head = "text-section font-semibold text-foreground print:break-after-avoid
                     </li>
                   ))}
                 </ul>
-                <ul class="mt-1 flex flex-wrap gap-2" aria-label={`${x.org} stack`}>
+                <ul class="mt-1 flex flex-wrap gap-2" aria-label={stackLabel(x.org)}>
                   {x.stack.map((s) => <li><Tag>{s}</Tag></li>)}
                 </ul>
               </div>
@@ -109,7 +124,7 @@ const head = "text-section font-semibold text-foreground print:break-after-avoid
 
   <Container size="wide" class="mt-32 md:mt-32 print:mt-8">
     <section aria-labelledby="cv-skills" class="print:break-inside-avoid grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,0.5fr)_minmax(0,1.5fr)] print:block">
-      <h2 id="cv-skills" class={cn(head, "print:mb-3")}>Skills</h2>
+      <h2 id="cv-skills" class={cn(head, "print:mb-3")}>{skillsLabel}</h2>
       <div class="grid gap-12 sm:grid-cols-3 print:grid-cols-3 print:gap-6">
         {
           cv.skills.map((g) => (
@@ -128,10 +143,10 @@ const head = "text-section font-semibold text-foreground print:break-after-avoid
   <Container size="wide" class="mt-32 md:mt-32 print:mt-8">
     <section aria-labelledby="cv-projects">
       <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-3">
-        <h2 id="cv-projects" class={head}>Projects</h2>
+        <h2 id="cv-projects" class={head}>{projectsLabel}</h2>
         <p class={type.small}>{cvProjectsLine(cv.projects, cv.counts)}</p>
       </div>
-      <PictureGrid items={projects} filter="Kind" class="mt-12 print:mt-4" />
+      <PictureGrid items={projects} filter={kindLabel} class="mt-12 print:mt-4" />
     </section>
   </Container>
 

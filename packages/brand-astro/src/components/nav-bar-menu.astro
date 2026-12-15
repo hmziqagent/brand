@@ -2,9 +2,10 @@
 import { ChevronDown } from "@lucide/astro";
 import type { NavChild, NavItem } from "@hmziqrs/brand-core/vocabulary";
 import { focusRing } from "@hmziqrs/brand-core/recipes";
-import { cn, pageId } from "#brand/utils.ts";
-import { site } from "#brand/site.ts";
-import type { AstroPiece } from "#brand/utils.ts";
+import { cn, pageId } from "#brand/brand-utils.ts";
+import { brandkit_kit_nav_main } from "$paraglide/messages/brandkit_kit_nav_main.js";
+import type { NavBarLabels } from "@hmziqrs/brand-core/props";
+import type { AstroPiece } from "#brand/brand-utils.ts";
 
 export type MenuItem = Omit<NavItem, "children"> & { children?: readonly (NavChild & { current?: boolean })[] };
 
@@ -12,9 +13,11 @@ interface Props {
   links: readonly MenuItem[];
   align?: "start" | "end";
   label?: string;
+  labels?: Partial<NavBarLabels>;
 }
 
-const { links, align = "start", label = site.strings.nav.main } = Astro.props;
+const { links, align = "start", label: labelProp, labels } = Astro.props;
+const label = labelProp ?? labels?.main ?? brandkit_kit_nav_main();
 const uid = pageId(Astro.locals, "nav-bar");
 const linkClass = cn(
   "flex h-8 items-center justify-center gap-2 rounded-control bg-transparent px-3 py-2 text-sm font-normal text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground motion-reduce:transition-none",
@@ -43,7 +46,7 @@ const iconOf = (icon: unknown) => (typeof icon === "function" ? (icon as AstroPi
                 )}
               >
                 {link.label}
-                <ChevronDown class="lucide relative top-px ml-1 size-3" aria-hidden="true" />
+                <ChevronDown class="lucide relative top-px ms-1 size-3" aria-hidden="true" />
               </button>
               <div
                 id={`${uid}-${i}`}

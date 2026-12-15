@@ -110,7 +110,7 @@ pub fn users(cx: &mut App) -> Query<Vec<User>> {
 						{@const key = `${hue}-${mode}`}
 						<button
 							type="button"
-							class="flex flex-col items-start gap-2 text-left"
+							class="flex flex-col items-start gap-2 text-start"
 							aria-label={`Copy ${hue} ${mode} mode value, ${value}`}
 							onclick={() => copyHex(key, value)}
 						>
@@ -250,15 +250,15 @@ pub fn users(cx: &mut App) -> Query<Vec<User>> {
 	<div data-panel class="p-0!">
 		<table class="text-sm">
 			<thead>
-				<tr><th class="pl-6">Pair</th><th class="text-right">Dark</th><th class="text-right">Light</th><th class="pr-6 text-right">Needs</th></tr>
+				<tr><th class="ps-6">Pair</th><th class="text-end">Dark</th><th class="text-end">Light</th><th class="pe-6 text-end">Needs</th></tr>
 			</thead>
 			<tbody>
-				{#each results as r (r.label)}
+				{#each results as r, i (i)}
 					<tr>
-						<td class="pl-6">{r.label}</td>
-						<td class="text-right tabular-nums">{r.ratio.dark.toFixed(1)}:1</td>
-						<td class="text-right tabular-nums">{r.ratio.light.toFixed(1)}:1</td>
-						<td class="pr-6 text-right">
+						<td class="ps-6">{r.label}</td>
+						<td class="text-end tabular-nums">{r.ratio.dark.toFixed(1)}:1</td>
+						<td class="text-end tabular-nums">{r.ratio.light.toFixed(1)}:1</td>
+						<td class="pe-6 text-end">
 							<ContrastTarget result={r} />
 						</td>
 					</tr>

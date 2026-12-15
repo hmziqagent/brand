@@ -1,0 +1,78 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "brandkit_donate_address_label": "عنوان {ticker} الخاص بك على {chain}",
+  "brandkit_donate_amount_label": "المبلغ بعملة {ticker}",
+  "brandkit_donate_available": "{amount} {ticker} متاح",
+  "brandkit_donate_bitcoin_pending": "تستغرق Bitcoin نحو 10 دقائق لإدراج العملية.",
+  "brandkit_donate_chain_count": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=zero": "{count} شبكة",
+        "countPlural=one": "شبكة واحدة",
+        "countPlural=two": "شبكتان",
+        "countPlural=few": "{count} شبكات",
+        "countPlural=many": "{count} شبكة",
+        "countPlural=other": "{count} شبكة"
+      }
+    }
+  ],
+  "brandkit_donate_chain_group": "الشبكة",
+  "brandkit_donate_chain_pending": "لم يُدرج {chain} العملية بعد؛ يعرض مستكشف الكتل ذلك حين يحدث.",
+  "brandkit_donate_chains_prompt": [
+    {
+      "declarations": ["input ticker", "input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=zero": "{ticker} غير متوفر على أي شبكة. اختر الشبكة التي تستخدمها محفظتك.",
+        "countPlural=one": "{ticker} متوفر على شبكة واحدة. اختر الشبكة التي تستخدمها محفظتك.",
+        "countPlural=two": "{ticker} متوفر على شبكتين. اختر الشبكة التي تستخدمها محفظتك.",
+        "countPlural=few": "{ticker} متوفر على {count} شبكات. اختر الشبكة التي تستخدمها محفظتك.",
+        "countPlural=many": "{ticker} متوفر على {count} شبكة. اختر الشبكة التي تستخدمها محفظتك.",
+        "countPlural=other": "{ticker} متوفر على {count} شبكة. اختر الشبكة التي تستخدمها محفظتك."
+      }
+    }
+  ],
+  "brandkit_donate_coin_group": "العملة",
+  "brandkit_donate_coin_picker": "العملة: {name}",
+  "brandkit_donate_copy_address": "نسخ العنوان",
+  "brandkit_donate_enter_amount": "أدخل مبلغًا بعملة {ticker}.",
+  "brandkit_donate_from": "من {account}",
+  "brandkit_donate_intro": "اختر عملة، ثم الشبكة التي ترسل منها محفظتك. امسح الرمز أو انسخ العنوان.",
+  "brandkit_donate_no_match": "لا توجد عملة أو شبكة باسم «{query}».",
+  "brandkit_donate_open_wallet_app": "فتح في تطبيق المحفظة",
+  "brandkit_donate_pay_from_app": "ادفع من تطبيق محفظة على هذا الجهاز، أو امسح الرمز بهاتفك.",
+  "brandkit_donate_pending": "قيد المعالجة",
+  "brandkit_donate_picker_empty": "لا توجد عملة أو شبكة بهذا الاسم.",
+  "brandkit_donate_picker_placeholder": "ابحث عن عملات أو شبكات…",
+  "brandkit_donate_qr_label": "عنوان {ticker} على {chain} كرمز QR",
+  "brandkit_donate_rejected": "رفضت {chain} الدفعة. لم يُنفق سوى رسوم الشبكة.",
+  "brandkit_donate_search_label": "ابحث عن عملات أو شبكات",
+  "brandkit_donate_search_placeholder": "ابحث عن عملات أو شبكات: USDT وTron وBase…",
+  "brandkit_donate_send": "إرسال",
+  "brandkit_donate_send_all": "إرسال الكل",
+  "brandkit_donate_send_another": "إرسال مرة أخرى",
+  "brandkit_donate_send_from_browser": "أو أرسل {ticker} على {chain} من محفظة متصفحك",
+  "brandkit_donate_sent": "أُرسل {amount} {ticker} على {chain}. شكرًا لك!",
+  "brandkit_donate_step_approve": "وافق على الدفعة في المحفظة",
+  "brandkit_donate_step_chain": "انتظر حتى يُدرج {chain} العملية",
+  "brandkit_donate_step_connect": "الاتصال بـ{wallet}",
+  "brandkit_donate_step_connect_any": "الاتصال بمحفظتك",
+  "brandkit_donate_step_network": "التبديل إلى {chain}",
+  "brandkit_donate_testnet": "شبكة تجريبية · هذه العملات لا قيمة لها",
+  "brandkit_donate_title": "أرسل بعض العملات الرقمية",
+  "brandkit_donate_token_contract": "عقد الرمز",
+  "brandkit_donate_view_on": "عرض على {host}",
+  "brandkit_donate_waiting": "في الانتظار",
+  "brandkit_donate_wallet_add_chain": "أضِف {chain} إلى محفظتك أولًا.",
+  "brandkit_donate_wallet_cancelled": "أُلغي في المحفظة.",
+  "brandkit_donate_wallet_group": "المحفظة",
+  "brandkit_donate_wallet_holds": "تحتوي هذه المحفظة على {amount} {ticker} على {chain}.",
+  "brandkit_donate_wallet_insufficient": "لا يوجد ما يكفي من {ticker} في هذه المحفظة.",
+  "brandkit_donate_wallet_insufficient_fee": "لا يوجد ما يكفي من {ticker} أو {native} لرسوم الشبكة في هذه المحفظة.",
+  "brandkit_donate_wallet_missing": "لا توجد محفظة {family} تصل إلى {chain} في هذا المتصفح. أرسل من {wallets}، أو امسح الرمز بمحفظة على هاتفك.",
+  "brandkit_donate_wallet_not_allowed": "لم تسمح المحفظة لهذا الموقع باستخدام {chain} بعد. اضغط إرسال مرة أخرى ووافق على الطلب.",
+  "brandkit_donate_wallet_refused": "رفضت المحفظة الطلب.",
+  "brandkit_donate_warning": "أرسل {ticker} على {chain} فقط. إن أُرسلت على شبكة أخرى فقد تضيع."
+}

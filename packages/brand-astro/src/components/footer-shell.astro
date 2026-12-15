@@ -1,0 +1,37 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { FooterShellProps } from "@hmziqrs/brand-core/props";
+import { cn } from "#brand/brand-utils.ts";
+import Container from "#brand/blocks/site/container.astro";
+import FooterBottom from "./footer-bottom.astro";
+import FooterFamily from "./footer-family.astro";
+
+export type Props = FooterShellProps & Omit<HTMLAttributes<"footer">, keyof FooterShellProps | "children" | "class"> & { class?: string; "data-slot"?: string };
+
+const { family = true, size = "wide", credit = true, class: className, "data-slot": slot = "footer-shell", ...rest } = Astro.props;
+const has = (name: string) => Astro.slots.has(name);
+const stageHtml = has("stage") ? (await Astro.slots.render("stage")).trim() : "";
+const familyProps = typeof family === "object" ? family : {};
+---
+
+<footer {...rest} data-slot={slot} class={cn("relative border-t border-border bg-background text-foreground", stageHtml && "isolate overflow-hidden", className)}>
+  {stageHtml && <div aria-hidden="true" data-slot="footer-stage" class="absolute inset-0 -z-10" set:html={stageHtml} />}
+  {has("top") && <slot name="top" />}
+  <Container size={size} class="flex flex-col gap-16 pt-16">
+    {(has("brand") || has("columns")) && (
+      <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+        <div class="flex min-w-0 flex-col gap-6">{has("brand") && <slot name="brand" />}</div>
+        {has("columns") && <slot name="columns" />}
+      </div>
+    )}
+    {family !== false && <FooterFamily {...familyProps} class="border-t border-border pt-8" />}
+  </Container>
+  <slot />
+  <Container size={size} class="pb-12">
+    <FooterBottom credit={credit}>
+      <Fragment slot="legal"><slot name="legal" /></Fragment>
+      <Fragment slot="legalAfter"><slot name="legalAfter" /></Fragment>
+      <Fragment slot="end"><slot name="end" /></Fragment>
+    </FooterBottom>
+  </Container>
+</footer>

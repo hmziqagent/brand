@@ -9,7 +9,7 @@ import { headingAnchor } from "@hmziqrs/brand-core/markdown/heading-anchor";
 import { table } from "@hmziqrs/brand-core/markdown/table";
 import { fenceMetaRemark, fenceMetaRehype, fenceBracesRehype } from "./src/lib/markdown-meta.js";
 import { fileURLToPath } from "node:url";
-import { brandLucide, brandTextures } from "@hmziqrs/brand-core/vite";
+import { brandI18n, brandLucide, brandTextures } from "@hmziqrs/brand-core/vite";
 import { defineConfig } from "vite";
 
 const brand = fileURLToPath(new URL("../../packages/brand-svelte/src/lib", import.meta.url));
@@ -33,6 +33,7 @@ export default defineConfig({
   ssr: { noExternal: ["bits-ui", "svelte-sonner", "mode-watcher", "@hmziqrs/brand-core"] },
   plugins: [
     tailwindcss(),
+    brandI18n({ sources: false }),
     brandLucide({ packages: ["@lucide/svelte"] }),
     brandTextures(),
     sveltekit({

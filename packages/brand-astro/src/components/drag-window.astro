@@ -1,26 +1,34 @@
 ---
 import type { DragWindowProps } from "@hmziqrs/brand-core/props";
 import { Move } from "@lucide/astro";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import Glass from "./glass.astro";
+import WindowChrome from "./window-chrome.astro";
+import { brandkit_kit_drag_window_drag } from "$paraglide/messages/brandkit_kit_drag_window_drag.js";
 
 interface Props extends DragWindowProps {
   class?: string;
 }
 
-const { title, drag = true, bounds = "[data-window-bounds]", class: className } = Astro.props;
+const { title, drag = true, bounds = "[data-window-bounds]", labels, class: className, ...rest} = Astro.props;
+const dragLabel = labels?.drag ?? brandkit_kit_drag_window_drag();
 ---
 
-<figure data-slot="drag-window" data-bounds={bounds} class={cn("group/window relative m-0 data-[held]:z-30", className)}>
+<figure data-slot="drag-window" data-bounds={bounds} class={cn("group/window relative m-0 data-[held]:z-30", className)} {...rest}>
   <Glass
     variant="frost"
     class="overflow-hidden rounded-overlay border border-background/25 shadow-overlay transition-shadow duration-200 motion-reduce:transition-none dark:border-foreground/25"
   >
-    <div role="presentation" data-drag-handle={drag || undefined} class={cn("relative flex h-11 items-center border-b border-foreground/10 px-4 select-none", drag && "cursor-grab touch-none active:cursor-grabbing")}>
-      <span aria-hidden="true" class="flex gap-2"><i class="size-3 rounded-full bg-red"></i><i class="size-3 rounded-full bg-yellow-fill"></i><i class="size-3 rounded-full bg-green"></i></span>
-      <span class="absolute inset-x-20 truncate text-center font-mono text-sm text-foreground/75 sm:inset-x-24">{title}</span>
-      {drag && <span class="ml-auto inline-flex items-center gap-2 font-mono text-xs text-foreground/70"><Move class="lucide size-4" /><span class="hidden sm:inline">drag</span></span>}
-    </div>
+    <WindowChrome title={title} role="presentation" data-drag-handle={drag || undefined} class={cn("font-mono", drag && "cursor-grab touch-none active:cursor-grabbing")}>
+      <Fragment slot="actions">
+        {drag && (
+          <span class="inline-flex items-center gap-2 text-xs">
+            <Move class="lucide size-4" />
+            <span class="hidden sm:inline">{dragLabel}</span>
+          </span>
+        )}
+      </Fragment>
+    </WindowChrome>
     <slot />
   </Glass>
 </figure>

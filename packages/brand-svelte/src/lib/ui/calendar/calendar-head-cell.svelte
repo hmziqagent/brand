@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Calendar as CalendarPrimitive } from "bits-ui";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 
 	let {
 		ref = $bindable(null),
@@ -12,7 +12,7 @@
 <CalendarPrimitive.HeadCell
 	bind:ref
 	class={cn(
-		"w-(--cell-size) rounded-md text-sm font-normal text-muted-foreground",
+		"w-(--cell-size) rounded-control text-sm font-normal text-muted-foreground",
 		className
 	)}
 	{...restProps}

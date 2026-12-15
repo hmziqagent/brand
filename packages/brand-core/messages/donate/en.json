@@ -1,0 +1,70 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "brandkit_donate_address_label": "Your {ticker} address on {chain}",
+  "brandkit_donate_amount_label": "Amount in {ticker}",
+  "brandkit_donate_available": "{amount} {ticker} available",
+  "brandkit_donate_bitcoin_pending": "Bitcoin takes about 10 minutes to include it.",
+  "brandkit_donate_chain_count": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{count} chain",
+        "countPlural=other": "{count} chains"
+      }
+    }
+  ],
+  "brandkit_donate_chain_group": "Chain",
+  "brandkit_donate_chain_pending": "{chain} hasn't included it yet; the explorer shows when it does.",
+  "brandkit_donate_chains_prompt": [
+    {
+      "declarations": ["input ticker", "input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{ticker} is on {count} chain. Pick the one your wallet uses.",
+        "countPlural=other": "{ticker} is on {count} chains. Pick the one your wallet uses."
+      }
+    }
+  ],
+  "brandkit_donate_coin_group": "Coin",
+  "brandkit_donate_coin_picker": "Coin: {name}",
+  "brandkit_donate_copy_address": "Copy address",
+  "brandkit_donate_enter_amount": "Enter an amount in {ticker}.",
+  "brandkit_donate_from": "From {account}",
+  "brandkit_donate_intro": "Pick a coin, then the chain your wallet sends on. Scan the code or copy the address.",
+  "brandkit_donate_no_match": "No coin or chain called “{query}”.",
+  "brandkit_donate_open_wallet_app": "Open in wallet app",
+  "brandkit_donate_pay_from_app": "Pay from a wallet app on this device, or scan the code with your phone.",
+  "brandkit_donate_pending": "pending",
+  "brandkit_donate_picker_empty": "No coin or chain by that name.",
+  "brandkit_donate_picker_placeholder": "Search coins or chains…",
+  "brandkit_donate_qr_label": "{ticker} address on {chain} as a QR code",
+  "brandkit_donate_rejected": "{chain} rejected the payment. Only the network fee was spent.",
+  "brandkit_donate_search_label": "Search coins or chains",
+  "brandkit_donate_search_placeholder": "Search coins or chains: USDT, Tron, Base…",
+  "brandkit_donate_send": "Send",
+  "brandkit_donate_send_all": "Send all of it",
+  "brandkit_donate_send_another": "Send another",
+  "brandkit_donate_send_from_browser": "Or send {ticker} on {chain} from your browser wallet",
+  "brandkit_donate_sent": "Sent {amount} {ticker} on {chain}. Thank you!",
+  "brandkit_donate_step_approve": "Approve the payment in the wallet",
+  "brandkit_donate_step_chain": "Wait for {chain} to include it",
+  "brandkit_donate_step_connect": "Connect {wallet}",
+  "brandkit_donate_step_connect_any": "Connect your wallet",
+  "brandkit_donate_step_network": "Switch to {chain}",
+  "brandkit_donate_testnet": "Test network · these coins are worth nothing",
+  "brandkit_donate_title": "Send some crypto",
+  "brandkit_donate_token_contract": "Token contract",
+  "brandkit_donate_view_on": "View on {host}",
+  "brandkit_donate_waiting": "waiting",
+  "brandkit_donate_wallet_add_chain": "Add {chain} to your wallet first.",
+  "brandkit_donate_wallet_cancelled": "Cancelled in the wallet.",
+  "brandkit_donate_wallet_group": "Wallet",
+  "brandkit_donate_wallet_holds": "This wallet holds {amount} {ticker} on {chain}.",
+  "brandkit_donate_wallet_insufficient": "Not enough {ticker} in this wallet.",
+  "brandkit_donate_wallet_insufficient_fee": "Not enough {ticker}, or {native} for the fee, in this wallet.",
+  "brandkit_donate_wallet_missing": "No {family} wallet that reaches {chain} in this browser. Send from {wallets}, or scan the code with a phone wallet.",
+  "brandkit_donate_wallet_not_allowed": "The wallet hasn't let this site use {chain} yet. Press Send again and approve the prompt.",
+  "brandkit_donate_wallet_refused": "The wallet refused.",
+  "brandkit_donate_warning": "Send {ticker} on {chain} only. Sent on another chain, it may be lost."
+}

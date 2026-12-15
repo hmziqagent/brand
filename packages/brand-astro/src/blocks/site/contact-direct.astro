@@ -1,6 +1,7 @@
 ---
+import type { HTMLAttributes } from "astro/types";
 import { ArrowUpRight } from "@lucide/astro";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { site } from "#brand/site.ts";
 import Container from "./container.astro";
 import OutlineCard from "./outline-card.astro";
@@ -12,16 +13,18 @@ import Tag from "#brand/components/tag.astro";
 import StatTile from "#brand/components/stat-tile.astro";
 import type { ContactDirectData } from "./company-types";
 import type { ContactDirectProps } from "@hmziqrs/brand-core/props";
+import { brandkit_kit_contact_cv } from "$paraglide/messages/brandkit_kit_contact_cv.js";
 
-interface Props extends ContactDirectProps {
+interface Props extends ContactDirectProps, Omit<HTMLAttributes<"div">, keyof ContactDirectProps | "class"> {
   data: ContactDirectData;
   class?: string;
 }
 
-const { data, symbol = site.author?.symbol, class: className } = Astro.props;
+const { data, symbol = site.author?.symbol, labels, class: className, ...rest } = Astro.props;
+const cvLabel = labels?.cv ?? brandkit_kit_contact_cv();
 ---
 
-<div data-slot="contact-direct" class={cn("pb-24 md:pb-32", className)}>
+<div {...rest} data-slot="contact-direct" class={cn("pb-24 md:pb-32", className)}>
   <Container size="wide" class="grid items-start gap-12 pt-16 md:pt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
     <div class="min-w-0">
       <h1 class="text-title font-semibold text-foreground">{data.title}</h1>
@@ -32,7 +35,7 @@ const { data, symbol = site.author?.symbol, class: className } = Astro.props;
           <b class="font-medium">{data.person.name}</b>
           <span class="text-sm text-foreground/80">
             {data.person.role} · {data.person.years} ·
-            <a href={data.person.cv} target="_blank" rel="noreferrer" class="inline-flex items-center gap-1 text-brand-ink underline underline-offset-3">CV<ArrowUpRight class="size-4" /></a>
+            <a href={data.person.cv} target="_blank" rel="noreferrer" class="inline-flex items-center gap-1 text-brand-ink underline underline-offset-3">{cvLabel}<ArrowUpRight class="size-4" /></a>
           </span>
           <Tag tone="green" marker>{data.person.status}</Tag>
         </div>
@@ -50,7 +53,7 @@ const { data, symbol = site.author?.symbol, class: className } = Astro.props;
 
   <Container size="wide" class="mt-24 md:mt-32">
     <section data-slot="fact-tiles">
-      <div class="grid gap-4 md:grid-cols-3">
+      <div class="mt-6 grid gap-4 md:grid-cols-3">
         {
           data.facts.items.map((f) => (
             <StatTile value={f.value} label={f.label} tone={f.oxide ? "oxide" : "outline"} rings={f.oxide ? data.facts.seed : undefined} class="[&>p:first-of-type]:text-figure" />

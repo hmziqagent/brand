@@ -7,17 +7,45 @@ import "../src/app.css";
 import { defineSite } from "@hmziqrs/brand-core/site";
 import { hmziq } from "@hmziqrs/brand-core/presets/hmziq";
 import { setBrandSite } from "../src/lib/site";
+import { getTextDirection, locales, overwriteGetLocale, type Locale } from "../../../i18n/paraglide/runtime.js";
 
 setBrandSite(defineSite({ preset: hmziq, id: "hmziq", url: "https://hmziq.rs" }));
 
 const applyTheme = (theme?: string) => document.documentElement.classList.toggle("dark", theme !== "light");
+
+let storyLocale: Locale = "en";
+overwriteGetLocale(() => storyLocale);
+const applyLocale = (locale?: string) => {
+  storyLocale = (locales as readonly string[]).includes(locale ?? "") ? (locale as Locale) : "en";
+  document.documentElement.lang = storyLocale;
+  document.documentElement.dir = getTextDirection(storyLocale);
+};
+applyLocale("en");
 applyTheme("dark");
 const channel = addons.getChannel();
 for (const event of [SET_GLOBALS, GLOBALS_UPDATED]) {
-  channel.on(event, ({ globals }: { globals: { theme?: string } }) => applyTheme(globals.theme));
+  channel.on(event, ({ globals }: { globals: { theme?: string; locale?: string } }) => {
+    applyTheme(globals.theme);
+    applyLocale(globals.locale);
+  });
 }
 
 const preview: Preview = {
+  globalTypes: {
+    locale: {
+      description: "Locale and text direction",
+      toolbar: {
+        title: "Locale",
+        icon: "globe",
+        items: [
+          { value: "en", title: "English (LTR)" },
+          { value: "ar", title: "العربية (RTL)" },
+        ],
+        dynamicTitle: true,
+      },
+    },
+  },
+  initialGlobals: { locale: "en" },
   parameters: {
     controls: {
       matchers: {
@@ -67,6 +95,10 @@ const preview: Preview = {
     },
   },
   decorators: [
+    (story, context) => {
+      applyLocale(context.globals.locale as string | undefined);
+      return story();
+    },
     withThemeByClassName({
       themes: { light: "", dark: "dark" },
       defaultTheme: "dark",

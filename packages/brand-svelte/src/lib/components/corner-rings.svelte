@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn, styleText } from "$brand/utils.js";
+	import { cn, styleText } from "$brand/brand-utils.js";
 	import { arcs, hash, rng } from "@hmziqrs/brand-core/motion/rings";
 	import RingCircles from "./ring-circles.svelte";
 	import "@hmziqrs/brand-core/rings.css";
@@ -25,6 +25,6 @@
 	});
 </script>
 
-<svg data-slot="corner-rings" viewBox="0 0 100 100" aria-hidden="true" class={cn("pointer-events-none absolute top-0 right-0 h-auto w-[70%]", className)} style={styleText(style)} {...rest}>
+<svg data-slot="corner-rings" viewBox="0 0 100 100" aria-hidden="true" class={cn("pointer-events-none absolute top-0 end-0 h-auto w-[70%]", className)} style={styleText(style)} {...rest}>
 	<RingCircles list={list} cx={100} cy={0} color={color} width={quiet ? [0.5, 0.75] : [0.5, 1]} dot={1.8} />
 </svg>

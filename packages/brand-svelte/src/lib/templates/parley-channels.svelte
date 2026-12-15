@@ -57,7 +57,7 @@
 	<Segmented
 		label="Channel"
 		value={channel}
-		onValueChange={(v) => (channel = v as Channel)}
+		onvaluechange={(v) => (channel = v as Channel)}
 		options={[
 			{ value: "chat", label: "Website chat" },
 			{ value: "email", label: "Email" },

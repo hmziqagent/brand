@@ -5,6 +5,7 @@
 	import paletteCss from "@hmziqrs/brand-core/palette.css?raw";
 	import systemCss from "@hmziqrs/brand-core/system.css?raw";
 	import { brandSite } from "$brand/site.js";
+	import { brandLocale } from "$brand/i18n.js";
 	import ThemeInit from "../../components/theme-init.svelte";
 
 	let {
@@ -16,7 +17,7 @@
 		icons = true,
 		canonical,
 		url,
-		pathname = "/",
+		pathname,
 		base = "/",
 		site: siteAlias,
 		...page
@@ -41,15 +42,26 @@
 		return { src: src.src, width: input.width ?? src.width, height: input.height ?? src.height, alt: input.alt, type: mime(src.format) ?? imageType(src.src) };
 	}
 
+	const pathFromUrl = (raw: string | undefined) => {
+		if (!raw) return undefined;
+		try {
+			return new URL(raw).pathname;
+		} catch {
+			return undefined;
+		}
+	};
+
+	const located = $derived(pathname !== undefined || canonical !== undefined || url !== undefined);
 	const pageTitle = $derived(title ?? config.name);
+	const ogLocale = $derived(brandLocale() === "en" ? config.locale : brandLocale());
 	const entry = $derived(siteAlias ? config.family.sites.find((f) => f.id === siteAlias) : undefined);
 	const head = $derived(
 		headTags(
-			{ ...page, title: pageTitle, canonical: canonical ?? url, image: headImage(image, pageTitle), xImage: headImage(xImage, pageTitle) },
+			{ ...page, title: pageTitle, canonical: canonical ?? url ?? (located ? undefined : false), image: headImage(image, pageTitle), xImage: headImage(xImage, pageTitle) },
 			{
 				name: entry?.name ?? config.name,
 				description: config.description,
-				locale: config.locale,
+				locale: ogLocale,
 				twitter: xHandle || creator ? { site: xHandle, creator } : undefined,
 				og: config.og,
 				feeds: feedList(config.feeds),
@@ -57,18 +69,19 @@
 			{
 				origin: config.url,
 				base,
-				pathname,
+				pathname: pathname ?? pathFromUrl(url) ?? "/",
 				colors: themeColors(themeCss),
 				icons: icons ? { light: false } : false,
 			},
 		),
 	);
+	const tags = $derived(located ? head.tags : head.tags.filter((t) => t.attrs.property !== "og:url"));
 </script>
 
 {#if theme}<ThemeInit />{/if}
 <svelte:head>
 	<title>{head.title}</title>
-	{#each head.tags as item, i (i)}
+	{#each tags as item, i (i)}
 		<svelte:element this={item.tag} {...item.attrs} />
 	{/each}
 	{#each head.jsonLd as json}

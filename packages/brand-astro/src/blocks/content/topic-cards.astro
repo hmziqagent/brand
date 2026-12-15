@@ -1,32 +1,39 @@
 ---
 import * as recipes from "@hmziqrs/brand-core/recipes";
-import { fill } from "@hmziqrs/brand-core/strings";
 import type { TopicCardsProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { site } from "#brand/site.ts";
+import { brandkit_common_all } from "$paraglide/messages/brandkit_common_all.js";
+import { brandkit_kit_topics_showing } from "$paraglide/messages/brandkit_kit_topics_showing.js";
+import { brandkit_kit_topics_posts } from "$paraglide/messages/brandkit_kit_topics_posts.js";
+import { brandkit_kit_topics_minutes } from "$paraglide/messages/brandkit_kit_topics_minutes.js";
+import { brandkit_kit_topics_latest_title } from "$paraglide/messages/brandkit_kit_topics_latest_title.js";
 import type { Root, TopicShelf } from "#brand/types.ts";
 import Tag from "#brand/components/tag.astro";
 
 type Props = Root<"div", TopicCardsProps>;
 
-const t = site.strings.topics;
-const { items, href, size = "md", value, all = t.all, tone, class: className, ...rest } = Astro.props;
+const { items, href, size = "md", value, all: allProp, tone, labels, class: className, ...rest } = Astro.props;
+const all = allProp ?? labels?.all ?? brandkit_common_all();
+const showing = labels?.showing ?? ((count: number) => brandkit_kit_topics_showing({ count }));
+const posts = labels?.posts ?? ((count: number) => brandkit_kit_topics_posts({ count }));
+const minutes = labels?.minutes ?? ((total: number) => brandkit_kit_topics_minutes({ minutes: total }));
+const latest = labels?.latest ?? ((title: string) => brandkit_kit_topics_latest_title({ title }));
 
 const toneOf = (s: TopicShelf) => s.tone ?? tone?.(s.topic) ?? site.topicTone(s.topic);
 const card = cn(
-  "group flex flex-col rounded-card text-left ring-1 ring-foreground/10 transition-shadow outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none",
+  "group flex flex-col rounded-card text-start ring-1 ring-foreground/10 transition-shadow outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none",
   size === "sm" ? "gap-4 p-6" : "min-h-52 gap-6 p-6",
 );
-const facts = (s: TopicShelf) => `${s.count === 1 ? t.post : t.posts}${s.minutes === undefined ? "" : ` · ${fill(t.minutes, { minutes: s.minutes })}`}`;
+const facts = (s: TopicShelf) => `${posts(s.count)}${s.minutes === undefined ? "" : ` · ${minutes(s.minutes)}`}`;
 ---
 
 <div
-  data-slot="topic-cards"
+  {...rest} data-slot="topic-cards"
   data-mode={href ? "link" : "filter"}
   data-all={href ? undefined : all}
   data-value={href ? undefined : value}
   class={cn("grid gap-4", size === "sm" ? "sm:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-3", className)}
-  {...rest}
 >
   {
     items.map((s) =>
@@ -39,21 +46,21 @@ const facts = (s: TopicShelf) => `${s.count === 1 ? t.post : t.posts}${s.minutes
             <span class:list={["font-medium text-foreground tabular-nums", size === "sm" ? "text-section" : "text-figure"]}>{s.count}</span>
             <span class="text-sm text-muted-foreground">{facts(s)}</span>
           </span>
-          {s.latest && <span class="line-clamp-2 min-h-[2.6em] text-sm text-foreground/85">{fill(t.latestTitle, { title: s.latest })}</span>}
+          {s.latest && <span class="line-clamp-2 min-h-[2.6em] text-sm text-foreground/85">{latest(s.latest)}</span>}
         </a>
       ) : (
         <button type="button" data-topic={s.topic} aria-pressed={value === s.topic ? "true" : "false"} class={cn(card, "aria-pressed:ring-primary/70")}>
           <span class="flex items-center justify-between gap-3">
             <Tag tone={toneOf(s)}>{site.topicLabel(s.topic)}</Tag>
             <span data-showing hidden={value !== s.topic} class={recipes.type.label}>
-              {t.showing}
+              {showing(s.count)}
             </span>
           </span>
           <span class="mt-auto flex items-baseline gap-3">
             <span class:list={["font-medium text-foreground tabular-nums", size === "sm" ? "text-section" : "text-figure"]}>{s.count}</span>
             <span class="text-sm text-muted-foreground">{facts(s)}</span>
           </span>
-          {s.latest && <span class="line-clamp-2 min-h-[2.6em] text-sm text-foreground/85">{fill(t.latestTitle, { title: s.latest })}</span>}
+          {s.latest && <span class="line-clamp-2 min-h-[2.6em] text-sm text-foreground/85">{latest(s.latest)}</span>}
         </button>
       ),
     )

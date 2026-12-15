@@ -1,11 +1,16 @@
 <script lang="ts">
+	import { brandkit_kit_form_actions_save_changes } from "$paraglide/messages/brandkit_kit_form_actions_save_changes.js";
+	import { brandkit_kit_form_actions_unsaved } from "$paraglide/messages/brandkit_kit_form_actions_unsaved.js";
+	import { brandkit_common_saving } from "$paraglide/messages/brandkit_common_saving.js";
+	import { brandkit_common_saved } from "$paraglide/messages/brandkit_common_saved.js";
 	import Loader2 from "@lucide/svelte/icons/loader-2";
 	import Marker from "$brand/components/marker.svelte";
-	import Notice from "$brand/components/notice.svelte";
 	import { Button } from "$brand/ui/button/index.js";
-	import { cn } from "$brand/utils.js";
+	import FormFooter from "./form-footer.svelte";
 	import type { FormActionsProps } from "@hmziqrs/brand-core/props";
-	import { untrack, type Snippet } from "svelte";
+	import type { Snippet } from "svelte";
+	import type { HTMLAttributes } from "svelte/elements";
+	import { untrack } from "svelte";
 
 	let {
 		dirty,
@@ -13,10 +18,18 @@
 		saved = false,
 		error,
 		cancel,
-		submitLabel = "Save changes",
+		secondary,
+		submitLabel,
+		labels,
 		form,
 		class: className,
-	}: FormActionsProps & { cancel?: Snippet<[disabled: boolean]>; class?: string } = $props();
+		...rest
+	}: FormActionsProps &
+		Omit<HTMLAttributes<HTMLDivElement>, "children"> & {
+			cancel?: Snippet<[disabled: boolean]>;
+			secondary?: Snippet;
+			class?: string;
+		} = $props();
 
 	let inBrowser = $state(false);
 	$effect(() => {
@@ -34,38 +47,47 @@
 		const timer = setTimeout(() => (savedVisible = false), 4000);
 		return () => clearTimeout(timer);
 	});
+	const showStatus = $derived(savedVisible || (dirty && !pending));
+	const text = $derived({
+		saveChanges: labels?.saveChanges ?? brandkit_kit_form_actions_save_changes(),
+		saving: labels?.saving ?? brandkit_common_saving(),
+		saved: labels?.saved ?? brandkit_common_saved(),
+		unsaved: labels?.unsaved ?? brandkit_kit_form_actions_unsaved(),
+	});
 </script>
 
-<div data-slot="form-actions" class={cn("border-t border-border px-4 py-4 sm:px-6", className)}>
-	{#if error}
-		<div class="mb-4">
-			<Notice tone="destructive" title={error} />
-		</div>
+{#snippet statusContent()}
+	{#if savedVisible}
+		<span role="status" class="inline-flex items-center gap-2 text-success">
+			<Marker filled class="text-success" />
+			{text.saved}
+		</span>
+	{:else}
+		<Marker class="text-warning" />
+		{text.unsaved}
 	{/if}
-	<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-		<p class="flex min-h-6 items-center gap-2 text-sm text-muted-foreground">
-			{#if savedVisible}
-				<span role="status" class="inline-flex items-center gap-2 text-success">
-					<Marker filled class="text-success" />
-					Saved
-				</span>
-			{:else if dirty && !pending}
-				<Marker class="text-warning" />
-				You have unsaved changes
-			{/if}
-		</p>
-		<div class="flex flex-wrap items-center gap-2 sm:justify-end">
-			{#if dirty || pending}
-				{@render cancel?.(pending)}
-			{/if}
-			<Button type="submit" form={form} disabled={saveDisabled}>
-				{#if pending}
-					<Loader2 class="lucide size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
-					Saving…
-				{:else}
-					{submitLabel}
-				{/if}
-			</Button>
-		</div>
-	</div>
-</div>
+{/snippet}
+
+{#snippet actionButtons()}
+	{@render secondary?.()}
+	{#if dirty || pending}
+		{@render cancel?.(pending)}
+	{/if}
+	<Button type="submit" form={form} disabled={saveDisabled}>
+		{#if pending}
+			<Loader2 class="lucide size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+			{text.saving}
+		{:else}
+			{submitLabel ?? text.saveChanges}
+		{/if}
+	</Button>
+{/snippet}
+
+<FormFooter
+	data-slot="form-actions"
+	class={className}
+	{error}
+	status={showStatus ? statusContent : undefined}
+	actions={actionButtons}
+	{...rest}
+/>

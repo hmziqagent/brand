@@ -1,9 +1,10 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import Glass from "$brand/components/glass.svelte";
-	import Container from "$brand/blocks/site/container.svelte";
+	import HeroShell from "$brand/blocks/site/hero-shell.svelte";
 	import AccentTitle from "./accent-title.svelte";
+	import type { HTMLAttributes } from "svelte/elements";
 	import type { BrandHeroProps } from "@hmziqrs/brand-core/props";
 
 	let {
@@ -12,7 +13,7 @@
 		lede,
 		actions,
 		meta,
-		align = "left",
+		align = "start",
 		panel = false,
 		scrim,
 		wordmark,
@@ -20,7 +21,8 @@
 		stage,
 		titleClass,
 		class: className,
-	}: BrandHeroProps & {
+		...rest
+	}: BrandHeroProps & Omit<HTMLAttributes<HTMLElement>, keyof BrandHeroProps | "class" | "children"> & {
 		actions?: Snippet;
 		meta?: Snippet;
 		wordmark?: Snippet;
@@ -36,31 +38,38 @@
 	<p class={cn("text-lede text-pretty text-foreground", center ? "mx-auto max-w-[40rem]" : "max-w-[36rem]")}>{lede}</p>
 	{#if actions}<div class={cn("mt-8 flex flex-wrap gap-3", center && "justify-center")}>{@render actions()}</div>{/if}
 {/snippet}
-
-<section data-slot="brand-hero" data-align={align} data-pointer-host class={cn("relative isolate flex min-h-[min(88svh,820px)] flex-col justify-center overflow-hidden", className)}>
-	{#if stage}
-		<div class="absolute inset-0 -z-10">{@render stage()}</div>
-		{#if !center}
-			<div aria-hidden="true" data-slot="brand-hero-reading" class="pointer-events-none absolute inset-0 -z-[5] bg-[linear-gradient(to_right,color-mix(in_oklab,var(--background)_78%,transparent)_0%,color-mix(in_oklab,var(--background)_62%,transparent)_36%,color-mix(in_oklab,var(--background)_22%,transparent)_56%,transparent_68%)]"></div>
-		{/if}
+{#snippet headingBlock()}
+	{#if wordmark}<div data-display class={cn("mb-8 w-full", center && "flex justify-center")}>{@render wordmark()}</div>{/if}
+	{#if heading}{@render heading()}{:else}<AccentTitle
+			{title}
+			{accent}
+			class={cn(
+				"font-semibold text-foreground",
+				(scrim ?? panel) && "[text-shadow:0_2px_40px_var(--background),0_0_12px_var(--background)]",
+				center ? "max-w-[15ch] text-display" : "max-w-[14ch] text-display",
+				titleClass,
+			)}
+		/>{/if}
+{/snippet}
+{#snippet ledeBlock()}
+	{#if panel}
+		<Glass variant="smoke" class={cn("mt-6 rounded-card p-6 sm:p-8", center ? "mx-auto max-w-[44rem]" : "max-w-[40rem]")}>{@render body()}</Glass>
+	{:else}
+		<div class="mt-2">{@render body()}</div>
 	{/if}
-	<Container size="wide" class={cn("pointer-events-none relative py-24 lg:py-32 [&>*]:pointer-events-auto", center && "flex flex-col items-center text-center")}>
-		{#if wordmark}<div data-display class={cn("mb-8 w-full", center && "flex justify-center")}>{@render wordmark()}</div>{/if}
-		{#if heading}{@render heading()}{:else}<AccentTitle
-				{title}
-				{accent}
-				class={cn(
-					"font-semibold text-foreground",
-					(scrim ?? panel) && "[text-shadow:0_2px_40px_var(--background),0_0_12px_var(--background)]",
-					center ? "max-w-[15ch] text-display" : "max-w-[14ch] text-display",
-					titleClass,
-				)}
-			/>{/if}
-		{#if panel}
-			<Glass variant="smoke" class={cn("mt-12 rounded-card p-6 sm:p-8", center ? "mx-auto max-w-[44rem]" : "max-w-[40rem]")}>{@render body()}</Glass>
-		{:else}
-			<div class="mt-8">{@render body()}</div>
-		{/if}
-		{#if meta}<div class="mt-12 w-full">{@render meta()}</div>{/if}
-	</Container>
-</section>
+{/snippet}
+{#snippet metaBlock()}
+	{#if meta}<div class="mt-6 w-full">{@render meta()}</div>{/if}
+{/snippet}
+
+<HeroShell
+	data-slot="brand-hero"
+	align={center ? "center" : "start"}
+	scrim={scrim === false ? false : stage && !center ? "reading" : false}
+	class={cn("flex min-h-[min(88svh,820px)] flex-col justify-center py-24 lg:py-32", className)}
+	{stage}
+	heading={headingBlock}
+	lede={ledeBlock}
+	note={metaBlock}
+	{...rest}
+/>

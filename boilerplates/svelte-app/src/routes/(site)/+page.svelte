@@ -25,6 +25,7 @@
 	title="svelte-app · an example site"
 	description="The SvelteKit starter for sites built with the kit: the theme, the brand kit, a product landing page and the content pages."
 	url="https://example.com/"
+	canonical={false}
 />
 
 <ProductHero layout="centered" title={landing.hero.title} accent={landing.hero.accent} lede={landing.hero.lede} install={site.install}>

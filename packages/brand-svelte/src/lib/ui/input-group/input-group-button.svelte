@@ -21,7 +21,7 @@
 
 <script lang="ts">
 	import { Button } from "$brand/ui/button/index.js";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import type { ComponentProps } from "svelte";
 
 	let {

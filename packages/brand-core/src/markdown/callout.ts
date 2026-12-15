@@ -4,11 +4,11 @@ import type { Element, ElementContent, Root } from "hast";
 import { el, text } from "./hast.ts";
 
 const alertClasses = {
-  info: "group/alert relative grid w-full gap-1 rounded-control border px-4 py-3 text-left text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-16 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg:not([class*='size-'])]:size-4 text-card-foreground bg-transparent border-info/40 *:[svg]:text-info",
+  info: "group/alert relative grid w-full gap-1 rounded-control border px-4 py-3 text-start text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pe-16 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg:not([class*='size-'])]:size-4 text-card-foreground bg-transparent border-info/40 *:[svg]:text-info",
   warning:
-    "group/alert relative grid w-full gap-1 rounded-control border px-4 py-3 text-left text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-16 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg:not([class*='size-'])]:size-4 text-card-foreground bg-transparent border-warning/40 *:[svg]:text-warning",
+    "group/alert relative grid w-full gap-1 rounded-control border px-4 py-3 text-start text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pe-16 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg:not([class*='size-'])]:size-4 text-card-foreground bg-transparent border-warning/40 *:[svg]:text-warning",
   destructive:
-    "group/alert relative grid w-full gap-1 rounded-control border px-4 py-3 text-left text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-16 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg:not([class*='size-'])]:size-4 text-card-foreground bg-transparent border-destructive/40 *:[svg]:text-destructive",
+    "group/alert relative grid w-full gap-1 rounded-control border px-4 py-3 text-start text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pe-16 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg:not([class*='size-'])]:size-4 text-card-foreground bg-transparent border-destructive/40 *:[svg]:text-destructive",
 } as const;
 
 const titleClass =

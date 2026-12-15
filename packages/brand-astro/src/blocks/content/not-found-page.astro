@@ -1,38 +1,39 @@
 ---
-import { ArrowLeft } from "@lucide/astro";
 import * as recipes from "@hmziqrs/brand-core/recipes";
 import type { NotFoundPageProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { site } from "#brand/site.ts";
 import type { Root } from "#brand/types.ts";
+import { brandkit_kit_not_found_next } from "$paraglide/messages/brandkit_kit_not_found_next.js";
 import Section from "#brand/blocks/site/section.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
-import ButtonLink from "#brand/blocks/site/button-link.astro";
 import DotName from "#brand/components/dot-name.astro";
 import Rings from "#brand/components/rings.astro";
 import PictureCard from "#brand/components/picture-card.astro";
 import InlineCode from "#brand/components/inline-code.astro";
+import PagerLink from "#brand/components/pager-link.astro";
 
 type Props = Root<"div", NotFoundPageProps>;
 
-const { data, art = "dots", seed = site.id, class: className, ...rest } = Astro.props;
+const { data, art = "dots", seed = site.id, labels, class: className, ...rest } = Astro.props;
 
 const status = data.status ?? "404";
 const pages = data.next?.pages ?? [];
 const next = data.next && (data.next.title || pages.length) ? data.next : undefined;
 const actions = Boolean(data.home || data.docs);
 const rings = art === "rings";
+const nextTitle = labels?.next ?? brandkit_kit_not_found_next();
 ---
 
-<div data-slot="not-found-page" class={cn("flex flex-col gap-16 md:gap-24", className)} {...rest}>
+<div {...rest} data-slot="not-found-page" class={cn("flex flex-col gap-16 md:gap-24", className)}>
   <Section data-pointer-host class="relative">
     <div class={cn("grid items-center gap-x-16 gap-y-12 md:min-h-[min(60svh,620px)]", art && "lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]")}>
       <PageIntro title={data.title} lede={data.lede}>
         {
           actions && (
             <Fragment slot="actions">
-              {data.home && <ButtonLink href={data.home.href} size="lg"><ArrowLeft data-icon="inline-start" />{data.home.label}</ButtonLink>}
-              {data.docs && <ButtonLink href={data.docs.href} size="lg" variant={data.home ? "outline" : undefined}>{data.docs.label}</ButtonLink>}
+              {data.home && <PagerLink href={data.home.href} kind="prev" label={data.home.label} class="h-10 gap-2 rounded-button bg-primary px-6 font-medium text-primary-foreground hover:bg-primary/80 hover:text-primary-foreground" />}
+              {data.docs && <PagerLink href={data.docs.href} kind="next" label={data.docs.label} class={data.home ? "h-10 gap-2 rounded-button border px-6 font-medium text-foreground hover:bg-muted" : "h-10 gap-2 rounded-button bg-primary px-6 font-medium text-primary-foreground hover:bg-primary/80 hover:text-primary-foreground"} />}
             </Fragment>
           )
         }
@@ -55,7 +56,7 @@ const rings = art === "rings";
 
   {
     next && (
-      <Section title={next.title ?? site.strings.notFound.next} rule>
+      <Section title={next.title ?? nextTitle} rule>
         {(next.command || next.line) && (
           <p slot="aside" class={cn(recipes.type.lede, "max-w-[34rem]")}>
             {next.command && <InlineCode>{next.command}</InlineCode>} {next.line ?? ""}

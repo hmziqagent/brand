@@ -3391,6 +3391,351 @@
         "default": "<h1>Pricing</h1><p>Plans for every team.</p><a href=\"/contact\">Contact</a>",
         "after": "<p>Consent placeholder.</p>"
       }
+    },
+    "Banner": {
+      "props": {
+        "title": "Analytics are always on",
+        "variant": "card",
+        "dismissible": true
+      },
+      "slots": {
+        "default": "<p>We count page reads to keep the app fast.</p>",
+        "actions": "<button data-banner-dismiss>Got it</button>"
+      }
+    },
+    "Announcement": {
+      "props": {
+        "announcement": {
+          "text": "Version 2 is out",
+          "href": "/changelog",
+          "id": "v2"
+        },
+        "storageKey": "fixture-announce"
+      }
+    },
+    "SectionBlock": {
+      "props": {
+        "title": "Four chores your app stops doing by hand.",
+        "lede": "Every tile runs the real state machine."
+      },
+      "slots": {
+        "default": "<p>Body text.</p>"
+      }
+    },
+    "SettingsBlock": {
+      "props": {},
+      "slots": {},
+      "skip": "Svelte-only app piece; it has no Astro twin to compare"
+    },
+    "SettingsFooter": {
+      "props": {},
+      "slots": {},
+      "skip": "Svelte-only app piece; it has no Astro twin to compare"
+    },
+    "FieldRow": {
+      "props": {},
+      "slots": {},
+      "skip": "Svelte-only app piece; it has no Astro twin to compare"
+    },
+    "FormFooter": {
+      "props": {},
+      "slots": {},
+      "skip": "Svelte-only app piece; it has no Astro twin to compare"
+    },
+    "LocaleSwitcher": {
+      "props": {
+        "path": "/docs/intro",
+        "locale": "ar",
+        "locales": ["en", "ar"],
+        "baseLocale": "en",
+        "basePath": "/"
+      },
+      "slots": {}
+    },
+    "LocalizedHead": {
+      "props": {
+        "path": "/pricing",
+        "url": "https://brand.example",
+        "locale": "ar",
+        "locales": ["en", "ar"],
+        "baseLocale": "en",
+        "basePath": "/"
+      },
+      "slots": {}
+    },
+    "RailNav": {
+      "props": {
+        "items": [
+          {
+            "id": "install",
+            "label": "Install"
+          },
+          {
+            "id": "quick-start",
+            "label": "Quick start"
+          },
+          {
+            "id": "queries",
+            "label": "Queries",
+            "depth": 3
+          }
+        ],
+        "current": "quick-start",
+        "numbered": true
+      }
+    },
+    "Timeline": {
+      "props": {
+        "items": [
+          {
+            "id": "plan",
+            "label": "Plan"
+          },
+          {
+            "id": "build",
+            "label": "Build"
+          },
+          {
+            "id": "ship",
+            "label": "Ship"
+          }
+        ],
+        "variant": "rail"
+      },
+      "slots": {
+        "item": "<p>Step</p>"
+      }
+    },
+    "HeroShell": {
+      "props": {
+        "align": "start",
+        "scrim": "reading"
+      },
+      "slots": {
+        "stage": "<div class=\"h-full w-full bg-muted\"></div>",
+        "heading": "<h1 class=\"text-display font-semibold\">Build calm products</h1>",
+        "lede": "<p class=\"text-lede\">Short sentences, plain words.</p>",
+        "actions": "<a href=\"#\">Start</a>",
+        "aside": "<div class=\"rounded-card border p-6\">Aside</div>",
+        "below": "<p>Below the grid</p>"
+      }
+    },
+    "FooterBrand": {
+      "props": {
+        "site": "acme",
+        "maker": "by Acme Labs"
+      }
+    },
+    "FooterBottom": {
+      "props": {
+        "credit": true
+      },
+      "slots": {
+        "legal": "Made by a small team.",
+        "end": "<a href=\"/privacy\">Privacy</a>"
+      }
+    },
+    "FooterShell": {
+      "props": {},
+      "slots": {
+        "brand": "<a href=\"/\" data-slot=\"footer-brand\">acme</a><p>Small, plain tools.</p>",
+        "columns": "<nav aria-label=\"Footer\"><h2>Product</h2><ul><li><a href=\"/docs\">Docs</a></li></ul></nav>",
+        "legal": "Made by a small team.",
+        "end": "<a href=\"/privacy\">Privacy</a>"
+      }
+    },
+    "ListRow": {
+      "props": {
+        "href": "/releases/2-4"
+      },
+      "slots": {
+        "leading": "<span>1</span>",
+        "title": "Release 2.4 is live",
+        "meta": "Faster builds and a new theme token set.",
+        "actions": "<span>09:12</span>"
+      }
+    },
+    "WindowChrome": {
+      "props": {
+        "title": "notes.md"
+      },
+      "slots": {
+        "actions": "<span>Live</span>"
+      }
+    },
+    "CommentList": {
+      "props": {
+        "comments": [
+          {
+            "id": "1",
+            "name": "Ada Lovelace",
+            "at": "2 days ago",
+            "body": "The launch notes read well. Can we link the changelog?",
+            "author": true,
+            "replies": [
+              {
+                "id": "2",
+                "name": "Grace Hopper",
+                "at": "1 day ago",
+                "body": "Added it to the second paragraph."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "CommentComposer": {
+      "props": {}
+    },
+    "NumberedHeading": {
+      "props": {
+        "number": 3
+      },
+      "slots": {}
+    },
+    "ChannelCard": {
+      "props": {
+        "href": "mailto:hello@example.com",
+        "label": "Email",
+        "value": "hello@example.com",
+        "summary": "For anything about the kit.",
+        "copy": true,
+        "copyText": "hello@example.com"
+      },
+      "slots": {
+        "icon": "<span>@</span>"
+      }
+    },
+    "PagerLink": {
+      "props": {
+        "href": "#",
+        "kind": "next"
+      },
+      "slots": {
+        "default": "<b>Install</b>"
+      }
+    },
+    "CtaPanel": {
+      "props": {
+        "title": "Still stuck?",
+        "line": "Write to us and we reply within two working days."
+      },
+      "slots": {
+        "actions": "<a href=\"#\">Get in touch</a>"
+      }
+    },
+    "ContactPage": {
+      "props": {
+        "data": {
+          "title": "Contact us",
+          "accent": "us",
+          "paragraphs": [
+            "Questions about the kit, a bug, or a project you want to talk through? Pick the channel that fits."
+          ],
+          "channels": [
+            {
+              "name": "Email",
+              "href": "mailto:hello@example.com",
+              "value": "hello@example.com",
+              "primary": true,
+              "copyText": "hello@example.com"
+            },
+            {
+              "name": "GitHub",
+              "href": "https://github.com/example/kit",
+              "value": "example/kit",
+              "platform": "github",
+              "external": true
+            }
+          ],
+          "elsewhere": [
+            {
+              "label": "Newsletter",
+              "href": "/newsletter"
+            }
+          ]
+        }
+      },
+      "slots": {}
+    },
+    "AboutPage": {
+      "props": {
+        "data": {
+          "title": "About the kit",
+          "accent": "the kit",
+          "paragraphs": ["A small set of components for content sites, built on one set of tokens."],
+          "groups": [
+            {
+              "id": "what",
+              "heading": "What it is",
+              "cols": 2,
+              "items": [
+                {
+                  "id": "parts",
+                  "icon": "layers",
+                  "title": "Primitives",
+                  "body": "Buttons, cards and layout pieces that share one token set."
+                },
+                {
+                  "id": "blocks",
+                  "icon": "book",
+                  "title": "Content blocks",
+                  "body": "Posts, docs, releases and legal pages.",
+                  "links": [
+                    {
+                      "label": "Docs",
+                      "href": "/docs"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "principlesHeading": "How we work",
+          "principles": [
+            {
+              "title": "Plain markup",
+              "body": "Every piece renders the same HTML in Svelte and Astro."
+            }
+          ],
+          "cta": {
+            "title": "Questions about the kit?",
+            "line": "Write to us and we reply within two working days.",
+            "href": "/contact",
+            "label": "Contact us"
+          }
+        }
+      },
+      "slots": {}
+    },
+    "FaqDocument": {
+      "props": {
+        "data": {
+          "title": "Frequently asked questions",
+          "accent": "asked questions",
+          "entries": [
+            {
+              "id": "free",
+              "q": "Is it free to use?",
+              "a": "Yes. The kit is MIT licensed."
+            },
+            {
+              "id": "install",
+              "q": "How do I install it?",
+              "a": "Add the package and import the pieces you need."
+            }
+          ]
+        }
+      },
+      "slots": {}
+    },
+    "Alert": {
+      "props": {
+        "variant": "default"
+      },
+      "slots": {
+        "default": "<p>Your changes are saved.</p>"
+      }
     }
   }
 }

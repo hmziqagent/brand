@@ -1,13 +1,19 @@
 ---
 import SidebarPrimitive from "@starwind-ui/astro/sidebar";
 import type { HTMLAttributes } from "astro/types";
+import { brandkit_kit_sidebar_title } from "$paraglide/messages/brandkit_kit_sidebar_title.js";
+import { brandkit_kit_sidebar_mobile_description } from "$paraglide/messages/brandkit_kit_sidebar_mobile_description.js";
+import type { SidebarLabels as BrandSidebarLabels } from "@hmziqrs/brand-core/props";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "../sheet";
 import { sidebar, sidebarContainer, sidebarGap, sidebarInner, sidebarMobileContent } from "./variants";
+
+type SidebarLabels = BrandSidebarLabels & { mobileDescription: string };
 
 type Props = HTMLAttributes<"div"> & {
   side?: "left" | "right";
   variant?: "sidebar" | "floating" | "inset";
   collapsible?: "offcanvas" | "icon" | "none";
+  labels?: Partial<SidebarLabels>;
 };
 
 const {
@@ -15,8 +21,12 @@ const {
   variant = "sidebar",
   collapsible = "offcanvas",
   class: className,
+  labels,
   ...rest
 } = Astro.props;
+
+const titleLabel = labels?.title ?? brandkit_kit_sidebar_title();
+const mobileDescriptionLabel = labels?.description ?? labels?.mobileDescription ?? brandkit_kit_sidebar_mobile_description();
 
 const mobileStyle = { "--sidebar-width": "18rem" };
 ---
@@ -46,7 +56,7 @@ const mobileStyle = { "--sidebar-width": "18rem" };
       >
         <div data-slot="sidebar-gap" class={sidebarGap({ variant })} />
 
-        <div class={sidebarContainer({ side, variant })} {...rest} data-slot="sidebar-container">
+        <div class={sidebarContainer({ variant })} {...rest} data-side={side} data-slot="sidebar-container">
           <aside data-sidebar="sidebar" data-slot="sidebar-inner" class={sidebarInner({ variant })}>
             <slot />
           </aside>
@@ -62,9 +72,9 @@ const mobileStyle = { "--sidebar-width": "18rem" };
           data-slot="sidebar-mobile-content"
         >
           <SheetHeader class="sr-only">
-            <SheetTitle>Sidebar</SheetTitle>
+            <SheetTitle>{titleLabel}</SheetTitle>
 
-            <SheetDescription>Mobile navigation sidebar</SheetDescription>
+            <SheetDescription>{mobileDescriptionLabel}</SheetDescription>
           </SheetHeader>
 
           <div class="flex h-full w-full flex-col">

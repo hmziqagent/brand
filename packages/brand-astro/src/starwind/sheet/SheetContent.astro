@@ -2,14 +2,21 @@
 import SheetPrimitive from "@starwind-ui/astro/drawer";
 import { X } from "@lucide/astro";
 import type { HTMLAttributes } from "astro/types";
+import { brandkit_kit_sheet_close } from "$paraglide/messages/brandkit_kit_sheet_close.js";
 import { Button } from "../button";
 import { sheetBackdrop, sheetCloseButton, sheetContent } from "./variants";
 
-type Props = HTMLAttributes<"dialog"> & {
-  side?: "top" | "right" | "bottom" | "left";
+type SheetContentLabels = {
+  closeSheet: string;
 };
 
-const { class: className, side = "right", ...rest } = Astro.props;
+type Props = HTMLAttributes<"dialog"> & {
+  side?: "top" | "right" | "bottom" | "left";
+  labels?: Partial<SheetContentLabels>;
+};
+
+const { class: className, side = "right", labels, ...rest } = Astro.props;
+const closeSheetLabel = labels?.closeSheet ?? brandkit_kit_sheet_close();
 ---
 
 <slot name="backdrop">
@@ -22,7 +29,7 @@ const { class: className, side = "right", ...rest } = Astro.props;
 </slot>
 
 <SheetPrimitive.Popup
-  class={sheetContent({ side, class: className })}
+  class={sheetContent({ class: className })}
   data-state="closed"
   side={side}
   {...rest}
@@ -41,7 +48,7 @@ const { class: className, side = "right", ...rest } = Astro.props;
       <X class="size-5 transition-opacity" />
     </slot>
 
-    <span class="sr-only">Close sheet</span>
+    <span class="sr-only">{closeSheetLabel}</span>
   </Button>
 
   <div class="pointer-events-none fixed inset-0" data-floating-root data-slot="floating-root" />

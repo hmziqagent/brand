@@ -2,7 +2,7 @@
 import { ArrowRight } from "@lucide/astro";
 import type { PictureCardProps } from "@hmziqrs/brand-core/props";
 import * as recipes from "@hmziqrs/brand-core/recipes";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import type { Root } from "#brand/types.ts";
 import LineArt from "./line-art.astro";
 import Tag from "./tag.astro";
@@ -58,7 +58,7 @@ const titleClass = ["text-foreground decoration-brand-ink underline-offset-4 gro
 
 <a
   href={href}
-  data-slot="picture-card"
+  {...rest} data-slot="picture-card"
   data-size={size}
   data-line-art-host
   class={cn(
@@ -69,7 +69,6 @@ const titleClass = ["text-foreground decoration-brand-ink underline-offset-4 gro
     row && hasPicture && end && "grid-cols-[minmax(0,1fr)_7rem] sm:grid-cols-[minmax(0,1fr)_9rem]",
     className,
   )}
-  {...rest}
 >
   {
     hasPicture && (
@@ -82,7 +81,7 @@ const titleClass = ["text-foreground decoration-brand-ink underline-offset-4 gro
         )}
       >
         {image ? <ThemedImage image={image} loading={loading} fetchpriority={fetchpriority} class="absolute inset-0 size-full object-cover" /> : art && <LineArt kind={art} />}
-        {tag && <Tag class="absolute bottom-3 left-3">{tag}</Tag>}
+        {tag && <Tag class="absolute bottom-3 start-3">{tag}</Tag>}
       </span>
     )
   }

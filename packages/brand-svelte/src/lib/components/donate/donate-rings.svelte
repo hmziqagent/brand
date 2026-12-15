@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import { arcs, hash, rng } from "@hmziqrs/brand-core/motion/rings";
 
 	let { seed, color = "var(--primary)", class: className }: { seed: string; color?: string; class?: string } = $props();
@@ -17,7 +17,7 @@
 	});
 </script>
 
-<svg data-slot="donate-rings" viewBox="0 0 100 100" aria-hidden="true" class={cn("pointer-events-none absolute top-0 right-0 h-auto w-[70%] [&_*]:transition-[transform,stroke-dasharray,stroke,stroke-width,opacity] [&_*]:duration-700 [&_*]:ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:[&_*]:transition-none", className)}>
+<svg data-slot="donate-rings" viewBox="0 0 100 100" aria-hidden="true" class={cn("pointer-events-none absolute top-0 end-0 h-auto w-[70%] [&_*]:transition-[transform,stroke-dasharray,stroke,stroke-width,opacity] [&_*]:duration-700 [&_*]:ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:[&_*]:transition-none", className)}>
 	{#each list as a (a.r)}
 		<g style:transform="rotate({a.angle}deg)" style:transform-origin="100px 0px">
 			<circle cx="100" cy="0" r={a.r} fill="none" style:stroke={a.accent ? color : "var(--line)"} style:stroke-width={a.accent ? 1 : 0.5} stroke-linecap="round" style:stroke-dasharray={a.dash} />

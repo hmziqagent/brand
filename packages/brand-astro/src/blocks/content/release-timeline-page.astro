@@ -1,10 +1,14 @@
 ---
 import { ArrowUpRight } from "@lucide/astro";
 import * as recipes from "@hmziqrs/brand-core/recipes";
-import { dateLabel, dateTime } from "@hmziqrs/brand-core/changelog";
+import { dateTime } from "@hmziqrs/brand-core/changelog";
+import { formatDate } from "@hmziqrs/brand-core/i18n/format";
 import type { ReleaseTimelinePageProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
-import { site } from "#brand/site.ts";
+import { brandkit_kit_changelog_latest } from "$paraglide/messages/brandkit_kit_changelog_latest.js";
+import { brandkit_kit_changelog_empty } from "$paraglide/messages/brandkit_kit_changelog_empty.js";
+import { brandkit_kit_changelog_in } from "$paraglide/messages/brandkit_kit_changelog_in.js";
+import { getLocale } from "$paraglide/runtime.js";
+import { cn } from "#brand/brand-utils.ts";
 import type { Root } from "#brand/types.ts";
 import Section from "#brand/blocks/site/section.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
@@ -32,12 +36,17 @@ const {
   search,
   bare = false,
   latest: latestLine = true,
+  labels,
   class: className,
   ...rest
 } = Astro.props;
 
 const latest = releases[0];
 const folds = Math.max(0, releases.length - open);
+const locale = getLocale();
+const latestText = labels?.latest ?? brandkit_kit_changelog_latest();
+const emptyText = labels?.empty ?? brandkit_kit_changelog_empty();
+const inWords = labels?.in ?? ((kind: string) => brandkit_kit_changelog_in({ kind }));
 const custom = Astro.slots.has("default");
 const shown = Object.keys(pictures).filter((v) => custom && releases.findIndex((r) => r.v === v) >= 0);
 const art: Record<string, string> = Object.fromEntries(await Promise.all(shown.map(async (v) => [v, await Astro.slots.render("default", [v])])));
@@ -45,13 +54,13 @@ const intro = !bare && title !== undefined;
 const Wrap = bare ? "div" : Section;
 ---
 
-<Wrap data-slot="release-timeline-page" data-releases data-spots data-keep={open} class={cn(bare ? "flex flex-col gap-12" : "pt-16 pb-24 md:pt-24 md:pb-32", className)} {...rest}>
+<Wrap {...rest} data-slot="release-timeline-page" data-releases data-spots data-keep={open} class={cn(bare ? "flex flex-col gap-12" : "pt-16 pb-24 md:pt-24 md:pb-32", className)}>
   {
     intro && (
       <PageIntro title={title} accent={accent} lede={lede}>
         {latestLine && latest && (
           <p data-slot="release-latest" class={recipes.type.small}>
-            Latest <span class="font-medium text-foreground">v{latest.v}</span> · <time datetime={dateTime(latest.date)}>{dateLabel(latest.date)}</time>
+            {latestText} <span class="font-medium text-foreground">v{latest.v}</span> · <bdi><time datetime={dateTime(latest.date)}>{formatDate(latest.date, locale)}</time></bdi>
           </p>
         )}
       </PageIntro>
@@ -81,11 +90,11 @@ const Wrap = bare ? "div" : Section;
         );
       }}
     </ReleaseTimeline>
-    <p data-release-empty data-in-words={site.strings.changelog.in} hidden class="text-lg text-foreground">{site.strings.changelog.empty} “<span data-q></span>”<span data-in></span>.</p>
+    <p data-release-empty data-in-words={inWords("{kind}")} hidden class="text-lg text-foreground">{emptyText} “<span data-q></span>”<span data-in></span>.</p>
 
     {
       links && links.length > 0 && (
-        <div class="mt-16 flex flex-wrap gap-3 pl-8 md:mt-24 md:pl-12">
+        <div class="mt-16 flex flex-wrap gap-3 ps-8 md:mt-24 md:ps-12">
           {links.map((l, i) => (
             <ButtonLink href={l.href} size="lg" variant={i ? "outline" : undefined} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener noreferrer" : undefined}>
               {l.label}

@@ -1,6 +1,6 @@
-import { FogExp2, Group, InstancedMesh, Object3D, SphereGeometry, Vector3 } from "three";
-import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js";
-import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js";
+import * as THREE from "three";
+import * as THREE_LineSegments2 from "three/examples/jsm/lines/LineSegments2.js";
+import * as THREE_LineSegmentsGeometry from "three/examples/jsm/lines/LineSegmentsGeometry.js";
 import { flat, line, moveSegments, type SceneBuilder } from "./stage.ts";
 
 export type LatticeSettings = {
@@ -35,9 +35,9 @@ export const latticeDefaults: LatticeSettings = {
   tilt: 19.5,
 };
 
-const A1 = new Vector3(1, 0, 0);
-const A2 = new Vector3(0.5, Math.sqrt(3) / 2, 0);
-const A3 = new Vector3(0, 0, 1.05);
+const A1 = new THREE.Vector3(1, 0, 0);
+const A2 = new THREE.Vector3(0.5, Math.sqrt(3) / 2, 0);
+const A3 = new THREE.Vector3(0, 0, 1.05);
 const BOND = 0.86;
 const GAP = 0.15;
 const FOV = 35;
@@ -57,9 +57,9 @@ function football() {
     [g, 0, 1],
     [-g, 0, -1],
     [-g, 0, 1],
-  ].map(([x, y, z]) => new Vector3(x, y, z));
+  ].map(([x, y, z]) => new THREE.Vector3(x, y, z));
   const near = ico.map((a, i) => ico.flatMap((b, j) => (j !== i && a.distanceTo(b) < 2.01 ? [j] : [])));
-  const corners: Vector3[] = [];
+  const corners: THREE.Vector3[] = [];
   const found = new Map<string, number>();
   near.forEach((js, i) => {
     const vi = ico[i];
@@ -99,7 +99,7 @@ function football() {
       .reduce((sum, id) => {
         const corner = corners[id];
         return corner ? sum.add(corner) : sum;
-      }, new Vector3())
+      }, new THREE.Vector3())
       .divideScalar(ids.length);
     return { normal: middle.clone().normalize(), distance: middle.length() };
   });
@@ -118,21 +118,21 @@ function football() {
 
 const cell = football();
 
-function addSite(p: Vector3, radius: number, seen: Set<string>, found: Vector3[]) {
+function addSite(p: THREE.Vector3, radius: number, seen: Set<string>, found: THREE.Vector3[]) {
   const key = `${Math.round(p.x * 100)},${Math.round(p.y * 100)},${Math.round(p.z * 100)}`;
   if (p.length() > radius || seen.has(key)) return;
   seen.add(key);
   found.push(p);
 }
 
-function sites(radius: number, offsets: Vector3[]) {
+function sites(radius: number, offsets: THREE.Vector3[]) {
   const seen = new Set<string>();
-  const found: Vector3[] = [];
+  const found: THREE.Vector3[] = [];
   const n = Math.ceil(radius) + 1;
   const addCell = (i: number, j: number, k: number) => {
     for (const offset of offsets)
       addSite(
-        new Vector3().addScaledVector(A1, i).addScaledVector(A2, j).addScaledVector(A3, k).add(offset),
+        new THREE.Vector3().addScaledVector(A1, i).addScaledVector(A2, j).addScaledVector(A3, k).add(offset),
         radius,
         seen,
         found,
@@ -147,13 +147,13 @@ export function latticeModel(settings: Partial<LatticeSettings> = {}) {
   const s = { ...latticeDefaults, ...settings };
   const room = (size: number) => GAP + size / s.spacing;
   const scale = (s.atoms + room(Math.max(s.iron, s.oxygen))) / Math.min(...cell.planes.map((p) => p.distance));
-  const fits = (size: number) => (p: Vector3) =>
+  const fits = (size: number) => (p: THREE.Vector3) =>
     cell.planes.every((f) => p.dot(f.normal) <= f.distance * scale - room(size));
-  const across = new Vector3()
+  const across = new THREE.Vector3()
     .addScaledVector(A1, 1 / 3)
     .addScaledVector(A2, 1 / 3)
     .addScaledVector(A3, 0.5);
-  const iron = sites(scale, [new Vector3()]).filter(fits(s.iron));
+  const iron = sites(scale, [new THREE.Vector3()]).filter(fits(s.iron));
   const oxygen = sites(scale, [across, across.clone().negate()]).filter(fits(s.oxygen));
   const bonds: number[] = [];
   for (const o of oxygen)
@@ -161,9 +161,9 @@ export function latticeModel(settings: Partial<LatticeSettings> = {}) {
   return { iron, oxygen, bonds, scale };
 }
 
-function atoms(list: Vector3[], scale: number, radius: number, material: ReturnType<typeof flat>) {
-  const mesh = new InstancedMesh(new SphereGeometry(radius, 16, 10), material, list.length);
-  const place = new Object3D();
+function atoms(list: THREE.Vector3[], scale: number, radius: number, material: ReturnType<typeof flat>) {
+  const mesh = new THREE.InstancedMesh(new THREE.SphereGeometry(radius, 16, 10), material, list.length);
+  const place = new THREE.Object3D();
   list.forEach((p, i) => {
     place.position.copy(p).multiplyScalar(scale);
     place.updateMatrix();
@@ -177,14 +177,14 @@ export const lattice: SceneBuilder = ({ scene, random, settings }) => {
   const { iron, oxygen, bonds, scale } = latticeModel(s);
   const reach = s.atoms * s.spacing;
   const outer = scale * s.spacing;
-  if (s.fade > 0) scene.fog = new FogExp2(0, (s.fade * 0.5) / reach);
+  if (s.fade > 0) scene.fog = new THREE.FogExp2(0, (s.fade * 0.5) / reach);
 
-  const ball = new Group();
+  const ball = new THREE.Group();
   scene.add(ball);
   if (s.bonds > 0)
     ball.add(
-      new LineSegments2(
-        new LineSegmentsGeometry().setPositions(bonds.map((v) => v * s.spacing)),
+      new THREE_LineSegments2.LineSegments2(
+        new THREE_LineSegmentsGeometry.LineSegmentsGeometry().setPositions(bonds.map((v) => v * s.spacing)),
         line("ink", s.bonds, s.bondTone),
       ),
     );
@@ -197,19 +197,19 @@ export const lattice: SceneBuilder = ({ scene, random, settings }) => {
       ),
     );
     const edge = (n: number) => all.subarray(n * 6, n * 6 + 6);
-    const nearLines = new LineSegments2(
-      new LineSegmentsGeometry().setPositions(all.slice()),
+    const nearLines = new THREE_LineSegments2.LineSegments2(
+      new THREE_LineSegmentsGeometry.LineSegmentsGeometry().setPositions(all.slice()),
       line("ink", s.cell, s.cellTone),
     );
-    const farLines = new LineSegments2(
-      new LineSegmentsGeometry().setPositions(all.slice()),
+    const farLines = new THREE_LineSegments2.LineSegments2(
+      new THREE_LineSegmentsGeometry.LineSegmentsGeometry().setPositions(all.slice()),
       line("ink", s.cell * 0.7, s.cellBack),
     );
     ball.add(nearLines);
     if (s.cellBack > 0) ball.add(farLines);
     const nearOut = new Float32Array(all.length);
     const farOut = new Float32Array(all.length);
-    const eye = new Vector3();
+    const eye = new THREE.Vector3();
     scene.onBeforeRender = (_renderer, _scene, camera) => {
       ball.worldToLocal(eye.copy(camera.position));
       const facing = cell.planes.map((f) => eye.dot(f.normal) > f.distance * outer);

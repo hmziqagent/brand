@@ -1,19 +1,21 @@
 ---
 import type { InstallBlockProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import type { Root } from "#brand/types.ts";
+import { brandkit_kit_install_package_manager } from "$paraglide/messages/brandkit_kit_install_package_manager.js";
 import Segmented from "#brand/components/segmented.astro";
 import CommandBar from "#brand/components/command-bar.astro";
 import Checks from "./checks.astro";
 
 type Props = Root<"div", InstallBlockProps>;
 
-const { commands, items, class: className, ...rest } = Astro.props;
+const { commands, items, labels, class: className, ...rest } = Astro.props;
+const packageManager = labels?.packageManager ?? brandkit_kit_install_package_manager();
 const [first] = commands;
 ---
 
-<div data-slot="install-block" class={cn("flex max-w-[52rem] flex-col gap-4", className)} {...rest}>
-  <Segmented label="Package manager" value={first[0]} options={commands.map(([manager]) => ({ value: manager, label: manager }))} />
+<div {...rest} data-slot="install-block" class={cn("flex max-w-[52rem] flex-col gap-4", className)}>
+  <Segmented label={packageManager} value={first[0]} options={commands.map(([manager]) => ({ value: manager, label: manager }))} />
   <div data-install-command class="contents">
     <CommandBar command={first[1]} />
   </div>

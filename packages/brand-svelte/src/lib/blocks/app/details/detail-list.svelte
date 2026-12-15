@@ -1,11 +1,13 @@
 <script lang="ts">
+	import { brandkit_app_detail_list_not_set } from "$paraglide/messages/brandkit_app_detail_list_not_set.js";
 	import CopyButton from "$brand/components/copy-button.svelte";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import type { DetailItem } from "./types.js";
 	import type { DetailListProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		items,
+		labels,
 		layout = "rows",
 		columns = 2,
 		class: className,
@@ -16,6 +18,9 @@
 	} & Record<string, unknown> = $props();
 
 	const gridColumns = { 2: "sm:grid-cols-2", 3: "sm:grid-cols-3" } as const;
+	const text = $derived({
+		notSet: labels?.notSet ?? brandkit_app_detail_list_not_set(),
+	});
 </script>
 
 {#snippet labelOf(item: DetailItem)}
@@ -26,7 +31,7 @@
 
 {#snippet valueText(item: DetailItem)}
 	{#if item.value === undefined}
-		Not set
+		{text.notSet}
 	{:else if typeof item.value === "string"}
 		{item.value}
 	{:else}
@@ -37,7 +42,7 @@
 {#snippet valueOf(item: DetailItem)}
 	<dd
 		class={cn(
-			"min-w-0 text-sm",
+			"min-w-0 text-sm [overflow-wrap:anywhere]",
 			item.mono && "font-mono",
 			item.value === undefined && "text-muted-foreground",
 		)}

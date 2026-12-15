@@ -1,7 +1,7 @@
 ---
 import * as recipes from "@hmziqrs/brand-core/recipes";
 import type { PageIntroProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import type { Root } from "#brand/types.ts";
 import AccentTitle from "#brand/blocks/sections/accent-title.astro";
 
@@ -13,7 +13,7 @@ const ledeHtml = !lede && Astro.slots.has("lede") ? (await Astro.slots.render("l
 const actionsHtml = Astro.slots.has("actions") ? (await Astro.slots.render("actions")).trim() : "";
 ---
 
-<div data-slot="page-intro" class={cn("flex max-w-[46rem] flex-col gap-6", className)} {...rest}>
+<div {...rest} data-slot="page-intro" class={cn("flex max-w-[46rem] flex-col gap-6", className)}>
   {title !== undefined ? <AccentTitle as="h1" title={title} accent={accent} class={heading} /> : <h1 class={heading}><slot name="title" /></h1>}
   {lede ? <p data-slot="page-intro-lede" class={recipes.type.lede}>{lede}</p> : ledeHtml && <p data-slot="page-intro-lede" class={recipes.type.lede} set:html={ledeHtml} />}
   {note && <p data-slot="page-intro-note" class={recipes.type.small}>{note}</p>}

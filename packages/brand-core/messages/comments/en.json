@@ -1,0 +1,11 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "brandkit_comments_thread_add": "Add a comment",
+  "brandkit_comments_thread_author": "Author",
+  "brandkit_comments_thread_markdown": "Markdown works.",
+  "brandkit_comments_thread_placeholder": "Say something kind and useful",
+  "brandkit_comments_thread_post": "Post",
+  "brandkit_comments_thread_reply": "Reply",
+  "brandkit_comments_thread_replying_to": "Replying to {name}",
+  "brandkit_comments_thread_title": "Comments"
+}

@@ -10,7 +10,8 @@ import RichBlocks from "./rich-blocks.astro";
 
 type Props = Omit<Root<"section", FaqDocumentProps>, "title">;
 
-const { data, class: className, ...rest } = Astro.props;
+const { data, open = false, class: className, ...rest } = Astro.props;
+const isOpen = (id: string) => (typeof open === "boolean" ? open : open.includes(id));
 const c = faqDocumentClasses;
 ---
 
@@ -19,8 +20,8 @@ const c = faqDocumentClasses;
     <Questions>
       {
         data.entries.map((entry, i) => (
-          <Question id={entry.id} number={i + 1} question={entry.q} open={i === 0}>
-            <p class={c.answer}>{entry.a}</p>
+          <Question id={entry.id} number={i + 1} question={entry.q} open={isOpen(entry.id)}>
+            <RichBlocks blocks={entry.blocks ?? [["p", entry.a ?? ""] as const]} class={c.answer} />
           </Question>
         ))
       }

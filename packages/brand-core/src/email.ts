@@ -71,11 +71,6 @@ export type EmailShellStrings = {
   unsubscribe: string;
 };
 
-export const emailShellStrings: EmailShellStrings = {
-  reason: (siteName) => `You get this email because you subscribed to ${siteName}.`,
-  unsubscribe: "Unsubscribe",
-};
-
 export interface EmailShellInput {
   subject: string;
   siteName: string;
@@ -84,13 +79,12 @@ export interface EmailShellInput {
   bodyHtml: string;
   preheader?: string;
   lang?: string;
-  strings?: Partial<EmailShellStrings>;
+  strings: EmailShellStrings;
 }
 
 const preheaderPad = "&#847;&zwnj;&nbsp;".repeat(60);
 
 export function renderEmailShell(input: EmailShellInput): string {
-  const strings = { ...emailShellStrings, ...input.strings };
   const name = escapeHtml(input.siteName);
   const site = safeHref(input.siteUrl);
   const preheader = input.preheader?.trim()
@@ -114,7 +108,7 @@ export function renderEmailShell(input: EmailShellInput): string {
     `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="${emailStyles.container}">`,
     `<tr><td style="${emailStyles.header}"><a href="${site}" style="${emailStyles.wordmark}">${name}</a><span style="${emailStyles.square}"></span></td></tr>`,
     `<tr><td style="${emailStyles.card}">${input.bodyHtml}</td></tr>`,
-    `<tr><td style="${emailStyles.footer}">${escapeHtml(strings.reason(input.siteName))}<br><a href="${site}" style="${emailStyles.footerLink}">${name}</a> &middot; <a href="${safeHref(input.unsubscribeUrl)}" style="${emailStyles.footerLink}">${escapeHtml(strings.unsubscribe)}</a></td></tr>`,
+    `<tr><td style="${emailStyles.footer}">${escapeHtml(input.strings.reason(input.siteName))}<br><a href="${site}" style="${emailStyles.footerLink}">${name}</a> &middot; <a href="${safeHref(input.unsubscribeUrl)}" style="${emailStyles.footerLink}">${escapeHtml(input.strings.unsubscribe)}</a></td></tr>`,
     "</table>",
     "</td></tr></table>",
     "</body>",

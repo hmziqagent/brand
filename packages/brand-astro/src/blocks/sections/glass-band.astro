@@ -1,18 +1,20 @@
 ---
+import type { HTMLAttributes } from "astro/types";
 import type { GlassBandProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import Container from "#brand/blocks/site/container.astro";
 import Glass from "#brand/components/glass.astro";
 import ShaderMaterial from "#brand/components/shader-material.astro";
 
-interface Props extends GlassBandProps {
+interface Props extends GlassBandProps, Omit<HTMLAttributes<"div">, keyof GlassBandProps | "class"> {
   class?: string;
 }
 
-const { preset = "etched-silk", align = "right", title, lede, points, class: className } = Astro.props;
+const { preset = "etched-silk", align = "right", title, lede, points, headingLevel = 3, width = "max-w-[560px]", class: className, ...rest } = Astro.props;
+const Heading = `h${headingLevel}` as "h3";
 ---
 
-<div data-slot="glass-band" role="presentation" class={cn("relative isolate flex min-h-[40rem] items-center overflow-hidden", className)}>
+<div {...rest} data-slot="glass-band" role="presentation" class={cn("relative isolate flex min-h-[40rem] items-center overflow-hidden", className)}>
   <div aria-hidden="true" class="glass-band-drift absolute -inset-[6%] -z-10">
     <div data-glass-band-shift class="absolute inset-0 transition-transform duration-[1200ms] ease-[cubic-bezier(.2,.7,.2,1)]" style="transform: translate3d(0.00%, 0.00%, 0);">
       <ShaderMaterial preset={preset} rendering="image" controls={false} loading="lazy" sizes="100vw" class="absolute inset-0 h-full w-full" />
@@ -20,8 +22,8 @@ const { preset = "etched-silk", align = "right", title, lede, points, class: cla
   </div>
   <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--background)_55%,transparent),transparent_22%,transparent_78%,color-mix(in_oklab,var(--background)_70%,transparent))]"></div>
   <Container size="wide" class={cn("flex py-24", align === "right" ? "justify-end" : "justify-start")}>
-    <Glass variant="frost" grain class="w-full max-w-[560px] rounded-card p-8 sm:p-12">
-      {title && <h3 class="text-headline font-medium text-balance">{title}</h3>}
+    <Glass variant="frost" grain class={cn("w-full rounded-card p-8 sm:p-12", width)}>
+      {title && <Heading class="text-headline font-medium text-balance">{title}</Heading>}
       {lede && <p class="mt-6 text-xl text-foreground">{lede}</p>}
       {
         points?.length ? (

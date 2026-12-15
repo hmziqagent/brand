@@ -1,61 +1,48 @@
 ---
+import type { HTMLAttributes } from "astro/types";
 import { ArrowRight } from "@lucide/astro";
 import type { VoxelFooterProps } from "@hmziqrs/brand-core/props";
-import { type } from "@hmziqrs/brand-core/recipes";
-import { cn } from "#brand/utils.ts";
 import { site as siteConfig } from "#brand/site.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 import Container from "#brand/blocks/site/container.astro";
-import Wordmark from "#brand/components/wordmark.astro";
 import CommandBox from "#brand/components/command-box.astro";
 import VoxelField from "#brand/components/voxel-field.astro";
+import FooterShell from "#brand/components/footer-shell.astro";
+import FooterBrand from "#brand/components/footer-brand.astro";
 import FooterColumns from "#brand/components/footer-columns.astro";
-import FooterFamily from "#brand/components/footer-family.astro";
 import FooterSocials from "#brand/components/footer-socials.astro";
-import { toSocials, type FooterSocial, footerCredit } from "#brand/components/footer-ui.ts";
+import { toSocials } from "#brand/components/footer-ui.ts";
 
-interface Props extends VoxelFooterProps {
-  socials?: readonly FooterSocial[];
-  class?: string;
-}
+type Props = VoxelFooterProps & Omit<HTMLAttributes<"footer">, keyof VoxelFooterProps | "children"> & { class?: string };
 
-const { site, maker, href = siteConfig.link("/"), tagline, columns, cta, command, socials = [], legal = siteConfig.legal, credit: creditProp, class: className } = Astro.props;
-const credit = creditProp === false ? false : siteConfig.credit;
+const { site, maker, href = siteConfig.link("/"), tagline, columns, cta, command, socials = [], legal = siteConfig.legal, credit, family = true, size = "wide", class: className, ...rest } = Astro.props;
 ---
 
-<footer data-slot="voxel-footer" class={cn("relative border-t border-border bg-background text-foreground", className)}>
-  <div data-pointer-host class="relative isolate overflow-hidden border-b border-border">
-    <VoxelField size={22} reach={150} lift={72} quiet class="-z-20" />
-    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--background)_90%,transparent),color-mix(in_oklab,var(--background)_55%,transparent))] lg:bg-[linear-gradient(to_right,var(--background)_0%,color-mix(in_oklab,var(--background)_90%,transparent)_36%,transparent_68%)]"></div>
-    <Container size="wide" class="flex min-h-[clamp(320px,30vw,420px)] flex-col justify-center gap-6 py-16">
-      {cta && <h2 class={`max-w-[14ch] ${type.band}`}>{cta.title}</h2>}
-      {command && <CommandBox command={command} class="w-full max-w-xl bg-background" />}
-      {
-        cta && (
-          <div class="flex flex-wrap gap-3">
-            <Button href={cta.primary.href} size="lg">{cta.primary.label}<ArrowRight class="lucide" data-icon="inline-end" /></Button>
-            {cta.secondary && <Button href={cta.secondary.href} size="lg" variant="outline">{cta.secondary.label}</Button>}
-          </div>
-        )
-      }
-    </Container>
-  </div>
-
-  <Container size="wide" class="pt-16">
-    <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-      <div class="flex flex-col gap-6">
-        <a href={href} class="inline-flex items-baseline gap-2 self-start rounded-control text-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-          <Wordmark name={site} />
-          {maker && <span class="text-base text-foreground/80">{maker}</span>}
-        </a>
-        <p class="max-w-[34ch] text-base">{tagline}</p>
-      </div>
-      <FooterColumns columns={columns} />
+<FooterShell data-slot="voxel-footer" class={className} family={family ? { site } : false} size={size} credit={credit} {...rest}>
+  <Fragment slot="top">
+    <div data-pointer-host class="relative isolate overflow-hidden border-b border-border">
+      <VoxelField size={22} reach={150} lift={72} quiet class="-z-20" />
+      <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--background)_90%,transparent),color-mix(in_oklab,var(--background)_55%,transparent))] lg:bg-[linear-gradient(to_right,var(--background)_0%,color-mix(in_oklab,var(--background)_90%,transparent)_36%,transparent_68%)] rtl:lg:bg-[linear-gradient(to_left,var(--background)_0%,color-mix(in_oklab,var(--background)_90%,transparent)_36%,transparent_68%)]"></div>
+      <Container size={size} class="flex min-h-[clamp(320px,30vw,420px)] flex-col justify-center gap-6 py-16">
+        {cta && <h2 class="max-w-[14ch] text-title font-medium text-balance">{cta.title}</h2>}
+        {command && <CommandBox command={command} class="w-full max-w-xl bg-background" />}
+        {
+          cta && (
+            <div class="flex flex-wrap gap-3">
+              <Button href={cta.primary.href} size="lg">{cta.primary.label}<ArrowRight class="lucide" data-icon="inline-end" /></Button>
+              {cta.secondary && <Button href={cta.secondary.href} size="lg" variant="outline">{cta.secondary.label}</Button>}
+            </div>
+          )
+        }
+      </Container>
     </div>
-    <FooterFamily site={site} class="mt-16 border-t border-border pt-8" />
-    <div class="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-border pt-6 pb-12 text-sm">
-      <span class="text-muted-foreground">{legal}{credit && <Fragment>{" · "}<a data-slot="site-credit" href={credit.href} class={footerCredit}>{credit.label}</a></Fragment>}</span>
-      {socials.length > 0 && <FooterSocials socials={toSocials(socials)} />}
-    </div>
-  </Container>
-</footer>
+  </Fragment>
+  <Fragment slot="brand">
+    <FooterBrand site={site} maker={maker} href={href} />
+    <p class="max-w-[34ch] text-base">{tagline}</p>
+  </Fragment>
+  <Fragment slot="columns"><FooterColumns columns={columns} /></Fragment>
+  <Fragment slot="legal">{legal}</Fragment>
+  {Astro.slots.has("legalAfter") && <Fragment slot="legalAfter"><slot name="legalAfter" /></Fragment>}
+  {(socials.length > 0 || Astro.slots.has("end")) && <Fragment slot="end">{socials.length > 0 && <FooterSocials socials={toSocials(socials)} />}<slot name="end" /></Fragment>}
+</FooterShell>

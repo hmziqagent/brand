@@ -1,0 +1,24 @@
+---
+import type { ListRowProps } from "@hmziqrs/brand-core/props";
+import type { Root } from "#brand/types.ts";
+import { cn } from "#brand/brand-utils.ts";
+
+type Props = Root<"div", ListRowProps> & { "data-slot"?: string };
+
+const { href, as, class: className, "data-slot": slot = "list-row", ...rest } = Astro.props;
+const Tag = as ?? (href ? "a" : "div");
+---
+
+<Tag
+  href={href}
+  data-slot={slot}
+  class={cn("flex min-w-0 items-center gap-3", href && "outline-none transition-colors hover:bg-foreground/5 focus-visible:bg-foreground/5", className)}
+  {...rest}
+>
+  {Astro.slots.has("leading") && <span data-slot="list-row-leading" class="flex shrink-0 items-center empty:hidden"><slot name="leading" /></span>}
+  <span data-slot="list-row-body" class="flex min-w-0 flex-1 flex-col gap-1">
+    <span data-slot="list-row-title" class="min-w-0 [overflow-wrap:anywhere]"><slot name="title" /></span>
+    {Astro.slots.has("meta") && <span data-slot="list-row-meta" class="min-w-0 empty:hidden"><slot name="meta" /></span>}
+  </span>
+  {Astro.slots.has("actions") && <span data-slot="list-row-actions" class="flex min-w-0 shrink items-center justify-end gap-2 empty:hidden"><slot name="actions" /></span>}
+</Tag>

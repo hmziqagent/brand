@@ -2,6 +2,8 @@ export const CONSENT_KEY = "consent";
 
 export const CONSENT_EVENT = "consent:change";
 
+export const CONSENT_OPEN_EVENT = "consent:open";
+
 export type ConsentChoices = Readonly<Record<string, boolean>>;
 
 type ConsentWindow = Pick<Window, "addEventListener" | "removeEventListener" | "dispatchEvent"> & {
@@ -89,4 +91,18 @@ export function onConsent(kind: string, run: () => void, key: string = CONSENT_K
   w.addEventListener(CONSENT_EVENT, onChange);
   w.addEventListener("storage", onStorage);
   return stop;
+}
+
+export function openConsent(key: string = CONSENT_KEY): void {
+  win()?.dispatchEvent(new CustomEvent<{ key: string }>(CONSENT_OPEN_EVENT, { detail: { key } }));
+}
+
+export function onConsentOpen(key: string, run: () => void): () => void {
+  const w = win();
+  if (!w) return () => {};
+  const listener = (event: Event) => {
+    if ((event as CustomEvent<{ key?: string }>).detail?.key === key) run();
+  };
+  w.addEventListener(CONSENT_OPEN_EVENT, listener);
+  return () => w.removeEventListener(CONSENT_OPEN_EVENT, listener);
 }

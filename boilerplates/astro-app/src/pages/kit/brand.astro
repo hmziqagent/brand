@@ -19,8 +19,11 @@ import DiagonalHatch from "#brand/components/diagonal-hatch.astro";
 import DitherName from "#brand/components/dither-name.astro";
 import DotName from "#brand/components/dot-name.astro";
 import FitWordmark from "#brand/components/fit-wordmark.astro";
+import FooterBottom from "#brand/components/footer-bottom.astro";
+import FooterBrand from "#brand/components/footer-brand.astro";
 import FooterColumns from "#brand/components/footer-columns.astro";
 import FooterFamily from "#brand/components/footer-family.astro";
+import FooterShell from "#brand/components/footer-shell.astro";
 import FooterSocials from "#brand/components/footer-socials.astro";
 import Glass from "#brand/components/glass.astro";
 import HeatField from "#brand/components/heat-field.astro";
@@ -57,6 +60,10 @@ import Wordmark from "#brand/components/wordmark.astro";
 import AppMock from "#brand/components/app-mock.astro";
 import Bento from "#brand/components/bento.astro";
 import CommentThread from "#brand/components/comment-thread.astro";
+import ListRow from "#brand/components/list-row.astro";
+import WindowChrome from "#brand/components/window-chrome.astro";
+import CommentList from "#brand/components/comment-list.astro";
+import CommentComposer from "#brand/components/comment-composer.astro";
 import CryptoDonate from "#brand/components/crypto-donate.astro";
 import FileDrop from "#brand/components/file-drop.astro";
 import LineTabs from "#brand/components/line-tabs.astro";
@@ -213,7 +220,7 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
 
 <SiteLayout rhythm="page" nav={{ maker: "the kit" }} head={{ title: "Brand pieces · the kit", description: "Every brand piece the Astro kit ships.", canonical: "https://example.com/kit/brand" }}>
 
-  <Container>
+  <Container size="wide">
     <PageIntro class="max-w-2xl" title="Brand pieces" lede="The logo and its rings, the code and terminal pieces, the questions and the tags. Example content throughout." />
   </Container>
 
@@ -451,6 +458,44 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
       </TerminalWindow>
     </section>
 
+    <section id="piece-list-row" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">ListRow</h2>
+      <div class="max-w-md divide-y rounded-card ring-1 ring-foreground/10">
+        <ListRow href="#" class="px-4 py-3">
+          <span slot="leading" class="size-2 rounded-full bg-primary"></span>
+          <span slot="title">Release 2.4 is live</span>
+          <span slot="meta">Faster builds and a new theme token set.</span>
+          <span slot="actions" class="text-xs text-muted-foreground">09:12</span>
+        </ListRow>
+        <ListRow class="px-4 py-3">
+          <span slot="title">Your export is ready</span>
+          <span slot="actions" class="text-xs text-muted-foreground">08:40</span>
+        </ListRow>
+      </div>
+    </section>
+
+    <section id="piece-window-chrome" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">WindowChrome</h2>
+      <div class="max-w-xl overflow-hidden rounded-card border">
+        <WindowChrome title="notes.md">
+          <span slot="actions" class="text-xs text-muted-foreground">Live</span>
+        </WindowChrome>
+      </div>
+    </section>
+
+    <section id="piece-comment-list" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">CommentList</h2>
+      <CommentList class="max-w-2xl" comments={[{ id: "1", name: "Ana Duarte", at: "2 days ago", body: "The part about deploying on Cloudflare saved me an afternoon.", replies: [{ id: "1a", name: "Sam Rivera", author: true, at: "2 days ago", body: "Glad it helped." }] }, { id: "2", name: "Kenji Mori", at: "Yesterday", body: "Would love the CI section as its own post." }]} />
+      <CommentList class="max-w-2xl" comments={[{ id: "1", name: "Ana Duarte", at: "2 days ago", body: "Custom item markup, with the same comments." }]}>
+        {(comment: { name: string; body: string }) => <p class="rounded-card bg-muted p-3 text-sm"><bdi>{comment.name}</bdi>: {comment.body}</p>}
+      </CommentList>
+    </section>
+
+    <section id="piece-comment-composer" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">CommentComposer</h2>
+      <CommentComposer class="max-w-2xl" />
+    </section>
+
     <section id="piece-terminal-body" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">TerminalBody</h2>
       <p class="text-sm text-muted-foreground">The inside of a terminal; shown above inside TerminalWindow.</p>
@@ -630,6 +675,31 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
       <h2 class="text-lg font-medium">FooterSocials</h2>
       <div class="py-16"><FooterSocials socials={socials} /></div>
       <p class="text-sm text-muted-foreground">Logos for GitHub, X, YouTube and LinkedIn, and line icons for the feed and mail.</p>
+    </section>
+
+    <section id="piece-footer-brand" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">FooterBrand</h2>
+      <div class="py-16"><FooterBrand site="acme" maker="by Acme" /></div>
+      <p class="text-sm text-muted-foreground">The wordmark link that opens a footer, with the maker line beside it.</p>
+    </section>
+
+    <section id="piece-footer-bottom" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">FooterBottom</h2>
+      <div class="py-16"><FooterBottom><Fragment slot="legal">Made by a small team.</Fragment><Fragment slot="end"><FooterSocials socials={socials} /></Fragment></FooterBottom></div>
+      <p class="text-sm text-muted-foreground">The bottom row of a footer: legal text with the kit credit, and an end slot for socials and links.</p>
+    </section>
+
+    <section id="piece-footer-shell" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">FooterShell</h2>
+      <div class="py-16">
+        <FooterShell>
+          <Fragment slot="brand"><FooterBrand site="acme" maker="by Acme" /><p class="max-w-[36ch] text-base">Small, plain tools for people who build things.</p></Fragment>
+          <Fragment slot="columns"><FooterColumns columns={footerColumns} /></Fragment>
+          <Fragment slot="legal">Made by a small team.</Fragment>
+          <Fragment slot="end"><FooterSocials socials={socials} /></Fragment>
+        </FooterShell>
+      </div>
+      <p class="text-sm text-muted-foreground">The footer frame: a brand block, columns and family links, then the bottom row with legal text and an end slot.</p>
     </section>
 
     <section id="piece-pixel-name" class="flex flex-col gap-4 border-t pt-8">

@@ -3,7 +3,7 @@
 	import Segmented from "$brand/components/segmented.svelte";
 	import CopyButton from "$brand/components/copy-button.svelte";
 	import StatusRing from "$brand/components/status-ring.svelte";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 
 	let { class: className }: { class?: string } = $props();
 
@@ -25,8 +25,8 @@
 		<p class="text-sm font-medium">What do you want to share?</p>
 		<p class="flex items-center gap-2 text-xs text-muted-foreground"><StatusRing />Live</p>
 	</div>
-	<Segmented label="What to share" options={modes} {value} onValueChange={(v) => (value = v)} class="bg-background/40" />
-	<div class="flex items-center gap-3 rounded-control border bg-background/55 py-2 pr-2 pl-4">
+	<Segmented label="What to share" options={modes} {value} onvaluechange={(v) => (value = v)} class="bg-background/40" />
+	<div class="flex items-center gap-3 rounded-control border bg-background/55 py-2 pe-2 ps-4">
 		<span aria-hidden="true" class="font-mono text-sm text-muted-foreground select-none">$</span>
 		<code class="min-w-0 flex-1 overflow-x-auto font-mono text-sm whitespace-nowrap">{mode.command}</code>
 		<CopyButton text={mode.command} />

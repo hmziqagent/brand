@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { isEqualMonth, type DateValue } from "@internationalized/date";
 	import { Calendar as CalendarPrimitive } from "bits-ui";
-	import { cn, type WithoutChildrenOrChild } from "$brand/utils.js";
+	import { cn, type WithoutChildrenOrChild } from "$brand/brand-utils.js";
+	import { brandLocale } from "$brand/i18n.js";
 	import Caption from "./calendar-caption.svelte";
 	import Cell from "./calendar-cell.svelte";
 	import Day from "./calendar-day.svelte";
@@ -27,7 +28,7 @@
 		weekdayFormat = "short",
 		buttonVariant = "ghost",
 		captionLayout = "label",
-		locale = "en-US",
+		locale = brandLocale(),
 		months: monthsProp,
 		years,
 		monthFormat: monthFormatProp,

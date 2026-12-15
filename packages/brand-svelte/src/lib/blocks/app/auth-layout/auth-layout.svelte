@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import type { Snippet } from "svelte";
 	import type { AuthLayoutProps } from "@hmziqrs/brand-core/props";
 
@@ -12,7 +12,8 @@
 		footer,
 		class: className,
 		children,
-	}: Omit<AuthLayoutProps, "title" | "description"> & {
+		...rest
+	}: Omit<AuthLayoutProps, "title" | "description"> & Record<string, unknown> & {
 		brand: Snippet;
 		title: Snippet | string;
 		description?: Snippet | string;
@@ -48,18 +49,18 @@
 {/snippet}
 
 {#if variant === "split"}
-	<div data-slot="auth-layout" class={cn("grid min-h-dvh md:grid-cols-2", className)}>
+	<div data-slot="auth-layout" class={cn("grid min-h-dvh md:grid-cols-2", className)} {...rest}>
 		<div class="flex flex-col md:justify-center">
 			<div class={cn(column, "mx-auto")}>
 				{@render columnBody()}
 			</div>
 		</div>
-		<div class="relative hidden items-center justify-center overflow-hidden border-l border-border p-12 md:flex">
+		<div class="relative hidden items-center justify-center overflow-hidden border-s border-border p-12 md:flex">
 			{@render aside?.()}
 		</div>
 	</div>
 {:else}
-	<div data-slot="auth-layout" class={cn(column, "min-h-dvh mx-auto", className)}>
+	<div data-slot="auth-layout" class={cn(column, "min-h-dvh mx-auto", className)} {...rest}>
 		{@render columnBody()}
 	</div>
 {/if}

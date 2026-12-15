@@ -1,7 +1,9 @@
 <script lang="ts">
+import { container } from "@hmziqrs/brand-core/recipes";
+	import type { HTMLAttributes } from "svelte/elements";
 	import type { PostHeaderProps } from "@hmziqrs/brand-core/props";
 	import * as recipes from "@hmziqrs/brand-core/recipes";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import { brandSite } from "$brand/site.js";
 	import Container from "$brand/blocks/site/container.svelte";
 	import LineArt from "$brand/components/line-art.svelte";
@@ -9,6 +11,7 @@
 	import ThemedImage from "$brand/components/themed-image.svelte";
 	import Byline from "./byline.svelte";
 	import PostMeta from "./post-meta.svelte";
+	import BackLink from "$brand/blocks/site/back-link.svelte";
 
 	let {
 		title,
@@ -29,9 +32,9 @@
 		layout,
 		align = "rail",
 		coverMode = "frame",
-		back: _back,
-		class: className,
-	}: PostHeaderProps & { class?: string } = $props();
+		back,
+		class: className, ...rest
+	}: Omit<HTMLAttributes<HTMLElement>, "class"> & PostHeaderProps & { class?: string } = $props();
 
 	const lede = $derived(ledeProp ?? summary);
 	const width = $derived(widthProp ?? layout ?? "narrow");
@@ -79,8 +82,9 @@
 	});
 </script>
 
-<header data-slot="post-header" data-width={width} data-align={wide ? align : undefined} data-cover-mode={picture ? coverMode : undefined} class={className}>
+<header {...rest} data-slot="post-header" data-width={width} data-align={wide ? align : undefined} data-cover-mode={picture ? coverMode : undefined} class={className}>
 	<Container size={wide ? "wide" : "narrow"}>
+		{#if back}<BackLink href={back.href} label={back.label} class="mb-8" />{/if}
 		<div class={cn(rail && recipes.rail)}>
 			<div class={cn("flex min-w-0 flex-col", rail && "lg:col-start-2")}>
 				<h1 class={cn(recipes.type.headline, "text-foreground", wide && !rail && "max-w-[30ch]")}>{title}</h1>
@@ -91,7 +95,7 @@
 						{#if author}<Byline {author} socials={false} />{/if}
 						{#if tags.length > 0}
 							<p class="flex flex-wrap gap-2">
-								{#each tags as t (t.label)}<Tag href={t.href}>#{t.label}</Tag>{/each}
+								{#each tags as t, i (i)}<Tag href={t.href}>#{t.label}</Tag>{/each}
 							</p>
 						{/if}
 					</div>
@@ -123,7 +127,7 @@
 		</div>
 		<div data-post-cover-strip aria-hidden="true" class="absolute inset-0 flex items-end bg-background/40 backdrop-blur-sm backdrop-saturate-150">
 			<div class="h-(--cover-keep) w-full">
-				<div class="mx-auto flex h-full w-full max-w-[82rem] items-center px-6">
+				<div class={cn("mx-auto flex h-full w-full items-center px-6", container.wide)}>
 					<p data-post-cover-title class="truncate text-sm font-medium text-foreground">{title}</p>
 				</div>
 			</div>

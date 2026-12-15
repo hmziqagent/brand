@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Popover as PopoverPrimitive } from "bits-ui";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 
 	let {
 		ref = $bindable(null),

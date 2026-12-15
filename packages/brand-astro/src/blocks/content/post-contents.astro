@@ -1,18 +1,20 @@
 ---
 import { List } from "@lucide/astro";
 import * as recipes from "@hmziqrs/brand-core/recipes";
-import { cn } from "#brand/utils.ts";
-import { site } from "#brand/site.ts";
+import { cn } from "#brand/brand-utils.ts";
 import type { Root } from "#brand/types.ts";
+import { brandkit_kit_post_contents } from "$paraglide/messages/brandkit_kit_post_contents.js";
 import type { PostContentsProps } from "@hmziqrs/brand-core/props";
 import Toc from "#brand/components/toc.astro";
+import RailNav from "#brand/components/rail-nav.astro";
 
 type Props = Root<"nav", PostContentsProps>;
 
 const {
   items: list,
   variant = "inline",
-  label = site.strings.post.contents,
+  label: labelProp,
+  labels,
   numbered = false,
   side = "right",
   progress = "article",
@@ -20,36 +22,37 @@ const {
   ...rest
 } = Astro.props;
 const items = [...list];
-const number = (i: number) => String(i + 1).padStart(2, "0");
+const label = labelProp ?? labels?.contents ?? brandkit_kit_post_contents();
 const ring = 2 * Math.PI * 20;
 ---
 
 {
   variant === "inline" ? (
-    <nav data-slot="post-contents" data-variant={variant} aria-label={label} class={cn("rounded-card border px-6 py-6 text-sm", className)} {...rest}>
+    <nav {...rest} data-slot="post-contents" data-variant={variant} aria-label={label} class={cn("rounded-card border px-6 py-6 text-sm", className)}>
       <p class={cn("mb-3", recipes.type.label)}>{label}</p>
       <Toc items={items} numbered={numbered} class="sm:grid sm:grid-cols-2 sm:gap-x-6" />
     </nav>
   ) : variant === "float" ? (
     <nav
-      data-slot="post-contents"
+      {...rest} data-slot="post-contents"
       data-variant={variant}
       data-numbered={numbered ? "" : undefined}
       data-progress={progress}
+      data-side={side}
       aria-label={label}
       class={cn(
         "fixed bottom-4 z-40 transition-opacity duration-200 data-away:invisible data-away:opacity-0 motion-reduce:transition-none",
-        side === "left" ? "left-4" : "right-4",
+        "data-[side=left]:left-4 data-[side=right]:right-4",
         className,
       )}
-      {...rest}
     >
       <div
         data-float-list
+        data-side={side}
         hidden
         class={cn(
           "absolute bottom-full mb-2 max-h-[min(24rem,60dvh)] w-72 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-overlay border bg-background px-4 py-3 text-sm shadow-overlay",
-          side === "left" ? "left-0" : "right-0",
+          "data-[side=left]:left-0 data-[side=right]:right-0",
         )}
       >
         <p class={cn("mb-2", recipes.type.label)}>{label}</p>
@@ -82,42 +85,27 @@ const ring = 2 * Math.PI * 20;
     </nav>
   ) : variant === "rail" ? (
     <nav
-      data-slot="post-contents"
+      {...rest} data-slot="post-contents"
       data-variant={variant}
       aria-label={label}
       class={cn("text-sm lg:sticky lg:top-[calc(var(--nav-h,0px)+var(--post-pin,0px)+2rem)] lg:self-start", className)}
-      {...rest}
     >
       <p class={cn("mb-3", recipes.type.label)}>{label}</p>
-      <ul class="relative flex flex-col">
+      <div class="relative">
         <span
           data-rail-marker
           aria-hidden="true"
-          class="pointer-events-none absolute top-0 left-0 w-px bg-primary opacity-0 transition-[transform,height,opacity] duration-300 ease-out motion-reduce:transition-none"
+          class="pointer-events-none absolute top-0 start-0 w-px bg-primary opacity-0 transition-[transform,height,opacity] duration-300 ease-out motion-reduce:transition-none"
         />
-        {items.map((item, i) => (
-          <li>
-            <a
-              href={`#${item.id}`}
-              class={cn(
-                "flex items-baseline gap-3 border-l border-border py-2 pl-4 text-foreground/75 transition-colors outline-none hover:text-foreground focus-visible:text-foreground aria-[current=location]:text-foreground motion-reduce:transition-none",
-                item.depth === 3 && "pl-8 text-sm",
-              )}
-            >
-              {numbered && <span class="min-w-6 text-xs font-medium tabular-nums text-brand-ink">{number(i)}</span>}
-              <span>{item.label}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+        <RailNav items={items} numbered={numbered} />
+      </div>
     </nav>
   ) : (
     <nav
-      data-slot="post-contents"
+      {...rest} data-slot="post-contents"
       data-variant={variant}
       aria-label={label}
-      class={cn("sticky top-[calc(var(--nav-h,0px)+var(--post-pin,0px)+1rem)] hidden self-start text-sm xl:block", variant === "left" ? "border-l pl-6" : "border-r pr-6", className)}
-      {...rest}
+      class={cn("sticky top-[calc(var(--nav-h,0px)+var(--post-pin,0px)+1rem)] hidden self-start text-sm xl:block", variant === "left" ? "border-s ps-6" : "border-e pe-6", className)}
     >
       <p class={cn("mb-2", recipes.type.label)}>{label}</p>
       <Toc items={items} numbered={numbered} />
@@ -148,7 +136,7 @@ const ring = 2 * Math.PI * 20;
           const mine = decodeURIComponent(link.hash.slice(1)) === id;
           if (mine) link.setAttribute("aria-current", "location");
           else link.removeAttribute("aria-current");
-          if (current && mine) current.textContent = root.hasAttribute("data-numbered") ? (link.textContent ?? "").trim().replace(/^\d+\s*/, "") : (link.textContent ?? "").trim();
+          if (current && mine) current.textContent = (link.querySelector("[data-rail-label]")?.textContent ?? "").trim();
         }
         place();
       }),

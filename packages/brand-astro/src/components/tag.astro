@@ -1,6 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { softTone } from "@hmziqrs/brand-core/tones";
 import type { TagProps } from "@hmziqrs/brand-core/props";
 
@@ -9,7 +9,7 @@ type Props = TagProps & Omit<HTMLAttributes<"span">, "children" | keyof TagProps
 const { tone, marker = false, href, class: className, ...rest } = Astro.props;
 
 const cls = cn(
-  "inline-flex h-5 w-fit shrink-0 items-center gap-2 rounded-pill px-2 text-xs font-medium whitespace-nowrap underline-offset-2 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [a]:hover:underline [&>svg]:pointer-events-none [&>svg]:size-3",
+  "inline-flex h-5 w-fit shrink-0 items-center gap-2 rounded-pill px-2 text-xs font-medium whitespace-nowrap [unicode-bidi:isolate] underline-offset-2 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [a]:hover:underline [&>svg]:pointer-events-none [&>svg]:size-3",
   tone ? softTone[tone] : "bg-secondary text-secondary-foreground",
   className,
 );
@@ -17,12 +17,12 @@ const cls = cn(
 
 {
   href ? (
-    <a href={href} data-slot="tag" data-tone={tone} class={cls} {...rest}>
+    <a {...rest} href={href} data-slot="tag" data-tone={tone} class={cls}>
       {marker && <i class="size-2 shrink-0 rounded-full border-[1.5px] border-current" aria-hidden="true"></i>}
       <slot />
     </a>
   ) : (
-    <span data-slot="tag" data-tone={tone} class={cls} {...rest}>
+    <span {...rest} data-slot="tag" data-tone={tone} class={cls}>
       {marker && <i class="size-2 shrink-0 rounded-full border-[1.5px] border-current" aria-hidden="true"></i>}
       <slot />
     </span>

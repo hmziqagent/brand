@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { styleText } from "$brand/utils.js";
+	import { styleText } from "$brand/brand-utils.js";
 	import type { LogoLook } from "@hmziqrs/brand-core/logo";
 
 	let { text, look, perLetter }: { text: string; look: LogoLook; perLetter?: string[] } = $props();

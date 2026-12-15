@@ -6,7 +6,7 @@
 	import Server from "@lucide/svelte/icons/server";
 	import Smartphone from "@lucide/svelte/icons/smartphone";
 	import SquareTerminal from "@lucide/svelte/icons/square-terminal";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 
 	let { i }: { i: number } = $props();
 
@@ -55,7 +55,7 @@
 {#if i === 0}
 	<div class="w-full max-w-[250px] rounded-overlay bg-background p-2 shadow-overlay ring-1 ring-foreground/12" role="presentation" onpointerenter={() => (hover = true)} onpointerleave={() => (hover = false)}>
 		<p class="px-2 pt-2 pb-1 text-xs font-medium text-muted-foreground">What are we building?</p>
-		{#each asks as a, j (a.label)}
+		{#each asks as a, j (j)}
 			<button type="button" onpointerenter={() => (pick = j)} onfocus={() => (pick = j)} onclick={() => (pick = j)} class={cn("flex w-full items-center gap-3 rounded-control px-2 py-2 text-left text-sm text-foreground transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50", pick === j && "bg-primary text-primary-foreground")}>
 				<a.Icon class="lucide size-4" />{a.label}<kbd class={cn("ml-auto rounded-control px-1 font-mono text-xs ring-1", pick === j ? "ring-primary-foreground/40" : "text-muted-foreground ring-foreground/15")}>{a.key}</kbd>
 			</button>

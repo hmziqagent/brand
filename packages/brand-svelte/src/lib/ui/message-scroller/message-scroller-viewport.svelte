@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { cn, type WithElementRef } from "$brand/utils.js";
+	import { brandkit_kit_message_scroller_messages } from "$paraglide/messages/brandkit_kit_message_scroller_messages.js";
+	import { cn, type WithElementRef } from "$brand/brand-utils.js";
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
 	import { MessageScrollerController, useMessageScrollerController } from "./context.svelte.js";
@@ -9,6 +10,7 @@
 		class: className,
 		preserveScrollOnPrepend = true,
 		children,
+		labels,
 		onkeydown,
 		onscroll,
 		ontouchmove,
@@ -17,6 +19,7 @@
 	}: WithElementRef<HTMLAttributes<HTMLDivElement>> & {
 		preserveScrollOnPrepend?: boolean;
 		children?: Snippet;
+		labels?: Partial<{ messages: string }>;
 	} = $props();
 
 	const controller = useMessageScrollerController("MessageScrollerViewport");
@@ -71,7 +74,7 @@
 	data-slot="message-scroller-viewport"
 	data-pending-scroll={controller.pendingDefault ? "" : undefined}
 	role="region"
-	aria-label="Messages"
+	aria-label={labels?.messages ?? brandkit_kit_message_scroller_messages()}
 	tabindex="0"
 	class={cn(
 		"size-full min-h-0 min-w-0 scroll-fade-b scrollbar-thin scrollbar-gutter-stable overflow-y-auto overscroll-contain contain-content data-autoscrolling:scrollbar-thumb-transparent data-autoscrolling:scrollbar-track-transparent data-pending-scroll:invisible",

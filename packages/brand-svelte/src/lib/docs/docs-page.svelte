@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import type { Snippet } from "svelte";
 
 	let {
@@ -67,9 +67,9 @@
 			"docs-page mx-auto flex w-full min-w-0 max-w-[1080px] flex-col gap-4 px-6 py-12 sm:px-12 sm:py-16 font-sans text-sm antialiased min-[1400px]:mx-0",
 			"[&_h2]:mt-12 [&_h2]:mb-0 [&_h2]:scroll-mt-6 [&_h2]:border-b [&_h2]:pb-1 [&_h2]:text-section [&_h2]:font-normal [&_h3]:mt-8 [&_h3]:scroll-mt-6 [&_h3]:text-xl [&_h3]:font-semibold",
 			"[&_strong]:font-semibold [&_code:not(pre_code)]:font-mono",
-			"[&_ul]:flex [&_ul]:list-disc [&_ul]:flex-col [&_ul]:gap-[0.25em] [&_ul]:pl-8 [&_ol]:flex [&_ol]:list-decimal [&_ol]:flex-col [&_ol]:gap-[0.25em] [&_ol]:pl-8 [&_li::marker]:text-muted-foreground",
-			"[&_[data-bare]]:list-none [&_[data-bare]]:flex-row [&_[data-bare]]:pl-0",
-			"[&_table]:border-collapse max-md:[&_table]:block max-md:[&_table]:max-w-full max-md:[&_table]:overflow-x-auto [&_table]:text-sm [&_th]:border-b [&_th]:pr-6 [&_th]:pb-2 [&_th]:text-left [&_th]:font-medium [&_td]:border-b [&_td]:py-3 [&_td]:pr-6 [&_td]:align-top",
+			"[&_ul]:flex [&_ul]:list-disc [&_ul]:flex-col [&_ul]:gap-[0.25em] [&_ul]:ps-8 [&_ol]:flex [&_ol]:list-decimal [&_ol]:flex-col [&_ol]:gap-[0.25em] [&_ol]:ps-8 [&_li::marker]:text-muted-foreground",
+			"[&_[data-bare]]:list-none [&_[data-bare]]:flex-row [&_[data-bare]]:ps-0",
+			"[&_table]:border-collapse max-md:[&_table]:block max-md:[&_table]:max-w-full max-md:[&_table]:overflow-x-auto [&_table]:text-sm [&_th]:border-b [&_th]:pe-6 [&_th]:pb-2 [&_th]:text-start [&_th]:font-medium [&_td]:border-b [&_td]:py-3 [&_td]:pe-6 [&_td]:align-top",
 			"[&_[data-panel]]:overflow-hidden [&_[data-panel]]:rounded-card [&_[data-panel]]:border [&_[data-panel]]:bg-background [&_[data-panel]]:p-6",
 			className,
 		)}
@@ -88,13 +88,13 @@
 	>
 		<nav class="flex flex-col">
 			<p class="pb-3 text-xs font-medium text-muted-foreground">On this page</p>
-			<div class="flex flex-col border-l border-border">
+			<div class="flex flex-col border-s border-border">
 				{#each toc as item (item.id)}
 					<a
 						href="#{item.id}"
 						onclick={(event) => jump(event, item.id)}
 						class={cn(
-							"-ml-px border-l-2 py-2 pl-4 text-sm transition-colors motion-reduce:transition-none",
+							"-ms-px border-s-2 py-2 ps-4 text-sm transition-colors motion-reduce:transition-none",
 							item.id === active
 								? "border-primary text-foreground"
 								: "border-transparent text-muted-foreground hover:text-foreground",

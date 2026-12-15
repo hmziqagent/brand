@@ -4,8 +4,20 @@ import { Pause, Play } from "@lucide/astro";
 import { shaderLooks } from "@hmziqrs/brand-core/shaders/catalog";
 import { shaderPosters } from "@hmziqrs/brand-core/shaders/posters";
 import type { ShaderMaterialProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { Button } from "#brand/starwind/button/index.ts";
+import { brandkit_kit_shader_pause } from "$paraglide/messages/brandkit_kit_shader_pause.js";
+import { brandkit_kit_shader_static_preview } from "$paraglide/messages/brandkit_kit_shader_static_preview.js";
+import { brandkit_common_pause } from "$paraglide/messages/brandkit_common_pause.js";
+import { brandkit_kit_shader_play } from "$paraglide/messages/brandkit_kit_shader_play.js";
+import { brandkit_common_play } from "$paraglide/messages/brandkit_common_play.js";
+import { brandkit_kit_shader_waiting } from "$paraglide/messages/brandkit_kit_shader_waiting.js";
+import { brandkit_kit_shader_starting } from "$paraglide/messages/brandkit_kit_shader_starting.js";
+import { brandkit_kit_shader_ready } from "$paraglide/messages/brandkit_kit_shader_ready.js";
+import { brandkit_kit_shader_static_image } from "$paraglide/messages/brandkit_kit_shader_static_image.js";
+import { brandkit_kit_shader_poster_failed } from "$paraglide/messages/brandkit_kit_shader_poster_failed.js";
+import { brandkit_kit_shader_gpu_unavailable } from "$paraglide/messages/brandkit_kit_shader_gpu_unavailable.js";
+import { brandkit_kit_shader_invalid_recipe } from "$paraglide/messages/brandkit_kit_shader_invalid_recipe.js";
 
 interface Props extends ShaderMaterialProps, Omit<HTMLAttributes<"div">, "children" | keyof ShaderMaterialProps> {
   class?: string;
@@ -30,6 +42,7 @@ const {
   opacity = 1,
   transparent = false,
   blend = "normal",
+  labels,
   class: className,
   ...rest
 } = Astro.props;
@@ -42,10 +55,25 @@ const switchTargets = Object.fromEntries(
   }),
 );
 const visualOpacity = Number.isFinite(opacity) ? Math.max(0, Math.min(1, opacity)) : 1;
+const text = {
+  play: labels?.play ?? brandkit_kit_shader_play(),
+  pause: labels?.pause ?? brandkit_kit_shader_pause(),
+  playLabel: labels?.playLabel ?? brandkit_common_play(),
+  pauseLabel: labels?.pauseLabel ?? brandkit_common_pause(),
+  waiting: labels?.waiting ?? brandkit_kit_shader_waiting(),
+  starting: labels?.starting ?? brandkit_kit_shader_starting(),
+  ready: labels?.ready ?? brandkit_kit_shader_ready(),
+  staticImage: labels?.staticImage ?? brandkit_kit_shader_static_image(),
+  posterFailed: labels?.posterFailed ?? brandkit_kit_shader_poster_failed(),
+  gpuUnavailable: labels?.gpuUnavailable ?? brandkit_kit_shader_gpu_unavailable(),
+  invalidRecipe: labels?.invalidRecipe ?? brandkit_kit_shader_invalid_recipe(),
+  staticPreview: labels?.staticPreview ?? brandkit_kit_shader_static_preview(),
+};
 ---
 
 <div
   data-slot="shader-material"
+  data-labels={JSON.stringify(text)}
   data-rendering={rendering}
   data-status={rendering === "image" ? "image" : "loading"}
   data-preset={preset}
@@ -99,22 +127,24 @@ const visualOpacity = Number.isFinite(opacity) ? Math.max(0, Math.min(1, opacity
         hidden
         variant="secondary"
         size="sm"
-        class="absolute right-3 bottom-3 bg-background text-foreground"
-        aria-label="Pause shader animation"
+        class="absolute end-3 bottom-3 bg-background text-foreground"
+        aria-label={text.pause}
         aria-pressed="false"
       >
         <Pause class="lucide" />
         <Play class="lucide hidden" />
-        <span data-shader-label>Pause</span>
+        <span data-shader-label>{text.pauseLabel}</span>
       </Button>
     )
   }
-  {controls && rendering === "live" && <span data-shader-static hidden class="absolute right-3 bottom-3 rounded-control border bg-background px-2 py-1 text-xs text-muted-foreground">Static preset preview</span>}
+  {controls && rendering === "live" && <span data-shader-static hidden class="absolute end-3 bottom-3 rounded-control border bg-background px-2 py-1 text-xs text-muted-foreground">{text.staticPreview}</span>}
 </div>
 
 <script>
   import { mountEach } from "@hmziqrs/brand-core/page";
-  import { mountShaderMaterial } from "@hmziqrs/brand-core/shaders/mount";
+  import { mountShaderMaterial, type ShaderMountLabels } from "@hmziqrs/brand-core/shaders/mount";
 
-  mountEach<HTMLElement>("[data-slot='shader-material']", (root) => mountShaderMaterial(root));
+  mountEach<HTMLElement>("[data-slot='shader-material']", (root) =>
+    mountShaderMaterial(root, { labels: JSON.parse(root.dataset.labels ?? "{}") as ShaderMountLabels }),
+  );
 </script>

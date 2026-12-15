@@ -40,6 +40,12 @@
 
 	const announcement = { text: 'gpui-query 0.3 tries again on its own when the network drops', href: '#', preset: 'copper-sweep' }
 	const github = 'https://github.com/hmziqrs'
+
+	const arabicLinks: NavLink[] = [
+		{ label: 'المشاريع', href: '#' },
+		{ label: 'الكتابة', href: '#' },
+		{ label: 'عني', href: '#', current: true },
+	]
 </script>
 
 {#snippet extra()}
@@ -48,6 +54,10 @@
 
 {#snippet page()}
 	<div class="mx-auto flex max-w-5xl flex-col gap-4 px-6 py-16"><h1 class="max-w-xl text-title font-medium">Data loading that stays out of the way.</h1><p class="max-w-lg text-lg text-muted-foreground">Open-source software made by one person.</p></div>
+{/snippet}
+
+{#snippet arabicPage()}
+	<div class="mx-auto flex max-w-5xl flex-col gap-4 px-6 py-16"><h1 class="max-w-xl text-title font-medium">تحميل البيانات دون عناء</h1><p class="max-w-lg text-lg text-muted-foreground">برنامج مفتوح المصدر من تطوير شخص واحد.</p></div>
 {/snippet}
 
 <Story name="Plain" asChild>
@@ -64,6 +74,14 @@
 
 <Story name="Mobile" parameters={{ viewport: { defaultViewport: 'phone360' } }} asChild>
 	<div class="min-h-[28rem]"><NavBar site="gpui-query" maker="by hmziq" {links} cta={{ label: 'Get started', href: '#' }} {github} {announcement} announcementKey="hmziq-announce-story" />{@render page()}</div>
+</Story>
+
+<Story name="Tablet" parameters={{ viewport: { defaultViewport: 'ipad' } }} asChild>
+	<div class="min-h-[28rem]"><NavBar site="gpui-query" maker="by hmziq" {links} cta={{ label: 'Get started', href: '#' }} {github} {announcement} announcementKey="hmziq-announce-story" />{@render page()}</div>
+</Story>
+
+<Story name="Arabic" asChild>
+	<div dir="rtl" class="min-h-[28rem]"><NavBar site="freeoxide" maker={false} links={arabicLinks} align="end" cta={{ label: 'تصفح المشاريع', href: '#' }} {github} />{@render arabicPage()}</div>
 </Story>
 
 <Story name="Floating" asChild>

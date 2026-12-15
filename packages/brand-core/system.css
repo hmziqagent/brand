@@ -93,9 +93,13 @@
 }
 
 @theme inline {
-  --font-sans: "Onest Variable", "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans:
+    "Onest Variable", "Onest", "Noto Sans Arabic Variable", "Noto Sans Arabic", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
   --font-heading: var(--font-sans);
-  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-mono:
+    "JetBrains Mono Variable", "JetBrains Mono", "Noto Sans Arabic Variable", ui-monospace, "SF Mono", Menlo, Consolas,
+    monospace;
 
   --text-display: clamp(2.5rem, 4.6vw, 4.25rem);
   --text-display--line-height: 1.02;
@@ -181,6 +185,7 @@
   --color-on-orange: var(--on-orange);
   --color-mark-square: var(--mark-square);
   --color-line: var(--line);
+  --color-scrim: var(--scrim, oklch(0 0 0 / 50%));
 }
 
 @layer base {
@@ -215,5 +220,49 @@
   }
   .lucide {
     stroke-width: var(--icon-stroke);
+  }
+  :where(:lang(ar), [dir="rtl"]),
+  :where(:lang(ar), [dir="rtl"]) * {
+    letter-spacing: normal !important;
+  }
+  :where([dir="rtl"])
+    :is(
+      .cn-rtl-flip,
+      .lucide-arrow-left,
+      .lucide-arrow-right,
+      .lucide-arrow-left-to-line,
+      .lucide-arrow-right-to-line,
+      .lucide-arrow-big-left,
+      .lucide-arrow-big-right,
+      .lucide-chevron-left,
+      .lucide-chevron-right,
+      .lucide-chevrons-left,
+      .lucide-chevrons-right,
+      .lucide-chevron-first,
+      .lucide-chevron-last,
+      .lucide-move-left,
+      .lucide-move-right,
+      .lucide-corner-down-left,
+      .lucide-corner-down-right,
+      .lucide-corner-up-left,
+      .lucide-corner-up-right,
+      .lucide-undo,
+      .lucide-undo-2,
+      .lucide-redo,
+      .lucide-redo-2,
+      .lucide-reply,
+      .lucide-reply-all,
+      .lucide-forward,
+      .lucide-panel-left,
+      .lucide-panel-right,
+      .lucide-panel-left-close,
+      .lucide-panel-left-open,
+      .lucide-panel-right-close,
+      .lucide-panel-right-open,
+      .lucide-log-in,
+      .lucide-log-out,
+      .lucide-list-tree
+    ):not([class*="rotate-"]):not([data-mirror="false"]) {
+    scale: -1 1;
   }
 }

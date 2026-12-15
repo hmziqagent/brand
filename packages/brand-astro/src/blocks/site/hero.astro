@@ -1,49 +1,48 @@
 ---
 import type { HeroProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
-import { site } from "#brand/site.ts";
 import type { Root } from "#brand/types.ts";
+import { splitAccent } from "@hmziqrs/brand-core/accent";
+import { site } from "#brand/site.ts";
 import Rings from "#brand/components/rings.astro";
-import Container from "./container.astro";
+import HeroShell from "./hero-shell.astro";
 import HeroTitle from "./hero-title.astro";
 import HeroLede from "./hero-lede.astro";
 import HeroActions from "./hero-actions.astro";
 import HeroNotes from "./hero-notes.astro";
 
-type Props = Root<"div", HeroProps>;
+type Props = Root<"section", HeroProps>;
 
 const { title, accent, lede, rings = site.id, asideSize = "half", class: className, ...rest } = Astro.props;
 
 const slotAside = Astro.slots.has("aside");
 const ringSeed = !slotAside && rings ? rings : undefined;
-const hasAside = slotAside || Boolean(ringSeed);
 const wide = slotAside && asideSize === "wide";
-const at = title && accent ? title.indexOf(accent) : -1;
-const parts = !title || !accent || at < 0 ? { lead: title ?? "", hit: "", tail: "" } : { lead: title.slice(0, at), hit: accent, tail: title.slice(at + accent.length) };
-const note = Astro.slots.has("note");
+const parts = title !== undefined ? splitAccent(title, accent) : undefined;
 ---
 
-<Container
-  width="wide"
-  data-slot="hero"
-  class={cn("grid items-center gap-12", hasAside && !wide && "md:grid-cols-2", wide && "lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]", className)}
-  {...rest}
->
-  <div class="flex max-w-xl flex-col gap-6">
+<HeroShell data-slot="hero" asideSize={asideSize} class={className} {...rest}>
+  <Fragment slot="heading">
     <HeroTitle size={wide ? "compact" : "default"}>
-      {title !== undefined ? <>{parts.lead}{parts.hit && <span class="text-brand-display">{parts.hit}</span>}{parts.tail}</> : <slot name="title" />}
+      {parts ? <>{parts.lead}{parts.hit && <span class="text-brand-display">{parts.hit}</span>}{parts.tail}</> : <slot name="title" />}
     </HeroTitle>
+  </Fragment>
+  <Fragment slot="lede">
     {lede ? <HeroLede>{lede}</HeroLede> : Astro.slots.has("lede") && <HeroLede><slot name="lede" /></HeroLede>}
+  </Fragment>
+  <Fragment slot="actions">
     {Astro.slots.has("actions") && <HeroActions><slot name="actions" /></HeroActions>}
-    {note && <HeroNotes><slot name="note" /></HeroNotes>}
-  </div>
-  {slotAside && <div class="min-w-0"><slot name="aside" /></div>}
+  </Fragment>
+  <Fragment slot="note">
+    {Astro.slots.has("note") && <HeroNotes><slot name="note" /></HeroNotes>}
+  </Fragment>
   {
-    ringSeed && (
-      <div data-slot="hero-rings" class="hidden min-w-0 md:block">
-        <Rings seed={ringSeed} class="w-full" />
-      </div>
+    (slotAside || ringSeed) && (
+      <Fragment slot="aside">
+        {slotAside ? <slot name="aside" /> : ringSeed && <div data-slot="hero-rings" class="hidden min-w-0 md:block"><Rings seed={ringSeed} class="w-full" /></div>}
+      </Fragment>
     )
   }
-  {Astro.slots.has("below") && <div class="mt-2 min-w-0 md:col-span-full"><slot name="below" /></div>}
-</Container>
+  <Fragment slot="below">
+    <slot name="below" />
+  </Fragment>
+</HeroShell>

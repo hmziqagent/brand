@@ -1,46 +1,80 @@
 ---
-import { cn } from "#brand/utils.ts";
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "#brand/brand-utils.ts";
 import Tag from "#brand/components/tag.astro";
 import Segmented from "#brand/components/segmented.astro";
 import DotField from "#brand/components/dot-field.astro";
 import Container from "./container.astro";
+import HeroShell from "./hero-shell.astro";
 import PricingCard from "./pricing-card.astro";
 import PricingCompare from "./pricing-compare.astro";
 import FaqSection from "./faq-section.astro";
+import { splitAccent } from "@hmziqrs/brand-core/accent";
 import type { PricingPageProps } from "@hmziqrs/brand-core/props";
+import type { PricingTier } from "@hmziqrs/brand-core/data";
+import { brandkit_pricing_page_examples } from "$paraglide/messages/brandkit_pricing_page_examples.js";
 
-interface Props extends PricingPageProps {
+interface Props extends PricingPageProps, Omit<HTMLAttributes<"div">, keyof PricingPageProps | "class"> {
   class?: string;
 }
 
-const { hero, billing, example, tiers, compare, faq, href = "#", mode = 0, id = "pricing", class: className } = Astro.props;
+const { hero, billing, example, tiers, compare, faq, href = "#", mode = 0, id = "pricing", labels, class: className, ...rest } = Astro.props;
 
-const lead = hero.title.slice(0, hero.title.indexOf(hero.accent));
+const parts = splitAccent(hero.title, hero.accent);
+const examplesLabel = labels?.examples ?? brandkit_pricing_page_examples();
+const forwardTier = Astro.slots.has("default");
+const tierCols = tiers.length === 1 ? "grid-cols-1" : tiers.length === 2 ? "sm:grid-cols-2" : tiers.length === 3 ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2 xl:grid-cols-4";
 ---
 
-<div data-slot="pricing-page" data-pricing-root data-mode={mode} class={cn("pb-24 md:pb-32", className)}>
-  <section class="relative isolate overflow-hidden pb-16 md:pb-24">
-    <DotField />
-    <Container size="wide" class="pt-16 md:pt-24">
-      <div class="mx-auto flex max-w-[64rem] flex-col items-center text-center">
-        <h1 class="text-title font-semibold text-balance text-foreground">{lead}<span class="text-brand-display">{hero.accent}</span></h1>
-        <p class="mt-8 max-w-[42rem] text-lg text-pretty text-foreground">{hero.lede}</p>
-        <Segmented label={billing.label} class="mt-12 bg-background" value={String(mode)} options={billing.options.map((label, i) => ({ value: String(i), label }))} data-pricing-mode />
-        {example && <p class="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-foreground/80"><Tag tone="yellow">Examples</Tag>{example}</p>}
+<div {...rest} data-slot="pricing-page" data-pricing-root data-mode={mode} class={cn("pb-24 md:pb-32", className)}>
+  <HeroShell align="center" scrim="centered" class="pt-16 pb-16 md:pt-24 md:pb-24">
+    <Fragment slot="stage"><DotField /></Fragment>
+    <Fragment slot="heading">
+      <h1 class="text-title font-semibold text-balance text-foreground">{parts.lead}{parts.hit && <span class="text-brand-display">{parts.hit}</span>}{parts.tail}</h1>
+    </Fragment>
+    <Fragment slot="lede">
+      <p class="mt-2 max-w-[42rem] text-lg text-pretty text-foreground">{hero.lede}</p>
+    </Fragment>
+    <Fragment slot="actions">
+      <Segmented label={billing.label} class="mt-4 bg-background" value={String(mode)} options={billing.options.map((label, i) => ({ value: String(i), label }))} data-pricing-mode />
+      {Astro.slots.has("actions") && <slot name="actions" />}
+    </Fragment>
+    <Fragment slot="note">
+      {example && <p class="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-foreground/80"><Tag tone="yellow">{examplesLabel}</Tag>{example}</p>}
+    </Fragment>
+    <Fragment slot="below">
+      <div class={cn("grid w-full gap-4", tierCols)}>
+        {tiers.map((t) =>
+          forwardTier ? (
+            <PricingCard tier={t} {mode} {href}>
+              {async (item: PricingTier) => <Fragment set:html={await Astro.slots.render("default", [item])} />}
+            </PricingCard>
+          ) : (
+            <PricingCard tier={t} {mode} {href} />
+          ),
+        )}
       </div>
-      <div class={cn("mt-12 grid gap-4 sm:grid-cols-2", tiers.length > 3 ? "xl:grid-cols-4" : "lg:grid-cols-3")}>
-        {tiers.map((t) => <PricingCard tier={t} {mode} {href} />)}
-      </div>
+    </Fragment>
+  </HeroShell>
+
+  {compare && (
+    <Container size="wide" class="mt-8 md:mt-16">
+      {forwardTier ? (
+        <PricingCompare {tiers} {compare} {mode} {href} id={`${id}-only`}>
+          {async (item: PricingTier) => <Fragment set:html={await Astro.slots.render("default", [item])} />}
+        </PricingCompare>
+      ) : (
+        <PricingCompare {tiers} {compare} {mode} {href} id={`${id}-only`} />
+      )}
     </Container>
-  </section>
+  )}
 
-  <Container size="wide" class="mt-8 md:mt-16">
-    <PricingCompare {tiers} {compare} {mode} {href} id={`${id}-only`} />
-  </Container>
-
-  <Container size="wide" class="mt-24 md:mt-32">
-    <FaqSection {faq} />
-  </Container>
+  {faq && (
+    <Container size="wide" class="mt-24 md:mt-32">
+      <FaqSection {faq} />
+    </Container>
+  )}
+  {Astro.slots.has("after") && <slot name="after" />}
 </div>
 
 <script>

@@ -72,7 +72,7 @@
 		<div class="flex items-center justify-between text-sm"><span class="font-medium">Get started</span><span class="text-muted-foreground">{done}/{tasks.length}</span></div>
 		<div class="h-2 rounded-full bg-muted"><div class="h-full rounded-full bg-primary" style:width={`${(done / tasks.length) * 100}%`}></div></div>
 		<ul class="flex flex-col gap-1 text-sm">
-			{#each tasks as task, i (task.label)}
+			{#each tasks as task, i (i)}
 				<li>
 					<button onclick={() => (tasks[i].done = !task.done)} class="flex w-full items-center gap-3 rounded-control px-2 py-2 hover:bg-muted/60">
 						<span class="grid size-5 place-items-center rounded-full border {task.done ? 'border-primary bg-primary text-primary-foreground' : ''}">{#if task.done}<Check class="lucide size-3" />{/if}</span>

@@ -1,17 +1,21 @@
 <script lang="ts">
+	import type { HTMLAttributes } from "svelte/elements";
 	import { flip } from "svelte/animate";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
 	import type { PictureGridProps } from "@hmziqrs/brand-core/props";
 	import PictureCard from "./picture-card.svelte";
+	import { brandkit_common_all } from "$paraglide/messages/brandkit_common_all.js";
 
 	let {
 		items,
 		href = "#",
 		filter,
-		all = "All",
+		all: allProp,
+		labels,
 		class: className,
-	}: PictureGridProps & { class?: string } = $props();
+		...rest
+	}: Omit<HTMLAttributes<HTMLElement>, "class"> & PictureGridProps & { class?: string } = $props();
 
 	let picked = $state("");
 	let still = $state(false);
@@ -20,16 +24,17 @@
 		still = reducedMotion();
 	});
 
+	const all = $derived(allProp ?? labels?.all ?? brandkit_common_all());
 	const current = $derived(picked || all);
 	const groups = $derived([all, ...new Set(items.map((p) => p.group).filter((g): g is string => Boolean(g)))]);
 	const shown = $derived(current === all ? items : items.filter((p) => p.group === current));
 	const count = (g: string) => (g === all ? items.length : items.filter((p) => p.group === g).length);
 </script>
 
-<div data-slot="picture-grid" data-all={all} class={cn("flex min-w-0 flex-col gap-8", className)}>
+<div {...rest} data-slot="picture-grid" data-all={all} class={cn("flex min-w-0 flex-col gap-8", className)}>
 	{#if filter}
 		<div role="radiogroup" aria-label={filter} class="flex flex-wrap gap-2">
-			{#each groups as g (g)}
+			{#each groups as g, k (k)}
 				<button
 					type="button"
 					role="radio"
@@ -45,7 +50,7 @@
 		</div>
 	{/if}
 	<div class="grid gap-x-6 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
-		{#each shown as p (p.title)}
+		{#each shown as p, i (i)}
 			<div animate:flip={{ duration: still ? 0 : 300 }} data-picture-item data-group={p.group} class="flex min-w-0">
 				<PictureCard title={p.title} summary={p.summary ?? p.dek} meta={p.meta} tag={p.tag} image={p.image} art={p.art} href={p.href ?? href} class="w-full" />
 			</div>

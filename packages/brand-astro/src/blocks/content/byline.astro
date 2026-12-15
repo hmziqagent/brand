@@ -2,9 +2,11 @@
 import * as recipes from "@hmziqrs/brand-core/recipes";
 import { platformOf, socialIcon, socialLabel } from "@hmziqrs/brand-core/social";
 import type { BylineProps } from "@hmziqrs/brand-core/props";
-import { fill } from "@hmziqrs/brand-core/strings";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { site } from "#brand/site.ts";
+import { brandkit_kit_post_author_on } from "$paraglide/messages/brandkit_kit_post_author_on.js";
+import { isolate } from "@hmziqrs/brand-core/i18n/format";
+import { brandkit_kit_post_written_by } from "$paraglide/messages/brandkit_kit_post_written_by.js";
 import type { Author, Root, Social } from "#brand/types.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 import Mark from "#brand/components/mark.astro";
@@ -13,7 +15,9 @@ import ThemedImage from "#brand/components/themed-image.astro";
 
 type Props = Root<"div", BylineProps>;
 
-const { author: authorProp, label = site.strings.post.writtenBy, socials: showSocials = true, name, symbol, links, class: className, ...rest } = Astro.props;
+const { author: authorProp, label, socials: showSocials = true, name, symbol, links, labels, class: className, ...rest } = Astro.props;
+const writtenBy = label ?? labels?.writtenBy ?? brandkit_kit_post_written_by();
+const authorOn = labels?.authorOn ?? ((personName: string, platform: string) => brandkit_kit_post_author_on({ name: isolate(personName), platform }));
 
 const legacy: Author | undefined = name
   ? {
@@ -37,13 +41,13 @@ const socials = showSocials ? (author?.socials ?? []) : [];
           <Mark symbol={markSymbol} size={36} />
         )}
         <span class="flex min-w-0 flex-col gap-1">
-          <span class={recipes.type.label}>{label}</span>
+          <span class={recipes.type.label}>{writtenBy}</span>
           {author.href ? (
             <a href={author.href} class={cn("w-fit rounded-control text-sm font-medium text-foreground transition-colors hover:text-brand-ink motion-reduce:transition-none", recipes.focusRing)}>
-              {author.name}
+              <bdi>{author.name}</bdi>
             </a>
           ) : (
-            <span class="text-sm font-medium text-foreground">{author.name}</span>
+            <span class="text-sm font-medium text-foreground"><bdi>{author.name}</bdi></span>
           )}
         </span>
       </span>
@@ -51,7 +55,7 @@ const socials = showSocials ? (author?.socials ?? []) : [];
         <span class="flex items-center gap-1">
           <span class="mx-2 h-6 w-px bg-border" aria-hidden="true" />
           {socials.map((s) => {
-            const words = fill(site.strings.post.authorOn, { name: author.name, platform: s.label ?? socialLabel(s.platform) });
+            const words = authorOn(author.name, s.label ?? socialLabel(s.platform));
             return (
               <Button
                 href={s.href}

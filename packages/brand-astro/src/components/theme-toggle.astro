@@ -1,23 +1,33 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { Moon, Sun } from "@lucide/astro";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { button } from "#brand/starwind/button/variants.ts";
 import { site } from "#brand/site.ts";
 import type { ThemeToggleProps } from "@hmziqrs/brand-core/props";
+import { brandkit_kit_theme_to_dark } from "$paraglide/messages/brandkit_kit_theme_to_dark.js";
+import { brandkit_kit_theme_to_light } from "$paraglide/messages/brandkit_kit_theme_to_light.js";
+import { brandkit_kit_theme_toggle } from "$paraglide/messages/brandkit_kit_theme_toggle.js";
 
 type Props = ThemeToggleProps & Omit<HTMLAttributes<"button">, keyof ThemeToggleProps | "children" | "type">;
 
-const { label = site.strings.theme.toggle, class: className, ...rest } = Astro.props;
+const { label: labelProp, labels, toLight: toLightProp, toDark: toDarkProp, onchange: _onchange, class: className, ...rest } = Astro.props;
+const stateful = toLightProp !== undefined || toDarkProp !== undefined || labels?.toLight !== undefined || labels?.toDark !== undefined;
+const toLight = toLightProp ?? labels?.toLight ?? brandkit_kit_theme_to_light();
+const toDark = toDarkProp ?? labels?.toDark ?? brandkit_kit_theme_to_dark();
 const pressed = site.theme.default !== "light";
+const label = labelProp ?? labels?.toggle ?? brandkit_kit_theme_toggle();
+const name = stateful ? (pressed ? toLight : toDark) : label;
 ---
 
 <button
   type="button"
   data-slot="theme-toggle"
   data-theme-toggle
+  data-to-light={stateful ? toLight : undefined}
+  data-to-dark={stateful ? toDark : undefined}
   aria-pressed={pressed ? "true" : "false"}
-  aria-label={label}
+  aria-label={name}
   class={cn(button({ variant: "ghost", size: "icon" }), "text-muted-foreground hover:text-foreground", className)}
   {...rest}
 >
@@ -26,10 +36,24 @@ const pressed = site.theme.default !== "light";
 </button>
 
 <script>
-  import { toggleTheme } from "@hmziqrs/brand-core/theme";
+  import { getTheme, THEME_CHANGE, toggleTheme, type ThemeChangeDetail } from "@hmziqrs/brand-core/theme";
+  import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
+
+  const sync = (dark: boolean) => {
+    for (const toggle of document.querySelectorAll<HTMLElement>("[data-theme-toggle]")) {
+      toggle.setAttribute("aria-pressed", String(dark));
+      const name = dark ? toggle.dataset.toLight : toggle.dataset.toDark;
+      if (name !== undefined) toggle.setAttribute("aria-label", name);
+    }
+  };
 
   document.addEventListener("click", (event) => {
-    const toggle = (event.target as Element | null)?.closest?.("[data-theme-toggle]");
-    if (toggle) toggleTheme();
+    const toggle = (event.target as Element | null)?.closest<HTMLElement>("[data-theme-toggle]");
+    if (!toggle) return;
+    const dark = toggleTheme() === "dark";
+    sync(dark);
+    toggle.dispatchEvent(new CustomEvent(BRAND_EVENTS.ThemeToggle.event, { bubbles: true, detail: { dark } }));
   });
+  document.addEventListener(THEME_CHANGE, (event) => sync((event as CustomEvent<ThemeChangeDetail>).detail.resolved === "dark"));
+  sync(getTheme().resolved === "dark");
 </script>

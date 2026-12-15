@@ -16,3 +16,16 @@ export const footerTag =
 
 export const footerCredit =
   "rounded-control text-muted-foreground underline decoration-transparent underline-offset-4 transition-colors duration-150 outline-none hover:text-foreground hover:decoration-current focus-visible:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none";
+
+export type LinkSegment = { text: string; link: boolean };
+
+export const linkSegments = (parts: readonly { type: string; value?: string }[]): LinkSegment[] => {
+  let link = false;
+  const out: LinkSegment[] = [];
+  for (const part of parts) {
+    if (part.type === "markup-start") link = true;
+    else if (part.type === "markup-end") link = false;
+    else if (part.type === "text") out.push({ text: part.value ?? "", link });
+  }
+  return out;
+};

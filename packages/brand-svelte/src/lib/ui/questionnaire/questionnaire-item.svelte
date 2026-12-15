@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { untrack, type Snippet } from "svelte";
-	import { cn, type WithElementRef } from "$brand/utils.js";
+	import { cn, type WithElementRef } from "$brand/brand-utils.js";
 	import type { HTMLFieldsetAttributes } from "svelte/elements";
 	import {
 		setQuestionnaireItem,
@@ -75,13 +75,14 @@
 			.filter(Boolean)
 			.join(" ") || undefined
 	);
+	const rtl = $derived(fieldset ? getComputedStyle(fieldset).direction === "rtl" : false);
 	const keyShortcuts = $derived(
 		[
 			ariaKeyShortcuts,
 			item.active ? "Meta+Enter Control+Enter" : undefined,
 			item.active && controlsCount ? "ArrowUp ArrowDown" : undefined,
-			item.active && !root.first ? "ArrowLeft" : undefined,
-			item.active && !root.last && item.status !== "unanswered" ? "ArrowRight" : undefined,
+			item.active && !root.first ? (rtl ? "ArrowRight" : "ArrowLeft") : undefined,
+			item.active && !root.last && item.status !== "unanswered" ? (rtl ? "ArrowLeft" : "ArrowRight") : undefined,
 		]
 			.filter(Boolean)
 			.join(" ") || undefined

@@ -73,7 +73,7 @@ const radiusNames = {
 function declarations(css: string): Map<string, string> {
   const out = new Map<string, string>();
   for (const m of css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/(--[\w-]+)\s*:\s*([^;{}]+);/g))
-    if (m[1] && m[2] && !out.has(m[1])) out.set(m[1], m[2].trim());
+    if (m[1] && m[2] && !out.has(m[1])) out.set(m[1], m[2].replace(/\s+/g, " ").trim());
   return out;
 }
 

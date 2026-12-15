@@ -1,6 +1,8 @@
 <script lang="ts">
+	import { brandkit_command_dialog_title } from "$paraglide/messages/brandkit_command_dialog_title.js";
+	import { brandkit_command_dialog_description } from "$paraglide/messages/brandkit_command_dialog_description.js";
 	import * as Dialog from "$brand/ui/dialog/index.js";
-	import { cn, type WithoutChildrenOrChild } from "$brand/utils.js";
+	import { cn, type WithoutChildrenOrChild } from "$brand/brand-utils.js";
 	import Command from "./command.svelte";
 	import type { Command as CommandPrimitive, Dialog as DialogPrimitive } from "bits-ui";
 	import type { Snippet } from "svelte";
@@ -9,10 +11,11 @@
 		open = $bindable(false),
 		ref = $bindable(null),
 		value = $bindable(""),
-		title = "Command Palette",
-		description = "Search for a command to run...",
+		title,
+		description,
 		showCloseButton = false,
 		portalProps,
+		labels,
 		children,
 		class: className,
 		...restProps
@@ -22,15 +25,19 @@
 			children: Snippet;
 			title?: string;
 			description?: string;
+			labels?: Partial<{ title: string; description: string }>;
 			showCloseButton?: boolean;
 			class?: string;
 		} = $props();
+
+	const titleText = $derived(title ?? labels?.title ?? brandkit_command_dialog_title());
+	const descriptionText = $derived(description ?? labels?.description ?? brandkit_command_dialog_description());
 </script>
 
 <Dialog.Root bind:open {...restProps}>
 	<Dialog.Header class="sr-only">
-		<Dialog.Title>{title}</Dialog.Title>
-		<Dialog.Description>{description}</Dialog.Description>
+		<Dialog.Title>{titleText}</Dialog.Title>
+		<Dialog.Description>{descriptionText}</Dialog.Description>
 	</Dialog.Header>
 	<Dialog.Content
 		class={cn("rounded-overlay! top-1/3 translate-y-0 overflow-hidden p-0", className)}

@@ -1,15 +1,19 @@
 <script lang="ts">
+	import type { HTMLAttributes } from "svelte/elements";
 	import { type } from '@hmziqrs/brand-core/recipes';
 	import type { RichBlocksProps } from '@hmziqrs/brand-core/props';
-	import { cn } from '$brand/utils.js';
+	import { cn } from '$brand/brand-utils.js';
 	import Marker from '$brand/components/marker.svelte';
 	import CodeBlock from '$brand/components/code-block.svelte';
 	import RichText from './rich-text.svelte';
+	import { brandSite } from '$brand/site.js';
 
-	let { blocks, class: className }: RichBlocksProps & { class?: string } = $props();
+	const site = brandSite();
+
+	let { blocks, class: className, ...rest }: Omit<HTMLAttributes<HTMLElement>, "class"> & RichBlocksProps & { class?: string } = $props();
 </script>
 
-<div data-slot="rich-blocks" class={cn('flex flex-col gap-4 text-base text-foreground/85', className)}>
+<div {...rest} data-slot="rich-blocks" class={cn('flex flex-col gap-4 text-base text-foreground/85', className)}>
 	{#each blocks as b, i (i)}
 		{#if b[0] === 'h'}
 			<h4 class="mt-3 text-base font-medium text-foreground">{b[1]}</h4>
@@ -34,9 +38,9 @@
 			</div>
 		{:else if b[0] === 'defs'}
 			<dl class="grid gap-3 sm:grid-cols-2">
-				{#each b[1] as [term, text, href] (term)}
-					<div class="grid gap-1 border-l border-border pl-6">
-						<dt class="font-medium text-foreground">{#if href}<a {href} target="_blank" rel="noreferrer" class="hover:text-brand-ink hover:underline">{term}</a>{:else}{term}{/if}</dt>
+				{#each b[1] as [term, text, href], tj (tj)}
+					<div class="grid gap-1 border-s border-border ps-6">
+						<dt class="font-medium text-foreground">{#if href}<a {href} target={site.isExternal(href) ? '_blank' : undefined} rel={site.isExternal(href) ? 'noreferrer' : undefined} class="hover:text-brand-ink hover:underline">{term}</a>{:else}{term}{/if}</dt>
 						<dd class="text-foreground/80"><RichText {text} /></dd>
 					</div>
 				{/each}

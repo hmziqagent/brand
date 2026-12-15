@@ -1,6 +1,6 @@
 ---
 import type { CommandBoxProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import Command from "./command.astro";
 import CopyButton from "./copy-button.astro";
 
@@ -8,10 +8,10 @@ interface Props extends CommandBoxProps {
   class?: string;
 }
 
-const { command, class: className } = Astro.props;
+const { command, class: className, ...rest} = Astro.props;
 ---
 
-<div data-slot="command-box" class={cn("flex max-w-[52rem] min-w-0 items-center gap-2 rounded-control border py-1 pr-1 pl-4 text-sm", className)}>
+<div data-slot="command-box" class={cn("flex max-w-[52rem] min-w-0 items-center gap-2 rounded-control border py-1 pe-1 ps-4 text-sm", className)} {...rest}>
   <div class="min-w-0 flex-1 overflow-x-auto py-1 whitespace-nowrap">
     <Command command={command} />
   </div>

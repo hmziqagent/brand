@@ -3,19 +3,20 @@
 	import type { HTMLAttributes } from "svelte/elements";
 	import { legalOther, toLegalDocument } from "@hmziqrs/brand-core/legal-page";
 	import type { LegalPageProps } from "@hmziqrs/brand-core/props";
-	import { cn } from "$brand/utils.js";
-	import { brandSite } from "$brand/site.js";
+	import { cn } from "$brand/brand-utils.js";
 	import { Button } from "$brand/ui/button/index.js";
 	import LegalDocument from "$brand/blocks/content/legal-document.svelte";
+	import { brandkit_kit_legal_documents } from "$paraglide/messages/brandkit_kit_legal_documents.js";
 
 	let {
 		docs,
+		labels,
 		class: className,
 		...rest
 	}: LegalPageProps & Omit<HTMLAttributes<HTMLDivElement>, keyof LegalPageProps> & { class?: string } = $props();
 
-	const site = brandSite();
 	const many = $derived(docs.length > 1);
+	const documentsLabel = $derived(labels?.documents ?? brandkit_kit_legal_documents());
 
 	let active = $state<string>(untrack(() => docs[0].id));
 	let root = $state<HTMLElement>();
@@ -69,7 +70,7 @@
 	{#each docs as d (d.id)}
 		{@const other = many ? legalOther(docs, d.id) : undefined}
 		{#snippet tabs()}
-			<nav aria-label={site.strings.legal.documents} class="flex flex-wrap gap-2">
+			<nav aria-label={documentsLabel} class="flex flex-wrap gap-2">
 				{#each docs as tab (tab.id)}
 					<Button
 						variant={tab.id === d.id ? "secondary" : "ghost"}

@@ -1,0 +1,24 @@
+---
+import { ArrowLeft, ArrowRight } from "@lucide/astro";
+import * as recipes from "@hmziqrs/brand-core/recipes";
+import type { PagerLinkProps } from "@hmziqrs/brand-core/props";
+import { cn } from "#brand/brand-utils.ts";
+import type { Root } from "#brand/types.ts";
+import { brandkit_common_previous } from "$paraglide/messages/brandkit_common_previous.js";
+import { brandkit_common_next } from "$paraglide/messages/brandkit_common_next.js";
+
+type Props = Root<"a", PagerLinkProps>;
+
+const { href, kind, label, labels, "data-slot": slot = "pager-link", class: className, ...rest } = Astro.props;
+const prev = kind === "prev";
+const text = label ?? (prev ? (labels?.previous ?? brandkit_common_previous()) : (labels?.next ?? brandkit_common_next()));
+---
+
+<a {href} data-slot={slot} data-kind={kind} class={cn("inline-flex w-fit items-center gap-2 rounded-control text-sm font-medium text-muted-foreground transition-colors hover:text-foreground motion-reduce:transition-none", recipes.focusRing, className)} {...rest}>
+  <span class="inline-flex items-center gap-2">
+    {prev && <ArrowLeft class="size-3.75" aria-hidden="true" />}
+    {text}
+    {!prev && <ArrowRight class="size-3.75" aria-hidden="true" />}
+  </span>
+  <slot />
+</a>

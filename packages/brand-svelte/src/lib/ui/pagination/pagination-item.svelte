@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { WithElementRef } from "$brand/utils.js";
+	import type { WithElementRef } from "$brand/brand-utils.js";
 	import type { HTMLLiAttributes } from "svelte/elements";
 
 	let {

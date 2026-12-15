@@ -1,7 +1,8 @@
 <script lang="ts">
+	import { brandkit_kit_sidebar_toggle } from "$paraglide/messages/brandkit_kit_sidebar_toggle.js";
 	import PanelLeftIcon from '@lucide/svelte/icons/panel-left';
 	import { Button } from "$brand/ui/button/index.js";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import { useSidebar } from "./context.svelte.js";
 	import type { ComponentProps } from "svelte";
 
@@ -9,9 +10,11 @@
 		ref = $bindable(null),
 		class: className,
 		onclick,
+		labels,
 		...restProps
 	}: ComponentProps<typeof Button> & {
 		onclick?: (e: MouseEvent) => void;
+		labels?: Partial<{ toggle: string }>;
 	} = $props();
 
 	const sidebar = useSidebar();
@@ -32,5 +35,5 @@
 	{...restProps}
 >
 	<PanelLeftIcon class="lucide cn-rtl-flip" />
-	<span class="sr-only">Toggle Sidebar</span>
+	<span class="sr-only">{labels?.toggle ?? brandkit_kit_sidebar_toggle()}</span>
 </Button>

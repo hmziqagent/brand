@@ -13,6 +13,7 @@
 	title="Blog — svelte-app"
 	description="Example posts, written in Markdown through the kit's blocks."
 	url="https://example.com/blog"
+	canonical={false}
 />
 
 <BlogIndex posts={items} {topics} tone={topicTone}>

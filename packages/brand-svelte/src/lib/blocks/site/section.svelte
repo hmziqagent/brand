@@ -2,7 +2,7 @@
 	import { slug } from "@hmziqrs/brand-core/scroll-spy";
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import type { SectionProps } from "@hmziqrs/brand-core/props";
 	import BandArcs from "$brand/components/band-arcs.svelte";
 	import SectionHead from "$brand/blocks/sections/section-head.svelte";

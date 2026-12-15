@@ -51,7 +51,7 @@
 <Story name="Side by side" asChild>
 	<div class="flex max-w-5xl flex-col gap-8">
 		<div class="flex flex-wrap items-center gap-3">
-			<Segmented label="Site" options={sites.map((s) => ({ value: s, label: s }))} value={seed} onValueChange={(v) => (seed = v)} />
+			<Segmented label="Site" options={sites.map((s) => ({ value: s, label: s }))} value={seed} onvaluechange={(v) => (seed = v)} />
 			{@render PlayButton({ paused: allPaused, onClick: toggleAll, label: allPaused ? 'Play all' : 'Pause all' })}
 		</div>
 		<div class="grid gap-x-12 gap-y-12 sm:grid-cols-2">

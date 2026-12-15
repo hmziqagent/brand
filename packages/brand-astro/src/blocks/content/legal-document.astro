@@ -2,9 +2,15 @@
 import { ArrowUpRight } from "@lucide/astro";
 import * as recipes from "@hmziqrs/brand-core/recipes";
 import { isoDate } from "@hmziqrs/brand-core/format";
-import { legalContents, legalSectionId } from "@hmziqrs/brand-core/legal-page";
+import { legalContents, legalSectionIds } from "@hmziqrs/brand-core/legal-page";
 import type { LegalDocumentProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { brandkit_kit_legal_updated } from "$paraglide/messages/brandkit_kit_legal_updated.js";
+import { brandkit_kit_legal_contents } from "$paraglide/messages/brandkit_kit_legal_contents.js";
+import { brandkit_kit_legal_summary } from "$paraglide/messages/brandkit_kit_legal_summary.js";
+import { brandkit_kit_legal_questions } from "$paraglide/messages/brandkit_kit_legal_questions.js";
+import { brandkit_kit_legal_history } from "$paraglide/messages/brandkit_kit_legal_history.js";
+import { cn } from "#brand/brand-utils.ts";
+import { getLocale } from "$paraglide/runtime.js";
 import { site } from "#brand/site.ts";
 import type { Root } from "#brand/types.ts";
 import Section from "#brand/blocks/site/section.astro";
@@ -12,31 +18,38 @@ import PageIntro from "#brand/blocks/site/page-intro.astro";
 import SummaryBox from "#brand/blocks/site/summary-box.astro";
 import Prose from "#brand/blocks/site/prose.astro";
 import ButtonLink from "#brand/blocks/site/button-link.astro";
+import CtaPanel from "#brand/blocks/content/cta-panel.astro";
 import PostContents from "./post-contents.astro";
 import LegalSection from "./legal-section.astro";
 import RichBlocks from "./rich-blocks.astro";
 
 type Props = Omit<Root<"section", LegalDocumentProps>, "title">;
 
-const { doc, lede, note, class: className, ...rest } = Astro.props;
+const { doc, lede, note, labels, class: className, ...rest } = Astro.props;
 
-const t = site.strings.legal;
+const locale = getLocale();
+const updatedLabel = labels?.updated ?? brandkit_kit_legal_updated();
+const contentsLabel = labels?.contents ?? brandkit_kit_legal_contents();
+const summaryLabel = labels?.summary ?? brandkit_kit_legal_summary();
+const questionsLabel = labels?.questions ?? brandkit_kit_legal_questions();
+const historyLabel = labels?.history ?? brandkit_kit_legal_history();
 const contents = legalContents(doc);
+const sectionIds = legalSectionIds(doc);
 const external = (href: string) => site.isExternal(href);
 const closing = Boolean(doc.ask || doc.close || doc.history || Astro.slots.has("aside"));
 ---
 
 <Section data-slot="legal-document" data-doc={doc.id || undefined} class={className} {...rest}>
   <PageIntro title={doc.title} accent={doc.accent} lede={lede} note={note}>
-    {!note && <p data-slot="legal-document-updated" class={recipes.type.small}>{t.updated} <time datetime={isoDate(doc.updated)}>{site.date(doc.updated)}</time></p>}
+    <p data-slot="legal-document-updated" class={recipes.type.small}>{updatedLabel} <bdi><time datetime={isoDate(doc.updated)}>{site.date(doc.updated, locale)}</time></bdi></p>
   </PageIntro>
   <slot name="nav" />
   <div class={cn("flex flex-col gap-12", recipes.rail)}>
-    <div class="hidden min-w-0 lg:block">
-      <PostContents items={contents} variant="rail" numbered label={t.contents} class="sticky top-[calc(var(--nav-h,0px)+2rem)]" />
+    <div class="min-w-0">
+      <PostContents items={contents} variant="rail" numbered label={contentsLabel} class="lg:sticky lg:top-[calc(var(--nav-h,0px)+2rem)]" />
     </div>
     <div class="flex min-w-0 flex-col gap-12">
-      {doc.lede && <SummaryBox label={t.summary}>{doc.lede}</SummaryBox>}
+      {doc.lede && <SummaryBox label={summaryLabel}>{doc.lede}</SummaryBox>}
       {
         doc.preamble && doc.preamble.length > 0 && (
           <Prose size="page" data-slot="legal-document-preamble">
@@ -47,7 +60,7 @@ const closing = Boolean(doc.ask || doc.close || doc.history || Astro.slots.has("
       <article class="flex min-w-0 flex-col gap-12">
         {
           doc.sections.map((s, i) => (
-            <LegalSection n={i + 1} title={s.title} headingId={legalSectionId(doc, s)}>
+            <LegalSection n={i + 1} title={s.title} headingId={sectionIds[i]}>
               <Prose size="page">
                 <RichBlocks blocks={s.blocks} />
               </Prose>
@@ -57,37 +70,33 @@ const closing = Boolean(doc.ask || doc.close || doc.history || Astro.slots.has("
       </article>
       {
         closing && (
-          <aside data-slot="legal-document-questions" aria-label={t.questions} class="flex flex-col items-start gap-4 border-t pt-8">
-            {doc.ask && <p class={recipes.type.label}>{t.questions}</p>}
-            {doc.ask && <p class={cn(recipes.type.body, recipes.measure)}>{doc.ask}</p>}
-            {
-              (doc.close || Astro.slots.has("aside")) && (
-                <div class="flex flex-wrap gap-3">
-                  {
-                    doc.close && (
-                      <ButtonLink
-                        href={doc.close.href}
-                        variant="outline"
-                        target={doc.close.external || external(doc.close.href) ? "_blank" : undefined}
-                        rel={doc.close.external || external(doc.close.href) ? "noopener noreferrer" : undefined}
-                      >
-                        {doc.close.label}
-                      </ButtonLink>
-                    )
-                  }
-                  <slot name="aside" />
-                </div>
-              )
-            }
+          <aside data-slot="legal-document-questions" aria-label={questionsLabel} class="flex w-full flex-col gap-4 border-t pt-8">
+            <CtaPanel title={questionsLabel} line={doc.ask}>
+              <Fragment slot="actions">
+                {
+                  doc.close && (
+                    <ButtonLink
+                      href={doc.close.href}
+                      variant="outline"
+                      target={doc.close.external || external(doc.close.href) ? "_blank" : undefined}
+                      rel={doc.close.external || external(doc.close.href) ? "noopener noreferrer" : undefined}
+                    >
+                      {doc.close.label}
+                    </ButtonLink>
+                  )
+                }
+                <slot name="aside" />
+              </Fragment>
+            </CtaPanel>
             {
               doc.history && (
                 <a
                   href={doc.history}
                   target={external(doc.history) ? "_blank" : undefined}
                   rel={external(doc.history) ? "noopener noreferrer" : undefined}
-                  class={cn("inline-flex items-center gap-1 rounded-control text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline", recipes.focusRing)}
+                  class={cn("inline-flex w-fit items-center gap-1 rounded-control text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline", recipes.focusRing)}
                 >
-                  {t.history}
+                  {historyLabel}
                   {external(doc.history) && <ArrowUpRight class="size-4" aria-hidden="true" />}
                 </a>
               )

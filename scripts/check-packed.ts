@@ -15,7 +15,7 @@ const run = (command: string, args: string[], cwd: string): string => {
   return result.stdout;
 };
 
-const checks = ["check-fresh-package", "check-third-party", "check-neutral", "check-exports"];
+const checks = ["check-fresh-package", "check-third-party", "check-neutral", "check-exports", "check-i18n-fixture"];
 packPackages(dir, run, fail);
 console.log(`Packed once in ${(performance.now() / 1000).toFixed(1)}s.`);
 

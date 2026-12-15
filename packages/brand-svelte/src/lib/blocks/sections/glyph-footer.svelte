@@ -1,15 +1,17 @@
 <script lang="ts">
-	import { cn } from "$brand/utils.js";
+	import type { Snippet } from "svelte";
+	import type { HTMLAttributes } from "svelte/elements";
+	import { cn } from "$brand/brand-utils.js";
 	import { type } from "@hmziqrs/brand-core/recipes";
 	import { brandSite } from "$brand/site.js";
 	import Container from "$brand/blocks/site/container.svelte";
-	import Wordmark from "$brand/components/wordmark.svelte";
 	import PixelName from "$brand/components/pixel-name.svelte";
+	import FooterShell from "$brand/components/footer-shell.svelte";
+	import FooterBrand from "$brand/components/footer-brand.svelte";
 	import FooterColumns from "$brand/components/footer-columns.svelte";
-	import FooterFamily from "$brand/components/footer-family.svelte";
 	import FooterSocials from "$brand/components/footer-socials.svelte";
-	import { footerCredit } from "$brand/components/footer-ui.js";
 	import { socialLabel } from "@hmziqrs/brand-core/social";
+	import { brandkit_kit_glyph_footer_hint } from "$paraglide/messages/brandkit_kit_glyph_footer_hint.js";
 	import type { GlyphFooterProps } from "@hmziqrs/brand-core/props";
 
 	let {
@@ -17,45 +19,47 @@
 		maker,
 		href = brandSite().link("/"),
 		tagline,
-		columns,
-		hint = "Run the cursor through the name",
+		columns: columnList,
+		hint: hintProp,
+		labels,
 		socials = [],
-		legal = brandSite().legal,
+		legal: legalText = brandSite().legal,
 		credit,
+		family = true,
+		size = "wide",
+		legalAfter: legalAfterSnippet,
+		end: endSnippet,
 		class: className,
-	}: GlyphFooterProps & { class?: string } = $props();
-	const kitCredit = $derived(credit === false ? false : brandSite().credit);
+		...rest
+	}: GlyphFooterProps &
+		Omit<HTMLAttributes<HTMLElement>, keyof GlyphFooterProps | "class" | "children"> & {
+			class?: string;
+			legalAfter?: Snippet;
+			end?: Snippet;
+		} = $props();
+	const hint = $derived(hintProp ?? labels?.hint ?? brandkit_kit_glyph_footer_hint());
 	const socialLinks = $derived(socials.map((s) => ("platform" in s ? { label: s.label ?? socialLabel(s.platform), href: s.href } : s)));
 </script>
 
-<footer data-slot="glyph-footer" class={cn("relative border-t border-border bg-background text-foreground", className)}>
-	<div data-pointer-host>
-		<Container size="wide" class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pt-12">
-			{#if hint}<p class={cn(type.small, "hidden sm:block")}>{hint}</p>{/if}
-		</Container>
-		<Container size="wide" class="pt-6 pb-4">
-			<PixelName text={site} look="glyphs" pitch={14} min={6} cols={90} reach={120} class="aspect-[2.4/1] sm:aspect-[3.6/1]" />
-		</Container>
-	</div>
+{#snippet footerEnd()}
+	{#if socialLinks.length}<FooterSocials links={socialLinks} />{/if}{@render endSnippet?.()}
+{/snippet}
 
-	<Container size="wide">
-		<div class="grid gap-12 border-t border-border pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-			<div class="flex flex-col gap-6">
-				<a {href} class="inline-flex items-baseline gap-2 self-start rounded-control text-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-					<Wordmark name={site} />
-					{#if maker}<span class="text-base text-foreground/80">{maker}</span>{/if}
-				</a>
-				<p class="max-w-[38ch] text-base">{tagline}</p>
-			</div>
-			<FooterColumns {columns} />
+<FooterShell data-slot="glyph-footer" class={className} family={family ? { site } : false} {size} {credit} legalAfter={legalAfterSnippet} end={socialLinks.length || endSnippet ? footerEnd : undefined} {...rest}>
+	{#snippet top()}
+		<div data-pointer-host>
+			<Container {size} class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pt-12">
+				{#if hint}<p class={cn(type.small, "hidden sm:block")}>{hint}</p>{/if}
+			</Container>
+			<Container {size} class="pt-6 pb-4">
+				<PixelName text={site} look="glyphs" pitch={14} min={6} cols={90} reach={120} class="aspect-[2.4/1] sm:aspect-[3.6/1]" />
+			</Container>
 		</div>
-		<FooterFamily {site} class="mt-16 border-t border-border pt-8" />
-	</Container>
-
-	<Container size="wide" class="pb-12">
-		<div class="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-border pt-6 text-sm">
-			<span class="text-muted-foreground">{legal}{#if kitCredit}{" · "}<a data-slot="site-credit" href={kitCredit.href} class={footerCredit}>{kitCredit.label}</a>{/if}</span>
-			{#if socialLinks.length}<FooterSocials links={socialLinks} />{/if}
-		</div>
-	</Container>
-</footer>
+	{/snippet}
+	{#snippet brand()}
+		<FooterBrand {site} {maker} {href} />
+		<p class="max-w-[38ch] text-base">{tagline}</p>
+	{/snippet}
+	{#snippet columns()}<FooterColumns columns={columnList} />{/snippet}
+	{#snippet legal()}{legalText}{/snippet}
+</FooterShell>

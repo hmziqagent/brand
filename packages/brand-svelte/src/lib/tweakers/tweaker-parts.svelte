@@ -5,7 +5,7 @@
 	import { paint } from "@hmziqrs/brand-core/logo";
 	import { Slider } from "$brand/ui/slider/index.js";
 	import { Switch } from "$brand/ui/switch/index.js";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 
 	// why: Bits UI snaps off-step slider values at mount and reports the snap as a change, so the slider takes the aligned value while the setting keeps the raw one.
 	type SettingProps = {
@@ -102,7 +102,7 @@
 {#snippet TweakerPage({ preview, children }: TweakerPageProps)}
 	<div class="grid gap-12 p-4 lg:h-dvh lg:grid-cols-[minmax(0,1fr)_27rem] lg:gap-0 lg:p-0">
 		<div class="min-w-0 lg:overflow-y-auto lg:p-8">{@render preview()}</div>
-		<div class="flex flex-col gap-8 lg:overflow-y-auto lg:border-l lg:p-8">{@render children()}</div>
+		<div class="flex flex-col gap-8 lg:overflow-y-auto lg:border-s lg:p-8">{@render children()}</div>
 	</div>
 {/snippet}
 

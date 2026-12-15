@@ -1,0 +1,42 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "brandkit_live_bento_card_choose_scene": "Choose a scene",
+  "brandkit_live_bento_card_label": "Live Bento",
+  "brandkit_live_bento_card_pause": "Pause carousel",
+  "brandkit_live_bento_card_play": "Play carousel",
+  "brandkit_live_bento_card_roledescription": "carousel",
+  "brandkit_live_bento_card_show_scene": "Show {title}",
+  "brandkit_live_bento_card_slide_position": "{index} of {total}",
+  "brandkit_live_bento_card_slide_roledescription": "slide",
+  "brandkit_live_pages_bento_heading": "Live Bento examples",
+  "brandkit_live_pages_detail_help": "The widget fills the media slot. Pass your own snapshot to show data from your product.",
+  "brandkit_live_pages_detail_lede": "These tiles update by themselves. Drop them into the Bento you already have.",
+  "brandkit_live_pages_detail_note": "Simulated data. Pause any tile from its corner.",
+  "brandkit_live_pages_detail_summary": "Use a live widget in your Bento",
+  "brandkit_live_pages_examples_label": "Live component examples",
+  "brandkit_live_pages_kit": "The component kit",
+  "brandkit_live_pages_live_previews": "Live previews",
+  "brandkit_live_pages_overview_help": "The card fills the media slot. Pass your own scenes to cycle through images, text, and materials.",
+  "brandkit_live_pages_overview_lede": "Images fade, words appear, materials begin to move. Each tile plays on its own.",
+  "brandkit_live_pages_overview_note": "Pause any card from its corner. Select a scene from the progress bars.",
+  "brandkit_live_pages_overview_summary": "Use a live carousel in your Bento",
+  "brandkit_live_widget_complete": "Complete",
+  "brandkit_live_widget_hours_ago": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{count} hour ago",
+        "countPlural=other": "{count} hours ago"
+      }
+    }
+  ],
+  "brandkit_live_widget_live": "Live",
+  "brandkit_live_widget_now": "Now",
+  "brandkit_live_widget_pause": "Pause preview",
+  "brandkit_live_widget_play": "Play preview",
+  "brandkit_live_widget_progress": "Task progress",
+  "brandkit_live_widget_replay": "Replay preview",
+  "brandkit_live_widget_syncing": "Syncing",
+  "brandkit_live_widget_trend": "Example download trend"
+}

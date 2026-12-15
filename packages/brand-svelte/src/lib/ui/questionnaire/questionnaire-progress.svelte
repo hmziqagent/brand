@@ -1,6 +1,8 @@
 <script lang="ts">
+	import { brandkit_questionnaire_progress } from "$paraglide/messages/brandkit_questionnaire_progress.js";
+	import { brandkit_questionnaire_progress_label } from "$paraglide/messages/brandkit_questionnaire_progress_label.js";
 	import { type Snippet } from "svelte";
-	import { cn, type WithElementRef } from "$brand/utils.js";
+	import { cn, type WithElementRef } from "$brand/brand-utils.js";
 	import type { HTMLAttributes } from "svelte/elements";
 	import { useQuestionnaireController } from "./context.svelte.js";
 
@@ -8,11 +10,20 @@
 		ref = $bindable(null),
 		class: className,
 		children,
+		labels,
 		...restProps
-	}: WithElementRef<HTMLAttributes<HTMLDivElement>> & { children?: Snippet } = $props();
+	}: WithElementRef<HTMLAttributes<HTMLDivElement>> & {
+		children?: Snippet;
+		labels?: Partial<{ label: string; text: (current: number, total: number) => string }>;
+	} = $props();
 
 	const root = useQuestionnaireController("Questionnaire.Progress");
-	const text = $derived(root.total ? `Question ${root.currentNumber} of ${root.total}` : undefined);
+
+	function progressText(current: number, total: number) {
+		return labels?.text?.(current, total) ?? brandkit_questionnaire_progress({ current, total });
+	}
+
+	const text = $derived(root.total ? progressText(root.currentNumber, root.total) : undefined);
 </script>
 
 <div
@@ -23,7 +34,7 @@
 	data-last={root.last ? "" : undefined}
 	data-total={root.total}
 	role="progressbar"
-	aria-label="Questionnaire progress"
+	aria-label={labels?.label ?? brandkit_questionnaire_progress_label()}
 	aria-live="polite"
 	aria-valuemax={root.total || undefined}
 	aria-valuemin={root.total ? 1 : undefined}

@@ -5,8 +5,20 @@
 	import type { NewsletterFormProps } from "@hmziqrs/brand-core/props";
 	import type { Newsletter } from "@hmziqrs/brand-core/vocabulary";
 	import { type } from "@hmziqrs/brand-core/recipes";
-	import { brandSite, brandStrings } from "$brand/site.js";
-	import { cn } from "$brand/utils.js";
+	import { brandSite } from "$brand/site.js";
+	import { brandLocale } from "$brand/i18n.js";
+	import { formatDuration } from "@hmziqrs/brand-core/i18n/format";
+	import { brandkit_kit_newsletter_label } from "$paraglide/messages/brandkit_kit_newsletter_label.js";
+	import { brandkit_kit_newsletter_placeholder } from "$paraglide/messages/brandkit_kit_newsletter_placeholder.js";
+	import { brandkit_kit_newsletter_submit } from "$paraglide/messages/brandkit_kit_newsletter_submit.js";
+	import { brandkit_kit_newsletter_invalid } from "$paraglide/messages/brandkit_kit_newsletter_invalid.js";
+	import { brandkit_kit_newsletter_captcha } from "$paraglide/messages/brandkit_kit_newsletter_captcha.js";
+	import { brandkit_kit_newsletter_sending } from "$paraglide/messages/brandkit_kit_newsletter_sending.js";
+	import { brandkit_kit_newsletter_done } from "$paraglide/messages/brandkit_kit_newsletter_done.js";
+	import { brandkit_kit_newsletter_busy } from "$paraglide/messages/brandkit_kit_newsletter_busy.js";
+	import { brandkit_kit_newsletter_failed } from "$paraglide/messages/brandkit_kit_newsletter_failed.js";
+	import { brandkit_kit_newsletter_offline } from "$paraglide/messages/brandkit_kit_newsletter_offline.js";
+	import { cn } from "$brand/brand-utils.js";
 	import { Input } from "$brand/ui/input/index.js";
 	import { Button } from "$brand/ui/button/index.js";
 
@@ -105,16 +117,17 @@
 	}
 
 	const site = brandSite();
-	const t = brandStrings().newsletter;
+	const locale = brandLocale();
 	const formId = $props.id();
 
 	let {
 		variant = "inline",
 		config: configProp,
-		label = t.label,
-		submit = t.submit,
+		label: labelProp,
+		submit: submitProp,
 		value,
 		prefill = false,
+		labels,
 		uid = `newsletter-${formId}`,
 		messages: messagesProp,
 		note: showNote = true,
@@ -138,15 +151,17 @@
 	const mode = $derived(config?.mode ?? (method === "get" ? "form" : "json"));
 	const field = $derived(config?.rename?.email && mode === "form" ? config.rename.email : "email");
 	const messages = $derived<Messages>({
-		invalid: t.invalid,
-		captcha: t.captcha,
-		sending: t.sending,
-		done: t.done,
-		busy: t.busy,
-		failed: t.failed,
-		offline: t.offline,
-		...messagesProp,
+		invalid: messagesProp?.invalid ?? labels?.invalid ?? brandkit_kit_newsletter_invalid(),
+		captcha: messagesProp?.captcha ?? labels?.captcha ?? brandkit_kit_newsletter_captcha(),
+		sending: messagesProp?.sending ?? labels?.sending ?? brandkit_kit_newsletter_sending(),
+		done: messagesProp?.done ?? labels?.done ?? brandkit_kit_newsletter_done(),
+		busy: messagesProp?.busy ?? labels?.busy ?? brandkit_kit_newsletter_busy({ time: "{time}" }),
+		failed: messagesProp?.failed ?? labels?.failed ?? brandkit_kit_newsletter_failed(),
+		offline: messagesProp?.offline ?? labels?.offline ?? brandkit_kit_newsletter_offline(),
 	});
+	const label = $derived(labelProp ?? labels?.label ?? brandkit_kit_newsletter_label());
+	const submit = $derived(submitProp ?? labels?.submit ?? brandkit_kit_newsletter_submit());
+	const placeholder = $derived(labels?.placeholder ?? brandkit_kit_newsletter_placeholder());
 	const inline = $derived(variant === "inline");
 	const note = $derived(showNote && (Boolean(noteContent) || Boolean(config?.note)));
 	const retry = $derived(Math.max(1, Math.round(retryAfter ?? config?.retryAfter ?? RETRY_AFTER)));
@@ -191,9 +206,10 @@
 			for (const widget of el.querySelectorAll(".cf-turnstile")) turnstile?.reset?.(widget);
 		};
 		const wait = (seconds: number) => {
-			if (seconds < 60) return `${seconds} s`;
+			if (seconds < 60) return formatDuration(seconds, locale, "second");
 			const minutes = Math.ceil(seconds / 60);
-			return minutes < 60 ? `${minutes} min` : `${Math.ceil(minutes / 60)} h`;
+			if (minutes < 60) return formatDuration(minutes * 60, locale, "minute");
+			return formatDuration(Math.ceil(minutes / 60) * 3600, locale, "hour");
 		};
 		const countdown = (until: number) => {
 			if (!alive) return;
@@ -265,13 +281,13 @@
 	{#if inline}
 		<div class="flex gap-2">
 			<label for={`${uid}-email`} class="sr-only">{label}</label>
-			<Input id={`${uid}-email`} name={field} type="email" required {value} placeholder={t.placeholder} autocomplete="email" class="h-9 min-w-0 flex-1 px-2 text-base md:text-sm" />
+			<Input id={`${uid}-email`} name={field} type="email" required {value} placeholder={placeholder} autocomplete="email" class="h-9 min-w-0 flex-1 px-2 text-base md:text-sm" />
 			<Button type="submit" variant="outline" data-newsletter-submit>{submit}</Button>
 		</div>
 	{:else}
 		<div class="flex flex-col gap-2">
 			<label for={`${uid}-email`} class="text-sm font-medium text-foreground">{label}</label>
-			<Input id={`${uid}-email`} name={field} type="email" required {value} placeholder={t.placeholder} autocomplete="email" class="h-10" />
+			<Input id={`${uid}-email`} name={field} type="email" required {value} placeholder={placeholder} autocomplete="email" class="h-10" />
 		</div>
 	{/if}
 	{#if captcha}<div data-newsletter-captcha>{@render captcha()}</div>{/if}

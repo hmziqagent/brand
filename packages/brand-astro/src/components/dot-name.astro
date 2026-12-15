@@ -1,17 +1,17 @@
 ---
 import type { DotNameProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { dotNameGrid } from "@hmziqrs/brand-core/motion/dot-name";
 
 interface Props extends DotNameProps {
   class?: string;
 }
 
-const { word, label, class: className } = Astro.props;
+const { word, label, class: className, ...rest} = Astro.props;
 const grid = dotNameGrid(word);
 ---
 
-<span data-slot="dot-name" data-display data-word={word} class={cn("relative block", className)} role="img" aria-label={label ?? word}>
+<span data-slot="dot-name" data-display data-word={word} class={cn("relative block", className)} role="img" aria-label={label ?? word} {...rest}>
   <canvas class="block h-auto w-full" style={`aspect-ratio: ${grid.cols} / ${grid.rows};`}></canvas>
   <span data-dot-ink class="hidden text-foreground"></span>
   <span data-dot-accent class="hidden text-brand-ink"></span>

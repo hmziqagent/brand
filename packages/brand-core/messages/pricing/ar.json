@@ -1,0 +1,8 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "brandkit_pricing_compare_included": "متضمّن",
+  "brandkit_pricing_compare_not_included": "غير متضمّن",
+  "brandkit_pricing_compare_only_differences": "أظهر الفروقات فقط",
+  "brandkit_pricing_compare_plan": "الباقة للمقارنة",
+  "brandkit_pricing_page_examples": "أمثلة"
+}

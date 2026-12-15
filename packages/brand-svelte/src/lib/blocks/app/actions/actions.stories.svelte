@@ -13,6 +13,8 @@
 	import RecordSheet from './record-sheet.svelte'
 	import { Button } from '$brand/ui/button/index.js'
 	import { Input } from '$brand/ui/input/index.js'
+	import Toaster from './toaster.svelte'
+	import { notify } from './notify.js'
 	import { fakeRequest, workspaces } from '@hmziqrs/brand-core/app/demo-data'
 
 	const works = () => fakeRequest(undefined)
@@ -118,6 +120,13 @@
 		</div>
 	</form>
 {/snippet}
+
+<Story name="Toaster" asChild>
+	<div class="flex min-h-24 items-center gap-3 bg-background px-4 py-4">
+		<Toaster />
+		<Button variant="outline" onclick={() => notify.success('Changes saved.')}>Show toast</Button>
+	</div>
+</Story>
 
 <Story name="Confirm, destructive" play={openRemove} asChild>
 	<div class="flex min-h-24 items-center bg-background px-4 py-4">

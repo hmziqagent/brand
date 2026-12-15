@@ -12,6 +12,7 @@
 	title={`${page.title} · svelte-app docs`}
 	description={page.desc ?? 'Example docs page.'}
 	url={`https://example.com/docs/${page.key}`}
+	canonical={false}
 />
 
 {#key data.site.start}

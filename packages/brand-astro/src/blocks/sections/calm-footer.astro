@@ -10,11 +10,22 @@ const { socials, newsletter = true, ...rest } = Astro.props;
 const list: Social[] | undefined = socials?.map((s) =>
   "platform" in s ? s : { platform: platformOf(s.label) ?? platformOf(s.href) ?? "link", href: s.href, label: s.label },
 );
+const rendered = async (name: string) => (Astro.slots.has(name) ? ((await Astro.slots.render(name)) ?? "").trim() : "");
+const [introHtml, stageHtml, endHtml, legalHtml, legalAfterHtml, legalAfterDashedHtml] = await Promise.all([
+  rendered("intro"),
+  rendered("stage"),
+  rendered("end"),
+  rendered("legal"),
+  rendered("legalAfter"),
+  rendered("legal-after"),
+]);
+const resolvedLegalAfter = legalAfterHtml || legalAfterDashedHtml;
 ---
 
 <SiteFooter data-slot="calm-footer" variant="calm" socials={list} newsletter={newsletter} {...rest}>
-  {Astro.slots.has("intro") && <slot name="intro" slot="intro" />}
-  {Astro.slots.has("stage") && <slot name="stage" slot="stage" />}
-  {Astro.slots.has("legal") && <slot name="legal" slot="legal" />}
-  {Astro.slots.has("end") && <slot name="end" slot="end" />}
+  {introHtml && <Fragment slot="intro" set:html={introHtml} />}
+  {stageHtml && <Fragment slot="stage" set:html={stageHtml} />}
+  {endHtml && <Fragment slot="end" set:html={endHtml} />}
+  {legalHtml && <Fragment slot="legal" set:html={legalHtml} />}
+  {resolvedLegalAfter && <Fragment slot="legalAfter" set:html={resolvedLegalAfter} />}
 </SiteFooter>

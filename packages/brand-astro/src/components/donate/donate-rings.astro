@@ -1,5 +1,5 @@
 ---
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { arcs, hash, rng } from "@hmziqrs/brand-core/motion/rings";
 
 interface Props {
@@ -20,7 +20,7 @@ const list = arcs(rng(hash(seed) + 23), {
 }).map((a) => ({ ...a, angle: a.rotate, head: ((Number(a.dash.split(" ")[0]) / a.r) * 180) / Math.PI }));
 ---
 
-<svg data-slot="donate-rings" viewBox="0 0 100 100" aria-hidden="true" class={cn("pointer-events-none absolute top-0 right-0 h-auto w-[70%] [&_*]:transition-[transform,stroke-dasharray,stroke,stroke-width,opacity] [&_*]:duration-700 [&_*]:ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:[&_*]:transition-none", className)}>
+<svg data-slot="donate-rings" viewBox="0 0 100 100" aria-hidden="true" class={cn("pointer-events-none absolute top-0 end-0 h-auto w-[70%] [&_*]:transition-[transform,stroke-dasharray,stroke,stroke-width,opacity] [&_*]:duration-700 [&_*]:ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:[&_*]:transition-none", className)}>
   {
     list.map((a) => (
       <g style={`transform: rotate(${a.angle}deg); transform-origin: 100px 0px`}>

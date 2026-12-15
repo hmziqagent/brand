@@ -2,7 +2,7 @@
 	import { untrack } from "svelte";
 	import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
 	import { siGithub } from "simple-icons";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import BrandIcon from "$brand/components/brand-icon.svelte";
 	import Rings from "$brand/components/rings.svelte";
 	import Scene from "$brand/components/scene.svelte";
@@ -115,7 +115,7 @@
 					{ value: "hero", label: "In the hero" },
 				]}
 				value={view}
-				onValueChange={(v) => (view = v as "lattice" | "hero")}
+				onvaluechange={(v) => (view = v as "lattice" | "hero")}
 			/>
 			<Segmented
 				label="Mode"
@@ -124,7 +124,7 @@
 					{ value: "light", label: "Light" },
 				]}
 				value={mode}
-				onValueChange={(v) => (mode = v as "dark" | "light")}
+				onvaluechange={(v) => (mode = v as "dark" | "light")}
 			/>
 		</div>
 		<div class={cn(mode, "overflow-hidden rounded-card border", view === "lattice" ? "p-6 sm:p-12" : "py-12")}>
@@ -179,7 +179,7 @@
 			{ value: "still", label: "Still" },
 		]}
 		value={s.turn > 0 ? "turns" : "still"}
-		onValueChange={(v) => {
+		onvaluechange={(v) => {
 			if (v === "still") lastTurn = s.turn || lastTurn;
 			set({ turn: v === "still" ? 0 : lastTurn });
 		}}
@@ -200,7 +200,7 @@
 			</Button>
 		</div>
 		<div class="flex flex-wrap gap-2">
-			{#each presets as p (p.name)}
+			{#each presets as p, i (i)}
 				<Button variant="outline" size="sm" title={p.note} onclick={() => (s = { ...latticeDefaults, ...p.settings })}>
 					{p.name}
 				</Button>

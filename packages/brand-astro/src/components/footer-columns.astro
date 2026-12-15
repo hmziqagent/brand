@@ -1,8 +1,8 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import type { FooterColumnsProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
-import { site as config } from "#brand/site.ts";
+import { cn } from "#brand/brand-utils.ts";
+import { brandkit_kit_footer_columns } from "$paraglide/messages/brandkit_kit_footer_columns.js";
 import Tag from "./tag.astro";
 import { footerLabel, footerLinkBox, footerLinkText } from "./footer-ui";
 
@@ -10,10 +10,11 @@ export type { FooterColumn, FooterLink } from "@hmziqrs/brand-core/vocabulary";
 
 type Props = Omit<HTMLAttributes<"nav">, "children"> & FooterColumnsProps;
 
-const { columns, linkClass, class: className, ...rest } = Astro.props;
+const { columns, linkClass, labels, class: className, ...rest } = Astro.props;
+const columnsLabel = labels?.columns ?? brandkit_kit_footer_columns();
 ---
 
-<nav data-slot="footer-columns" aria-label={config.strings.footer.columns} class={cn("grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3", className)} {...rest}>
+<nav {...rest} data-slot="footer-columns" aria-label={columnsLabel} class={cn("grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3", className)}>
   {
     columns.map((col) => (
       <div class="min-w-0">

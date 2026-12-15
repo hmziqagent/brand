@@ -1,7 +1,7 @@
 <script lang="ts">
 	import MinusIcon from '@lucide/svelte/icons/minus';
-	import type { WithElementRef } from "$brand/utils.js";
-	import { cn } from "$brand/utils.js";
+	import type { WithElementRef } from "$brand/brand-utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import type { HTMLAttributes } from "svelte/elements";
 
 	let {

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Input } from "$brand/ui/input/index.js";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import type { ComponentProps } from "svelte";
 
 	let {

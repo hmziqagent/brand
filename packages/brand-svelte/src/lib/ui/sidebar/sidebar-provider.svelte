@@ -1,6 +1,6 @@
 <script lang="ts">
 	import * as Tooltip from "$brand/ui/tooltip/index.js";
-	import { cn, type WithElementRef } from "$brand/utils.js";
+	import { cn, type WithElementRef } from "$brand/brand-utils.js";
 	import {
 		SIDEBAR_COOKIE_MAX_AGE,
 		SIDEBAR_COOKIE_NAME,

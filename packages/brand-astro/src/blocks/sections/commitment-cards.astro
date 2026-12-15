@@ -1,23 +1,23 @@
 ---
+import type { HTMLAttributes } from "astro/types";
 import type { CommitmentCardsProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import IconTile from "#brand/components/icon-tile.astro";
 import CornerRings from "#brand/components/corner-rings.astro";
 import Scene from "#brand/components/scene.astro";
-import SectionHead from "./section-head.astro";
+import SectionBlock from "#brand/blocks/site/section-block.astro";
 import type { CommitmentsData } from "#brand/blocks/site/company-types.ts";
 
-interface Props extends CommitmentCardsProps {
+interface Props extends CommitmentCardsProps, Omit<HTMLAttributes<"section">, keyof CommitmentCardsProps | "class"> {
   data: CommitmentsData;
   class?: string;
 }
 
-const { data, accent = true, class: className } = Astro.props;
+const { data, accent = true, class: className, ...rest } = Astro.props;
 ---
 
-<section data-slot="commitment-cards" class={className}>
-  <SectionHead title={data.title} layout="stack" />
-  <ol class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+<SectionBlock {...rest} data-slot="commitment-cards" pad="none" title={data.title} layout="stack" class={className}>
+  <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
     {
       data.items.map((item, i) => {
         const Icon = item.icon;
@@ -44,4 +44,4 @@ const { data, accent = true, class: className } = Astro.props;
       })
     }
   </ol>
-</section>
+</SectionBlock>

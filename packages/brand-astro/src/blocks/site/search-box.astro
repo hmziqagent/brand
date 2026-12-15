@@ -1,18 +1,19 @@
 ---
+import type { HTMLAttributes } from "astro/types";
 import type { SearchBoxProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { Search } from "@lucide/astro";
 import InputGroup from "#brand/starwind/input-group/index.ts";
 
-interface Props extends SearchBoxProps {
+interface Props extends SearchBoxProps, Omit<HTMLAttributes<"div">, keyof SearchBoxProps | "class"> {
   class?: string;
 }
 
-const { label, value, name, class: className } = Astro.props;
+const { label, value, name, class: className, ...rest } = Astro.props;
 ---
 
-<InputGroup.Root class={cn("h-10 w-full max-w-[26rem] rounded-control shadow-none dark:bg-transparent", className)}>
-  <InputGroup.Addon align="inline-start" class="py-2 pl-2">
+<InputGroup.Root {...rest} data-slot="search-box" class={cn("h-10 w-full max-w-[26rem] rounded-control shadow-none dark:bg-transparent", className)}>
+  <InputGroup.Addon align="inline-start" class="py-2 ps-2">
     <Search />
   </InputGroup.Addon>
   <InputGroup.Input type="search" aria-label={label} placeholder={label} name={name} value={value} class="h-9 min-w-0 px-3 py-1 text-base md:text-sm" />

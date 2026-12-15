@@ -203,7 +203,7 @@ function describe(kind: string | undefined, info: Label): string {
     case "stock-astro":
       return `Starwind UI's ${info.dir}, vendored with the brand's changes (packages/brand-astro/README.md).`;
     case "utils":
-      return "The kit's shared utilities: cn() and styleText(), plus the files every piece imports (the Astro kit's types, base paths and site config).";
+      return "The kit's shared utilities: cn() (brand classes configured with setBrandCn()) and styleText(), plus the files every piece imports (the Astro kit's types, base paths and site config).";
     case "kit":
       return "The kit barrel and stylesheet. Depends on every other item, so installing it installs the whole kit.";
     case "tool":
@@ -254,7 +254,11 @@ function generateSvelte(): number {
     codeExtensions: [".svelte", ".ts", ".js", ".css"],
     exclude,
     versions: versionsFor(`${kitRoot}/package.json`),
-    baseSeeds: [{ name: "utils", files: [abs(src, "utils.ts")] }, ...helperSeeds],
+    baseSeeds: [
+      { name: "utils", files: [abs(src, "brand-utils.ts")] },
+      { name: "hooks-is-mobile", files: [abs(src, "hooks/is-mobile.svelte.ts")] },
+      ...helperSeeds,
+    ],
     stockSeeds,
     pieceSeeds,
     finalSeeds: [{ name: "kit", files: [abs(src, "index.ts"), abs(src, "styles/kit.css")] }],
@@ -271,21 +275,33 @@ function generateSvelte(): number {
       lib: "$brand",
       ui: "$brand/ui",
       components: "$brand/components",
-      utils: "$brand/utils",
+      utils: "$brand/brand-utils",
       hooks: "$brand/hooks",
     },
-    items: items.map((item) => ({
-      name: item.name,
-      type: "registry:lib",
-      title: item.name,
-      description: describe(labels.get(item.name)?.kind, { ...(labels.get(item.name) ?? { folder: item.name }) }),
-      dependencies: item.dependencies,
-      registryDependencies:
-        item.name === "kit"
-          ? items.filter((i) => i.name !== "kit").map((i) => `local:${i.name}`)
-          : item.registryDependencies.map((d) => `local:${d}`),
-      files: item.files.map((file) => ({ path: `src/lib/${file}`, type: "registry:file", target: file })),
-    })),
+    items: items.map((item) => {
+      const ui = labels.get(item.name)?.kind === "stock-svelte";
+      const outside = ui ? item.files.filter((file) => !file.startsWith("ui/")) : [];
+      if (outside.length > 0)
+        throw new Error(
+          `${item.name} is a registry:ui item, so shadcn-svelte writes every file under the ui alias; move ${outside.join(", ")} into its own item`,
+        );
+      return {
+        name: item.name,
+        type: ui ? "registry:ui" : "registry:lib",
+        title: item.name,
+        description: describe(labels.get(item.name)?.kind, { ...(labels.get(item.name) ?? { folder: item.name }) }),
+        dependencies: item.dependencies,
+        registryDependencies:
+          item.name === "kit"
+            ? items.filter((i) => i.name !== "kit").map((i) => `local:${i.name}`)
+            : item.registryDependencies.map((d) => `local:${d}`),
+        files: item.files.map((file) => ({
+          path: `src/lib/${file}`,
+          type: "registry:file",
+          target: ui ? file.replace(/^ui\//, "") : file,
+        })),
+      };
+    }),
   };
   emit(`${kitRoot}/registry.json`, registry);
   return registry.items.length;
@@ -318,7 +334,7 @@ function generateAstro(): number {
     baseSeeds: [
       {
         name: "utils",
-        files: ["utils.ts", "types.ts", "paths.ts", "site.ts", "env.d.ts"]
+        files: ["brand-utils.ts", "types.ts", "paths.ts", "site.ts", "env.d.ts"]
           .map((file) => abs(src, file))
           .filter((file) => existsSync(file)),
       },

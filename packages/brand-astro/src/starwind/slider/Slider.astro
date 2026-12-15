@@ -39,7 +39,7 @@ const values = Array.isArray(resolvedValue) ? resolvedValue : [resolvedValue];
 const getPercentage = (item: number) => (max === min ? 0 : ((item - min) / (max - min)) * 100);
 const rangeStart = values.length > 1 ? getPercentage(Math.min(...values)) : 0;
 const rangeEnd = values.length > 1 ? getPercentage(Math.max(...values)) : getPercentage(values[0] ?? min);
-const rangeStyle = orientation === "horizontal" ? { left: `${rangeStart}%`, width: `${rangeEnd - rangeStart}%` } : { bottom: `${rangeStart}%`, height: `${rangeEnd - rangeStart}%` };
+const rangeStyle = orientation === "horizontal" ? { insetInlineStart: `${rangeStart}%`, width: `${rangeEnd - rangeStart}%` } : { bottom: `${rangeStart}%`, height: `${rangeEnd - rangeStart}%` };
 ---
 
 <SliderPrimitive.Root
@@ -80,7 +80,7 @@ const rangeStyle = orientation === "horizontal" ? { left: `${rangeStart}%`, widt
         <SliderPrimitive.Thumb
           class={sliderThumb({ variant })}
           index={index}
-          style={orientation === "horizontal" ? { left: `${getPercentage(values[index] ?? min)}%` } : { bottom: `${getPercentage(values[index] ?? min)}%` }}
+          style={orientation === "horizontal" ? { insetInlineStart: `${getPercentage(values[index] ?? min)}%` } : { bottom: `${getPercentage(values[index] ?? min)}%` }}
           data-orientation={orientation}
           data-slot="slider-thumb"
         />
@@ -88,3 +88,78 @@ const rangeStyle = orientation === "horizontal" ? { left: `${rangeStart}%`, widt
     }
   </SliderPrimitive.Control>
 </SliderPrimitive.Root>
+
+<script>
+  const mirrored = new WeakSet<Event>();
+  let dragRoot: HTMLElement | null = null;
+
+  const rtlRoot = (target: EventTarget | null): HTMLElement | null => {
+    const root = (target as Element | null)?.closest<HTMLElement>("[data-sw-slider]");
+    if (!root || root.dataset.orientation !== "horizontal") return null;
+    return getComputedStyle(root).direction === "rtl" ? root : null;
+  };
+
+  const mirrorInset = (element: HTMLElement) => {
+    if (!element.style.left || !rtlRoot(element)) return;
+    element.style.insetInlineStart = element.style.left;
+    element.style.left = "";
+  };
+
+  document.addEventListener(
+    "keydown",
+    (event) => {
+      if (mirrored.has(event) || (event.key !== "ArrowLeft" && event.key !== "ArrowRight") || !rtlRoot(event.target)) return;
+      event.stopImmediatePropagation();
+      event.preventDefault();
+      const copy = new KeyboardEvent("keydown", {
+        key: event.key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft",
+        shiftKey: event.shiftKey,
+        bubbles: true,
+        cancelable: true,
+      });
+      mirrored.add(copy);
+      event.target?.dispatchEvent(copy);
+    },
+    true,
+  );
+
+  const onPointer = (event: PointerEvent) => {
+    if (mirrored.has(event)) return;
+    const root = rtlRoot(event.target) ?? (event.type === "pointermove" ? dragRoot : null);
+    if (event.type === "pointerdown") dragRoot = root;
+    if (event.type === "pointerup" || event.type === "pointercancel") dragRoot = null;
+    if (!root || event.type === "pointerup" || event.type === "pointercancel") return;
+    const control = root.querySelector<HTMLElement>("[data-slot='slider-control']") ?? root;
+    const rect = control.getBoundingClientRect();
+    event.stopImmediatePropagation();
+    const copy = new PointerEvent(event.type, {
+      bubbles: true,
+      cancelable: true,
+      clientX: rect.left + rect.right - event.clientX,
+      clientY: event.clientY,
+      pointerId: event.pointerId,
+      pointerType: event.pointerType,
+      isPrimary: event.isPrimary,
+      button: event.button,
+      buttons: event.buttons,
+      shiftKey: event.shiftKey,
+      altKey: event.altKey,
+      ctrlKey: event.ctrlKey,
+      metaKey: event.metaKey,
+    });
+    mirrored.add(copy);
+    event.target?.dispatchEvent(copy);
+  };
+  for (const type of ["pointerdown", "pointermove", "pointerup", "pointercancel"]) {
+    document.addEventListener(type, onPointer as EventListener, true);
+  }
+
+  for (const part of document.querySelectorAll<HTMLElement>("[data-sw-slider] [data-slot='slider-thumb'], [data-sw-slider] [data-slot='slider-range']")) mirrorInset(part);
+  const observer = new MutationObserver((records) => {
+    for (const record of records) {
+      const part = record.target as HTMLElement;
+      if (part.matches("[data-slot='slider-thumb'], [data-slot='slider-range']")) mirrorInset(part);
+    }
+  });
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["style"], subtree: true });
+</script>

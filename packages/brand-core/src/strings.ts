@@ -1,3 +1,4 @@
+/** @deprecated Put text overrides in messages/brand/{locale}.json instead. */
 export interface KitStrings {
   nav: {
     main: string;

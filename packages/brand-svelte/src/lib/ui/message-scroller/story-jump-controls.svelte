@@ -28,7 +28,7 @@
 	>
 		End
 	</Button>
-	<Marker variant="separator" class="ml-auto">
+	<Marker variant="separator" class="ms-auto">
 		<MarkerContent>{status}</MarkerContent>
 	</Marker>
 </div>

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import ArrowRight from "@lucide/svelte/icons/arrow-right";
 	import MoonStar from "@lucide/svelte/icons/moon-star";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import Segmented from "$brand/components/segmented.svelte";
 
 	const cities = { "New York": -5, "São Paulo": -4, London: 0, Tokyo: 8, Sydney: 10 } as const;
@@ -36,7 +36,7 @@
 	<Segmented
 		label="Your guest is in"
 		value={city}
-		onValueChange={(c) => (city = c as City)}
+		onvaluechange={(c) => (city = c as City)}
 		options={(Object.keys(cities) as City[]).map((c) => ({ value: c, label: c }))}
 	/>
 	<div class="overflow-hidden rounded-card border">

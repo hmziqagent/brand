@@ -201,7 +201,11 @@ function packageName(spec: string): string {
 function skippable(spec: string): boolean {
   if (SKIP_EXTERNALS.has(spec) || kitPrefix(spec)) return true;
   return (
-    spec.startsWith("svelte/") || spec.startsWith("astro:") || spec.startsWith("astro/") || spec.startsWith("virtual:")
+    spec.startsWith("svelte/") ||
+    spec.startsWith("astro:") ||
+    spec.startsWith("astro/") ||
+    spec.startsWith("virtual:") ||
+    spec.startsWith("$paraglide/")
   );
 }
 

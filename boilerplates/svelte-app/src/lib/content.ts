@@ -50,7 +50,7 @@ function entries<T>(
 export async function posts(): Promise<(Entry<Post> & { href: string })[]> {
   const list = await entries<Post>(modules, sources);
   return list
-    .sort((a, b) => b.metadata.pubDate.localeCompare(a.metadata.pubDate))
+    .sort((a, b) => new Date(b.metadata.pubDate).getTime() - new Date(a.metadata.pubDate).getTime())
     .map((p) => ({ ...p, href: `/blog/${p.slug}` }));
 }
 

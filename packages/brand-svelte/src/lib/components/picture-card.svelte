@@ -3,10 +3,11 @@
 </script>
 
 <script lang="ts">
+	import type { HTMLAttributes } from "svelte/elements";
 	import type { PictureCardProps } from "@hmziqrs/brand-core/props";
 	import type { Snippet } from "svelte";
 	import ArrowRight from "@lucide/svelte/icons/arrow-right";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import { brandSite } from "$brand/site.js";
 	import { type } from "@hmziqrs/brand-core/recipes";
 	import LineArt from "./line-art.svelte";
@@ -31,7 +32,8 @@
 		pictureClass,
 		head,
 		class: className,
-	}: PictureCardProps & { head?: Snippet; class?: string } = $props();
+		...rest
+	}: Omit<HTMLAttributes<HTMLElement>, "class"> & PictureCardProps & { head?: Snippet; class?: string } = $props();
 
 	const summary = $derived(summaryProp ?? dek);
 	const hasPicture = $derived(Boolean(image || art));
@@ -59,7 +61,7 @@
 
 <a
 	{href}
-	data-slot="picture-card"
+	{...rest} data-slot="picture-card"
 	data-size={size}
 	data-line-art-host
 	class={cn(
@@ -95,7 +97,7 @@
 			{:else if art}
 				<LineArt kind={art} />
 			{/if}
-			{#if tag}<Tag class="absolute bottom-3 left-3">{tag}</Tag>{/if}
+			{#if tag}<Tag class="absolute bottom-3 start-3">{tag}</Tag>{/if}
 		</span>
 	{/if}
 	<span class={cn("flex min-w-0 flex-col", size === "xl" ? "gap-6" : "gap-3")}>

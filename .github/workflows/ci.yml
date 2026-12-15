@@ -62,6 +62,7 @@ jobs:
           save-cache: "true"
       - run: bun run check:fmt
       - run: bun run lint
+      - run: bun run check:i18n
       - run: bun run test
       - run: bun run check:parity
       - run: bun run check:registries

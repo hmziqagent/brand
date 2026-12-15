@@ -2,16 +2,21 @@
 import ToastPrimitive from "@starwind-ui/astro/toast";
 import { X } from "@lucide/astro";
 import type { HTMLAttributes } from "astro/types";
+import { brandkit_common_close } from "$paraglide/messages/brandkit_common_close.js";
 import { toastClose } from "./variants";
+
+type CloseLabels = { close: string };
 
 type Props = HTMLAttributes<"button"> & {
   showIcon?: boolean;
+  labels?: Partial<CloseLabels>;
 };
 
-const { class: className, showIcon = true, ...rest } = Astro.props;
+const { class: className, showIcon = true, labels, ...rest } = Astro.props;
+const closeLabel = labels?.close ?? brandkit_common_close();
 ---
 
-<ToastPrimitive.Close class={toastClose({ class: className })} {...rest} data-slot="toast-close">
+<ToastPrimitive.Close class={toastClose({ class: className })} aria-label={closeLabel} {...rest} data-slot="toast-close">
   <slot />
 
   {

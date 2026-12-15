@@ -18,6 +18,11 @@ const boxes = [
 ];
 
 export const message = "moves on hover, press or focus; feedback is color only";
+export const zoomMessage = "overlays fade in and out; zoom is banned";
+export const slideMessage = "only sheets and drawers slide in from an edge; overlays fade";
+const zoomAnimation = /^zoom-(?:in|out)(?:-|$)/;
+const slideAnimation = /^slide-(?:in|out)-(?:from|to)-/;
+const edgeFile = /(^|[\\/])(?:sheet|drawer)(?=[-./\\]|$)/;
 export const shiftMessage = "changes size on hover, press, focus or state; feedback is color only";
 const cssShifts: [RegExp, string][] = [
   [cssMovement, message],
@@ -77,7 +82,21 @@ function css(file: string, source: string): Finding[] {
   return found;
 }
 
+function animations(file: string, source: string): Finding[] {
+  const found: Finding[] = [];
+  source.split("\n").forEach((line, i) => {
+    for (const token of line.split(/[\s"'`{}(),]+/)) {
+      const bare = splitToken(token).utility.replace(/^!/, "").replace(/!$/, "");
+      if (zoomAnimation.test(bare))
+        found.push({ rule: "motion", file, line: i + 1, message: zoomMessage, snippet: token });
+      else if (slideAnimation.test(bare) && !edgeFile.test(file))
+        found.push({ rule: "motion", file, line: i + 1, message: slideMessage, snippet: token });
+    }
+  });
+  return found;
+}
+
 export const motion = (file: string, source: string): Finding[] => {
   const clean = blankComments(file, source);
-  return [...utilities(file, clean), ...css(file, clean)];
+  return [...utilities(file, clean), ...css(file, clean), ...animations(file, clean)];
 };

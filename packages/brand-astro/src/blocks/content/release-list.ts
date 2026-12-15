@@ -1,5 +1,8 @@
 import { changeSegments, shortLine, type ChangeSegment } from "@hmziqrs/brand-core/changelog";
+import { pickPlural } from "@hmziqrs/brand-core/i18n/plural";
 import { fill } from "@hmziqrs/brand-core/strings";
+
+const pageLocale = (): string => document.documentElement.lang || "en";
 
 const escape = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -27,7 +30,7 @@ export const wordsHtml = (text: string): string => run(changeSegments(text));
 export const changeHtml = (item: string | { text: string; sub: readonly string[] }): string =>
   typeof item === "string"
     ? wordsHtml(item)
-    : `${wordsHtml(item.text)}<ul class="mt-2 flex flex-col gap-1 border-l border-border pl-3 text-sm text-foreground/85">${item.sub.map((line) => `<li>${wordsHtml(line)}</li>`).join("")}</ul>`;
+    : `${wordsHtml(item.text)}<ul class="mt-2 flex flex-col gap-1 border-s border-border ps-3 text-sm text-foreground/85">${item.sub.map((line) => `<li>${wordsHtml(line)}</li>`).join("")}</ul>`;
 
 export function paintNotes(notes: HTMLElement) {
   const summary = notes.dataset.variant === "summary";
@@ -47,7 +50,7 @@ export function paintNotes(notes: HTMLElement) {
   if (label)
     label.textContent = open
       ? (toggle.dataset.hide ?? "")
-      : fill(toggle.dataset.show ?? "", { count: n, s: n === 1 ? "" : "s" });
+      : fill(pickPlural(toggle.dataset.show, n, pageLocale()), { count: n, s: n === 1 ? "" : "s" });
 }
 
 export function setSpot(root: HTMLElement, spot: string | null) {
@@ -130,7 +133,9 @@ function updateOpenAll(root: HTMLElement, folded: HTMLElement[]) {
   all.setAttribute("aria-pressed", String(allOpen));
   const label = all.querySelector("[data-label]");
   if (label)
-    label.textContent = allOpen ? (all.dataset.fold ?? "") : fill(all.dataset.open ?? "", { count: folded.length });
+    label.textContent = allOpen
+      ? (all.dataset.fold ?? "")
+      : fill(pickPlural(all.dataset.open, folded.length, pageLocale()), { count: folded.length });
 }
 
 export function applyReleases(root: HTMLElement) {

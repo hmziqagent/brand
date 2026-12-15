@@ -1,19 +1,17 @@
 <script lang="ts">
-	import { cn } from "$brand/utils.js";
+	import type { HTMLAttributes } from "svelte/elements";
+	import { cn } from "$brand/brand-utils.js";
+	import { splitAccent } from "@hmziqrs/brand-core/accent";
 	import type { AccentTitleProps } from "@hmziqrs/brand-core/props";
 
 	let {
 		title,
 		accent,
 		as = "h1",
-		class: className,
-	}: AccentTitleProps & { class?: string } = $props();
+		class: className, ...rest
+	}: Omit<HTMLAttributes<HTMLElement>, "class"> & AccentTitleProps & { class?: string } = $props();
 
-	const parts = $derived.by(() => {
-		const at = accent ? title.indexOf(accent) : -1;
-		if (!accent || at < 0) return { lead: title, hit: "", tail: "" };
-		return { lead: title.slice(0, at), hit: accent, tail: title.slice(at + accent.length) };
-	});
+	const parts = $derived(splitAccent(title, accent));
 </script>
 
-<svelte:element this={as} data-slot="accent-title" class={cn("text-balance", className)}>{parts.lead}{#if parts.hit}<span class="text-brand-ink">{parts.hit}</span>{/if}{parts.tail}</svelte:element>
+<svelte:element this={as} {...rest} data-slot="accent-title" class={cn("text-balance", className)}>{parts.lead}{#if parts.hit}<span class="text-brand-ink">{parts.hit}</span>{/if}{parts.tail}</svelte:element>

@@ -287,7 +287,7 @@ Most severe first. Sections 6.1 to 6.5 have the full evidence for each row.
 
 brand-svelte `package.json:72-86` lists `@solana/web3.js`, `@solana/spl-token`, `buffer`, `vaul-svelte`, `paneforge`, `embla-carousel-svelte`, `shiki`, `mode-watcher` and `svelte-sonner` as `dependencies`. Core already marks Solana and three as optional peers. Easyquran installs Solana to use `Tag`.
 
-**Fix:** make them optional peers, or move CryptoDonate and similar pieces to subpath entries.
+**Fix:** make them optional peers, or move CryptoDonate and similar pieces to subpath entries. **Decided:** Solana, `buffer`, `uqr`, `three`, `vaul-svelte`, `paneforge` and `embla-carousel-svelte` are optional peers, and the barrel builds without them (the packed fixture proves it). `shiki` stays a dependency because `CodeBlock` highlights synchronously during SSR from fine-grained `shiki/core` imports; `svelte-sonner` and `mode-watcher` stay because `Toaster` is in the barrel and both are small.
 
 #### G11. hmziq.rs uses no kit (P2)
 
@@ -797,11 +797,11 @@ Behaviour changes that aren't breaking but go under Changed or Fixed: RichText o
 
 These are this plan's decisions. I18N_PLAN section 12 numbers its own; a bare "decision N" in this plan means this list.
 
-1. **Container default.** Keep `max-w-5xl`, add the `recipes.container` token and honour `size` everywhere (not breaking; recommended), or flip the default to 82rem (breaking)?
-2. **Overlay motion policy.** The kit README allows overlays to "fade and slide in"; easyquran's config bans slide and zoom. Which should the brand-check profile encode? Banner ships fade-only either way.
-3. **Tailwind sourcing.** Ship `sources.css` over the whole `dist` now (+11.9 KB gzip in easyquran) and source scanning in the brand Vite plugin later? Recommended.
-4. **Notice-mode storage.** Write every kind as `true` under the consent key (recommended: existing `onConsent()` gates keep working), or use a separate acknowledgement key?
-5. **Button variant naming.** Make orange `default` in both kits (Svelte's naming) or `primary` in both (Starwind's naming)?
+1. **Container default.** Keep `max-w-5xl`, add the `recipes.container` token and honour `size` everywhere (not breaking; recommended), or flip the default to 82rem (breaking)? **Decided:** keep `max-w-5xl`; `recipes.container` drives Container, AppPage, PostHeader, CryptoDonate and LivePages.
+2. **Overlay motion policy.** The kit README allows overlays to "fade and slide in"; easyquran's config bans slide and zoom. Which should the brand-check profile encode? Banner ships fade-only either way. **Decided:** floating overlays fade only (no zoom, no slide); sheets and drawers keep their edge slide. The `motion` rule encodes it for both profiles, and the kit no longer exempts its own ui.
+3. **Tailwind sourcing.** Ship `sources.css` over the whole `dist` now (+11.9 KB gzip in easyquran) and source scanning in the brand Vite plugin later? Recommended. **Decided:** both now: `sources.css` ships, and `brandI18n()` writes `brand-sources.css` from the import graph (`sources: false` opts out).
+4. **Notice-mode storage.** Write every kind as `true` under the consent key (recommended: existing `onConsent()` gates keep working), or use a separate acknowledgement key? **Decided:** every kind as `true` under the consent key.
+5. **Button variant naming.** Make orange `default` in both kits (Svelte's naming) or `primary` in both (Starwind's naming)? **Decided:** orange `default` in both; `primary` and `error` stay as aliases; Astro's old foreground `default` is `foreground` in both kits (**Breaking** for Astro `variant="default"`).
 
 ## 11. Coverage: checked and found fine
 

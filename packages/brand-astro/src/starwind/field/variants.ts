@@ -20,9 +20,9 @@ export const fieldContent = tv({
 
 export const fieldControl = tv({
   base: [
-    "border-input dark:bg-input/30 text-foreground w-full rounded-md border bg-transparent shadow-xs",
+    "border-input dark:bg-input/30 text-foreground w-full rounded-control border bg-transparent shadow-raised",
     "focus-visible:border-outline focus-visible:ring-outline/50 transition-[color,box-shadow] focus-visible:ring-3 focus-visible:transition-none",
-    "file:text-foreground file:my-auto file:mr-4 file:h-full file:border-0 file:bg-transparent file:text-sm file:font-medium",
+    "file:text-foreground file:my-auto file:me-4 file:h-full file:border-0 file:bg-transparent file:text-sm file:font-medium",
     "disabled:cursor-not-allowed disabled:opacity-50",
     "data-error-visible:border-error data-error-visible:focus-visible:ring-error/40",
     "peer placeholder:text-muted-foreground",
@@ -52,7 +52,7 @@ export const fieldGroup = tv({
   variants: {
     variant: {
       default: "",
-      outline: "rounded-md border p-4",
+      outline: "rounded-control border p-4",
     },
   },
   defaultVariants: {

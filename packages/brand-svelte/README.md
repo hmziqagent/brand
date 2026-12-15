@@ -6,13 +6,33 @@ First ported from the React design lab (`apps/lab`, deleted after the port on
 2026-10-09). This kit and its Storybook are the reference now. Built for npm as
 `@hmziqrs/brand-svelte`; the registry still ships alongside it.
 
+## Install from npm
+
+```sh
+bun add @hmziqrs/brand-svelte @hmziqrs/brand-core
+```
+
+The kit lists Tailwind 4 as a peer dependency, so install it in the app too. Then
+import the framework CSS, the theme and the kit's sources in the app stylesheet, in
+this order:
+
+```css
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@hmziqrs/brand-core/theme.css";
+@import "@hmziqrs/brand-svelte/styles/sources.css";
+```
+
+Import the pieces from their own paths, for example
+`import { Button } from "@hmziqrs/brand-svelte/ui/button";`.
+
 ## Layout
 
 ```text
 src/lib/
 ├── index.ts            the kit's exports (the barrel)
 ├── site.ts             the site config: defaults for the pieces, props win
-├── utils.ts            cn(), styleText() and the shared prop helpers
+├── brand-utils.ts      cn(), styleText() and the shared prop helpers
 ├── ui/                 shadcn-svelte stock, with the brand's changes (below)
 ├── components/         brand pieces + their .stories.svelte; donate/ is the crypto donate card
 ├── blocks/

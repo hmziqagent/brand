@@ -2,11 +2,12 @@ import { check } from "../src/cli/check.ts";
 import { contrast } from "../src/cli/contrast.ts";
 import { fmt } from "../src/cli/fmt.ts";
 import { hook } from "../src/cli/hook.ts";
+import { i18n } from "../src/cli/i18n.ts";
 import { init } from "../src/cli/init.ts";
 import { lint } from "../src/cli/lint.ts";
 import type { Command } from "../src/cli/command.ts";
 
-const commands: readonly Command[] = [check, contrast, hook, lint, fmt, init];
+const commands: readonly Command[] = [check, contrast, hook, lint, fmt, init, i18n];
 
 const usage = `Usage: hmziq-brand <command> [paths...] [options]
 

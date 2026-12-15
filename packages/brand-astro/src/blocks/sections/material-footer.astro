@@ -1,66 +1,55 @@
 ---
+import type { HTMLAttributes } from "astro/types";
 import { ArrowRight } from "@lucide/astro";
 import type { MaterialFooterProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { site as siteConfig } from "#brand/site.ts";
-import { footerCredit } from "#brand/components/footer-ui.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 import Container from "#brand/blocks/site/container.astro";
 import ShaderMaterial from "#brand/components/shader-material.astro";
 import Tag from "#brand/components/tag.astro";
-import Wordmark from "#brand/components/wordmark.astro";
 import DitherName from "#brand/components/dither-name.astro";
+import FooterShell from "#brand/components/footer-shell.astro";
+import FooterBrand from "#brand/components/footer-brand.astro";
 import FooterColumns from "#brand/components/footer-columns.astro";
-import FooterFamily from "#brand/components/footer-family.astro";
 
-interface Props extends MaterialFooterProps {
-  class?: string;
-}
+type Props = MaterialFooterProps & Omit<HTMLAttributes<"footer">, keyof MaterialFooterProps | "children"> & { class?: string };
 
-const { site, maker, href = siteConfig.link("/"), tagline, columns, cta, status, legal = siteConfig.legal, credit: creditProp, aside, preset = "folded-foil", class: className } = Astro.props;
-const credit = creditProp === false ? false : siteConfig.credit;
+const { site, maker, href = siteConfig.link("/"), tagline, columns, cta, status, legal = siteConfig.legal, credit, family = true, size = "wide", aside, preset = "folded-foil", class: className, ...rest } = Astro.props;
 ---
 
-<footer data-slot="material-footer" class={cn("dark relative isolate overflow-hidden bg-background text-foreground", className)}>
-  <div aria-hidden="true" class="absolute inset-0 -z-10">
+<FooterShell data-slot="material-footer" class={cn("dark", className)} family={family ? { site } : false} size={size} credit={credit} {...rest}>
+  <Fragment slot="stage">
     <div class="absolute -inset-10 [filter:blur(10px)_brightness(0.7)_saturate(1.2)]">
       <ShaderMaterial preset={preset} rendering="image" controls={false} sizes="100vw" opacity={0.85} class="absolute inset-0 h-full w-full" />
     </div>
     <div class="absolute inset-0 bg-[linear-gradient(to_bottom,var(--background)_0%,color-mix(in_oklab,var(--background)_76%,transparent)_34%,color-mix(in_oklab,var(--background)_38%,transparent)_72%,color-mix(in_oklab,var(--background)_22%,transparent))]"></div>
-  </div>
-
-  <Container size="wide" class="pt-16 sm:pt-24">
+  </Fragment>
+  <Fragment slot="top">
     {
       cta && (
-        <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-6 border-b border-border pb-12">
-          <h2 class="max-w-[16ch] text-title font-medium text-balance">{cta.title}</h2>
-          <div class="flex flex-wrap gap-3">
-            <Button href={cta.primary.href} size="lg">{cta.primary.label}<ArrowRight class="lucide" data-icon="inline-end" /></Button>
-            {cta.secondary && <Button href={cta.secondary.href} size="lg" variant="outline">{cta.secondary.label}</Button>}
+        <Container size={size} class="pt-16 sm:pt-24">
+          <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-6 border-b border-border pb-12">
+            <h2 class="max-w-[16ch] text-title font-medium text-balance">{cta.title}</h2>
+            <div class="flex flex-wrap gap-3">
+              <Button href={cta.primary.href} size="lg">{cta.primary.label}<ArrowRight class="lucide" data-icon="inline-end" /></Button>
+              {cta.secondary && <Button href={cta.secondary.href} size="lg" variant="outline">{cta.secondary.label}</Button>}
+            </div>
           </div>
-        </div>
+        </Container>
       )
     }
-    <div class="grid gap-12 pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)]">
-      <div class="flex flex-col gap-6">
-        <a href={href} class="inline-flex items-baseline gap-2 self-start rounded-control text-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-          <Wordmark name={site} />
-          {maker && <span class="text-base text-foreground/80">{maker}</span>}
-        </a>
-        <p class="max-w-[34ch] text-lg">{tagline}</p>
-        {status && <Tag tone="green" marker class="self-start">{status}</Tag>}
-      </div>
-      <FooterColumns columns={columns} class="sm:grid-cols-4" linkClass="[text-shadow:0_1px_12px_var(--background)]" />
-    </div>
-    <FooterFamily site={site} class="mt-16 border-t border-border pt-8" />
-  </Container>
-
-  <Container size="wide" class="mt-16">
+  </Fragment>
+  <Fragment slot="brand">
+    <FooterBrand site={site} maker={maker} href={href} />
+    <p class="max-w-[34ch] text-lg">{tagline}</p>
+    {status && <Tag tone="green" marker class="self-start">{status}</Tag>}
+  </Fragment>
+  <Fragment slot="columns"><FooterColumns columns={columns} class="sm:grid-cols-4" linkClass="[text-shadow:0_1px_12px_var(--background)]" /></Fragment>
+  <Fragment slot="legal">{legal}</Fragment>
+  {Astro.slots.has("legalAfter") && <Fragment slot="legalAfter"><slot name="legalAfter" /></Fragment>}
+  {(aside || Astro.slots.has("end")) && <Fragment slot="end">{aside && <span>{aside}</span>}<slot name="end" /></Fragment>}
+  <Container size={size} class="mt-16">
     <DitherName name={site} block={6} animate />
   </Container>
-
-  <Container size="wide" class="flex flex-wrap items-center justify-between gap-3 pt-4 pb-8 text-sm">
-    <span>{legal}{credit && <Fragment>{" · "}<a data-slot="site-credit" href={credit.href} class={footerCredit}>{credit.label}</a></Fragment>}</span>
-    {aside && <span>{aside}</span>}
-  </Container>
-</footer>
+</FooterShell>

@@ -253,6 +253,9 @@ function walk(dir) {
   }
 }
 walk(join(packageRoot, "dist"))
+const manifest = JSON.parse(readFileSync(join(packageRoot, "package.json"), "utf8"))
+const optionalPeers = new Set(Object.entries(manifest.peerDependenciesMeta ?? {}).filter(([, meta]) => meta.optional).map(([name]) => name))
+const packageName = (specifier) => specifier.split("/").slice(0, specifier.startsWith("@") ? 2 : 1).join("/")
 
 const missing = []
 const seen = new Set()
@@ -265,6 +268,7 @@ const resolveFrom = (file, raw) => {
   try {
     import.meta.resolve(specifier, pathToFileURL(file).href)
   } catch (error) {
+    if (optionalPeers.has(packageName(specifier)) && manifest.peerDependencies?.[packageName(specifier)]) return
     missing.push(relative(packageRoot, file) + ": " + specifier + " (" + (error.code ?? error.message) + ")")
   }
 }

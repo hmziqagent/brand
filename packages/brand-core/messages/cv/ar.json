@@ -1,0 +1,10 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "brandkit_cv_contact": "التواصل",
+  "brandkit_cv_experience": "الخبرة",
+  "brandkit_cv_print": "طباعة هذه الصفحة",
+  "brandkit_cv_projects": "المشاريع",
+  "brandkit_cv_projects_kind": "النوع",
+  "brandkit_cv_skills": "المهارات",
+  "brandkit_cv_stack": "التقنيات المستخدمة في {org}"
+}

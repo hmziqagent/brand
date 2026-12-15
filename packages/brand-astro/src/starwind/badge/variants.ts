@@ -2,7 +2,7 @@ import { tv } from "tailwind-variants";
 
 export const badge = tv({
   base: [
-    "inline-flex items-center gap-2 rounded-full font-medium whitespace-nowrap",
+    "inline-flex items-center gap-2 rounded-full font-medium whitespace-nowrap [unicode-bidi:isolate]",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
     "transition-all outline-none focus-visible:ring-3",
     "aria-invalid:border-error aria-invalid:focus-visible:ring-error/40",
@@ -455,7 +455,7 @@ export const badge = tv({
     },
     {
       appearance: "frosted",
-      className: "border bg-background/80 shadow-sm backdrop-blur-sm",
+      className: "border bg-background/80 shadow-raised backdrop-blur-sm",
     },
     {
       tone: "neutral",

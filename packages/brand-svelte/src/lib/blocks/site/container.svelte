@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { cn, styleText } from "$brand/utils.js";
+	import { cn, styleText } from "$brand/brand-utils.js";
+	import { container as widths } from "@hmziqrs/brand-core/recipes";
 	import type { ContainerProps } from "@hmziqrs/brand-core/props";
 	import type { HTMLAttributes } from "svelte/elements";
 
@@ -19,7 +20,6 @@
 			children?: import("svelte").Snippet;
 		} = $props();
 
-	const widths = { narrow: "max-w-[46rem]", default: "max-w-5xl", wide: "max-w-[82rem]" } as const;
 </script>
 
 <div data-slot={slot} class={cn("mx-auto w-full px-6", widths[width ?? size], className)} style={styleText(style)} {...rest}>

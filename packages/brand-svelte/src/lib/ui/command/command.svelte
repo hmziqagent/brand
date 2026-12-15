@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Command as CommandPrimitive } from "bits-ui";
 	import { setContext } from "svelte";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 
 	export type CommandRootApi = CommandPrimitive.Root;
 
@@ -27,6 +27,6 @@
 	bind:value
 	bind:ref
 	data-slot="command"
-	class={cn("bg-popover text-popover-foreground rounded-xl! p-1 flex size-full flex-col overflow-hidden", className)}
+	class={cn("bg-popover text-popover-foreground rounded-overlay! p-1 flex size-full flex-col overflow-hidden", className)}
 	{...restProps}
 />

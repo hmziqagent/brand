@@ -108,6 +108,11 @@ const motion = scope("motion");
 const labels = scope("labels");
 const scale = scope("scale");
 const comments = scope("comments");
+const i18nKit = scope("i18n-kit");
+const i18nCore = scope("i18n-core");
+const i18nStarters = scope("i18n-starters");
+const i18nRules: readonly SourceRule[] = ["literal-text", "rtl", "intl", "messages", "locale-links"];
+const starterRules: readonly SourceRule[] = ["rtl", "intl", "messages", "locale-links"];
 
 const checks = {
   colors: {
@@ -153,6 +158,16 @@ const checks = {
       file,
       rules: ["comments", "suppressions"],
     })),
+  },
+  i18n: {
+    why: "text, direction, formatting or links that ignore the locale",
+    paths: [...i18nKit.paths, ...i18nCore.paths, ...i18nStarters.paths],
+    scan: async () => [
+      ...(await scan(i18nKit, i18nRules)),
+      ...(await scan(i18nCore, ["intl", "locale-links"])),
+      ...(await scan(i18nStarters, starterRules)),
+    ],
+    examples: examples("i18n", i18nRules),
   },
   naming: {
     why: "kicker or eyebrow labels above a heading",

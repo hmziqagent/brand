@@ -1,9 +1,9 @@
 <script lang="ts">
+	import type { HTMLAttributes } from "svelte/elements";
 	import type { Snippet } from "svelte";
 	import type { StepsSectionProps } from "@hmziqrs/brand-core/props";
-	import { cn } from "$brand/utils.js";
-	import Container from "$brand/blocks/site/container.svelte";
 	import StepCards from "$brand/components/step-cards.svelte";
+	import SectionBlock from "$brand/blocks/site/section-block.svelte";
 	import SectionHead from "./section-head.svelte";
 
 	let {
@@ -14,8 +14,8 @@
 		steps,
 		demo,
 		children,
-		class: className,
-	}: StepsSectionProps & {
+		class: className, ...rest
+	}: Omit<HTMLAttributes<HTMLElement>, "class"> & StepsSectionProps & {
 		actions?: Snippet;
 		demo?: Snippet<[number]>;
 		children?: Snippet;
@@ -23,10 +23,8 @@
 	} = $props();
 </script>
 
-<section data-slot="steps-section" class={cn("py-24 sm:py-32", className)}>
-	<Container size="wide">
-		<SectionHead {title} {accent} {lede} aside={actions} />
-		<StepCards {steps} {demo} class="mt-12 md:mt-16" />
-		{@render children?.()}
-	</Container>
-</section>
+<SectionBlock {...rest} data-slot="steps-section" class={className}>
+	{#snippet head()}<SectionHead {title} {accent} {lede} aside={actions} />{/snippet}
+	<StepCards {steps} {demo} />
+	{@render children?.()}
+</SectionBlock>

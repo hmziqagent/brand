@@ -1,28 +1,28 @@
 ---
 import type { ExperienceRailProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
+import Timeline from "./timeline.astro";
 
 interface Props extends ExperienceRailProps {
   class?: string;
 }
 
-const { roles, class: className } = Astro.props;
+const { roles, class: className, ...rest} = Astro.props;
+const flags = roles.map((r) => Boolean(r.now));
 ---
 
-<div data-slot="experience-rail" class={className}>
-  <ol class="relative grid gap-x-8 gap-y-12 overflow-hidden sm:grid-cols-2 xl:grid-cols-3">
+<div data-slot="experience-rail" class={className} {...rest}>
+  <Timeline items={roles} variant="axis" current={(_, i) => Boolean(flags[i])} class="grid gap-x-8 gap-y-12 overflow-hidden sm:grid-cols-2 xl:grid-cols-3">
     {
-      roles.map((r) => (
-        <li class="relative min-w-0 pt-8">
-          <span aria-hidden="true" class="absolute top-[7px] -right-8 left-0 h-px bg-border" />
-          <span aria-hidden="true" class={cn("absolute top-0 left-0 size-[15px] rounded-full border bg-background", r.now ? "border-primary" : "border-foreground/45")} />
+      roles.map((r, i) => (
+        <Fragment slot={`item-${i}`}>
           <p class="text-title leading-none font-medium text-foreground tabular-nums">{r.year}</p>
           <p class={cn("mt-3 text-sm", r.now ? "text-brand-ink" : "text-muted-foreground")}>{r.dates}</p>
           <p class="mt-2 text-base font-medium text-foreground">{r.org}</p>
           <p class="text-sm text-foreground/80">{r.role}</p>
           <p class="mt-2 text-sm text-foreground/85">{r.line}</p>
-        </li>
+        </Fragment>
       ))
     }
-  </ol>
+  </Timeline>
 </div>

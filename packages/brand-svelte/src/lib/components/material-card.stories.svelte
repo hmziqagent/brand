@@ -21,7 +21,7 @@
 
 <Story name="Default" asChild>
 	<div class="grid max-w-5xl gap-4 md:grid-cols-3">
-		{#each projects as p (p.name)}
+		{#each projects as p, i (i)}
 			<MaterialCard title={p.name} seed={p.name} body={p.note} href="#" />
 		{/each}
 	</div>

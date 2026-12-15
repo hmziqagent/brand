@@ -1,6 +1,7 @@
 <script lang="ts">
+	import { brandkit_app_select_all_checkbox_label } from "$paraglide/messages/brandkit_app_select_all_checkbox_label.js";
 	import { Checkbox } from "$brand/ui/checkbox/index.js";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import type { SelectAllCheckboxProps } from "@hmziqrs/brand-core/props";
 	import type { ComponentProps } from "svelte";
 
@@ -8,7 +9,8 @@
 		checked = false,
 		indeterminate = false,
 		onCheckedChange,
-		label = "Select all rows on this page",
+		label,
+		labels,
 		class: className,
 		...rest
 	}: SelectAllCheckboxProps & Omit<ComponentProps<typeof Checkbox>, keyof SelectAllCheckboxProps | "onCheckedChange" | "class"> & {
@@ -23,7 +25,7 @@
 		{checked}
 		{indeterminate}
 		onCheckedChange={(next) => onCheckedChange(next)}
-		aria-label={label}
+		aria-label={label ?? labels?.label ?? brandkit_app_select_all_checkbox_label()}
 		class={cn("bg-background dark:bg-background transition-colors data-indeterminate:border-primary data-indeterminate:bg-primary", className)}
 		{...rest}
 	/>

@@ -1,8 +1,9 @@
 <script>
-  import { liveTileSnapshot, liveChartPath, previewPackets, startLiveDemo, playbackLabels, type LiveTileKind, type LiveTileSnapshot } from "@hmziqrs/brand-core/live";
+  import { liveTileSnapshot, liveChartPath, previewPackets, startLiveDemo, type LiveTileKind, type LiveTileSnapshot } from "@hmziqrs/brand-core/live";
+  import { formatNumber } from "@hmziqrs/brand-core/i18n/format";
   import { mountEach } from "@hmziqrs/brand-core/page";
-  function number(root: Element, value: number) {
-    const text = new Intl.NumberFormat("en-US").format(value);
+  function number(root: Element, value: number, locale: string) {
+    const text = formatNumber(value, locale);
     if (root.getAttribute("data-number") === text) return;
     root.setAttribute("data-number", text);
     const reader = root.querySelector(".sr-only");
@@ -30,15 +31,16 @@
     });
   }
   function paint(root: HTMLElement, snapshot: LiveTileSnapshot) {
+    const locale = root.dataset.locale ?? "en";
         root.dataset.complete = String(snapshot.complete);
         root.querySelectorAll<HTMLElement>("[data-live-field]").forEach((field) => {
           const text = String(snapshot[field.dataset.liveField as keyof typeof snapshot]);
           if (field.textContent !== text) field.textContent = text;
         });
-        root.querySelectorAll("[data-live-number] [data-slot='rolling-number']").forEach((counter) => number(counter, snapshot.number));
+        root.querySelectorAll("[data-live-number] [data-slot='rolling-number']").forEach((counter) => number(counter, snapshot.number, locale));
         root.querySelectorAll("[data-live-progress]").forEach((bar) => bar.setAttribute("aria-valuenow", String(snapshot.progress)));
         root.querySelectorAll("[data-live-gauge]").forEach((circle) => circle.setAttribute("stroke-dashoffset", String(389.56 * (1 - snapshot.progress / 100))));
-        root.querySelectorAll("[data-live-badge]").forEach((badge) => badge.textContent = snapshot.complete ? "Complete" : "Live");
+        root.querySelectorAll("[data-live-badge]").forEach((badge) => badge.textContent = (snapshot.complete ? root.dataset.labelComplete : root.dataset.labelLive) ?? "");
         const chart = liveChartPath(snapshot.points);
         root.querySelector("[data-live-chart-area]")?.setAttribute("d", chart.area);
         root.querySelector("[data-live-chart-line]")?.setAttribute("d", chart.line);
@@ -49,7 +51,7 @@
         root.querySelectorAll<HTMLElement>("[data-live-row]").forEach((field) => {
           const row = snapshot.rows.find((item) => item.id === field.dataset.liveRow);
           if (!row) return;
-          field.textContent = snapshot.kind === "sync" && !row.active ? "Syncing" : row.value;
+          field.textContent = snapshot.kind === "sync" && !row.active ? (root.dataset.labelSyncing ?? "") : row.value;
           field.classList.toggle("text-success", row.active);
           field.classList.toggle("text-muted-foreground", !row.active);
         });
@@ -61,7 +63,7 @@
             if (retained) return retained;
             const row = document.createElement("li"); row.className = "flex min-w-0 items-center gap-3"; row.dataset.person = person.id;
             const avatar = document.createElement("span"); avatar.className = "relative grid size-8 shrink-0 place-items-center rounded-full bg-muted text-xs font-medium"; avatar.textContent = person.initials;
-            const statusDot = document.createElement("span"); statusDot.className = "absolute right-0 bottom-0 size-2 rounded-full bg-success ring-2 ring-card"; avatar.append(statusDot);
+            const statusDot = document.createElement("span"); statusDot.className = "absolute end-0 bottom-0 size-2 rounded-full bg-success ring-2 ring-card"; avatar.append(statusDot);
             const copy = document.createElement("div"); copy.className = "min-w-0";
             const name = document.createElement("p"); name.className = "truncate text-xs font-medium"; name.textContent = person.name;
             const action = document.createElement("p"); action.className = "truncate text-xs text-muted-foreground"; action.textContent = person.action;
@@ -79,7 +81,7 @@
       for (const target of targets) paint(target, snapshot);
     }, (state) => {
       root.dataset.playback = state;
-      pause?.setAttribute("aria-label", playbackLabels[state]);
+      pause?.setAttribute("aria-label", (state === "complete" ? root.dataset.labelReplay : state === "running" || state === "waiting" ? root.dataset.labelPause : root.dataset.labelPlay) ?? "");
       root.querySelectorAll<SVGElement>("[data-live-icon]").forEach((icon) => icon.classList.toggle("hidden", icon.dataset.liveIcon !== (state === "complete" ? "replay" : state === "running" || state === "waiting" ? "pause" : "play")));
     }, root.dataset.autoplay === "true", kind === "build" ? "task" : "stream");
     const toggle = () => controller.toggle(); pause?.addEventListener("click", toggle);

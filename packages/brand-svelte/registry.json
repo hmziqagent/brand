@@ -6,7 +6,7 @@
 		"lib": "$brand",
 		"ui": "$brand/ui",
 		"components": "$brand/components",
-		"utils": "$brand/utils",
+		"utils": "$brand/brand-utils",
 		"hooks": "$brand/hooks"
 	},
 	"items": [
@@ -26,6 +26,7 @@
 				"local:container",
 				"local:experience-rail",
 				"local:glass",
+				"local:hero-shell",
 				"local:material-grid",
 				"local:picture-card",
 				"local:section-head",
@@ -37,6 +38,35 @@
 					"path": "src/lib/blocks/site/about-essay.svelte",
 					"type": "registry:file",
 					"target": "blocks/site/about-essay.svelte"
+				}
+			]
+		},
+		{
+			"name": "about-page",
+			"type": "registry:lib",
+			"title": "about-page",
+			"description": "Content piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7",
+				"@lucide/svelte@^1.52.0"
+			],
+			"registryDependencies": [
+				"local:button-link",
+				"local:cta-panel",
+				"local:icon-tile",
+				"local:mark",
+				"local:marker",
+				"local:outline-card",
+				"local:prose",
+				"local:rich-blocks",
+				"local:site-page",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/blocks/content/about-page.svelte",
+					"type": "registry:file",
+					"target": "blocks/content/about-page.svelte"
 				}
 			]
 		},
@@ -103,14 +133,56 @@
 			"description": "Files from \"actions-app-blocks\" the pieces roster does not list yet; they become their own items when their plan finishes and this script is re-run.",
 			"dependencies": [],
 			"registryDependencies": [
+				"local:actions-app-blocks-shared",
 				"local:confirm-action",
-				"local:record-sheet"
+				"local:inline-confirm",
+				"local:record-sheet",
+				"local:toaster"
 			],
 			"files": [
 				{
 					"path": "src/lib/blocks/app/actions/index.ts",
 					"type": "registry:file",
 					"target": "blocks/app/actions/index.ts"
+				}
+			]
+		},
+		{
+			"name": "actions-app-blocks-shared",
+			"type": "registry:lib",
+			"title": "actions-app-blocks-shared",
+			"description": "Files from \"actions-app-blocks-shared\" the pieces roster does not list yet; they become their own items when their plan finishes and this script is re-run.",
+			"dependencies": [
+				"svelte-sonner@^1.2.1"
+			],
+			"registryDependencies": [],
+			"files": [
+				{
+					"path": "src/lib/blocks/app/actions/notify.ts",
+					"type": "registry:file",
+					"target": "blocks/app/actions/notify.ts"
+				}
+			]
+		},
+		{
+			"name": "announcement",
+			"type": "registry:lib",
+			"title": "announcement",
+			"description": "Brand piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7",
+				"@lucide/svelte@^1.52.0"
+			],
+			"registryDependencies": [
+				"local:banner",
+				"local:mark",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/announcement.svelte",
+					"type": "registry:file",
+					"target": "components/announcement.svelte"
 				}
 			]
 		},
@@ -178,7 +250,7 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
-				"local:tag",
+				"local:page-tabs",
 				"local:utils"
 			],
 			"files": [
@@ -250,6 +322,8 @@
 			"description": "Files from \"auth-app-blocks\" the pieces roster does not list yet; they become their own items when their plan finishes and this script is re-run.",
 			"dependencies": [],
 			"registryDependencies": [
+				"local:auth-divider",
+				"local:auth-field",
 				"local:forgot-password-form",
 				"local:password-input",
 				"local:provider-buttons",
@@ -285,6 +359,40 @@
 					"path": "src/lib/blocks/app/auth/types.ts",
 					"type": "registry:file",
 					"target": "blocks/app/auth/types.ts"
+				}
+			]
+		},
+		{
+			"name": "auth-divider",
+			"type": "registry:lib",
+			"title": "auth-divider",
+			"description": "App block from the hmziq brand kit.",
+			"dependencies": [],
+			"registryDependencies": [
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/blocks/app/auth/auth-divider.svelte",
+					"type": "registry:file",
+					"target": "blocks/app/auth/auth-divider.svelte"
+				}
+			]
+		},
+		{
+			"name": "auth-field",
+			"type": "registry:lib",
+			"title": "auth-field",
+			"description": "App block from the hmziq brand kit.",
+			"dependencies": [],
+			"registryDependencies": [
+				"local:field-row"
+			],
+			"files": [
+				{
+					"path": "src/lib/blocks/app/auth/auth-field.svelte",
+					"type": "registry:file",
+					"target": "blocks/app/auth/auth-field.svelte"
 				}
 			]
 		},
@@ -330,12 +438,10 @@
 			"title": "back-link",
 			"description": "Site block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7",
-				"@lucide/svelte@^1.52.0"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:mark",
-				"local:utils"
+				"local:pager-link"
 			],
 			"files": [
 				{
@@ -361,6 +467,28 @@
 					"path": "src/lib/components/band-arcs.svelte",
 					"type": "registry:file",
 					"target": "components/band-arcs.svelte"
+				}
+			]
+		},
+		{
+			"name": "banner",
+			"type": "registry:lib",
+			"title": "banner",
+			"description": "Brand piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7",
+				"@lucide/svelte@^1.52.0"
+			],
+			"registryDependencies": [
+				"local:icon-tile",
+				"local:ui-button",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/banner.svelte",
+					"type": "registry:file",
+					"target": "components/banner.svelte"
 				}
 			]
 		},
@@ -459,7 +587,7 @@
 				"local:book",
 				"local:corner-rings",
 				"local:line-art",
-				"local:section-head",
+				"local:section-block",
 				"local:tag",
 				"local:ui-button",
 				"local:utils"
@@ -499,8 +627,8 @@
 			],
 			"registryDependencies": [
 				"local:accent-title",
-				"local:container",
 				"local:glass",
+				"local:hero-shell",
 				"local:utils"
 			],
 			"files": [
@@ -539,6 +667,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
+				"local:crypto-donate",
 				"local:utils"
 			],
 			"files": [
@@ -678,6 +807,7 @@
 			],
 			"registryDependencies": [
 				"local:brand-icon",
+				"local:list-row",
 				"local:tag",
 				"local:utils"
 			],
@@ -700,7 +830,7 @@
 			],
 			"registryDependencies": [
 				"local:catalog-card",
-				"local:container",
+				"local:section-block",
 				"local:tag",
 				"local:utils"
 			],
@@ -709,6 +839,29 @@
 					"path": "src/lib/blocks/sections/catalog-section.svelte",
 					"type": "registry:file",
 					"target": "blocks/sections/catalog-section.svelte"
+				}
+			]
+		},
+		{
+			"name": "channel-card",
+			"type": "registry:lib",
+			"title": "channel-card",
+			"description": "Content piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7",
+				"@lucide/svelte@^1.52.0"
+			],
+			"registryDependencies": [
+				"local:copy-button",
+				"local:icon-tile",
+				"local:mark",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/channel-card.svelte",
+					"type": "registry:file",
+					"target": "components/channel-card.svelte"
 				}
 			]
 		},
@@ -741,7 +894,8 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:marker"
+				"local:marker",
+				"local:utils"
 			],
 			"files": [
 				{
@@ -762,7 +916,6 @@
 			],
 			"registryDependencies": [
 				"local:copy-button",
-				"local:mark",
 				"local:utils"
 			],
 			"files": [
@@ -940,7 +1093,9 @@
 				"bits-ui@^2.18.0"
 			],
 			"registryDependencies": [
+				"local:crypto-donate",
 				"local:glass",
+				"local:list-row",
 				"local:ui-kbd",
 				"local:utils"
 			],
@@ -953,6 +1108,48 @@
 			]
 		},
 		{
+			"name": "comment-composer",
+			"type": "registry:lib",
+			"title": "comment-composer",
+			"description": "Brand piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:ui-button",
+				"local:ui-textarea",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/comment-composer.svelte",
+					"type": "registry:file",
+					"target": "components/comment-composer.svelte"
+				}
+			]
+		},
+		{
+			"name": "comment-list",
+			"type": "registry:lib",
+			"title": "comment-list",
+			"description": "Brand piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:tag",
+				"local:ui-avatar",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/comment-list.svelte",
+					"type": "registry:file",
+					"target": "components/comment-list.svelte"
+				}
+			]
+		},
+		{
 			"name": "comment-thread",
 			"type": "registry:lib",
 			"title": "comment-thread",
@@ -961,10 +1158,8 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:tag",
-				"local:ui-avatar",
-				"local:ui-button",
-				"local:ui-textarea",
+				"local:comment-composer",
+				"local:comment-list",
 				"local:utils"
 			],
 			"files": [
@@ -987,7 +1182,7 @@
 				"local:corner-rings",
 				"local:icon-tile",
 				"local:scene",
-				"local:section-head",
+				"local:section-block",
 				"local:site-blocks-shared",
 				"local:utils"
 			],
@@ -1006,11 +1201,12 @@
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziqrs/brand-core@0.2.7",
-				"@lucide/svelte@^1.52.0",
-				"svelte-sonner@^1.2.1"
+				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
+				"local:actions-app-blocks-shared",
 				"local:auth-app-blocks-shared",
+				"local:field-row",
 				"local:notice",
 				"local:ui-alert-dialog",
 				"local:ui-button",
@@ -1034,8 +1230,7 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
-				"local:icon-tile",
-				"local:mark",
+				"local:banner",
 				"local:ui-button",
 				"local:ui-switch",
 				"local:utils"
@@ -1054,15 +1249,12 @@
 			"title": "contact-channels",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7",
-				"@lucide/svelte@^1.52.0"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:brand-icon",
+				"local:channel-card",
 				"local:content-blocks-shared",
-				"local:copy-button",
-				"local:icon-tile",
-				"local:mark",
 				"local:marker",
 				"local:social-icon",
 				"local:utils"
@@ -1101,6 +1293,30 @@
 					"path": "src/lib/blocks/site/contact-direct.svelte",
 					"type": "registry:file",
 					"target": "blocks/site/contact-direct.svelte"
+				}
+			]
+		},
+		{
+			"name": "contact-page",
+			"type": "registry:lib",
+			"title": "contact-page",
+			"description": "Content piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7",
+				"@lucide/svelte@^1.52.0"
+			],
+			"registryDependencies": [
+				"local:button-link",
+				"local:channel-card",
+				"local:prose",
+				"local:site-page",
+				"local:social-icon"
+			],
+			"files": [
+				{
+					"path": "src/lib/blocks/content/contact-page.svelte",
+					"type": "registry:file",
+					"target": "blocks/content/contact-page.svelte"
 				}
 			]
 		},
@@ -1155,7 +1371,6 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
-				"local:mark",
 				"local:ui-button",
 				"local:ui-tooltip",
 				"local:utils"
@@ -1271,6 +1486,30 @@
 					"path": "src/lib/components/donate/donate-wallet.svelte",
 					"type": "registry:file",
 					"target": "components/donate/donate-wallet.svelte"
+				},
+				{
+					"path": "src/lib/i18n.ts",
+					"type": "registry:file",
+					"target": "i18n.ts"
+				}
+			]
+		},
+		{
+			"name": "cta-panel",
+			"type": "registry:lib",
+			"title": "cta-panel",
+			"description": "Content piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/blocks/content/cta-panel.svelte",
+					"type": "registry:file",
+					"target": "blocks/content/cta-panel.svelte"
 				}
 			]
 		},
@@ -1538,7 +1777,8 @@
 				"local:data-table",
 				"local:install-block",
 				"local:marker",
-				"local:notice"
+				"local:notice",
+				"local:utils"
 			],
 			"files": [
 				{
@@ -1554,10 +1794,11 @@
 			"title": "docs-nav",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7",
-				"@lucide/svelte@^1.52.0"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
+				"local:crypto-donate",
+				"local:rail-nav",
 				"local:utils"
 			],
 			"files": [
@@ -1574,11 +1815,10 @@
 			"title": "docs-pager",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7",
-				"@lucide/svelte@^1.52.0"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:outline-card",
+				"local:pager-link",
 				"local:utils"
 			],
 			"files": [
@@ -1605,7 +1845,6 @@
 				"local:docs-pager",
 				"local:docs-search",
 				"local:docs-title",
-				"local:mark",
 				"local:post-contents",
 				"local:prose",
 				"local:tag",
@@ -1724,14 +1963,13 @@
 			],
 			"registryDependencies": [
 				"local:container",
+				"local:footer-brand",
 				"local:footer-columns",
-				"local:footer-family",
+				"local:footer-shell",
 				"local:footer-socials",
 				"local:mark",
 				"local:pixel-name",
-				"local:tag",
-				"local:utils",
-				"local:wordmark"
+				"local:tag"
 			],
 			"files": [
 				{
@@ -1771,7 +2009,8 @@
 			],
 			"registryDependencies": [
 				"local:glass",
-				"local:utils"
+				"local:utils",
+				"local:window-chrome"
 			],
 			"files": [
 				{
@@ -1814,6 +2053,7 @@
 				"local:icon-tile",
 				"local:rings",
 				"local:shell-app-blocks-shared",
+				"local:ui-empty",
 				"local:utils"
 			],
 			"files": [
@@ -1856,13 +2096,36 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:utils"
+				"local:timeline"
 			],
 			"files": [
 				{
 					"path": "src/lib/components/experience-rail.svelte",
 					"type": "registry:file",
 					"target": "components/experience-rail.svelte"
+				}
+			]
+		},
+		{
+			"name": "faq-document",
+			"type": "registry:lib",
+			"title": "faq-document",
+			"description": "Content piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:prose",
+				"local:question",
+				"local:questions",
+				"local:rich-blocks",
+				"local:site-page"
+			],
+			"files": [
+				{
+					"path": "src/lib/blocks/content/faq-document.svelte",
+					"type": "registry:file",
+					"target": "blocks/content/faq-document.svelte"
 				}
 			]
 		},
@@ -1879,14 +2142,15 @@
 			"registryDependencies": [
 				"local:brand-icon",
 				"local:button-link",
+				"local:cta-panel",
 				"local:empty-note",
 				"local:mark",
 				"local:question",
 				"local:questions",
+				"local:rail-nav",
 				"local:rich-blocks",
 				"local:search-box",
 				"local:section",
-				"local:toc",
 				"local:utils"
 			],
 			"files": [
@@ -1913,6 +2177,7 @@
 			"registryDependencies": [
 				"local:question",
 				"local:questions",
+				"local:section-block",
 				"local:section-head"
 			],
 			"files": [
@@ -1920,6 +2185,27 @@
 					"path": "src/lib/blocks/site/faq-section.svelte",
 					"type": "registry:file",
 					"target": "blocks/site/faq-section.svelte"
+				}
+			]
+		},
+		{
+			"name": "field-row",
+			"type": "registry:lib",
+			"title": "field-row",
+			"description": "App block from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:ui-field",
+				"local:ui-item",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/blocks/app/settings/field-row.svelte",
+					"type": "registry:file",
+					"target": "blocks/app/settings/field-row.svelte"
 				}
 			]
 		},
@@ -1933,6 +2219,8 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
+				"local:crypto-donate",
+				"local:list-row",
 				"local:ui-button",
 				"local:ui-progress",
 				"local:utils"
@@ -2005,6 +2293,52 @@
 			]
 		},
 		{
+			"name": "footer-bottom",
+			"type": "registry:lib",
+			"title": "footer-bottom",
+			"description": "Brand piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:mark",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/footer-bottom.svelte",
+					"type": "registry:file",
+					"target": "components/footer-bottom.svelte"
+				},
+				{
+					"path": "src/lib/components/footer-ui.ts",
+					"type": "registry:file",
+					"target": "components/footer-ui.ts"
+				}
+			]
+		},
+		{
+			"name": "footer-brand",
+			"type": "registry:lib",
+			"title": "footer-brand",
+			"description": "Brand piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:mark",
+				"local:utils",
+				"local:wordmark"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/footer-brand.svelte",
+					"type": "registry:file",
+					"target": "components/footer-brand.svelte"
+				}
+			]
+		},
+		{
 			"name": "footer-columns",
 			"type": "registry:lib",
 			"title": "footer-columns",
@@ -2013,7 +2347,6 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:mark",
 				"local:tag",
 				"local:utils"
 			],
@@ -2056,6 +2389,28 @@
 			]
 		},
 		{
+			"name": "footer-shell",
+			"type": "registry:lib",
+			"title": "footer-shell",
+			"description": "Brand piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:container",
+				"local:footer-bottom",
+				"local:footer-family",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/footer-shell.svelte",
+					"type": "registry:file",
+					"target": "components/footer-shell.svelte"
+				}
+			]
+		},
+		{
 			"name": "footer-socials",
 			"type": "registry:lib",
 			"title": "footer-socials",
@@ -2087,17 +2442,14 @@
 			],
 			"registryDependencies": [
 				"local:auth-app-blocks-shared",
+				"local:auth-field",
 				"local:notice",
+				"local:sign-in-form",
 				"local:ui-button",
 				"local:ui-input",
 				"local:utils"
 			],
 			"files": [
-				{
-					"path": "src/lib/blocks/app/auth/auth-field.svelte",
-					"type": "registry:file",
-					"target": "blocks/app/auth/auth-field.svelte"
-				},
 				{
 					"path": "src/lib/blocks/app/auth/forgot-password-form.svelte",
 					"type": "registry:file",
@@ -2115,16 +2467,35 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
+				"local:form-footer",
 				"local:marker",
-				"local:notice",
-				"local:ui-button",
-				"local:utils"
+				"local:ui-button"
 			],
 			"files": [
 				{
 					"path": "src/lib/blocks/app/settings/form-actions.svelte",
 					"type": "registry:file",
 					"target": "blocks/app/settings/form-actions.svelte"
+				}
+			]
+		},
+		{
+			"name": "form-footer",
+			"type": "registry:lib",
+			"title": "form-footer",
+			"description": "App block from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:notice",
+				"local:settings-footer"
+			],
+			"files": [
+				{
+					"path": "src/lib/blocks/app/settings/form-footer.svelte",
+					"type": "registry:file",
+					"target": "blocks/app/settings/form-footer.svelte"
 				}
 			]
 		},
@@ -2179,13 +2550,13 @@
 			],
 			"registryDependencies": [
 				"local:container",
+				"local:footer-brand",
 				"local:footer-columns",
-				"local:footer-family",
+				"local:footer-shell",
 				"local:footer-socials",
 				"local:mark",
 				"local:pixel-name",
-				"local:utils",
-				"local:wordmark"
+				"local:utils"
 			],
 			"files": [
 				{
@@ -2207,13 +2578,12 @@
 				"local:container",
 				"local:diagonal-hatch",
 				"local:dot-name",
+				"local:footer-brand",
 				"local:footer-columns",
-				"local:footer-family",
+				"local:footer-shell",
 				"local:footer-socials",
 				"local:mark",
-				"local:ui-button",
-				"local:utils",
-				"local:wordmark"
+				"local:ui-button"
 			],
 			"files": [
 				{
@@ -2254,14 +2624,14 @@
 				"local:command-box",
 				"local:container",
 				"local:fit-wordmark",
+				"local:footer-brand",
 				"local:footer-columns",
-				"local:footer-family",
+				"local:footer-shell",
 				"local:footer-socials",
 				"local:heat-field",
 				"local:mark",
 				"local:tag",
-				"local:utils",
-				"local:wordmark"
+				"local:utils"
 			],
 			"files": [
 				{
@@ -2280,14 +2650,13 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:container",
 				"local:hero-actions",
 				"local:hero-lede",
 				"local:hero-notes",
+				"local:hero-shell",
 				"local:hero-title",
 				"local:mark",
-				"local:rings",
-				"local:utils"
+				"local:rings"
 			],
 			"files": [
 				{
@@ -2375,6 +2744,26 @@
 			]
 		},
 		{
+			"name": "hero-shell",
+			"type": "registry:lib",
+			"title": "hero-shell",
+			"description": "Site block from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:container",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/blocks/site/hero-shell.svelte",
+					"type": "registry:file",
+					"target": "blocks/site/hero-shell.svelte"
+				}
+			]
+		},
+		{
 			"name": "hero-title",
 			"type": "registry:lib",
 			"title": "hero-title",
@@ -2405,6 +2794,21 @@
 					"path": "src/lib/hooks/page-mode.svelte.ts",
 					"type": "registry:file",
 					"target": "hooks/page-mode.svelte.ts"
+				}
+			]
+		},
+		{
+			"name": "hooks-is-mobile",
+			"type": "registry:lib",
+			"title": "hooks-is-mobile",
+			"description": "Files from \"hooks-is-mobile\" the pieces roster does not list yet; they become their own items when their plan finishes and this script is re-run.",
+			"dependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"path": "src/lib/hooks/is-mobile.svelte.ts",
+					"type": "registry:file",
+					"target": "hooks/is-mobile.svelte.ts"
 				}
 			]
 		},
@@ -2499,6 +2903,26 @@
 			]
 		},
 		{
+			"name": "inline-confirm",
+			"type": "registry:lib",
+			"title": "inline-confirm",
+			"description": "App block from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:ui-button",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/blocks/app/actions/inline-confirm.svelte",
+					"type": "registry:file",
+					"target": "blocks/app/actions/inline-confirm.svelte"
+				}
+			]
+		},
+		{
 			"name": "install-block",
 			"type": "registry:lib",
 			"title": "install-block",
@@ -2546,16 +2970,18 @@
 			"description": "The kit barrel and stylesheet. Depends on every other item, so installing it installs the whole kit.",
 			"dependencies": [
 				"@hmziqrs/brand-core@0.2.7",
-				"@lucide/svelte@^1.52.0",
 				"shadcn-svelte@^1.7.0",
 				"shiki@4.4.3"
 			],
 			"registryDependencies": [
 				"local:about-essay",
+				"local:about-page",
 				"local:accent-title",
 				"local:account-app-blocks",
 				"local:account-app-blocks-shared",
 				"local:actions-app-blocks",
+				"local:actions-app-blocks-shared",
+				"local:announcement",
 				"local:app-blocks-shared",
 				"local:app-mock",
 				"local:app-page",
@@ -2564,10 +2990,13 @@
 				"local:app-table-frame",
 				"local:auth-app-blocks",
 				"local:auth-app-blocks-shared",
+				"local:auth-divider",
+				"local:auth-field",
 				"local:auth-layout",
 				"local:auth-layout-app-blocks",
 				"local:back-link",
 				"local:band-arcs",
+				"local:banner",
 				"local:bento",
 				"local:big-numbers",
 				"local:blog-index",
@@ -2584,6 +3013,7 @@
 				"local:carbon-tweaker",
 				"local:catalog-card",
 				"local:catalog-section",
+				"local:channel-card",
 				"local:check-list",
 				"local:checks",
 				"local:code-block",
@@ -2594,17 +3024,21 @@
 				"local:command-bar",
 				"local:command-box",
 				"local:command-palette",
+				"local:comment-composer",
+				"local:comment-list",
 				"local:comment-thread",
 				"local:commitment-cards",
 				"local:confirm-action",
 				"local:consent-banner",
 				"local:contact-channels",
 				"local:contact-direct",
+				"local:contact-page",
 				"local:container",
 				"local:content-blocks-shared",
 				"local:copy-button",
 				"local:corner-rings",
 				"local:crypto-donate",
+				"local:cta-panel",
 				"local:custom-components",
 				"local:cv-page",
 				"local:data-state",
@@ -2631,17 +3065,23 @@
 				"local:empty-state",
 				"local:error-state",
 				"local:experience-rail",
+				"local:faq-document",
 				"local:faq-page",
 				"local:faq-section",
+				"local:field-row",
 				"local:file-drop",
 				"local:filter-chip",
 				"local:fit-wordmark",
 				"local:flow-steps",
+				"local:footer-bottom",
+				"local:footer-brand",
 				"local:footer-columns",
 				"local:footer-family",
+				"local:footer-shell",
 				"local:footer-socials",
 				"local:forgot-password-form",
 				"local:form-actions",
+				"local:form-footer",
 				"local:glass",
 				"local:glass-band",
 				"local:glyph-footer",
@@ -2653,12 +3093,15 @@
 				"local:hero-lede",
 				"local:hero-note",
 				"local:hero-notes",
+				"local:hero-shell",
 				"local:hero-title",
 				"local:hooks",
+				"local:hooks-is-mobile",
 				"local:horizon-rings",
 				"local:icon-tile",
 				"local:icons",
 				"local:inline-code",
+				"local:inline-confirm",
 				"local:install-block",
 				"local:kind-tag",
 				"local:lattice-tweaker",
@@ -2668,12 +3111,16 @@
 				"local:line-art",
 				"local:line-tabs",
 				"local:link-bar",
+				"local:list-row",
 				"local:live-activity",
 				"local:live-bento-card",
 				"local:live-demo",
 				"local:live-notification",
 				"local:live-pages",
 				"local:live-widget",
+				"local:locale-suggest",
+				"local:locale-switcher",
+				"local:localized-head",
 				"local:logo-tweaker",
 				"local:magazine-index",
 				"local:mark",
@@ -2695,8 +3142,11 @@
 				"local:not-found-page",
 				"local:notice",
 				"local:notification-list",
+				"local:numbered-heading",
 				"local:outline-card",
 				"local:page-intro",
+				"local:page-tabs",
+				"local:pager-link",
 				"local:password-input",
 				"local:past-releases",
 				"local:person-card",
@@ -2723,6 +3173,7 @@
 				"local:pull-quote",
 				"local:question",
 				"local:questions",
+				"local:rail-nav",
 				"local:record-sheet",
 				"local:release-desk",
 				"local:release-filters",
@@ -2747,11 +3198,15 @@
 				"local:scene-stage",
 				"local:search-box",
 				"local:section",
+				"local:section-block",
 				"local:section-head",
 				"local:segmented",
+				"local:segmented-meter",
 				"local:select-all-checkbox",
 				"local:setting-row",
 				"local:settings-app-blocks",
+				"local:settings-block",
+				"local:settings-footer",
 				"local:settings-section",
 				"local:shader-material",
 				"local:shader-studio",
@@ -2798,6 +3253,8 @@
 				"local:theme-init",
 				"local:theme-toggle",
 				"local:themed-image",
+				"local:timeline",
+				"local:toaster",
 				"local:toc",
 				"local:topic-cards",
 				"local:topic-chips",
@@ -2827,6 +3284,7 @@
 				"local:ui-empty",
 				"local:ui-field",
 				"local:ui-hover-card",
+				"local:ui-icon-button",
 				"local:ui-input",
 				"local:ui-input-group",
 				"local:ui-input-otp",
@@ -2867,25 +3325,11 @@
 				"local:voxel-field",
 				"local:voxel-footer",
 				"local:wash-glow",
+				"local:window-chrome",
 				"local:wordmark",
 				"local:workspace-switcher"
 			],
 			"files": [
-				{
-					"path": "src/lib/blocks/content/about-page.svelte",
-					"type": "registry:file",
-					"target": "blocks/content/about-page.svelte"
-				},
-				{
-					"path": "src/lib/blocks/content/contact-page.svelte",
-					"type": "registry:file",
-					"target": "blocks/content/contact-page.svelte"
-				},
-				{
-					"path": "src/lib/blocks/content/faq-document.svelte",
-					"type": "registry:file",
-					"target": "blocks/content/faq-document.svelte"
-				},
 				{
 					"path": "src/lib/blocks/content/rich-text.svelte",
 					"type": "registry:file",
@@ -2900,6 +3344,36 @@
 					"path": "src/lib/components/terminal-line.ts",
 					"type": "registry:file",
 					"target": "components/terminal-line.ts"
+				},
+				{
+					"path": "src/lib/i18n.ts",
+					"type": "registry:file",
+					"target": "i18n.ts"
+				},
+				{
+					"path": "src/lib/i18n/handle.ts",
+					"type": "registry:file",
+					"target": "i18n/handle.ts"
+				},
+				{
+					"path": "src/lib/i18n/href.ts",
+					"type": "registry:file",
+					"target": "i18n/href.ts"
+				},
+				{
+					"path": "src/lib/i18n/reroute.ts",
+					"type": "registry:file",
+					"target": "i18n/reroute.ts"
+				},
+				{
+					"path": "src/lib/i18n/segments.ts",
+					"type": "registry:file",
+					"target": "i18n/segments.ts"
+				},
+				{
+					"path": "src/lib/i18n/suggest.svelte.ts",
+					"type": "registry:file",
+					"target": "i18n/suggest.svelte.ts"
 				},
 				{
 					"path": "src/lib/index.ts",
@@ -2979,6 +3453,8 @@
 			],
 			"registryDependencies": [
 				"local:button-link",
+				"local:crypto-donate",
+				"local:cta-panel",
 				"local:legal-section",
 				"local:mark",
 				"local:page-intro",
@@ -3007,7 +3483,6 @@
 			],
 			"registryDependencies": [
 				"local:legal-document",
-				"local:mark",
 				"local:ui-button",
 				"local:utils"
 			],
@@ -3028,6 +3503,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
+				"local:numbered-heading",
 				"local:utils"
 			],
 			"files": [
@@ -3087,7 +3563,6 @@
 			],
 			"registryDependencies": [
 				"local:copy-button",
-				"local:mark",
 				"local:utils"
 			],
 			"files": [
@@ -3095,6 +3570,25 @@
 					"path": "src/lib/blocks/site/link-bar.svelte",
 					"type": "registry:file",
 					"target": "blocks/site/link-bar.svelte"
+				}
+			]
+		},
+		{
+			"name": "list-row",
+			"type": "registry:lib",
+			"title": "list-row",
+			"description": "Brand piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/list-row.svelte",
+					"type": "registry:file",
+					"target": "components/list-row.svelte"
 				}
 			]
 		},
@@ -3227,6 +3721,7 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
+				"local:crypto-donate",
 				"local:glass",
 				"local:rolling-number",
 				"local:shader-material",
@@ -3238,6 +3733,86 @@
 					"path": "src/lib/components/live-widget.svelte",
 					"type": "registry:file",
 					"target": "components/live-widget.svelte"
+				}
+			]
+		},
+		{
+			"name": "locale-suggest",
+			"type": "registry:lib",
+			"title": "locale-suggest",
+			"description": "Site block from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:banner",
+				"local:crypto-donate",
+				"local:mark",
+				"local:ui-button"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/locale-suggest.svelte",
+					"type": "registry:file",
+					"target": "components/locale-suggest.svelte"
+				},
+				{
+					"path": "src/lib/i18n/href.ts",
+					"type": "registry:file",
+					"target": "i18n/href.ts"
+				},
+				{
+					"path": "src/lib/i18n/suggest.svelte.ts",
+					"type": "registry:file",
+					"target": "i18n/suggest.svelte.ts"
+				}
+			]
+		},
+		{
+			"name": "locale-switcher",
+			"type": "registry:lib",
+			"title": "locale-switcher",
+			"description": "Site block from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7",
+				"@lucide/svelte@^1.52.0"
+			],
+			"registryDependencies": [
+				"local:crypto-donate",
+				"local:mark",
+				"local:ui-button",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/locale-switcher.svelte",
+					"type": "registry:file",
+					"target": "components/locale-switcher.svelte"
+				},
+				{
+					"path": "src/lib/i18n/href.ts",
+					"type": "registry:file",
+					"target": "i18n/href.ts"
+				}
+			]
+		},
+		{
+			"name": "localized-head",
+			"type": "registry:lib",
+			"title": "localized-head",
+			"description": "Site block from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:crypto-donate",
+				"local:mark"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/localized-head.svelte",
+					"type": "registry:file",
+					"target": "components/localized-head.svelte"
 				}
 			]
 		},
@@ -3405,14 +3980,14 @@
 			"registryDependencies": [
 				"local:container",
 				"local:dither-name",
+				"local:footer-brand",
 				"local:footer-columns",
-				"local:footer-family",
+				"local:footer-shell",
 				"local:mark",
 				"local:shader-material",
 				"local:tag",
 				"local:ui-button",
-				"local:utils",
-				"local:wordmark"
+				"local:utils"
 			],
 			"files": [
 				{
@@ -3556,6 +4131,7 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
+				"local:crypto-donate",
 				"local:utils"
 			],
 			"files": [
@@ -3575,6 +4151,7 @@
 			"registryDependencies": [
 				"local:metric-trend",
 				"local:metrics-app-blocks-shared",
+				"local:segmented-meter",
 				"local:stat-card",
 				"local:stat-grid",
 				"local:usage-meter"
@@ -3615,6 +4192,7 @@
 				"simple-icons@16.32.0"
 			],
 			"registryDependencies": [
+				"local:announcement",
 				"local:brand-icon",
 				"local:button-link",
 				"local:container",
@@ -3646,7 +4224,7 @@
 				"local:button-link",
 				"local:mark",
 				"local:newsletter-form",
-				"local:section"
+				"local:section-block"
 			],
 			"files": [
 				{
@@ -3665,6 +4243,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
+				"local:crypto-donate",
 				"local:mark",
 				"local:ui-button",
 				"local:ui-input",
@@ -3705,15 +4284,14 @@
 			"title": "not-found-page",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7",
-				"@lucide/svelte@^1.52.0"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:button-link",
 				"local:dot-name",
 				"local:inline-code",
 				"local:mark",
 				"local:page-intro",
+				"local:pager-link",
 				"local:picture-card",
 				"local:rings",
 				"local:section",
@@ -3757,6 +4335,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
+				"local:list-row",
 				"local:marker",
 				"local:ui-button",
 				"local:utils"
@@ -3766,6 +4345,26 @@
 					"path": "src/lib/components/notification-list.svelte",
 					"type": "registry:file",
 					"target": "components/notification-list.svelte"
+				}
+			]
+		},
+		{
+			"name": "numbered-heading",
+			"type": "registry:lib",
+			"title": "numbered-heading",
+			"description": "Content piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:crypto-donate",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/numbered-heading.svelte",
+					"type": "registry:file",
+					"target": "components/numbered-heading.svelte"
 				}
 			]
 		},
@@ -3805,6 +4404,46 @@
 					"path": "src/lib/blocks/site/page-intro.svelte",
 					"type": "registry:file",
 					"target": "blocks/site/page-intro.svelte"
+				}
+			]
+		},
+		{
+			"name": "page-tabs",
+			"type": "registry:lib",
+			"title": "page-tabs",
+			"description": "App block from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:tag",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/blocks/app/shell/page-tabs.svelte",
+					"type": "registry:file",
+					"target": "blocks/app/shell/page-tabs.svelte"
+				}
+			]
+		},
+		{
+			"name": "pager-link",
+			"type": "registry:lib",
+			"title": "pager-link",
+			"description": "Content piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7",
+				"@lucide/svelte@^1.52.0"
+			],
+			"registryDependencies": [
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/pager-link.svelte",
+					"type": "registry:file",
+					"target": "components/pager-link.svelte"
 				}
 			]
 		},
@@ -3861,6 +4500,7 @@
 			],
 			"registryDependencies": [
 				"local:brand-icon",
+				"local:list-row",
 				"local:ui-avatar",
 				"local:utils"
 			],
@@ -3882,6 +4522,7 @@
 			],
 			"registryDependencies": [
 				"local:dot-name",
+				"local:hero-shell",
 				"local:ui-button",
 				"local:utils"
 			],
@@ -3945,10 +4586,9 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:container",
 				"local:picture-grid",
-				"local:section-head",
-				"local:utils"
+				"local:section-block",
+				"local:section-head"
 			],
 			"files": [
 				{
@@ -3988,8 +4628,10 @@
 			],
 			"registryDependencies": [
 				"local:back-link",
+				"local:button-link",
 				"local:byline",
 				"local:code-block",
+				"local:cta-panel",
 				"local:mark",
 				"local:marker",
 				"local:newsletter-band",
@@ -4017,13 +4659,13 @@
 			"title": "post-card",
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7",
-				"@lucide/svelte@^1.52.0"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
 				"local:corner-rings",
 				"local:mark",
 				"local:outline-card",
+				"local:pager-link",
 				"local:post-meta",
 				"local:utils"
 			],
@@ -4045,7 +4687,7 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
-				"local:mark",
+				"local:rail-nav",
 				"local:toc",
 				"local:utils"
 			],
@@ -4066,6 +4708,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
+				"local:back-link",
 				"local:byline",
 				"local:container",
 				"local:line-art",
@@ -4093,9 +4736,11 @@
 			],
 			"registryDependencies": [
 				"local:content-blocks-shared",
+				"local:crypto-donate",
 				"local:empty-note",
 				"local:line-art",
 				"local:mark",
+				"local:numbered-heading",
 				"local:picture-card",
 				"local:post-card",
 				"local:post-meta",
@@ -4118,6 +4763,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
+				"local:crypto-donate",
 				"local:mark",
 				"local:tag",
 				"local:utils"
@@ -4191,6 +4837,7 @@
 				"local:container",
 				"local:dot-field",
 				"local:faq-section",
+				"local:hero-shell",
 				"local:pricing-card",
 				"local:pricing-compare",
 				"local:segmented",
@@ -4216,7 +4863,7 @@
 			"registryDependencies": [
 				"local:accent-title",
 				"local:command-box",
-				"local:container",
+				"local:hero-shell",
 				"local:utils"
 			],
 			"files": [
@@ -4238,7 +4885,8 @@
 			"registryDependencies": [
 				"local:glass",
 				"local:shader-material",
-				"local:utils"
+				"local:utils",
+				"local:window-chrome"
 			],
 			"files": [
 				{
@@ -4285,10 +4933,9 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:container",
 				"local:project-rows",
-				"local:section-head",
-				"local:utils"
+				"local:section-block",
+				"local:section-head"
 			],
 			"files": [
 				{
@@ -4372,6 +5019,7 @@
 			],
 			"registryDependencies": [
 				"local:marker",
+				"local:numbered-heading",
 				"local:tag",
 				"local:utils"
 			],
@@ -4403,6 +5051,27 @@
 			]
 		},
 		{
+			"name": "rail-nav",
+			"type": "registry:lib",
+			"title": "rail-nav",
+			"description": "Content piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7",
+				"@lucide/svelte@^1.52.0"
+			],
+			"registryDependencies": [
+				"local:crypto-donate",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/rail-nav.svelte",
+					"type": "registry:file",
+					"target": "components/rail-nav.svelte"
+				}
+			]
+		},
+		{
 			"name": "record-sheet",
 			"type": "registry:lib",
 			"title": "record-sheet",
@@ -4412,6 +5081,7 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
+				"local:actions-app-blocks-shared",
 				"local:form-actions",
 				"local:ui-alert-dialog",
 				"local:ui-button",
@@ -4440,8 +5110,8 @@
 				"local:button-link",
 				"local:container",
 				"local:content-blocks-shared",
+				"local:crypto-donate",
 				"local:drag-window",
-				"local:mark",
 				"local:material-wash",
 				"local:product-hero",
 				"local:release-filters",
@@ -4468,7 +5138,6 @@
 			],
 			"registryDependencies": [
 				"local:content-blocks-shared",
-				"local:mark",
 				"local:search-box",
 				"local:topic-chips",
 				"local:utils"
@@ -4491,6 +5160,7 @@
 			],
 			"registryDependencies": [
 				"local:content-blocks-shared",
+				"local:crypto-donate",
 				"local:kind-tag",
 				"local:utils"
 			],
@@ -4538,7 +5208,6 @@
 				"local:content-blocks-shared",
 				"local:inline-code",
 				"local:kind-tag",
-				"local:mark",
 				"local:utils"
 			],
 			"files": [
@@ -4580,7 +5249,7 @@
 			"registryDependencies": [
 				"local:content-blocks-shared",
 				"local:past-releases",
-				"local:utils"
+				"local:timeline"
 			],
 			"files": [
 				{
@@ -4603,7 +5272,7 @@
 				"local:big-numbers",
 				"local:button-link",
 				"local:content-blocks-shared",
-				"local:mark",
+				"local:crypto-donate",
 				"local:page-intro",
 				"local:past-releases",
 				"local:release-filters",
@@ -4631,17 +5300,13 @@
 			],
 			"registryDependencies": [
 				"local:auth-app-blocks-shared",
+				"local:auth-field",
 				"local:notice",
 				"local:password-input",
 				"local:ui-button",
 				"local:utils"
 			],
 			"files": [
-				{
-					"path": "src/lib/blocks/app/auth/auth-field.svelte",
-					"type": "registry:file",
-					"target": "blocks/app/auth/auth-field.svelte"
-				},
 				{
 					"path": "src/lib/blocks/app/auth/reset-password-form.svelte",
 					"type": "registry:file",
@@ -4678,6 +5343,7 @@
 			],
 			"registryDependencies": [
 				"local:code-block",
+				"local:mark",
 				"local:marker",
 				"local:utils"
 			],
@@ -4814,6 +5480,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
+				"local:crypto-donate",
 				"local:utils"
 			],
 			"files": [
@@ -4978,6 +5645,28 @@
 			]
 		},
 		{
+			"name": "section-block",
+			"type": "registry:lib",
+			"title": "section-block",
+			"description": "Site block from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:band-arcs",
+				"local:container",
+				"local:section-head",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/blocks/site/section-block.svelte",
+					"type": "registry:file",
+					"target": "blocks/site/section-block.svelte"
+				}
+			]
+		},
+		{
 			"name": "section-head",
 			"type": "registry:lib",
 			"title": "section-head",
@@ -5017,6 +5706,28 @@
 			]
 		},
 		{
+			"name": "segmented-meter",
+			"type": "registry:lib",
+			"title": "segmented-meter",
+			"description": "App block from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7",
+				"@lucide/svelte@^1.52.0"
+			],
+			"registryDependencies": [
+				"local:crypto-donate",
+				"local:ring-gauge",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/blocks/app/metrics/segmented-meter.svelte",
+					"type": "registry:file",
+					"target": "blocks/app/metrics/segmented-meter.svelte"
+				}
+			]
+		},
+		{
 			"name": "select-all-checkbox",
 			"type": "registry:lib",
 			"title": "select-all-checkbox",
@@ -5046,6 +5757,7 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
+				"local:field-row",
 				"local:marker",
 				"local:ui-button",
 				"local:utils"
@@ -5065,8 +5777,12 @@
 			"description": "Files from \"settings-app-blocks\" the pieces roster does not list yet; they become their own items when their plan finishes and this script is re-run.",
 			"dependencies": [],
 			"registryDependencies": [
+				"local:field-row",
 				"local:form-actions",
+				"local:form-footer",
 				"local:setting-row",
+				"local:settings-block",
+				"local:settings-footer",
 				"local:settings-section"
 			],
 			"files": [
@@ -5074,6 +5790,44 @@
 					"path": "src/lib/blocks/app/settings/index.ts",
 					"type": "registry:file",
 					"target": "blocks/app/settings/index.ts"
+				}
+			]
+		},
+		{
+			"name": "settings-block",
+			"type": "registry:lib",
+			"title": "settings-block",
+			"description": "App block from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/blocks/app/settings/settings-block.svelte",
+					"type": "registry:file",
+					"target": "blocks/app/settings/settings-block.svelte"
+				}
+			]
+		},
+		{
+			"name": "settings-footer",
+			"type": "registry:lib",
+			"title": "settings-footer",
+			"description": "App block from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/blocks/app/settings/settings-footer.svelte",
+					"type": "registry:file",
+					"target": "blocks/app/settings/settings-footer.svelte"
 				}
 			]
 		},
@@ -5086,6 +5840,8 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
+				"local:settings-block",
+				"local:settings-footer",
 				"local:utils"
 			],
 			"files": [
@@ -5162,6 +5918,7 @@
 			],
 			"registryDependencies": [
 				"local:copy-button",
+				"local:crypto-donate",
 				"local:link-bar",
 				"local:mark",
 				"local:social-icon",
@@ -5184,7 +5941,8 @@
 			"registryDependencies": [
 				"local:app-page",
 				"local:app-page-header",
-				"local:app-shell"
+				"local:app-shell",
+				"local:page-tabs"
 			],
 			"files": [
 				{
@@ -5222,6 +5980,8 @@
 			],
 			"registryDependencies": [
 				"local:auth-app-blocks-shared",
+				"local:auth-divider",
+				"local:auth-field",
 				"local:notice",
 				"local:password-input",
 				"local:provider-buttons",
@@ -5231,14 +5991,14 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/blocks/app/auth/auth-field.svelte",
-					"type": "registry:file",
-					"target": "blocks/app/auth/auth-field.svelte"
-				},
-				{
 					"path": "src/lib/blocks/app/auth/sign-in-form.svelte",
 					"type": "registry:file",
 					"target": "blocks/app/auth/sign-in-form.svelte"
+				},
+				{
+					"path": "src/lib/i18n/segments.ts",
+					"type": "registry:file",
+					"target": "i18n/segments.ts"
 				}
 			]
 		},
@@ -5253,20 +6013,18 @@
 			],
 			"registryDependencies": [
 				"local:auth-app-blocks-shared",
+				"local:auth-divider",
+				"local:auth-field",
 				"local:marker",
 				"local:notice",
 				"local:password-input",
 				"local:provider-buttons",
+				"local:sign-in-form",
 				"local:ui-button",
 				"local:ui-input",
 				"local:utils"
 			],
 			"files": [
-				{
-					"path": "src/lib/blocks/app/auth/auth-field.svelte",
-					"type": "registry:file",
-					"target": "blocks/app/auth/auth-field.svelte"
-				},
 				{
 					"path": "src/lib/blocks/app/auth/sign-up-form.svelte",
 					"type": "registry:file",
@@ -5309,8 +6067,9 @@
 			"registryDependencies": [
 				"local:container",
 				"local:diagonal-hatch",
+				"local:footer-brand",
 				"local:footer-columns",
-				"local:footer-family",
+				"local:footer-shell",
 				"local:footer-socials",
 				"local:mark",
 				"local:newsletter-form",
@@ -5339,6 +6098,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
+				"local:crypto-donate",
 				"local:mark",
 				"local:theme-init"
 			],
@@ -5360,7 +6120,6 @@
 			],
 			"registryDependencies": [
 				"local:brand-dev-check",
-				"local:mark",
 				"local:nav-bar",
 				"local:site-footer",
 				"local:site-head",
@@ -5425,6 +6184,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
+				"local:settings-footer",
 				"local:ui-skeleton",
 				"local:utils"
 			],
@@ -5715,10 +6475,9 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:container",
+				"local:section-block",
 				"local:section-head",
-				"local:step-cards",
-				"local:utils"
+				"local:step-cards"
 			],
 			"files": [
 				{
@@ -5733,11 +6492,18 @@
 			"type": "registry:lib",
 			"title": "styles",
 			"description": "Files from \"styles\" the pieces roster does not list yet; they become their own items when their plan finishes and this script is re-run.",
-			"dependencies": [],
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
 			"registryDependencies": [
 				"local:ui-button"
 			],
 			"files": [
+				{
+					"path": "src/lib/styles/sources.css",
+					"type": "registry:file",
+					"target": "styles/sources.css"
+				},
 				{
 					"path": "src/lib/styles/typeset-chat.svelte",
 					"type": "registry:file",
@@ -5757,6 +6523,11 @@
 					"path": "src/lib/styles/typeset.css",
 					"type": "registry:file",
 					"target": "styles/typeset.css"
+				},
+				{
+					"path": "src/lib/styles/variants.css",
+					"type": "registry:file",
+					"target": "styles/variants.css"
 				}
 			]
 		},
@@ -5790,8 +6561,8 @@
 			],
 			"registryDependencies": [
 				"local:app-mock",
-				"local:container",
 				"local:corner-rings",
+				"local:section-block",
 				"local:section-head",
 				"local:surface-tile",
 				"local:utils"
@@ -5837,6 +6608,7 @@
 			],
 			"registryDependencies": [
 				"local:container",
+				"local:crypto-donate",
 				"local:glass",
 				"local:mark",
 				"local:marker",
@@ -5905,6 +6677,7 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
+				"local:crypto-donate",
 				"local:ui-button",
 				"local:utils"
 			],
@@ -5990,6 +6763,7 @@
 				"local:brand-icon",
 				"local:code-lines",
 				"local:copy-button",
+				"local:crypto-donate",
 				"local:glass",
 				"local:horizon-rings",
 				"local:mark",
@@ -6119,7 +6893,8 @@
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
-				"local:utils"
+				"local:utils",
+				"local:window-chrome"
 			],
 			"files": [
 				{
@@ -6190,6 +6965,45 @@
 			]
 		},
 		{
+			"name": "timeline",
+			"type": "registry:lib",
+			"title": "timeline",
+			"description": "Content piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/timeline.svelte",
+					"type": "registry:file",
+					"target": "components/timeline.svelte"
+				}
+			]
+		},
+		{
+			"name": "toaster",
+			"type": "registry:lib",
+			"title": "toaster",
+			"description": "App block from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7",
+				"svelte-sonner@^1.2.1"
+			],
+			"registryDependencies": [
+				"local:ui-sonner"
+			],
+			"files": [
+				{
+					"path": "src/lib/blocks/app/actions/toaster.svelte",
+					"type": "registry:file",
+					"target": "blocks/app/actions/toaster.svelte"
+				}
+			]
+		},
+		{
 			"name": "toc",
 			"type": "registry:lib",
 			"title": "toc",
@@ -6198,8 +7012,7 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:marker",
-				"local:utils"
+				"local:rail-nav"
 			],
 			"files": [
 				{
@@ -6240,7 +7053,8 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:marker"
+				"local:marker",
+				"local:utils"
 			],
 			"files": [
 				{
@@ -6274,7 +7088,7 @@
 		},
 		{
 			"name": "ui-accordion",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-accordion",
 			"description": "shadcn-svelte's accordion, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -6288,33 +7102,33 @@
 				{
 					"path": "src/lib/ui/accordion/accordion-content.svelte",
 					"type": "registry:file",
-					"target": "ui/accordion/accordion-content.svelte"
+					"target": "accordion/accordion-content.svelte"
 				},
 				{
 					"path": "src/lib/ui/accordion/accordion-item.svelte",
 					"type": "registry:file",
-					"target": "ui/accordion/accordion-item.svelte"
+					"target": "accordion/accordion-item.svelte"
 				},
 				{
 					"path": "src/lib/ui/accordion/accordion-trigger.svelte",
 					"type": "registry:file",
-					"target": "ui/accordion/accordion-trigger.svelte"
+					"target": "accordion/accordion-trigger.svelte"
 				},
 				{
 					"path": "src/lib/ui/accordion/accordion.svelte",
 					"type": "registry:file",
-					"target": "ui/accordion/accordion.svelte"
+					"target": "accordion/accordion.svelte"
 				},
 				{
 					"path": "src/lib/ui/accordion/index.ts",
 					"type": "registry:file",
-					"target": "ui/accordion/index.ts"
+					"target": "accordion/index.ts"
 				}
 			]
 		},
 		{
 			"name": "ui-alert",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-alert",
 			"description": "shadcn-svelte's alert, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -6327,33 +7141,33 @@
 				{
 					"path": "src/lib/ui/alert/alert-action.svelte",
 					"type": "registry:file",
-					"target": "ui/alert/alert-action.svelte"
+					"target": "alert/alert-action.svelte"
 				},
 				{
 					"path": "src/lib/ui/alert/alert-description.svelte",
 					"type": "registry:file",
-					"target": "ui/alert/alert-description.svelte"
+					"target": "alert/alert-description.svelte"
 				},
 				{
 					"path": "src/lib/ui/alert/alert-title.svelte",
 					"type": "registry:file",
-					"target": "ui/alert/alert-title.svelte"
+					"target": "alert/alert-title.svelte"
 				},
 				{
 					"path": "src/lib/ui/alert/alert.svelte",
 					"type": "registry:file",
-					"target": "ui/alert/alert.svelte"
+					"target": "alert/alert.svelte"
 				},
 				{
 					"path": "src/lib/ui/alert/index.ts",
 					"type": "registry:file",
-					"target": "ui/alert/index.ts"
+					"target": "alert/index.ts"
 				}
 			]
 		},
 		{
 			"name": "ui-alert-dialog",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-alert-dialog",
 			"description": "shadcn-svelte's alert-dialog, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -6367,73 +7181,73 @@
 				{
 					"path": "src/lib/ui/alert-dialog/alert-dialog-action.svelte",
 					"type": "registry:file",
-					"target": "ui/alert-dialog/alert-dialog-action.svelte"
+					"target": "alert-dialog/alert-dialog-action.svelte"
 				},
 				{
 					"path": "src/lib/ui/alert-dialog/alert-dialog-cancel.svelte",
 					"type": "registry:file",
-					"target": "ui/alert-dialog/alert-dialog-cancel.svelte"
+					"target": "alert-dialog/alert-dialog-cancel.svelte"
 				},
 				{
 					"path": "src/lib/ui/alert-dialog/alert-dialog-content.svelte",
 					"type": "registry:file",
-					"target": "ui/alert-dialog/alert-dialog-content.svelte"
+					"target": "alert-dialog/alert-dialog-content.svelte"
 				},
 				{
 					"path": "src/lib/ui/alert-dialog/alert-dialog-description.svelte",
 					"type": "registry:file",
-					"target": "ui/alert-dialog/alert-dialog-description.svelte"
+					"target": "alert-dialog/alert-dialog-description.svelte"
 				},
 				{
 					"path": "src/lib/ui/alert-dialog/alert-dialog-footer.svelte",
 					"type": "registry:file",
-					"target": "ui/alert-dialog/alert-dialog-footer.svelte"
+					"target": "alert-dialog/alert-dialog-footer.svelte"
 				},
 				{
 					"path": "src/lib/ui/alert-dialog/alert-dialog-header.svelte",
 					"type": "registry:file",
-					"target": "ui/alert-dialog/alert-dialog-header.svelte"
+					"target": "alert-dialog/alert-dialog-header.svelte"
 				},
 				{
 					"path": "src/lib/ui/alert-dialog/alert-dialog-media.svelte",
 					"type": "registry:file",
-					"target": "ui/alert-dialog/alert-dialog-media.svelte"
+					"target": "alert-dialog/alert-dialog-media.svelte"
 				},
 				{
 					"path": "src/lib/ui/alert-dialog/alert-dialog-overlay.svelte",
 					"type": "registry:file",
-					"target": "ui/alert-dialog/alert-dialog-overlay.svelte"
+					"target": "alert-dialog/alert-dialog-overlay.svelte"
 				},
 				{
 					"path": "src/lib/ui/alert-dialog/alert-dialog-portal.svelte",
 					"type": "registry:file",
-					"target": "ui/alert-dialog/alert-dialog-portal.svelte"
+					"target": "alert-dialog/alert-dialog-portal.svelte"
 				},
 				{
 					"path": "src/lib/ui/alert-dialog/alert-dialog-title.svelte",
 					"type": "registry:file",
-					"target": "ui/alert-dialog/alert-dialog-title.svelte"
+					"target": "alert-dialog/alert-dialog-title.svelte"
 				},
 				{
 					"path": "src/lib/ui/alert-dialog/alert-dialog-trigger.svelte",
 					"type": "registry:file",
-					"target": "ui/alert-dialog/alert-dialog-trigger.svelte"
+					"target": "alert-dialog/alert-dialog-trigger.svelte"
 				},
 				{
 					"path": "src/lib/ui/alert-dialog/alert-dialog.svelte",
 					"type": "registry:file",
-					"target": "ui/alert-dialog/alert-dialog.svelte"
+					"target": "alert-dialog/alert-dialog.svelte"
 				},
 				{
 					"path": "src/lib/ui/alert-dialog/index.ts",
 					"type": "registry:file",
-					"target": "ui/alert-dialog/index.ts"
+					"target": "alert-dialog/index.ts"
 				}
 			]
 		},
 		{
 			"name": "ui-aspect-ratio",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-aspect-ratio",
 			"description": "shadcn-svelte's aspect-ratio, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -6444,18 +7258,18 @@
 				{
 					"path": "src/lib/ui/aspect-ratio/aspect-ratio.svelte",
 					"type": "registry:file",
-					"target": "ui/aspect-ratio/aspect-ratio.svelte"
+					"target": "aspect-ratio/aspect-ratio.svelte"
 				},
 				{
 					"path": "src/lib/ui/aspect-ratio/index.ts",
 					"type": "registry:file",
-					"target": "ui/aspect-ratio/index.ts"
+					"target": "aspect-ratio/index.ts"
 				}
 			]
 		},
 		{
 			"name": "ui-attachment",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-attachment",
 			"description": "shadcn-svelte's attachment, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -6469,58 +7283,58 @@
 				{
 					"path": "src/lib/ui/attachment/attachment-action.svelte",
 					"type": "registry:file",
-					"target": "ui/attachment/attachment-action.svelte"
+					"target": "attachment/attachment-action.svelte"
 				},
 				{
 					"path": "src/lib/ui/attachment/attachment-actions.svelte",
 					"type": "registry:file",
-					"target": "ui/attachment/attachment-actions.svelte"
+					"target": "attachment/attachment-actions.svelte"
 				},
 				{
 					"path": "src/lib/ui/attachment/attachment-content.svelte",
 					"type": "registry:file",
-					"target": "ui/attachment/attachment-content.svelte"
+					"target": "attachment/attachment-content.svelte"
 				},
 				{
 					"path": "src/lib/ui/attachment/attachment-description.svelte",
 					"type": "registry:file",
-					"target": "ui/attachment/attachment-description.svelte"
+					"target": "attachment/attachment-description.svelte"
 				},
 				{
 					"path": "src/lib/ui/attachment/attachment-group.svelte",
 					"type": "registry:file",
-					"target": "ui/attachment/attachment-group.svelte"
+					"target": "attachment/attachment-group.svelte"
 				},
 				{
 					"path": "src/lib/ui/attachment/attachment-media.svelte",
 					"type": "registry:file",
-					"target": "ui/attachment/attachment-media.svelte"
+					"target": "attachment/attachment-media.svelte"
 				},
 				{
 					"path": "src/lib/ui/attachment/attachment-title.svelte",
 					"type": "registry:file",
-					"target": "ui/attachment/attachment-title.svelte"
+					"target": "attachment/attachment-title.svelte"
 				},
 				{
 					"path": "src/lib/ui/attachment/attachment-trigger.svelte",
 					"type": "registry:file",
-					"target": "ui/attachment/attachment-trigger.svelte"
+					"target": "attachment/attachment-trigger.svelte"
 				},
 				{
 					"path": "src/lib/ui/attachment/attachment.svelte",
 					"type": "registry:file",
-					"target": "ui/attachment/attachment.svelte"
+					"target": "attachment/attachment.svelte"
 				},
 				{
 					"path": "src/lib/ui/attachment/index.ts",
 					"type": "registry:file",
-					"target": "ui/attachment/index.ts"
+					"target": "attachment/index.ts"
 				}
 			]
 		},
 		{
 			"name": "ui-avatar",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-avatar",
 			"description": "shadcn-svelte's avatar, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -6533,43 +7347,43 @@
 				{
 					"path": "src/lib/ui/avatar/avatar-badge.svelte",
 					"type": "registry:file",
-					"target": "ui/avatar/avatar-badge.svelte"
+					"target": "avatar/avatar-badge.svelte"
 				},
 				{
 					"path": "src/lib/ui/avatar/avatar-fallback.svelte",
 					"type": "registry:file",
-					"target": "ui/avatar/avatar-fallback.svelte"
+					"target": "avatar/avatar-fallback.svelte"
 				},
 				{
 					"path": "src/lib/ui/avatar/avatar-group-count.svelte",
 					"type": "registry:file",
-					"target": "ui/avatar/avatar-group-count.svelte"
+					"target": "avatar/avatar-group-count.svelte"
 				},
 				{
 					"path": "src/lib/ui/avatar/avatar-group.svelte",
 					"type": "registry:file",
-					"target": "ui/avatar/avatar-group.svelte"
+					"target": "avatar/avatar-group.svelte"
 				},
 				{
 					"path": "src/lib/ui/avatar/avatar-image.svelte",
 					"type": "registry:file",
-					"target": "ui/avatar/avatar-image.svelte"
+					"target": "avatar/avatar-image.svelte"
 				},
 				{
 					"path": "src/lib/ui/avatar/avatar.svelte",
 					"type": "registry:file",
-					"target": "ui/avatar/avatar.svelte"
+					"target": "avatar/avatar.svelte"
 				},
 				{
 					"path": "src/lib/ui/avatar/index.ts",
 					"type": "registry:file",
-					"target": "ui/avatar/index.ts"
+					"target": "avatar/index.ts"
 				}
 			]
 		},
 		{
 			"name": "ui-badge",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-badge",
 			"description": "shadcn-svelte's badge, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -6582,18 +7396,18 @@
 				{
 					"path": "src/lib/ui/badge/badge.svelte",
 					"type": "registry:file",
-					"target": "ui/badge/badge.svelte"
+					"target": "badge/badge.svelte"
 				},
 				{
 					"path": "src/lib/ui/badge/index.ts",
 					"type": "registry:file",
-					"target": "ui/badge/index.ts"
+					"target": "badge/index.ts"
 				}
 			]
 		},
 		{
 			"name": "ui-breadcrumb",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-breadcrumb",
 			"description": "shadcn-svelte's breadcrumb, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -6606,48 +7420,48 @@
 				{
 					"path": "src/lib/ui/breadcrumb/breadcrumb-ellipsis.svelte",
 					"type": "registry:file",
-					"target": "ui/breadcrumb/breadcrumb-ellipsis.svelte"
+					"target": "breadcrumb/breadcrumb-ellipsis.svelte"
 				},
 				{
 					"path": "src/lib/ui/breadcrumb/breadcrumb-item.svelte",
 					"type": "registry:file",
-					"target": "ui/breadcrumb/breadcrumb-item.svelte"
+					"target": "breadcrumb/breadcrumb-item.svelte"
 				},
 				{
 					"path": "src/lib/ui/breadcrumb/breadcrumb-link.svelte",
 					"type": "registry:file",
-					"target": "ui/breadcrumb/breadcrumb-link.svelte"
+					"target": "breadcrumb/breadcrumb-link.svelte"
 				},
 				{
 					"path": "src/lib/ui/breadcrumb/breadcrumb-list.svelte",
 					"type": "registry:file",
-					"target": "ui/breadcrumb/breadcrumb-list.svelte"
+					"target": "breadcrumb/breadcrumb-list.svelte"
 				},
 				{
 					"path": "src/lib/ui/breadcrumb/breadcrumb-page.svelte",
 					"type": "registry:file",
-					"target": "ui/breadcrumb/breadcrumb-page.svelte"
+					"target": "breadcrumb/breadcrumb-page.svelte"
 				},
 				{
 					"path": "src/lib/ui/breadcrumb/breadcrumb-separator.svelte",
 					"type": "registry:file",
-					"target": "ui/breadcrumb/breadcrumb-separator.svelte"
+					"target": "breadcrumb/breadcrumb-separator.svelte"
 				},
 				{
 					"path": "src/lib/ui/breadcrumb/breadcrumb.svelte",
 					"type": "registry:file",
-					"target": "ui/breadcrumb/breadcrumb.svelte"
+					"target": "breadcrumb/breadcrumb.svelte"
 				},
 				{
 					"path": "src/lib/ui/breadcrumb/index.ts",
 					"type": "registry:file",
-					"target": "ui/breadcrumb/index.ts"
+					"target": "breadcrumb/index.ts"
 				}
 			]
 		},
 		{
 			"name": "ui-bubble",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-bubble",
 			"description": "shadcn-svelte's bubble, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -6660,33 +7474,33 @@
 				{
 					"path": "src/lib/ui/bubble/bubble-content.svelte",
 					"type": "registry:file",
-					"target": "ui/bubble/bubble-content.svelte"
+					"target": "bubble/bubble-content.svelte"
 				},
 				{
 					"path": "src/lib/ui/bubble/bubble-group.svelte",
 					"type": "registry:file",
-					"target": "ui/bubble/bubble-group.svelte"
+					"target": "bubble/bubble-group.svelte"
 				},
 				{
 					"path": "src/lib/ui/bubble/bubble-reactions.svelte",
 					"type": "registry:file",
-					"target": "ui/bubble/bubble-reactions.svelte"
+					"target": "bubble/bubble-reactions.svelte"
 				},
 				{
 					"path": "src/lib/ui/bubble/bubble.svelte",
 					"type": "registry:file",
-					"target": "ui/bubble/bubble.svelte"
+					"target": "bubble/bubble.svelte"
 				},
 				{
 					"path": "src/lib/ui/bubble/index.ts",
 					"type": "registry:file",
-					"target": "ui/bubble/index.ts"
+					"target": "bubble/index.ts"
 				}
 			]
 		},
 		{
 			"name": "ui-button",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-button",
 			"description": "shadcn-svelte's button, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -6699,18 +7513,18 @@
 				{
 					"path": "src/lib/ui/button/button.svelte",
 					"type": "registry:file",
-					"target": "ui/button/button.svelte"
+					"target": "button/button.svelte"
 				},
 				{
 					"path": "src/lib/ui/button/index.ts",
 					"type": "registry:file",
-					"target": "ui/button/index.ts"
+					"target": "button/index.ts"
 				}
 			]
 		},
 		{
 			"name": "ui-button-group",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-button-group",
 			"description": "shadcn-svelte's button-group, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -6724,36 +7538,38 @@
 				{
 					"path": "src/lib/ui/button-group/button-group-separator.svelte",
 					"type": "registry:file",
-					"target": "ui/button-group/button-group-separator.svelte"
+					"target": "button-group/button-group-separator.svelte"
 				},
 				{
 					"path": "src/lib/ui/button-group/button-group-text.svelte",
 					"type": "registry:file",
-					"target": "ui/button-group/button-group-text.svelte"
+					"target": "button-group/button-group-text.svelte"
 				},
 				{
 					"path": "src/lib/ui/button-group/button-group.svelte",
 					"type": "registry:file",
-					"target": "ui/button-group/button-group.svelte"
+					"target": "button-group/button-group.svelte"
 				},
 				{
 					"path": "src/lib/ui/button-group/index.ts",
 					"type": "registry:file",
-					"target": "ui/button-group/index.ts"
+					"target": "button-group/index.ts"
 				}
 			]
 		},
 		{
 			"name": "ui-calendar",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-calendar",
 			"description": "shadcn-svelte's calendar, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7",
 				"@internationalized/date@^3.12.0",
 				"@lucide/svelte@^1.52.0",
 				"bits-ui@^2.18.0"
 			],
 			"registryDependencies": [
+				"local:crypto-donate",
 				"local:ui-button",
 				"local:utils"
 			],
@@ -6761,103 +7577,103 @@
 				{
 					"path": "src/lib/ui/calendar/calendar-caption.svelte",
 					"type": "registry:file",
-					"target": "ui/calendar/calendar-caption.svelte"
+					"target": "calendar/calendar-caption.svelte"
 				},
 				{
 					"path": "src/lib/ui/calendar/calendar-cell.svelte",
 					"type": "registry:file",
-					"target": "ui/calendar/calendar-cell.svelte"
+					"target": "calendar/calendar-cell.svelte"
 				},
 				{
 					"path": "src/lib/ui/calendar/calendar-day.svelte",
 					"type": "registry:file",
-					"target": "ui/calendar/calendar-day.svelte"
+					"target": "calendar/calendar-day.svelte"
 				},
 				{
 					"path": "src/lib/ui/calendar/calendar-grid-body.svelte",
 					"type": "registry:file",
-					"target": "ui/calendar/calendar-grid-body.svelte"
+					"target": "calendar/calendar-grid-body.svelte"
 				},
 				{
 					"path": "src/lib/ui/calendar/calendar-grid-head.svelte",
 					"type": "registry:file",
-					"target": "ui/calendar/calendar-grid-head.svelte"
+					"target": "calendar/calendar-grid-head.svelte"
 				},
 				{
 					"path": "src/lib/ui/calendar/calendar-grid-row.svelte",
 					"type": "registry:file",
-					"target": "ui/calendar/calendar-grid-row.svelte"
+					"target": "calendar/calendar-grid-row.svelte"
 				},
 				{
 					"path": "src/lib/ui/calendar/calendar-grid.svelte",
 					"type": "registry:file",
-					"target": "ui/calendar/calendar-grid.svelte"
+					"target": "calendar/calendar-grid.svelte"
 				},
 				{
 					"path": "src/lib/ui/calendar/calendar-head-cell.svelte",
 					"type": "registry:file",
-					"target": "ui/calendar/calendar-head-cell.svelte"
+					"target": "calendar/calendar-head-cell.svelte"
 				},
 				{
 					"path": "src/lib/ui/calendar/calendar-header.svelte",
 					"type": "registry:file",
-					"target": "ui/calendar/calendar-header.svelte"
+					"target": "calendar/calendar-header.svelte"
 				},
 				{
 					"path": "src/lib/ui/calendar/calendar-heading.svelte",
 					"type": "registry:file",
-					"target": "ui/calendar/calendar-heading.svelte"
+					"target": "calendar/calendar-heading.svelte"
 				},
 				{
 					"path": "src/lib/ui/calendar/calendar-month-select.svelte",
 					"type": "registry:file",
-					"target": "ui/calendar/calendar-month-select.svelte"
+					"target": "calendar/calendar-month-select.svelte"
 				},
 				{
 					"path": "src/lib/ui/calendar/calendar-month.svelte",
 					"type": "registry:file",
-					"target": "ui/calendar/calendar-month.svelte"
+					"target": "calendar/calendar-month.svelte"
 				},
 				{
 					"path": "src/lib/ui/calendar/calendar-months.svelte",
 					"type": "registry:file",
-					"target": "ui/calendar/calendar-months.svelte"
+					"target": "calendar/calendar-months.svelte"
 				},
 				{
 					"path": "src/lib/ui/calendar/calendar-nav.svelte",
 					"type": "registry:file",
-					"target": "ui/calendar/calendar-nav.svelte"
+					"target": "calendar/calendar-nav.svelte"
 				},
 				{
 					"path": "src/lib/ui/calendar/calendar-next-button.svelte",
 					"type": "registry:file",
-					"target": "ui/calendar/calendar-next-button.svelte"
+					"target": "calendar/calendar-next-button.svelte"
 				},
 				{
 					"path": "src/lib/ui/calendar/calendar-prev-button.svelte",
 					"type": "registry:file",
-					"target": "ui/calendar/calendar-prev-button.svelte"
+					"target": "calendar/calendar-prev-button.svelte"
 				},
 				{
 					"path": "src/lib/ui/calendar/calendar-year-select.svelte",
 					"type": "registry:file",
-					"target": "ui/calendar/calendar-year-select.svelte"
+					"target": "calendar/calendar-year-select.svelte"
 				},
 				{
 					"path": "src/lib/ui/calendar/calendar.svelte",
 					"type": "registry:file",
-					"target": "ui/calendar/calendar.svelte"
+					"target": "calendar/calendar.svelte"
 				},
 				{
 					"path": "src/lib/ui/calendar/index.ts",
 					"type": "registry:file",
-					"target": "ui/calendar/index.ts"
+					"target": "calendar/index.ts"
 				}
 			]
 		},
 		{
 			"name": "ui-card",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-card",
 			"description": "shadcn-svelte's card, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [],
@@ -6868,48 +7684,48 @@
 				{
 					"path": "src/lib/ui/card/card-action.svelte",
 					"type": "registry:file",
-					"target": "ui/card/card-action.svelte"
+					"target": "card/card-action.svelte"
 				},
 				{
 					"path": "src/lib/ui/card/card-content.svelte",
 					"type": "registry:file",
-					"target": "ui/card/card-content.svelte"
+					"target": "card/card-content.svelte"
 				},
 				{
 					"path": "src/lib/ui/card/card-description.svelte",
 					"type": "registry:file",
-					"target": "ui/card/card-description.svelte"
+					"target": "card/card-description.svelte"
 				},
 				{
 					"path": "src/lib/ui/card/card-footer.svelte",
 					"type": "registry:file",
-					"target": "ui/card/card-footer.svelte"
+					"target": "card/card-footer.svelte"
 				},
 				{
 					"path": "src/lib/ui/card/card-header.svelte",
 					"type": "registry:file",
-					"target": "ui/card/card-header.svelte"
+					"target": "card/card-header.svelte"
 				},
 				{
 					"path": "src/lib/ui/card/card-title.svelte",
 					"type": "registry:file",
-					"target": "ui/card/card-title.svelte"
+					"target": "card/card-title.svelte"
 				},
 				{
 					"path": "src/lib/ui/card/card.svelte",
 					"type": "registry:file",
-					"target": "ui/card/card.svelte"
+					"target": "card/card.svelte"
 				},
 				{
 					"path": "src/lib/ui/card/index.ts",
 					"type": "registry:file",
-					"target": "ui/card/index.ts"
+					"target": "card/index.ts"
 				}
 			]
 		},
 		{
 			"name": "ui-carousel",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-carousel",
 			"description": "shadcn-svelte's carousel, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -6925,43 +7741,43 @@
 				{
 					"path": "src/lib/ui/carousel/carousel-content.svelte",
 					"type": "registry:file",
-					"target": "ui/carousel/carousel-content.svelte"
+					"target": "carousel/carousel-content.svelte"
 				},
 				{
 					"path": "src/lib/ui/carousel/carousel-item.svelte",
 					"type": "registry:file",
-					"target": "ui/carousel/carousel-item.svelte"
+					"target": "carousel/carousel-item.svelte"
 				},
 				{
 					"path": "src/lib/ui/carousel/carousel-next.svelte",
 					"type": "registry:file",
-					"target": "ui/carousel/carousel-next.svelte"
+					"target": "carousel/carousel-next.svelte"
 				},
 				{
 					"path": "src/lib/ui/carousel/carousel-previous.svelte",
 					"type": "registry:file",
-					"target": "ui/carousel/carousel-previous.svelte"
+					"target": "carousel/carousel-previous.svelte"
 				},
 				{
 					"path": "src/lib/ui/carousel/carousel.svelte",
 					"type": "registry:file",
-					"target": "ui/carousel/carousel.svelte"
+					"target": "carousel/carousel.svelte"
 				},
 				{
 					"path": "src/lib/ui/carousel/context.ts",
 					"type": "registry:file",
-					"target": "ui/carousel/context.ts"
+					"target": "carousel/context.ts"
 				},
 				{
 					"path": "src/lib/ui/carousel/index.ts",
 					"type": "registry:file",
-					"target": "ui/carousel/index.ts"
+					"target": "carousel/index.ts"
 				}
 			]
 		},
 		{
 			"name": "ui-checkbox",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-checkbox",
 			"description": "shadcn-svelte's checkbox, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -6975,18 +7791,18 @@
 				{
 					"path": "src/lib/ui/checkbox/checkbox.svelte",
 					"type": "registry:file",
-					"target": "ui/checkbox/checkbox.svelte"
+					"target": "checkbox/checkbox.svelte"
 				},
 				{
 					"path": "src/lib/ui/checkbox/index.ts",
 					"type": "registry:file",
-					"target": "ui/checkbox/index.ts"
+					"target": "checkbox/index.ts"
 				}
 			]
 		},
 		{
 			"name": "ui-collapsible",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-collapsible",
 			"description": "shadcn-svelte's collapsible, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -6997,31 +7813,32 @@
 				{
 					"path": "src/lib/ui/collapsible/collapsible-content.svelte",
 					"type": "registry:file",
-					"target": "ui/collapsible/collapsible-content.svelte"
+					"target": "collapsible/collapsible-content.svelte"
 				},
 				{
 					"path": "src/lib/ui/collapsible/collapsible-trigger.svelte",
 					"type": "registry:file",
-					"target": "ui/collapsible/collapsible-trigger.svelte"
+					"target": "collapsible/collapsible-trigger.svelte"
 				},
 				{
 					"path": "src/lib/ui/collapsible/collapsible.svelte",
 					"type": "registry:file",
-					"target": "ui/collapsible/collapsible.svelte"
+					"target": "collapsible/collapsible.svelte"
 				},
 				{
 					"path": "src/lib/ui/collapsible/index.ts",
 					"type": "registry:file",
-					"target": "ui/collapsible/index.ts"
+					"target": "collapsible/index.ts"
 				}
 			]
 		},
 		{
 			"name": "ui-combobox",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-combobox",
 			"description": "shadcn-svelte's combobox, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0"
 			],
 			"registryDependencies": [
@@ -7034,18 +7851,18 @@
 				{
 					"path": "src/lib/ui/combobox/combobox.svelte",
 					"type": "registry:file",
-					"target": "ui/combobox/combobox.svelte"
+					"target": "combobox/combobox.svelte"
 				},
 				{
 					"path": "src/lib/ui/combobox/index.ts",
 					"type": "registry:file",
-					"target": "ui/combobox/index.ts"
+					"target": "combobox/index.ts"
 				}
 			]
 		},
 		{
 			"name": "ui-command",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-command",
 			"description": "shadcn-svelte's command, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -7061,68 +7878,68 @@
 				{
 					"path": "src/lib/ui/command/command-dialog.svelte",
 					"type": "registry:file",
-					"target": "ui/command/command-dialog.svelte"
+					"target": "command/command-dialog.svelte"
 				},
 				{
 					"path": "src/lib/ui/command/command-empty.svelte",
 					"type": "registry:file",
-					"target": "ui/command/command-empty.svelte"
+					"target": "command/command-empty.svelte"
 				},
 				{
 					"path": "src/lib/ui/command/command-group.svelte",
 					"type": "registry:file",
-					"target": "ui/command/command-group.svelte"
+					"target": "command/command-group.svelte"
 				},
 				{
 					"path": "src/lib/ui/command/command-input.svelte",
 					"type": "registry:file",
-					"target": "ui/command/command-input.svelte"
+					"target": "command/command-input.svelte"
 				},
 				{
 					"path": "src/lib/ui/command/command-item.svelte",
 					"type": "registry:file",
-					"target": "ui/command/command-item.svelte"
+					"target": "command/command-item.svelte"
 				},
 				{
 					"path": "src/lib/ui/command/command-link-item.svelte",
 					"type": "registry:file",
-					"target": "ui/command/command-link-item.svelte"
+					"target": "command/command-link-item.svelte"
 				},
 				{
 					"path": "src/lib/ui/command/command-list.svelte",
 					"type": "registry:file",
-					"target": "ui/command/command-list.svelte"
+					"target": "command/command-list.svelte"
 				},
 				{
 					"path": "src/lib/ui/command/command-loading.svelte",
 					"type": "registry:file",
-					"target": "ui/command/command-loading.svelte"
+					"target": "command/command-loading.svelte"
 				},
 				{
 					"path": "src/lib/ui/command/command-separator.svelte",
 					"type": "registry:file",
-					"target": "ui/command/command-separator.svelte"
+					"target": "command/command-separator.svelte"
 				},
 				{
 					"path": "src/lib/ui/command/command-shortcut.svelte",
 					"type": "registry:file",
-					"target": "ui/command/command-shortcut.svelte"
+					"target": "command/command-shortcut.svelte"
 				},
 				{
 					"path": "src/lib/ui/command/command.svelte",
 					"type": "registry:file",
-					"target": "ui/command/command.svelte"
+					"target": "command/command.svelte"
 				},
 				{
 					"path": "src/lib/ui/command/index.ts",
 					"type": "registry:file",
-					"target": "ui/command/index.ts"
+					"target": "command/index.ts"
 				}
 			]
 		},
 		{
 			"name": "ui-context-menu",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-context-menu",
 			"description": "shadcn-svelte's context-menu, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -7136,93 +7953,93 @@
 				{
 					"path": "src/lib/ui/context-menu/context-menu-checkbox-item.svelte",
 					"type": "registry:file",
-					"target": "ui/context-menu/context-menu-checkbox-item.svelte"
+					"target": "context-menu/context-menu-checkbox-item.svelte"
 				},
 				{
 					"path": "src/lib/ui/context-menu/context-menu-content.svelte",
 					"type": "registry:file",
-					"target": "ui/context-menu/context-menu-content.svelte"
+					"target": "context-menu/context-menu-content.svelte"
 				},
 				{
 					"path": "src/lib/ui/context-menu/context-menu-group-heading.svelte",
 					"type": "registry:file",
-					"target": "ui/context-menu/context-menu-group-heading.svelte"
+					"target": "context-menu/context-menu-group-heading.svelte"
 				},
 				{
 					"path": "src/lib/ui/context-menu/context-menu-group.svelte",
 					"type": "registry:file",
-					"target": "ui/context-menu/context-menu-group.svelte"
+					"target": "context-menu/context-menu-group.svelte"
 				},
 				{
 					"path": "src/lib/ui/context-menu/context-menu-item.svelte",
 					"type": "registry:file",
-					"target": "ui/context-menu/context-menu-item.svelte"
+					"target": "context-menu/context-menu-item.svelte"
 				},
 				{
 					"path": "src/lib/ui/context-menu/context-menu-label.svelte",
 					"type": "registry:file",
-					"target": "ui/context-menu/context-menu-label.svelte"
+					"target": "context-menu/context-menu-label.svelte"
 				},
 				{
 					"path": "src/lib/ui/context-menu/context-menu-portal.svelte",
 					"type": "registry:file",
-					"target": "ui/context-menu/context-menu-portal.svelte"
+					"target": "context-menu/context-menu-portal.svelte"
 				},
 				{
 					"path": "src/lib/ui/context-menu/context-menu-radio-group.svelte",
 					"type": "registry:file",
-					"target": "ui/context-menu/context-menu-radio-group.svelte"
+					"target": "context-menu/context-menu-radio-group.svelte"
 				},
 				{
 					"path": "src/lib/ui/context-menu/context-menu-radio-item.svelte",
 					"type": "registry:file",
-					"target": "ui/context-menu/context-menu-radio-item.svelte"
+					"target": "context-menu/context-menu-radio-item.svelte"
 				},
 				{
 					"path": "src/lib/ui/context-menu/context-menu-separator.svelte",
 					"type": "registry:file",
-					"target": "ui/context-menu/context-menu-separator.svelte"
+					"target": "context-menu/context-menu-separator.svelte"
 				},
 				{
 					"path": "src/lib/ui/context-menu/context-menu-shortcut.svelte",
 					"type": "registry:file",
-					"target": "ui/context-menu/context-menu-shortcut.svelte"
+					"target": "context-menu/context-menu-shortcut.svelte"
 				},
 				{
 					"path": "src/lib/ui/context-menu/context-menu-sub-content.svelte",
 					"type": "registry:file",
-					"target": "ui/context-menu/context-menu-sub-content.svelte"
+					"target": "context-menu/context-menu-sub-content.svelte"
 				},
 				{
 					"path": "src/lib/ui/context-menu/context-menu-sub-trigger.svelte",
 					"type": "registry:file",
-					"target": "ui/context-menu/context-menu-sub-trigger.svelte"
+					"target": "context-menu/context-menu-sub-trigger.svelte"
 				},
 				{
 					"path": "src/lib/ui/context-menu/context-menu-sub.svelte",
 					"type": "registry:file",
-					"target": "ui/context-menu/context-menu-sub.svelte"
+					"target": "context-menu/context-menu-sub.svelte"
 				},
 				{
 					"path": "src/lib/ui/context-menu/context-menu-trigger.svelte",
 					"type": "registry:file",
-					"target": "ui/context-menu/context-menu-trigger.svelte"
+					"target": "context-menu/context-menu-trigger.svelte"
 				},
 				{
 					"path": "src/lib/ui/context-menu/context-menu.svelte",
 					"type": "registry:file",
-					"target": "ui/context-menu/context-menu.svelte"
+					"target": "context-menu/context-menu.svelte"
 				},
 				{
 					"path": "src/lib/ui/context-menu/index.ts",
 					"type": "registry:file",
-					"target": "ui/context-menu/index.ts"
+					"target": "context-menu/index.ts"
 				}
 			]
 		},
 		{
 			"name": "ui-dialog",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-dialog",
 			"description": "shadcn-svelte's dialog, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -7237,63 +8054,63 @@
 				{
 					"path": "src/lib/ui/dialog/dialog-close.svelte",
 					"type": "registry:file",
-					"target": "ui/dialog/dialog-close.svelte"
+					"target": "dialog/dialog-close.svelte"
 				},
 				{
 					"path": "src/lib/ui/dialog/dialog-content.svelte",
 					"type": "registry:file",
-					"target": "ui/dialog/dialog-content.svelte"
+					"target": "dialog/dialog-content.svelte"
 				},
 				{
 					"path": "src/lib/ui/dialog/dialog-description.svelte",
 					"type": "registry:file",
-					"target": "ui/dialog/dialog-description.svelte"
+					"target": "dialog/dialog-description.svelte"
 				},
 				{
 					"path": "src/lib/ui/dialog/dialog-footer.svelte",
 					"type": "registry:file",
-					"target": "ui/dialog/dialog-footer.svelte"
+					"target": "dialog/dialog-footer.svelte"
 				},
 				{
 					"path": "src/lib/ui/dialog/dialog-header.svelte",
 					"type": "registry:file",
-					"target": "ui/dialog/dialog-header.svelte"
+					"target": "dialog/dialog-header.svelte"
 				},
 				{
 					"path": "src/lib/ui/dialog/dialog-overlay.svelte",
 					"type": "registry:file",
-					"target": "ui/dialog/dialog-overlay.svelte"
+					"target": "dialog/dialog-overlay.svelte"
 				},
 				{
 					"path": "src/lib/ui/dialog/dialog-portal.svelte",
 					"type": "registry:file",
-					"target": "ui/dialog/dialog-portal.svelte"
+					"target": "dialog/dialog-portal.svelte"
 				},
 				{
 					"path": "src/lib/ui/dialog/dialog-title.svelte",
 					"type": "registry:file",
-					"target": "ui/dialog/dialog-title.svelte"
+					"target": "dialog/dialog-title.svelte"
 				},
 				{
 					"path": "src/lib/ui/dialog/dialog-trigger.svelte",
 					"type": "registry:file",
-					"target": "ui/dialog/dialog-trigger.svelte"
+					"target": "dialog/dialog-trigger.svelte"
 				},
 				{
 					"path": "src/lib/ui/dialog/dialog.svelte",
 					"type": "registry:file",
-					"target": "ui/dialog/dialog.svelte"
+					"target": "dialog/dialog.svelte"
 				},
 				{
 					"path": "src/lib/ui/dialog/index.ts",
 					"type": "registry:file",
-					"target": "ui/dialog/index.ts"
+					"target": "dialog/index.ts"
 				}
 			]
 		},
 		{
 			"name": "ui-drawer",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-drawer",
 			"description": "shadcn-svelte's drawer, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -7306,68 +8123,68 @@
 				{
 					"path": "src/lib/ui/drawer/drawer-close.svelte",
 					"type": "registry:file",
-					"target": "ui/drawer/drawer-close.svelte"
+					"target": "drawer/drawer-close.svelte"
 				},
 				{
 					"path": "src/lib/ui/drawer/drawer-content.svelte",
 					"type": "registry:file",
-					"target": "ui/drawer/drawer-content.svelte"
+					"target": "drawer/drawer-content.svelte"
 				},
 				{
 					"path": "src/lib/ui/drawer/drawer-description.svelte",
 					"type": "registry:file",
-					"target": "ui/drawer/drawer-description.svelte"
+					"target": "drawer/drawer-description.svelte"
 				},
 				{
 					"path": "src/lib/ui/drawer/drawer-footer.svelte",
 					"type": "registry:file",
-					"target": "ui/drawer/drawer-footer.svelte"
+					"target": "drawer/drawer-footer.svelte"
 				},
 				{
 					"path": "src/lib/ui/drawer/drawer-header.svelte",
 					"type": "registry:file",
-					"target": "ui/drawer/drawer-header.svelte"
+					"target": "drawer/drawer-header.svelte"
 				},
 				{
 					"path": "src/lib/ui/drawer/drawer-nested.svelte",
 					"type": "registry:file",
-					"target": "ui/drawer/drawer-nested.svelte"
+					"target": "drawer/drawer-nested.svelte"
 				},
 				{
 					"path": "src/lib/ui/drawer/drawer-overlay.svelte",
 					"type": "registry:file",
-					"target": "ui/drawer/drawer-overlay.svelte"
+					"target": "drawer/drawer-overlay.svelte"
 				},
 				{
 					"path": "src/lib/ui/drawer/drawer-portal.svelte",
 					"type": "registry:file",
-					"target": "ui/drawer/drawer-portal.svelte"
+					"target": "drawer/drawer-portal.svelte"
 				},
 				{
 					"path": "src/lib/ui/drawer/drawer-title.svelte",
 					"type": "registry:file",
-					"target": "ui/drawer/drawer-title.svelte"
+					"target": "drawer/drawer-title.svelte"
 				},
 				{
 					"path": "src/lib/ui/drawer/drawer-trigger.svelte",
 					"type": "registry:file",
-					"target": "ui/drawer/drawer-trigger.svelte"
+					"target": "drawer/drawer-trigger.svelte"
 				},
 				{
 					"path": "src/lib/ui/drawer/drawer.svelte",
 					"type": "registry:file",
-					"target": "ui/drawer/drawer.svelte"
+					"target": "drawer/drawer.svelte"
 				},
 				{
 					"path": "src/lib/ui/drawer/index.ts",
 					"type": "registry:file",
-					"target": "ui/drawer/index.ts"
+					"target": "drawer/index.ts"
 				}
 			]
 		},
 		{
 			"name": "ui-dropdown-menu",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-dropdown-menu",
 			"description": "shadcn-svelte's dropdown-menu, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -7381,98 +8198,98 @@
 				{
 					"path": "src/lib/ui/dropdown-menu/dropdown-menu-checkbox-group.svelte",
 					"type": "registry:file",
-					"target": "ui/dropdown-menu/dropdown-menu-checkbox-group.svelte"
+					"target": "dropdown-menu/dropdown-menu-checkbox-group.svelte"
 				},
 				{
 					"path": "src/lib/ui/dropdown-menu/dropdown-menu-checkbox-item.svelte",
 					"type": "registry:file",
-					"target": "ui/dropdown-menu/dropdown-menu-checkbox-item.svelte"
+					"target": "dropdown-menu/dropdown-menu-checkbox-item.svelte"
 				},
 				{
 					"path": "src/lib/ui/dropdown-menu/dropdown-menu-content.svelte",
 					"type": "registry:file",
-					"target": "ui/dropdown-menu/dropdown-menu-content.svelte"
+					"target": "dropdown-menu/dropdown-menu-content.svelte"
 				},
 				{
 					"path": "src/lib/ui/dropdown-menu/dropdown-menu-group-heading.svelte",
 					"type": "registry:file",
-					"target": "ui/dropdown-menu/dropdown-menu-group-heading.svelte"
+					"target": "dropdown-menu/dropdown-menu-group-heading.svelte"
 				},
 				{
 					"path": "src/lib/ui/dropdown-menu/dropdown-menu-group.svelte",
 					"type": "registry:file",
-					"target": "ui/dropdown-menu/dropdown-menu-group.svelte"
+					"target": "dropdown-menu/dropdown-menu-group.svelte"
 				},
 				{
 					"path": "src/lib/ui/dropdown-menu/dropdown-menu-item.svelte",
 					"type": "registry:file",
-					"target": "ui/dropdown-menu/dropdown-menu-item.svelte"
+					"target": "dropdown-menu/dropdown-menu-item.svelte"
 				},
 				{
 					"path": "src/lib/ui/dropdown-menu/dropdown-menu-label.svelte",
 					"type": "registry:file",
-					"target": "ui/dropdown-menu/dropdown-menu-label.svelte"
+					"target": "dropdown-menu/dropdown-menu-label.svelte"
 				},
 				{
 					"path": "src/lib/ui/dropdown-menu/dropdown-menu-portal.svelte",
 					"type": "registry:file",
-					"target": "ui/dropdown-menu/dropdown-menu-portal.svelte"
+					"target": "dropdown-menu/dropdown-menu-portal.svelte"
 				},
 				{
 					"path": "src/lib/ui/dropdown-menu/dropdown-menu-radio-group.svelte",
 					"type": "registry:file",
-					"target": "ui/dropdown-menu/dropdown-menu-radio-group.svelte"
+					"target": "dropdown-menu/dropdown-menu-radio-group.svelte"
 				},
 				{
 					"path": "src/lib/ui/dropdown-menu/dropdown-menu-radio-item.svelte",
 					"type": "registry:file",
-					"target": "ui/dropdown-menu/dropdown-menu-radio-item.svelte"
+					"target": "dropdown-menu/dropdown-menu-radio-item.svelte"
 				},
 				{
 					"path": "src/lib/ui/dropdown-menu/dropdown-menu-separator.svelte",
 					"type": "registry:file",
-					"target": "ui/dropdown-menu/dropdown-menu-separator.svelte"
+					"target": "dropdown-menu/dropdown-menu-separator.svelte"
 				},
 				{
 					"path": "src/lib/ui/dropdown-menu/dropdown-menu-shortcut.svelte",
 					"type": "registry:file",
-					"target": "ui/dropdown-menu/dropdown-menu-shortcut.svelte"
+					"target": "dropdown-menu/dropdown-menu-shortcut.svelte"
 				},
 				{
 					"path": "src/lib/ui/dropdown-menu/dropdown-menu-sub-content.svelte",
 					"type": "registry:file",
-					"target": "ui/dropdown-menu/dropdown-menu-sub-content.svelte"
+					"target": "dropdown-menu/dropdown-menu-sub-content.svelte"
 				},
 				{
 					"path": "src/lib/ui/dropdown-menu/dropdown-menu-sub-trigger.svelte",
 					"type": "registry:file",
-					"target": "ui/dropdown-menu/dropdown-menu-sub-trigger.svelte"
+					"target": "dropdown-menu/dropdown-menu-sub-trigger.svelte"
 				},
 				{
 					"path": "src/lib/ui/dropdown-menu/dropdown-menu-sub.svelte",
 					"type": "registry:file",
-					"target": "ui/dropdown-menu/dropdown-menu-sub.svelte"
+					"target": "dropdown-menu/dropdown-menu-sub.svelte"
 				},
 				{
 					"path": "src/lib/ui/dropdown-menu/dropdown-menu-trigger.svelte",
 					"type": "registry:file",
-					"target": "ui/dropdown-menu/dropdown-menu-trigger.svelte"
+					"target": "dropdown-menu/dropdown-menu-trigger.svelte"
 				},
 				{
 					"path": "src/lib/ui/dropdown-menu/dropdown-menu.svelte",
 					"type": "registry:file",
-					"target": "ui/dropdown-menu/dropdown-menu.svelte"
+					"target": "dropdown-menu/dropdown-menu.svelte"
 				},
 				{
 					"path": "src/lib/ui/dropdown-menu/index.ts",
 					"type": "registry:file",
-					"target": "ui/dropdown-menu/index.ts"
+					"target": "dropdown-menu/index.ts"
 				}
 			]
 		},
 		{
 			"name": "ui-empty",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-empty",
 			"description": "shadcn-svelte's empty, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -7485,43 +8302,43 @@
 				{
 					"path": "src/lib/ui/empty/empty-content.svelte",
 					"type": "registry:file",
-					"target": "ui/empty/empty-content.svelte"
+					"target": "empty/empty-content.svelte"
 				},
 				{
 					"path": "src/lib/ui/empty/empty-description.svelte",
 					"type": "registry:file",
-					"target": "ui/empty/empty-description.svelte"
+					"target": "empty/empty-description.svelte"
 				},
 				{
 					"path": "src/lib/ui/empty/empty-header.svelte",
 					"type": "registry:file",
-					"target": "ui/empty/empty-header.svelte"
+					"target": "empty/empty-header.svelte"
 				},
 				{
 					"path": "src/lib/ui/empty/empty-media.svelte",
 					"type": "registry:file",
-					"target": "ui/empty/empty-media.svelte"
+					"target": "empty/empty-media.svelte"
 				},
 				{
 					"path": "src/lib/ui/empty/empty-title.svelte",
 					"type": "registry:file",
-					"target": "ui/empty/empty-title.svelte"
+					"target": "empty/empty-title.svelte"
 				},
 				{
 					"path": "src/lib/ui/empty/empty.svelte",
 					"type": "registry:file",
-					"target": "ui/empty/empty.svelte"
+					"target": "empty/empty.svelte"
 				},
 				{
 					"path": "src/lib/ui/empty/index.ts",
 					"type": "registry:file",
-					"target": "ui/empty/index.ts"
+					"target": "empty/index.ts"
 				}
 			]
 		},
 		{
 			"name": "ui-field",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-field",
 			"description": "shadcn-svelte's field, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -7536,63 +8353,63 @@
 				{
 					"path": "src/lib/ui/field/field-content.svelte",
 					"type": "registry:file",
-					"target": "ui/field/field-content.svelte"
+					"target": "field/field-content.svelte"
 				},
 				{
 					"path": "src/lib/ui/field/field-description.svelte",
 					"type": "registry:file",
-					"target": "ui/field/field-description.svelte"
+					"target": "field/field-description.svelte"
 				},
 				{
 					"path": "src/lib/ui/field/field-error.svelte",
 					"type": "registry:file",
-					"target": "ui/field/field-error.svelte"
+					"target": "field/field-error.svelte"
 				},
 				{
 					"path": "src/lib/ui/field/field-group.svelte",
 					"type": "registry:file",
-					"target": "ui/field/field-group.svelte"
+					"target": "field/field-group.svelte"
 				},
 				{
 					"path": "src/lib/ui/field/field-label.svelte",
 					"type": "registry:file",
-					"target": "ui/field/field-label.svelte"
+					"target": "field/field-label.svelte"
 				},
 				{
 					"path": "src/lib/ui/field/field-legend.svelte",
 					"type": "registry:file",
-					"target": "ui/field/field-legend.svelte"
+					"target": "field/field-legend.svelte"
 				},
 				{
 					"path": "src/lib/ui/field/field-separator.svelte",
 					"type": "registry:file",
-					"target": "ui/field/field-separator.svelte"
+					"target": "field/field-separator.svelte"
 				},
 				{
 					"path": "src/lib/ui/field/field-set.svelte",
 					"type": "registry:file",
-					"target": "ui/field/field-set.svelte"
+					"target": "field/field-set.svelte"
 				},
 				{
 					"path": "src/lib/ui/field/field-title.svelte",
 					"type": "registry:file",
-					"target": "ui/field/field-title.svelte"
+					"target": "field/field-title.svelte"
 				},
 				{
 					"path": "src/lib/ui/field/field.svelte",
 					"type": "registry:file",
-					"target": "ui/field/field.svelte"
+					"target": "field/field.svelte"
 				},
 				{
 					"path": "src/lib/ui/field/index.ts",
 					"type": "registry:file",
-					"target": "ui/field/index.ts"
+					"target": "field/index.ts"
 				}
 			]
 		},
 		{
 			"name": "ui-hover-card",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-hover-card",
 			"description": "shadcn-svelte's hover-card, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -7605,33 +8422,55 @@
 				{
 					"path": "src/lib/ui/hover-card/hover-card-content.svelte",
 					"type": "registry:file",
-					"target": "ui/hover-card/hover-card-content.svelte"
+					"target": "hover-card/hover-card-content.svelte"
 				},
 				{
 					"path": "src/lib/ui/hover-card/hover-card-portal.svelte",
 					"type": "registry:file",
-					"target": "ui/hover-card/hover-card-portal.svelte"
+					"target": "hover-card/hover-card-portal.svelte"
 				},
 				{
 					"path": "src/lib/ui/hover-card/hover-card-trigger.svelte",
 					"type": "registry:file",
-					"target": "ui/hover-card/hover-card-trigger.svelte"
+					"target": "hover-card/hover-card-trigger.svelte"
 				},
 				{
 					"path": "src/lib/ui/hover-card/hover-card.svelte",
 					"type": "registry:file",
-					"target": "ui/hover-card/hover-card.svelte"
+					"target": "hover-card/hover-card.svelte"
 				},
 				{
 					"path": "src/lib/ui/hover-card/index.ts",
 					"type": "registry:file",
-					"target": "ui/hover-card/index.ts"
+					"target": "hover-card/index.ts"
+				}
+			]
+		},
+		{
+			"name": "ui-icon-button",
+			"type": "registry:ui",
+			"title": "ui-icon-button",
+			"description": "shadcn-svelte's icon-button, vendored with the brand's changes (packages/brand-svelte/README.md).",
+			"dependencies": [],
+			"registryDependencies": [
+				"local:ui-button"
+			],
+			"files": [
+				{
+					"path": "src/lib/ui/icon-button/icon-button.svelte",
+					"type": "registry:file",
+					"target": "icon-button/icon-button.svelte"
+				},
+				{
+					"path": "src/lib/ui/icon-button/index.ts",
+					"type": "registry:file",
+					"target": "icon-button/index.ts"
 				}
 			]
 		},
 		{
 			"name": "ui-input",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-input",
 			"description": "shadcn-svelte's input, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [],
@@ -7642,18 +8481,18 @@
 				{
 					"path": "src/lib/ui/input/index.ts",
 					"type": "registry:file",
-					"target": "ui/input/index.ts"
+					"target": "input/index.ts"
 				},
 				{
 					"path": "src/lib/ui/input/input.svelte",
 					"type": "registry:file",
-					"target": "ui/input/input.svelte"
+					"target": "input/input.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-input-group",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-input-group",
 			"description": "shadcn-svelte's input-group, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -7669,43 +8508,43 @@
 				{
 					"path": "src/lib/ui/input-group/index.ts",
 					"type": "registry:file",
-					"target": "ui/input-group/index.ts"
+					"target": "input-group/index.ts"
 				},
 				{
 					"path": "src/lib/ui/input-group/input-group-addon.svelte",
 					"type": "registry:file",
-					"target": "ui/input-group/input-group-addon.svelte"
+					"target": "input-group/input-group-addon.svelte"
 				},
 				{
 					"path": "src/lib/ui/input-group/input-group-button.svelte",
 					"type": "registry:file",
-					"target": "ui/input-group/input-group-button.svelte"
+					"target": "input-group/input-group-button.svelte"
 				},
 				{
 					"path": "src/lib/ui/input-group/input-group-input.svelte",
 					"type": "registry:file",
-					"target": "ui/input-group/input-group-input.svelte"
+					"target": "input-group/input-group-input.svelte"
 				},
 				{
 					"path": "src/lib/ui/input-group/input-group-text.svelte",
 					"type": "registry:file",
-					"target": "ui/input-group/input-group-text.svelte"
+					"target": "input-group/input-group-text.svelte"
 				},
 				{
 					"path": "src/lib/ui/input-group/input-group-textarea.svelte",
 					"type": "registry:file",
-					"target": "ui/input-group/input-group-textarea.svelte"
+					"target": "input-group/input-group-textarea.svelte"
 				},
 				{
 					"path": "src/lib/ui/input-group/input-group.svelte",
 					"type": "registry:file",
-					"target": "ui/input-group/input-group.svelte"
+					"target": "input-group/input-group.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-input-otp",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-input-otp",
 			"description": "shadcn-svelte's input-otp, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -7719,33 +8558,33 @@
 				{
 					"path": "src/lib/ui/input-otp/index.ts",
 					"type": "registry:file",
-					"target": "ui/input-otp/index.ts"
+					"target": "input-otp/index.ts"
 				},
 				{
 					"path": "src/lib/ui/input-otp/input-otp-group.svelte",
 					"type": "registry:file",
-					"target": "ui/input-otp/input-otp-group.svelte"
+					"target": "input-otp/input-otp-group.svelte"
 				},
 				{
 					"path": "src/lib/ui/input-otp/input-otp-separator.svelte",
 					"type": "registry:file",
-					"target": "ui/input-otp/input-otp-separator.svelte"
+					"target": "input-otp/input-otp-separator.svelte"
 				},
 				{
 					"path": "src/lib/ui/input-otp/input-otp-slot.svelte",
 					"type": "registry:file",
-					"target": "ui/input-otp/input-otp-slot.svelte"
+					"target": "input-otp/input-otp-slot.svelte"
 				},
 				{
 					"path": "src/lib/ui/input-otp/input-otp.svelte",
 					"type": "registry:file",
-					"target": "ui/input-otp/input-otp.svelte"
+					"target": "input-otp/input-otp.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-item",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-item",
 			"description": "shadcn-svelte's item, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -7759,63 +8598,63 @@
 				{
 					"path": "src/lib/ui/item/index.ts",
 					"type": "registry:file",
-					"target": "ui/item/index.ts"
+					"target": "item/index.ts"
 				},
 				{
 					"path": "src/lib/ui/item/item-actions.svelte",
 					"type": "registry:file",
-					"target": "ui/item/item-actions.svelte"
+					"target": "item/item-actions.svelte"
 				},
 				{
 					"path": "src/lib/ui/item/item-content.svelte",
 					"type": "registry:file",
-					"target": "ui/item/item-content.svelte"
+					"target": "item/item-content.svelte"
 				},
 				{
 					"path": "src/lib/ui/item/item-description.svelte",
 					"type": "registry:file",
-					"target": "ui/item/item-description.svelte"
+					"target": "item/item-description.svelte"
 				},
 				{
 					"path": "src/lib/ui/item/item-footer.svelte",
 					"type": "registry:file",
-					"target": "ui/item/item-footer.svelte"
+					"target": "item/item-footer.svelte"
 				},
 				{
 					"path": "src/lib/ui/item/item-group.svelte",
 					"type": "registry:file",
-					"target": "ui/item/item-group.svelte"
+					"target": "item/item-group.svelte"
 				},
 				{
 					"path": "src/lib/ui/item/item-header.svelte",
 					"type": "registry:file",
-					"target": "ui/item/item-header.svelte"
+					"target": "item/item-header.svelte"
 				},
 				{
 					"path": "src/lib/ui/item/item-media.svelte",
 					"type": "registry:file",
-					"target": "ui/item/item-media.svelte"
+					"target": "item/item-media.svelte"
 				},
 				{
 					"path": "src/lib/ui/item/item-separator.svelte",
 					"type": "registry:file",
-					"target": "ui/item/item-separator.svelte"
+					"target": "item/item-separator.svelte"
 				},
 				{
 					"path": "src/lib/ui/item/item-title.svelte",
 					"type": "registry:file",
-					"target": "ui/item/item-title.svelte"
+					"target": "item/item-title.svelte"
 				},
 				{
 					"path": "src/lib/ui/item/item.svelte",
 					"type": "registry:file",
-					"target": "ui/item/item.svelte"
+					"target": "item/item.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-kbd",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-kbd",
 			"description": "shadcn-svelte's kbd, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [],
@@ -7826,23 +8665,23 @@
 				{
 					"path": "src/lib/ui/kbd/index.ts",
 					"type": "registry:file",
-					"target": "ui/kbd/index.ts"
+					"target": "kbd/index.ts"
 				},
 				{
 					"path": "src/lib/ui/kbd/kbd-group.svelte",
 					"type": "registry:file",
-					"target": "ui/kbd/kbd-group.svelte"
+					"target": "kbd/kbd-group.svelte"
 				},
 				{
 					"path": "src/lib/ui/kbd/kbd.svelte",
 					"type": "registry:file",
-					"target": "ui/kbd/kbd.svelte"
+					"target": "kbd/kbd.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-label",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-label",
 			"description": "shadcn-svelte's label, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -7855,18 +8694,18 @@
 				{
 					"path": "src/lib/ui/label/index.ts",
 					"type": "registry:file",
-					"target": "ui/label/index.ts"
+					"target": "label/index.ts"
 				},
 				{
 					"path": "src/lib/ui/label/label.svelte",
 					"type": "registry:file",
-					"target": "ui/label/label.svelte"
+					"target": "label/label.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-marker",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-marker",
 			"description": "shadcn-svelte's marker, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -7879,28 +8718,28 @@
 				{
 					"path": "src/lib/ui/marker/index.ts",
 					"type": "registry:file",
-					"target": "ui/marker/index.ts"
+					"target": "marker/index.ts"
 				},
 				{
 					"path": "src/lib/ui/marker/marker-content.svelte",
 					"type": "registry:file",
-					"target": "ui/marker/marker-content.svelte"
+					"target": "marker/marker-content.svelte"
 				},
 				{
 					"path": "src/lib/ui/marker/marker-icon.svelte",
 					"type": "registry:file",
-					"target": "ui/marker/marker-icon.svelte"
+					"target": "marker/marker-icon.svelte"
 				},
 				{
 					"path": "src/lib/ui/marker/marker.svelte",
 					"type": "registry:file",
-					"target": "ui/marker/marker.svelte"
+					"target": "marker/marker.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-menubar",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-menubar",
 			"description": "shadcn-svelte's menubar, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -7914,98 +8753,98 @@
 				{
 					"path": "src/lib/ui/menubar/index.ts",
 					"type": "registry:file",
-					"target": "ui/menubar/index.ts"
+					"target": "menubar/index.ts"
 				},
 				{
 					"path": "src/lib/ui/menubar/menubar-checkbox-item.svelte",
 					"type": "registry:file",
-					"target": "ui/menubar/menubar-checkbox-item.svelte"
+					"target": "menubar/menubar-checkbox-item.svelte"
 				},
 				{
 					"path": "src/lib/ui/menubar/menubar-content.svelte",
 					"type": "registry:file",
-					"target": "ui/menubar/menubar-content.svelte"
+					"target": "menubar/menubar-content.svelte"
 				},
 				{
 					"path": "src/lib/ui/menubar/menubar-group-heading.svelte",
 					"type": "registry:file",
-					"target": "ui/menubar/menubar-group-heading.svelte"
+					"target": "menubar/menubar-group-heading.svelte"
 				},
 				{
 					"path": "src/lib/ui/menubar/menubar-group.svelte",
 					"type": "registry:file",
-					"target": "ui/menubar/menubar-group.svelte"
+					"target": "menubar/menubar-group.svelte"
 				},
 				{
 					"path": "src/lib/ui/menubar/menubar-item.svelte",
 					"type": "registry:file",
-					"target": "ui/menubar/menubar-item.svelte"
+					"target": "menubar/menubar-item.svelte"
 				},
 				{
 					"path": "src/lib/ui/menubar/menubar-label.svelte",
 					"type": "registry:file",
-					"target": "ui/menubar/menubar-label.svelte"
+					"target": "menubar/menubar-label.svelte"
 				},
 				{
 					"path": "src/lib/ui/menubar/menubar-menu.svelte",
 					"type": "registry:file",
-					"target": "ui/menubar/menubar-menu.svelte"
+					"target": "menubar/menubar-menu.svelte"
 				},
 				{
 					"path": "src/lib/ui/menubar/menubar-portal.svelte",
 					"type": "registry:file",
-					"target": "ui/menubar/menubar-portal.svelte"
+					"target": "menubar/menubar-portal.svelte"
 				},
 				{
 					"path": "src/lib/ui/menubar/menubar-radio-group.svelte",
 					"type": "registry:file",
-					"target": "ui/menubar/menubar-radio-group.svelte"
+					"target": "menubar/menubar-radio-group.svelte"
 				},
 				{
 					"path": "src/lib/ui/menubar/menubar-radio-item.svelte",
 					"type": "registry:file",
-					"target": "ui/menubar/menubar-radio-item.svelte"
+					"target": "menubar/menubar-radio-item.svelte"
 				},
 				{
 					"path": "src/lib/ui/menubar/menubar-separator.svelte",
 					"type": "registry:file",
-					"target": "ui/menubar/menubar-separator.svelte"
+					"target": "menubar/menubar-separator.svelte"
 				},
 				{
 					"path": "src/lib/ui/menubar/menubar-shortcut.svelte",
 					"type": "registry:file",
-					"target": "ui/menubar/menubar-shortcut.svelte"
+					"target": "menubar/menubar-shortcut.svelte"
 				},
 				{
 					"path": "src/lib/ui/menubar/menubar-sub-content.svelte",
 					"type": "registry:file",
-					"target": "ui/menubar/menubar-sub-content.svelte"
+					"target": "menubar/menubar-sub-content.svelte"
 				},
 				{
 					"path": "src/lib/ui/menubar/menubar-sub-trigger.svelte",
 					"type": "registry:file",
-					"target": "ui/menubar/menubar-sub-trigger.svelte"
+					"target": "menubar/menubar-sub-trigger.svelte"
 				},
 				{
 					"path": "src/lib/ui/menubar/menubar-sub.svelte",
 					"type": "registry:file",
-					"target": "ui/menubar/menubar-sub.svelte"
+					"target": "menubar/menubar-sub.svelte"
 				},
 				{
 					"path": "src/lib/ui/menubar/menubar-trigger.svelte",
 					"type": "registry:file",
-					"target": "ui/menubar/menubar-trigger.svelte"
+					"target": "menubar/menubar-trigger.svelte"
 				},
 				{
 					"path": "src/lib/ui/menubar/menubar.svelte",
 					"type": "registry:file",
-					"target": "ui/menubar/menubar.svelte"
+					"target": "menubar/menubar.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-message",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-message",
 			"description": "shadcn-svelte's message, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [],
@@ -8016,43 +8855,43 @@
 				{
 					"path": "src/lib/ui/message/index.ts",
 					"type": "registry:file",
-					"target": "ui/message/index.ts"
+					"target": "message/index.ts"
 				},
 				{
 					"path": "src/lib/ui/message/message-avatar.svelte",
 					"type": "registry:file",
-					"target": "ui/message/message-avatar.svelte"
+					"target": "message/message-avatar.svelte"
 				},
 				{
 					"path": "src/lib/ui/message/message-content.svelte",
 					"type": "registry:file",
-					"target": "ui/message/message-content.svelte"
+					"target": "message/message-content.svelte"
 				},
 				{
 					"path": "src/lib/ui/message/message-footer.svelte",
 					"type": "registry:file",
-					"target": "ui/message/message-footer.svelte"
+					"target": "message/message-footer.svelte"
 				},
 				{
 					"path": "src/lib/ui/message/message-group.svelte",
 					"type": "registry:file",
-					"target": "ui/message/message-group.svelte"
+					"target": "message/message-group.svelte"
 				},
 				{
 					"path": "src/lib/ui/message/message-header.svelte",
 					"type": "registry:file",
-					"target": "ui/message/message-header.svelte"
+					"target": "message/message-header.svelte"
 				},
 				{
 					"path": "src/lib/ui/message/message.svelte",
 					"type": "registry:file",
-					"target": "ui/message/message.svelte"
+					"target": "message/message.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-message-scroller",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-message-scroller",
 			"description": "shadcn-svelte's message-scroller, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -8067,63 +8906,63 @@
 				{
 					"path": "src/lib/ui/message-scroller/context.svelte.ts",
 					"type": "registry:file",
-					"target": "ui/message-scroller/context.svelte.ts"
+					"target": "message-scroller/context.svelte.ts"
 				},
 				{
 					"path": "src/lib/ui/message-scroller/index.ts",
 					"type": "registry:file",
-					"target": "ui/message-scroller/index.ts"
+					"target": "message-scroller/index.ts"
 				},
 				{
 					"path": "src/lib/ui/message-scroller/message-scroller-button.svelte",
 					"type": "registry:file",
-					"target": "ui/message-scroller/message-scroller-button.svelte"
+					"target": "message-scroller/message-scroller-button.svelte"
 				},
 				{
 					"path": "src/lib/ui/message-scroller/message-scroller-content.svelte",
 					"type": "registry:file",
-					"target": "ui/message-scroller/message-scroller-content.svelte"
+					"target": "message-scroller/message-scroller-content.svelte"
 				},
 				{
 					"path": "src/lib/ui/message-scroller/message-scroller-item.svelte",
 					"type": "registry:file",
-					"target": "ui/message-scroller/message-scroller-item.svelte"
+					"target": "message-scroller/message-scroller-item.svelte"
 				},
 				{
 					"path": "src/lib/ui/message-scroller/message-scroller-provider.svelte",
 					"type": "registry:file",
-					"target": "ui/message-scroller/message-scroller-provider.svelte"
+					"target": "message-scroller/message-scroller-provider.svelte"
 				},
 				{
 					"path": "src/lib/ui/message-scroller/message-scroller-viewport.svelte",
 					"type": "registry:file",
-					"target": "ui/message-scroller/message-scroller-viewport.svelte"
+					"target": "message-scroller/message-scroller-viewport.svelte"
 				},
 				{
 					"path": "src/lib/ui/message-scroller/message-scroller.svelte",
 					"type": "registry:file",
-					"target": "ui/message-scroller/message-scroller.svelte"
+					"target": "message-scroller/message-scroller.svelte"
 				},
 				{
 					"path": "src/lib/ui/message-scroller/story-jump-controls.svelte",
 					"type": "registry:file",
-					"target": "ui/message-scroller/story-jump-controls.svelte"
+					"target": "message-scroller/story-jump-controls.svelte"
 				},
 				{
 					"path": "src/lib/ui/message-scroller/story-restore-position.svelte",
 					"type": "registry:file",
-					"target": "ui/message-scroller/story-restore-position.svelte"
+					"target": "message-scroller/story-restore-position.svelte"
 				},
 				{
 					"path": "src/lib/ui/message-scroller/story-scroll-status.svelte",
 					"type": "registry:file",
-					"target": "ui/message-scroller/story-scroll-status.svelte"
+					"target": "message-scroller/story-scroll-status.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-navigation-menu",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-navigation-menu",
 			"description": "shadcn-svelte's navigation-menu, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -8138,53 +8977,53 @@
 				{
 					"path": "src/lib/ui/navigation-menu/index.ts",
 					"type": "registry:file",
-					"target": "ui/navigation-menu/index.ts"
+					"target": "navigation-menu/index.ts"
 				},
 				{
 					"path": "src/lib/ui/navigation-menu/navigation-menu-content.svelte",
 					"type": "registry:file",
-					"target": "ui/navigation-menu/navigation-menu-content.svelte"
+					"target": "navigation-menu/navigation-menu-content.svelte"
 				},
 				{
 					"path": "src/lib/ui/navigation-menu/navigation-menu-indicator.svelte",
 					"type": "registry:file",
-					"target": "ui/navigation-menu/navigation-menu-indicator.svelte"
+					"target": "navigation-menu/navigation-menu-indicator.svelte"
 				},
 				{
 					"path": "src/lib/ui/navigation-menu/navigation-menu-item.svelte",
 					"type": "registry:file",
-					"target": "ui/navigation-menu/navigation-menu-item.svelte"
+					"target": "navigation-menu/navigation-menu-item.svelte"
 				},
 				{
 					"path": "src/lib/ui/navigation-menu/navigation-menu-link.svelte",
 					"type": "registry:file",
-					"target": "ui/navigation-menu/navigation-menu-link.svelte"
+					"target": "navigation-menu/navigation-menu-link.svelte"
 				},
 				{
 					"path": "src/lib/ui/navigation-menu/navigation-menu-list.svelte",
 					"type": "registry:file",
-					"target": "ui/navigation-menu/navigation-menu-list.svelte"
+					"target": "navigation-menu/navigation-menu-list.svelte"
 				},
 				{
 					"path": "src/lib/ui/navigation-menu/navigation-menu-trigger.svelte",
 					"type": "registry:file",
-					"target": "ui/navigation-menu/navigation-menu-trigger.svelte"
+					"target": "navigation-menu/navigation-menu-trigger.svelte"
 				},
 				{
 					"path": "src/lib/ui/navigation-menu/navigation-menu-viewport.svelte",
 					"type": "registry:file",
-					"target": "ui/navigation-menu/navigation-menu-viewport.svelte"
+					"target": "navigation-menu/navigation-menu-viewport.svelte"
 				},
 				{
 					"path": "src/lib/ui/navigation-menu/navigation-menu.svelte",
 					"type": "registry:file",
-					"target": "ui/navigation-menu/navigation-menu.svelte"
+					"target": "navigation-menu/navigation-menu.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-pagination",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-pagination",
 			"description": "shadcn-svelte's pagination, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -8199,58 +9038,58 @@
 				{
 					"path": "src/lib/ui/pagination/index.ts",
 					"type": "registry:file",
-					"target": "ui/pagination/index.ts"
+					"target": "pagination/index.ts"
 				},
 				{
 					"path": "src/lib/ui/pagination/pagination-content.svelte",
 					"type": "registry:file",
-					"target": "ui/pagination/pagination-content.svelte"
+					"target": "pagination/pagination-content.svelte"
 				},
 				{
 					"path": "src/lib/ui/pagination/pagination-ellipsis.svelte",
 					"type": "registry:file",
-					"target": "ui/pagination/pagination-ellipsis.svelte"
+					"target": "pagination/pagination-ellipsis.svelte"
 				},
 				{
 					"path": "src/lib/ui/pagination/pagination-item.svelte",
 					"type": "registry:file",
-					"target": "ui/pagination/pagination-item.svelte"
+					"target": "pagination/pagination-item.svelte"
 				},
 				{
 					"path": "src/lib/ui/pagination/pagination-link.svelte",
 					"type": "registry:file",
-					"target": "ui/pagination/pagination-link.svelte"
+					"target": "pagination/pagination-link.svelte"
 				},
 				{
 					"path": "src/lib/ui/pagination/pagination-next-button.svelte",
 					"type": "registry:file",
-					"target": "ui/pagination/pagination-next-button.svelte"
+					"target": "pagination/pagination-next-button.svelte"
 				},
 				{
 					"path": "src/lib/ui/pagination/pagination-next.svelte",
 					"type": "registry:file",
-					"target": "ui/pagination/pagination-next.svelte"
+					"target": "pagination/pagination-next.svelte"
 				},
 				{
 					"path": "src/lib/ui/pagination/pagination-prev-button.svelte",
 					"type": "registry:file",
-					"target": "ui/pagination/pagination-prev-button.svelte"
+					"target": "pagination/pagination-prev-button.svelte"
 				},
 				{
 					"path": "src/lib/ui/pagination/pagination-previous.svelte",
 					"type": "registry:file",
-					"target": "ui/pagination/pagination-previous.svelte"
+					"target": "pagination/pagination-previous.svelte"
 				},
 				{
 					"path": "src/lib/ui/pagination/pagination.svelte",
 					"type": "registry:file",
-					"target": "ui/pagination/pagination.svelte"
+					"target": "pagination/pagination.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-popover",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-popover",
 			"description": "shadcn-svelte's popover, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -8263,53 +9102,53 @@
 				{
 					"path": "src/lib/ui/popover/index.ts",
 					"type": "registry:file",
-					"target": "ui/popover/index.ts"
+					"target": "popover/index.ts"
 				},
 				{
 					"path": "src/lib/ui/popover/popover-close.svelte",
 					"type": "registry:file",
-					"target": "ui/popover/popover-close.svelte"
+					"target": "popover/popover-close.svelte"
 				},
 				{
 					"path": "src/lib/ui/popover/popover-content.svelte",
 					"type": "registry:file",
-					"target": "ui/popover/popover-content.svelte"
+					"target": "popover/popover-content.svelte"
 				},
 				{
 					"path": "src/lib/ui/popover/popover-description.svelte",
 					"type": "registry:file",
-					"target": "ui/popover/popover-description.svelte"
+					"target": "popover/popover-description.svelte"
 				},
 				{
 					"path": "src/lib/ui/popover/popover-header.svelte",
 					"type": "registry:file",
-					"target": "ui/popover/popover-header.svelte"
+					"target": "popover/popover-header.svelte"
 				},
 				{
 					"path": "src/lib/ui/popover/popover-portal.svelte",
 					"type": "registry:file",
-					"target": "ui/popover/popover-portal.svelte"
+					"target": "popover/popover-portal.svelte"
 				},
 				{
 					"path": "src/lib/ui/popover/popover-title.svelte",
 					"type": "registry:file",
-					"target": "ui/popover/popover-title.svelte"
+					"target": "popover/popover-title.svelte"
 				},
 				{
 					"path": "src/lib/ui/popover/popover-trigger.svelte",
 					"type": "registry:file",
-					"target": "ui/popover/popover-trigger.svelte"
+					"target": "popover/popover-trigger.svelte"
 				},
 				{
 					"path": "src/lib/ui/popover/popover.svelte",
 					"type": "registry:file",
-					"target": "ui/popover/popover.svelte"
+					"target": "popover/popover.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-progress",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-progress",
 			"description": "shadcn-svelte's progress, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -8322,28 +9161,28 @@
 				{
 					"path": "src/lib/ui/progress/index.ts",
 					"type": "registry:file",
-					"target": "ui/progress/index.ts"
+					"target": "progress/index.ts"
 				},
 				{
 					"path": "src/lib/ui/progress/progress-label.svelte",
 					"type": "registry:file",
-					"target": "ui/progress/progress-label.svelte"
+					"target": "progress/progress-label.svelte"
 				},
 				{
 					"path": "src/lib/ui/progress/progress-value.svelte",
 					"type": "registry:file",
-					"target": "ui/progress/progress-value.svelte"
+					"target": "progress/progress-value.svelte"
 				},
 				{
 					"path": "src/lib/ui/progress/progress.svelte",
 					"type": "registry:file",
-					"target": "ui/progress/progress.svelte"
+					"target": "progress/progress.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-questionnaire",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-questionnaire",
 			"description": "shadcn-svelte's questionnaire, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -8358,93 +9197,93 @@
 				{
 					"path": "src/lib/ui/questionnaire/context.svelte.ts",
 					"type": "registry:file",
-					"target": "ui/questionnaire/context.svelte.ts"
+					"target": "questionnaire/context.svelte.ts"
 				},
 				{
 					"path": "src/lib/ui/questionnaire/index.ts",
 					"type": "registry:file",
-					"target": "ui/questionnaire/index.ts"
+					"target": "questionnaire/index.ts"
 				},
 				{
 					"path": "src/lib/ui/questionnaire/questionnaire-actions.svelte",
 					"type": "registry:file",
-					"target": "ui/questionnaire/questionnaire-actions.svelte"
+					"target": "questionnaire/questionnaire-actions.svelte"
 				},
 				{
 					"path": "src/lib/ui/questionnaire/questionnaire-choice-description.svelte",
 					"type": "registry:file",
-					"target": "ui/questionnaire/questionnaire-choice-description.svelte"
+					"target": "questionnaire/questionnaire-choice-description.svelte"
 				},
 				{
 					"path": "src/lib/ui/questionnaire/questionnaire-choice.svelte",
 					"type": "registry:file",
-					"target": "ui/questionnaire/questionnaire-choice.svelte"
+					"target": "questionnaire/questionnaire-choice.svelte"
 				},
 				{
 					"path": "src/lib/ui/questionnaire/questionnaire-choices.svelte",
 					"type": "registry:file",
-					"target": "ui/questionnaire/questionnaire-choices.svelte"
+					"target": "questionnaire/questionnaire-choices.svelte"
 				},
 				{
 					"path": "src/lib/ui/questionnaire/questionnaire-description.svelte",
 					"type": "registry:file",
-					"target": "ui/questionnaire/questionnaire-description.svelte"
+					"target": "questionnaire/questionnaire-description.svelte"
 				},
 				{
 					"path": "src/lib/ui/questionnaire/questionnaire-error.svelte",
 					"type": "registry:file",
-					"target": "ui/questionnaire/questionnaire-error.svelte"
+					"target": "questionnaire/questionnaire-error.svelte"
 				},
 				{
 					"path": "src/lib/ui/questionnaire/questionnaire-input.svelte",
 					"type": "registry:file",
-					"target": "ui/questionnaire/questionnaire-input.svelte"
+					"target": "questionnaire/questionnaire-input.svelte"
 				},
 				{
 					"path": "src/lib/ui/questionnaire/questionnaire-item.svelte",
 					"type": "registry:file",
-					"target": "ui/questionnaire/questionnaire-item.svelte"
+					"target": "questionnaire/questionnaire-item.svelte"
 				},
 				{
 					"path": "src/lib/ui/questionnaire/questionnaire-next.svelte",
 					"type": "registry:file",
-					"target": "ui/questionnaire/questionnaire-next.svelte"
+					"target": "questionnaire/questionnaire-next.svelte"
 				},
 				{
 					"path": "src/lib/ui/questionnaire/questionnaire-previous.svelte",
 					"type": "registry:file",
-					"target": "ui/questionnaire/questionnaire-previous.svelte"
+					"target": "questionnaire/questionnaire-previous.svelte"
 				},
 				{
 					"path": "src/lib/ui/questionnaire/questionnaire-progress.svelte",
 					"type": "registry:file",
-					"target": "ui/questionnaire/questionnaire-progress.svelte"
+					"target": "questionnaire/questionnaire-progress.svelte"
 				},
 				{
 					"path": "src/lib/ui/questionnaire/questionnaire-skip.svelte",
 					"type": "registry:file",
-					"target": "ui/questionnaire/questionnaire-skip.svelte"
+					"target": "questionnaire/questionnaire-skip.svelte"
 				},
 				{
 					"path": "src/lib/ui/questionnaire/questionnaire-submit.svelte",
 					"type": "registry:file",
-					"target": "ui/questionnaire/questionnaire-submit.svelte"
+					"target": "questionnaire/questionnaire-submit.svelte"
 				},
 				{
 					"path": "src/lib/ui/questionnaire/questionnaire-title.svelte",
 					"type": "registry:file",
-					"target": "ui/questionnaire/questionnaire-title.svelte"
+					"target": "questionnaire/questionnaire-title.svelte"
 				},
 				{
 					"path": "src/lib/ui/questionnaire/questionnaire.svelte",
 					"type": "registry:file",
-					"target": "ui/questionnaire/questionnaire.svelte"
+					"target": "questionnaire/questionnaire.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-radio-group",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-radio-group",
 			"description": "shadcn-svelte's radio-group, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -8458,23 +9297,23 @@
 				{
 					"path": "src/lib/ui/radio-group/index.ts",
 					"type": "registry:file",
-					"target": "ui/radio-group/index.ts"
+					"target": "radio-group/index.ts"
 				},
 				{
 					"path": "src/lib/ui/radio-group/radio-group-item.svelte",
 					"type": "registry:file",
-					"target": "ui/radio-group/radio-group-item.svelte"
+					"target": "radio-group/radio-group-item.svelte"
 				},
 				{
 					"path": "src/lib/ui/radio-group/radio-group.svelte",
 					"type": "registry:file",
-					"target": "ui/radio-group/radio-group.svelte"
+					"target": "radio-group/radio-group.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-resizable",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-resizable",
 			"description": "shadcn-svelte's resizable, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -8487,23 +9326,23 @@
 				{
 					"path": "src/lib/ui/resizable/index.ts",
 					"type": "registry:file",
-					"target": "ui/resizable/index.ts"
+					"target": "resizable/index.ts"
 				},
 				{
 					"path": "src/lib/ui/resizable/resizable-handle.svelte",
 					"type": "registry:file",
-					"target": "ui/resizable/resizable-handle.svelte"
+					"target": "resizable/resizable-handle.svelte"
 				},
 				{
 					"path": "src/lib/ui/resizable/resizable-pane-group.svelte",
 					"type": "registry:file",
-					"target": "ui/resizable/resizable-pane-group.svelte"
+					"target": "resizable/resizable-pane-group.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-scroll-area",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-scroll-area",
 			"description": "shadcn-svelte's scroll-area, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -8516,23 +9355,23 @@
 				{
 					"path": "src/lib/ui/scroll-area/index.ts",
 					"type": "registry:file",
-					"target": "ui/scroll-area/index.ts"
+					"target": "scroll-area/index.ts"
 				},
 				{
 					"path": "src/lib/ui/scroll-area/scroll-area-scrollbar.svelte",
 					"type": "registry:file",
-					"target": "ui/scroll-area/scroll-area-scrollbar.svelte"
+					"target": "scroll-area/scroll-area-scrollbar.svelte"
 				},
 				{
 					"path": "src/lib/ui/scroll-area/scroll-area.svelte",
 					"type": "registry:file",
-					"target": "ui/scroll-area/scroll-area.svelte"
+					"target": "scroll-area/scroll-area.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-select",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-select",
 			"description": "shadcn-svelte's select, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -8547,73 +9386,73 @@
 				{
 					"path": "src/lib/ui/select/index.ts",
 					"type": "registry:file",
-					"target": "ui/select/index.ts"
+					"target": "select/index.ts"
 				},
 				{
 					"path": "src/lib/ui/select/select-content.svelte",
 					"type": "registry:file",
-					"target": "ui/select/select-content.svelte"
+					"target": "select/select-content.svelte"
 				},
 				{
 					"path": "src/lib/ui/select/select-group-heading.svelte",
 					"type": "registry:file",
-					"target": "ui/select/select-group-heading.svelte"
+					"target": "select/select-group-heading.svelte"
 				},
 				{
 					"path": "src/lib/ui/select/select-group.svelte",
 					"type": "registry:file",
-					"target": "ui/select/select-group.svelte"
+					"target": "select/select-group.svelte"
 				},
 				{
 					"path": "src/lib/ui/select/select-item.svelte",
 					"type": "registry:file",
-					"target": "ui/select/select-item.svelte"
+					"target": "select/select-item.svelte"
 				},
 				{
 					"path": "src/lib/ui/select/select-label.svelte",
 					"type": "registry:file",
-					"target": "ui/select/select-label.svelte"
+					"target": "select/select-label.svelte"
 				},
 				{
 					"path": "src/lib/ui/select/select-portal.svelte",
 					"type": "registry:file",
-					"target": "ui/select/select-portal.svelte"
+					"target": "select/select-portal.svelte"
 				},
 				{
 					"path": "src/lib/ui/select/select-scroll-down-button.svelte",
 					"type": "registry:file",
-					"target": "ui/select/select-scroll-down-button.svelte"
+					"target": "select/select-scroll-down-button.svelte"
 				},
 				{
 					"path": "src/lib/ui/select/select-scroll-up-button.svelte",
 					"type": "registry:file",
-					"target": "ui/select/select-scroll-up-button.svelte"
+					"target": "select/select-scroll-up-button.svelte"
 				},
 				{
 					"path": "src/lib/ui/select/select-separator.svelte",
 					"type": "registry:file",
-					"target": "ui/select/select-separator.svelte"
+					"target": "select/select-separator.svelte"
 				},
 				{
 					"path": "src/lib/ui/select/select-trigger.svelte",
 					"type": "registry:file",
-					"target": "ui/select/select-trigger.svelte"
+					"target": "select/select-trigger.svelte"
 				},
 				{
 					"path": "src/lib/ui/select/select-value.svelte",
 					"type": "registry:file",
-					"target": "ui/select/select-value.svelte"
+					"target": "select/select-value.svelte"
 				},
 				{
 					"path": "src/lib/ui/select/select.svelte",
 					"type": "registry:file",
-					"target": "ui/select/select.svelte"
+					"target": "select/select.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-separator",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-separator",
 			"description": "shadcn-svelte's separator, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -8626,18 +9465,18 @@
 				{
 					"path": "src/lib/ui/separator/index.ts",
 					"type": "registry:file",
-					"target": "ui/separator/index.ts"
+					"target": "separator/index.ts"
 				},
 				{
 					"path": "src/lib/ui/separator/separator.svelte",
 					"type": "registry:file",
-					"target": "ui/separator/separator.svelte"
+					"target": "separator/separator.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-sheet",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-sheet",
 			"description": "shadcn-svelte's sheet, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -8652,71 +9491,73 @@
 				{
 					"path": "src/lib/ui/sheet/index.ts",
 					"type": "registry:file",
-					"target": "ui/sheet/index.ts"
+					"target": "sheet/index.ts"
 				},
 				{
 					"path": "src/lib/ui/sheet/sheet-close.svelte",
 					"type": "registry:file",
-					"target": "ui/sheet/sheet-close.svelte"
+					"target": "sheet/sheet-close.svelte"
 				},
 				{
 					"path": "src/lib/ui/sheet/sheet-content.svelte",
 					"type": "registry:file",
-					"target": "ui/sheet/sheet-content.svelte"
+					"target": "sheet/sheet-content.svelte"
 				},
 				{
 					"path": "src/lib/ui/sheet/sheet-description.svelte",
 					"type": "registry:file",
-					"target": "ui/sheet/sheet-description.svelte"
+					"target": "sheet/sheet-description.svelte"
 				},
 				{
 					"path": "src/lib/ui/sheet/sheet-footer.svelte",
 					"type": "registry:file",
-					"target": "ui/sheet/sheet-footer.svelte"
+					"target": "sheet/sheet-footer.svelte"
 				},
 				{
 					"path": "src/lib/ui/sheet/sheet-header.svelte",
 					"type": "registry:file",
-					"target": "ui/sheet/sheet-header.svelte"
+					"target": "sheet/sheet-header.svelte"
 				},
 				{
 					"path": "src/lib/ui/sheet/sheet-overlay.svelte",
 					"type": "registry:file",
-					"target": "ui/sheet/sheet-overlay.svelte"
+					"target": "sheet/sheet-overlay.svelte"
 				},
 				{
 					"path": "src/lib/ui/sheet/sheet-portal.svelte",
 					"type": "registry:file",
-					"target": "ui/sheet/sheet-portal.svelte"
+					"target": "sheet/sheet-portal.svelte"
 				},
 				{
 					"path": "src/lib/ui/sheet/sheet-title.svelte",
 					"type": "registry:file",
-					"target": "ui/sheet/sheet-title.svelte"
+					"target": "sheet/sheet-title.svelte"
 				},
 				{
 					"path": "src/lib/ui/sheet/sheet-trigger.svelte",
 					"type": "registry:file",
-					"target": "ui/sheet/sheet-trigger.svelte"
+					"target": "sheet/sheet-trigger.svelte"
 				},
 				{
 					"path": "src/lib/ui/sheet/sheet.svelte",
 					"type": "registry:file",
-					"target": "ui/sheet/sheet.svelte"
+					"target": "sheet/sheet.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-sidebar",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-sidebar",
 			"description": "shadcn-svelte's sidebar, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0",
 				"bits-ui@^2.18.0",
 				"tailwind-variants@^3.3.1"
 			],
 			"registryDependencies": [
+				"local:hooks-is-mobile",
 				"local:ui-button",
 				"local:ui-input",
 				"local:ui-separator",
@@ -8727,145 +9568,140 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/hooks/is-mobile.svelte.ts",
-					"type": "registry:file",
-					"target": "hooks/is-mobile.svelte.ts"
-				},
-				{
 					"path": "src/lib/ui/sidebar/constants.ts",
 					"type": "registry:file",
-					"target": "ui/sidebar/constants.ts"
+					"target": "sidebar/constants.ts"
 				},
 				{
 					"path": "src/lib/ui/sidebar/context.svelte.ts",
 					"type": "registry:file",
-					"target": "ui/sidebar/context.svelte.ts"
+					"target": "sidebar/context.svelte.ts"
 				},
 				{
 					"path": "src/lib/ui/sidebar/index.ts",
 					"type": "registry:file",
-					"target": "ui/sidebar/index.ts"
+					"target": "sidebar/index.ts"
 				},
 				{
 					"path": "src/lib/ui/sidebar/sidebar-content.svelte",
 					"type": "registry:file",
-					"target": "ui/sidebar/sidebar-content.svelte"
+					"target": "sidebar/sidebar-content.svelte"
 				},
 				{
 					"path": "src/lib/ui/sidebar/sidebar-footer.svelte",
 					"type": "registry:file",
-					"target": "ui/sidebar/sidebar-footer.svelte"
+					"target": "sidebar/sidebar-footer.svelte"
 				},
 				{
 					"path": "src/lib/ui/sidebar/sidebar-group-action.svelte",
 					"type": "registry:file",
-					"target": "ui/sidebar/sidebar-group-action.svelte"
+					"target": "sidebar/sidebar-group-action.svelte"
 				},
 				{
 					"path": "src/lib/ui/sidebar/sidebar-group-content.svelte",
 					"type": "registry:file",
-					"target": "ui/sidebar/sidebar-group-content.svelte"
+					"target": "sidebar/sidebar-group-content.svelte"
 				},
 				{
 					"path": "src/lib/ui/sidebar/sidebar-group-label.svelte",
 					"type": "registry:file",
-					"target": "ui/sidebar/sidebar-group-label.svelte"
+					"target": "sidebar/sidebar-group-label.svelte"
 				},
 				{
 					"path": "src/lib/ui/sidebar/sidebar-group.svelte",
 					"type": "registry:file",
-					"target": "ui/sidebar/sidebar-group.svelte"
+					"target": "sidebar/sidebar-group.svelte"
 				},
 				{
 					"path": "src/lib/ui/sidebar/sidebar-header.svelte",
 					"type": "registry:file",
-					"target": "ui/sidebar/sidebar-header.svelte"
+					"target": "sidebar/sidebar-header.svelte"
 				},
 				{
 					"path": "src/lib/ui/sidebar/sidebar-input.svelte",
 					"type": "registry:file",
-					"target": "ui/sidebar/sidebar-input.svelte"
+					"target": "sidebar/sidebar-input.svelte"
 				},
 				{
 					"path": "src/lib/ui/sidebar/sidebar-inset.svelte",
 					"type": "registry:file",
-					"target": "ui/sidebar/sidebar-inset.svelte"
+					"target": "sidebar/sidebar-inset.svelte"
 				},
 				{
 					"path": "src/lib/ui/sidebar/sidebar-menu-action.svelte",
 					"type": "registry:file",
-					"target": "ui/sidebar/sidebar-menu-action.svelte"
+					"target": "sidebar/sidebar-menu-action.svelte"
 				},
 				{
 					"path": "src/lib/ui/sidebar/sidebar-menu-badge.svelte",
 					"type": "registry:file",
-					"target": "ui/sidebar/sidebar-menu-badge.svelte"
+					"target": "sidebar/sidebar-menu-badge.svelte"
 				},
 				{
 					"path": "src/lib/ui/sidebar/sidebar-menu-button.svelte",
 					"type": "registry:file",
-					"target": "ui/sidebar/sidebar-menu-button.svelte"
+					"target": "sidebar/sidebar-menu-button.svelte"
 				},
 				{
 					"path": "src/lib/ui/sidebar/sidebar-menu-item.svelte",
 					"type": "registry:file",
-					"target": "ui/sidebar/sidebar-menu-item.svelte"
+					"target": "sidebar/sidebar-menu-item.svelte"
 				},
 				{
 					"path": "src/lib/ui/sidebar/sidebar-menu-skeleton.svelte",
 					"type": "registry:file",
-					"target": "ui/sidebar/sidebar-menu-skeleton.svelte"
+					"target": "sidebar/sidebar-menu-skeleton.svelte"
 				},
 				{
 					"path": "src/lib/ui/sidebar/sidebar-menu-sub-button.svelte",
 					"type": "registry:file",
-					"target": "ui/sidebar/sidebar-menu-sub-button.svelte"
+					"target": "sidebar/sidebar-menu-sub-button.svelte"
 				},
 				{
 					"path": "src/lib/ui/sidebar/sidebar-menu-sub-item.svelte",
 					"type": "registry:file",
-					"target": "ui/sidebar/sidebar-menu-sub-item.svelte"
+					"target": "sidebar/sidebar-menu-sub-item.svelte"
 				},
 				{
 					"path": "src/lib/ui/sidebar/sidebar-menu-sub.svelte",
 					"type": "registry:file",
-					"target": "ui/sidebar/sidebar-menu-sub.svelte"
+					"target": "sidebar/sidebar-menu-sub.svelte"
 				},
 				{
 					"path": "src/lib/ui/sidebar/sidebar-menu.svelte",
 					"type": "registry:file",
-					"target": "ui/sidebar/sidebar-menu.svelte"
+					"target": "sidebar/sidebar-menu.svelte"
 				},
 				{
 					"path": "src/lib/ui/sidebar/sidebar-provider.svelte",
 					"type": "registry:file",
-					"target": "ui/sidebar/sidebar-provider.svelte"
+					"target": "sidebar/sidebar-provider.svelte"
 				},
 				{
 					"path": "src/lib/ui/sidebar/sidebar-rail.svelte",
 					"type": "registry:file",
-					"target": "ui/sidebar/sidebar-rail.svelte"
+					"target": "sidebar/sidebar-rail.svelte"
 				},
 				{
 					"path": "src/lib/ui/sidebar/sidebar-separator.svelte",
 					"type": "registry:file",
-					"target": "ui/sidebar/sidebar-separator.svelte"
+					"target": "sidebar/sidebar-separator.svelte"
 				},
 				{
 					"path": "src/lib/ui/sidebar/sidebar-trigger.svelte",
 					"type": "registry:file",
-					"target": "ui/sidebar/sidebar-trigger.svelte"
+					"target": "sidebar/sidebar-trigger.svelte"
 				},
 				{
 					"path": "src/lib/ui/sidebar/sidebar.svelte",
 					"type": "registry:file",
-					"target": "ui/sidebar/sidebar.svelte"
+					"target": "sidebar/sidebar.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-skeleton",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-skeleton",
 			"description": "shadcn-svelte's skeleton, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [],
@@ -8876,42 +9712,43 @@
 				{
 					"path": "src/lib/ui/skeleton/index.ts",
 					"type": "registry:file",
-					"target": "ui/skeleton/index.ts"
+					"target": "skeleton/index.ts"
 				},
 				{
 					"path": "src/lib/ui/skeleton/skeleton.svelte",
 					"type": "registry:file",
-					"target": "ui/skeleton/skeleton.svelte"
+					"target": "skeleton/skeleton.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-slider",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-slider",
 			"description": "shadcn-svelte's slider, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
 				"bits-ui@^2.18.0"
 			],
 			"registryDependencies": [
+				"local:crypto-donate",
 				"local:utils"
 			],
 			"files": [
 				{
 					"path": "src/lib/ui/slider/index.ts",
 					"type": "registry:file",
-					"target": "ui/slider/index.ts"
+					"target": "slider/index.ts"
 				},
 				{
 					"path": "src/lib/ui/slider/slider.svelte",
 					"type": "registry:file",
-					"target": "ui/slider/slider.svelte"
+					"target": "slider/slider.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-sonner",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-sonner",
 			"description": "shadcn-svelte's sonner, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -8924,18 +9761,18 @@
 				{
 					"path": "src/lib/ui/sonner/index.ts",
 					"type": "registry:file",
-					"target": "ui/sonner/index.ts"
+					"target": "sonner/index.ts"
 				},
 				{
 					"path": "src/lib/ui/sonner/sonner.svelte",
 					"type": "registry:file",
-					"target": "ui/sonner/sonner.svelte"
+					"target": "sonner/sonner.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-spinner",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-spinner",
 			"description": "shadcn-svelte's spinner, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -8948,18 +9785,18 @@
 				{
 					"path": "src/lib/ui/spinner/index.ts",
 					"type": "registry:file",
-					"target": "ui/spinner/index.ts"
+					"target": "spinner/index.ts"
 				},
 				{
 					"path": "src/lib/ui/spinner/spinner.svelte",
 					"type": "registry:file",
-					"target": "ui/spinner/spinner.svelte"
+					"target": "spinner/spinner.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-switch",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-switch",
 			"description": "shadcn-svelte's switch, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -8972,18 +9809,18 @@
 				{
 					"path": "src/lib/ui/switch/index.ts",
 					"type": "registry:file",
-					"target": "ui/switch/index.ts"
+					"target": "switch/index.ts"
 				},
 				{
 					"path": "src/lib/ui/switch/switch.svelte",
 					"type": "registry:file",
-					"target": "ui/switch/switch.svelte"
+					"target": "switch/switch.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-table",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-table",
 			"description": "shadcn-svelte's table, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [],
@@ -8994,53 +9831,53 @@
 				{
 					"path": "src/lib/ui/table/index.ts",
 					"type": "registry:file",
-					"target": "ui/table/index.ts"
+					"target": "table/index.ts"
 				},
 				{
 					"path": "src/lib/ui/table/table-body.svelte",
 					"type": "registry:file",
-					"target": "ui/table/table-body.svelte"
+					"target": "table/table-body.svelte"
 				},
 				{
 					"path": "src/lib/ui/table/table-caption.svelte",
 					"type": "registry:file",
-					"target": "ui/table/table-caption.svelte"
+					"target": "table/table-caption.svelte"
 				},
 				{
 					"path": "src/lib/ui/table/table-cell.svelte",
 					"type": "registry:file",
-					"target": "ui/table/table-cell.svelte"
+					"target": "table/table-cell.svelte"
 				},
 				{
 					"path": "src/lib/ui/table/table-footer.svelte",
 					"type": "registry:file",
-					"target": "ui/table/table-footer.svelte"
+					"target": "table/table-footer.svelte"
 				},
 				{
 					"path": "src/lib/ui/table/table-head.svelte",
 					"type": "registry:file",
-					"target": "ui/table/table-head.svelte"
+					"target": "table/table-head.svelte"
 				},
 				{
 					"path": "src/lib/ui/table/table-header.svelte",
 					"type": "registry:file",
-					"target": "ui/table/table-header.svelte"
+					"target": "table/table-header.svelte"
 				},
 				{
 					"path": "src/lib/ui/table/table-row.svelte",
 					"type": "registry:file",
-					"target": "ui/table/table-row.svelte"
+					"target": "table/table-row.svelte"
 				},
 				{
 					"path": "src/lib/ui/table/table.svelte",
 					"type": "registry:file",
-					"target": "ui/table/table.svelte"
+					"target": "table/table.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-tabs",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-tabs",
 			"description": "shadcn-svelte's tabs, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -9054,33 +9891,33 @@
 				{
 					"path": "src/lib/ui/tabs/index.ts",
 					"type": "registry:file",
-					"target": "ui/tabs/index.ts"
+					"target": "tabs/index.ts"
 				},
 				{
 					"path": "src/lib/ui/tabs/tabs-content.svelte",
 					"type": "registry:file",
-					"target": "ui/tabs/tabs-content.svelte"
+					"target": "tabs/tabs-content.svelte"
 				},
 				{
 					"path": "src/lib/ui/tabs/tabs-list.svelte",
 					"type": "registry:file",
-					"target": "ui/tabs/tabs-list.svelte"
+					"target": "tabs/tabs-list.svelte"
 				},
 				{
 					"path": "src/lib/ui/tabs/tabs-trigger.svelte",
 					"type": "registry:file",
-					"target": "ui/tabs/tabs-trigger.svelte"
+					"target": "tabs/tabs-trigger.svelte"
 				},
 				{
 					"path": "src/lib/ui/tabs/tabs.svelte",
 					"type": "registry:file",
-					"target": "ui/tabs/tabs.svelte"
+					"target": "tabs/tabs.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-textarea",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-textarea",
 			"description": "shadcn-svelte's textarea, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [],
@@ -9091,18 +9928,18 @@
 				{
 					"path": "src/lib/ui/textarea/index.ts",
 					"type": "registry:file",
-					"target": "ui/textarea/index.ts"
+					"target": "textarea/index.ts"
 				},
 				{
 					"path": "src/lib/ui/textarea/textarea.svelte",
 					"type": "registry:file",
-					"target": "ui/textarea/textarea.svelte"
+					"target": "textarea/textarea.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-toggle",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-toggle",
 			"description": "shadcn-svelte's toggle, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -9116,18 +9953,18 @@
 				{
 					"path": "src/lib/ui/toggle/index.ts",
 					"type": "registry:file",
-					"target": "ui/toggle/index.ts"
+					"target": "toggle/index.ts"
 				},
 				{
 					"path": "src/lib/ui/toggle/toggle.svelte",
 					"type": "registry:file",
-					"target": "ui/toggle/toggle.svelte"
+					"target": "toggle/toggle.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-toggle-group",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-toggle-group",
 			"description": "shadcn-svelte's toggle-group, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -9142,23 +9979,23 @@
 				{
 					"path": "src/lib/ui/toggle-group/index.ts",
 					"type": "registry:file",
-					"target": "ui/toggle-group/index.ts"
+					"target": "toggle-group/index.ts"
 				},
 				{
 					"path": "src/lib/ui/toggle-group/toggle-group-item.svelte",
 					"type": "registry:file",
-					"target": "ui/toggle-group/toggle-group-item.svelte"
+					"target": "toggle-group/toggle-group-item.svelte"
 				},
 				{
 					"path": "src/lib/ui/toggle-group/toggle-group.svelte",
 					"type": "registry:file",
-					"target": "ui/toggle-group/toggle-group.svelte"
+					"target": "toggle-group/toggle-group.svelte"
 				}
 			]
 		},
 		{
 			"name": "ui-tooltip",
-			"type": "registry:lib",
+			"type": "registry:ui",
 			"title": "ui-tooltip",
 			"description": "shadcn-svelte's tooltip, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
@@ -9171,32 +10008,32 @@
 				{
 					"path": "src/lib/ui/tooltip/index.ts",
 					"type": "registry:file",
-					"target": "ui/tooltip/index.ts"
+					"target": "tooltip/index.ts"
 				},
 				{
 					"path": "src/lib/ui/tooltip/tooltip-content.svelte",
 					"type": "registry:file",
-					"target": "ui/tooltip/tooltip-content.svelte"
+					"target": "tooltip/tooltip-content.svelte"
 				},
 				{
 					"path": "src/lib/ui/tooltip/tooltip-portal.svelte",
 					"type": "registry:file",
-					"target": "ui/tooltip/tooltip-portal.svelte"
+					"target": "tooltip/tooltip-portal.svelte"
 				},
 				{
 					"path": "src/lib/ui/tooltip/tooltip-provider.svelte",
 					"type": "registry:file",
-					"target": "ui/tooltip/tooltip-provider.svelte"
+					"target": "tooltip/tooltip-provider.svelte"
 				},
 				{
 					"path": "src/lib/ui/tooltip/tooltip-trigger.svelte",
 					"type": "registry:file",
-					"target": "ui/tooltip/tooltip-trigger.svelte"
+					"target": "tooltip/tooltip-trigger.svelte"
 				},
 				{
 					"path": "src/lib/ui/tooltip/tooltip.svelte",
 					"type": "registry:file",
-					"target": "ui/tooltip/tooltip.svelte"
+					"target": "tooltip/tooltip.svelte"
 				}
 			]
 		},
@@ -9206,12 +10043,10 @@
 			"title": "usage-meter",
 			"description": "App block from the hmziq brand kit.",
 			"dependencies": [
-				"@hmziqrs/brand-core@0.2.7",
-				"@lucide/svelte@^1.52.0"
+				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
-				"local:ring-gauge",
-				"local:utils"
+				"local:segmented-meter"
 			],
 			"files": [
 				{
@@ -9249,7 +10084,7 @@
 			"name": "utils",
 			"type": "registry:lib",
 			"title": "utils",
-			"description": "The kit's shared utilities: cn() and styleText(), plus the files every piece imports (the Astro kit's types, base paths and site config).",
+			"description": "The kit's shared utilities: cn() (brand classes configured with setBrandCn()) and styleText(), plus the files every piece imports (the Astro kit's types, base paths and site config).",
 			"dependencies": [
 				"@hmziqrs/brand-core@0.2.7",
 				"cn@^0.4.0"
@@ -9257,9 +10092,9 @@
 			"registryDependencies": [],
 			"files": [
 				{
-					"path": "src/lib/utils.ts",
+					"path": "src/lib/brand-utils.ts",
 					"type": "registry:file",
-					"target": "utils.ts"
+					"target": "brand-utils.ts"
 				}
 			]
 		},
@@ -9318,14 +10153,13 @@
 			"registryDependencies": [
 				"local:command-box",
 				"local:container",
+				"local:footer-brand",
 				"local:footer-columns",
-				"local:footer-family",
+				"local:footer-shell",
 				"local:footer-socials",
 				"local:mark",
 				"local:ui-button",
-				"local:utils",
-				"local:voxel-field",
-				"local:wordmark"
+				"local:voxel-field"
 			],
 			"files": [
 				{
@@ -9352,6 +10186,25 @@
 					"path": "src/lib/components/wash-glow.svelte",
 					"type": "registry:file",
 					"target": "components/wash-glow.svelte"
+				}
+			]
+		},
+		{
+			"name": "window-chrome",
+			"type": "registry:lib",
+			"title": "window-chrome",
+			"description": "Brand piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/window-chrome.svelte",
+					"type": "registry:file",
+					"target": "components/window-chrome.svelte"
 				}
 			]
 		},

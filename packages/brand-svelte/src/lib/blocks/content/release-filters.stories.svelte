@@ -8,7 +8,7 @@
 <script lang="ts">
 	import { multiReleases } from './stories-data-changelog.js'
 
-	let kind = $state('All')
+	let kind = $state('all')
 	let query = $state('')
 	let open = $state(false)
 </script>

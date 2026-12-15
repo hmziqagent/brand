@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
 	import type { SurfaceTileProps } from "@hmziqrs/brand-core/props";
 	import ShaderMaterial from "./shader-material.svelte";
@@ -15,6 +15,7 @@
 		href = "#",
 		art,
 		class: className,
+		...rest
 	}: SurfaceTileProps & { art: Snippet; class?: string } = $props();
 
 	let x = $state(0);
@@ -39,8 +40,7 @@
 	data-slot="surface-tile"
 	class={cn("group/surface relative isolate flex min-w-0 flex-col overflow-hidden rounded-card p-2 ring-1 ring-foreground/10 outline-none focus-visible:ring-3 focus-visible:ring-ring/60", className)}
 	onpointermove={move}
-	onpointerleave={() => (on = false)}
->
+	onpointerleave={() => (on = false)} {...rest}>
 	<span aria-hidden="true" data-surface-material class="absolute -inset-[8%] -z-10 transition-transform duration-700 ease-[cubic-bezier(.2,.7,.2,1)]" style:transform={on ? `translate3d(${(-x * 2.5).toFixed(2)}%, ${(-y * 2.5).toFixed(2)}%, 0) scale(1.05)` : "none"}>
 		<ShaderMaterial {preset} rendering="image" controls={false} sizes="(min-width: 1024px) 40vw, 100vw" class="absolute inset-0" />
 	</span>

@@ -1,16 +1,19 @@
 ---
-import { cn, styleText } from "#brand/utils.ts";
+import type { HTMLAttributes } from "astro/types";
+import { cn, styleText } from "#brand/brand-utils.ts";
 import Marker from "#brand/components/marker.astro";
 import type { TopicChipsProps } from "@hmziqrs/brand-core/props";
+import { brandkit_kit_topics_group } from "$paraglide/messages/brandkit_kit_topics_group.js";
 
-interface Props extends TopicChipsProps {
+interface Props extends TopicChipsProps, Omit<HTMLAttributes<"div">, keyof TopicChipsProps | "class"> {
   class?: string;
 }
 
-const { items, value, tone, class: className } = Astro.props;
+const { items, value, tone, itemText, labels, class: className, ...rest } = Astro.props;
+const group = labels?.group ?? brandkit_kit_topics_group();
 ---
 
-<div data-slot="topic-chips" role="group" aria-label="Topic" class={cn("flex flex-wrap gap-2", className)}>
+<div {...rest} data-slot="topic-chips" role="group" aria-label={group} class={cn("flex flex-wrap gap-2", className)}>
   {
     items.map((t) => {
       const c = tone?.(t);
@@ -23,7 +26,7 @@ const { items, value, tone, class: className } = Astro.props;
           class="inline-flex h-8 items-center gap-2 rounded-full border px-3 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-foreground aria-pressed:text-foreground"
         >
           {c && <Marker class="size-1.75 border-[1.5px]" style={styleText({ color: `var(--${c})` })} />}
-          {t}
+          {itemText ? itemText(t) : t}
         </button>
       );
     })

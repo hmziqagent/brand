@@ -1,9 +1,11 @@
 <script lang="ts">
+	import { splitAccent } from "@hmziqrs/brand-core/accent";
+	import type { HTMLAttributes } from "svelte/elements";
 	import * as recipes from "@hmziqrs/brand-core/recipes";
 	import { focusRing } from "@hmziqrs/brand-core/recipes";
 	import type { SectionHeadProps } from "@hmziqrs/brand-core/props";
 	import type { Snippet } from "svelte";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import ArrowRight from "@lucide/svelte/icons/arrow-right";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 
@@ -18,23 +20,19 @@
 		more,
 		aside,
 		titleClass,
-		class: className,
-	}: SectionHeadProps & {
+		class: className, ...rest
+	}: Omit<HTMLAttributes<HTMLElement>, "class"> & SectionHeadProps & {
 		aside?: Snippet;
 		class?: string;
 	} = $props();
 
 	const Arrow = $derived(more?.external ? ArrowUpRight : ArrowRight);
 
-	const parts = $derived.by(() => {
-		const at = accent ? title.indexOf(accent) : -1;
-		if (!accent || at < 0) return { lead: title, hit: "", tail: "" };
-		return { lead: title.slice(0, at), hit: accent, tail: title.slice(at + accent.length) };
-	});
+	const parts = $derived(splitAccent(title, accent));
 </script>
 
 <div
-	data-slot="section-head"
+	{...rest} data-slot="section-head"
 	class={cn(
 		"grid gap-6",
 		layout === "split" && "lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-end lg:gap-12",
@@ -57,7 +55,7 @@
 		{#if lede && layout !== "split"}<p class={recipes.type.lede}>{lede}</p>{/if}
 	</div>
 	{#if (lede && layout === "split") || aside || more}
-		<div class={cn("flex min-w-0 flex-col items-start gap-6", layout === "split" && "lg:items-end lg:justify-self-end", layout === "center" && "items-center")}>
+		<div class={cn("flex min-w-0 flex-col items-start gap-6", layout === "split" && "lg:items-end lg:justify-self-stretch", layout === "center" && "items-center")}>
 			{#if lede && layout === "split"}<p class={cn(recipes.type.lede, "max-w-[46ch]")}>{lede}</p>{/if}
 			{@render aside?.()}
 			{#if more}

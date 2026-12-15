@@ -4,24 +4,23 @@
 	import { getTheme, toggleTheme, THEME_CHANGE, type ThemeChangeDetail } from "@hmziqrs/brand-core/theme";
 	import type { HTMLButtonAttributes } from "svelte/elements";
 	import type { ThemeToggleProps } from "@hmziqrs/brand-core/props";
-	import { cn } from "$brand/utils.js";
-	import { brandSite, brandStrings } from "$brand/site.js";
-
-	const t = brandStrings().theme;
+	import { cn } from "$brand/brand-utils.js";
+	import { brandSite } from "$brand/site.js";
+	import { brandkit_kit_theme_to_dark } from "$paraglide/messages/brandkit_kit_theme_to_dark.js";
+	import { brandkit_kit_theme_to_light } from "$paraglide/messages/brandkit_kit_theme_to_light.js";
+	import { brandkit_kit_theme_toggle } from "$paraglide/messages/brandkit_kit_theme_toggle.js";
 
 	type Props = ThemeToggleProps &
-		Omit<HTMLButtonAttributes, keyof ThemeToggleProps | "children" | "class" | "type" | "onchange"> & {
-			onchange?: (dark: boolean) => void;
-			toLight?: string;
-			toDark?: string;
+		Omit<HTMLButtonAttributes, keyof ThemeToggleProps | "children" | "class" | "type"> & {
 			class?: string;
 		};
 
-	let { onchange, label = t.toggle, toLight, toDark, class: className, ...rest }: Props = $props();
+	let { onchange, label: labelProp, labels, toLight, toDark, class: className, ...rest }: Props = $props();
 
 	let dark = $state(brandSite().theme.default !== "light");
 
-	const name = $derived(toLight === undefined && toDark === undefined ? label : dark ? (toLight ?? t.toLight) : (toDark ?? t.toDark));
+	const stateful = $derived(toLight !== undefined || toDark !== undefined || labels?.toLight !== undefined || labels?.toDark !== undefined);
+	const name = $derived(stateful ? (dark ? (toLight ?? labels?.toLight ?? brandkit_kit_theme_to_light()) : (toDark ?? labels?.toDark ?? brandkit_kit_theme_to_dark())) : (labelProp ?? labels?.toggle ?? brandkit_kit_theme_toggle()));
 
 	$effect(() => {
 		dark = getTheme().resolved === "dark";

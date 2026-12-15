@@ -6,7 +6,7 @@
 	import Marker from "$brand/components/marker.svelte";
 	import Tag from "$brand/components/tag.svelte";
 	import Person from "$brand/blocks/saas/person.svelte";
-	import { cn, styleText } from "$brand/utils.js";
+	import { cn, styleText } from "$brand/brand-utils.js";
 	import type { Snippet } from "svelte";
 
 	const miniCols = [
@@ -60,7 +60,7 @@
 </script>
 
 <div class="grid gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12">
-	<div role="tablist" aria-orientation="vertical" aria-label="Views" class="flex flex-col border-l">
+	<div role="tablist" aria-orientation="vertical" aria-label="Views" class="flex flex-col border-s">
 		{#each views as v, i (v.key)}
 			<button
 				type="button"
@@ -71,7 +71,7 @@
 				tabindex={i === index ? 0 : -1}
 				onclick={() => (index = i)}
 				onkeydown={onKey}
-				class="group/v -ml-px flex flex-col gap-2 border-l-2 border-transparent py-4 pr-2 pl-6 text-left transition-colors outline-none hover:border-foreground/25 focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:border-primary"
+				class="group/v -ms-px flex flex-col gap-2 border-s-2 border-transparent py-4 pe-2 ps-6 text-start transition-colors outline-none hover:border-foreground/25 focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:border-primary"
 			>
 				<span class="flex items-center gap-3 font-medium text-muted-foreground transition-colors group-hover/v:text-foreground group-aria-selected/v:text-foreground [&_svg]:size-5 group-aria-selected/v:[&_svg]:text-brand-ink">
 					{@render v.icon()}

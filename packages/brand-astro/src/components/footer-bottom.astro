@@ -1,0 +1,16 @@
+---
+import type { FooterBottomProps } from "@hmziqrs/brand-core/props";
+import { cn } from "#brand/brand-utils.ts";
+import { site as config } from "#brand/site.ts";
+import { footerCredit } from "./footer-ui";
+
+type Props = FooterBottomProps & { class?: string };
+
+const { credit = true, class: className, ...rest} = Astro.props;
+const kitCredit = credit ? config.credit : false;
+---
+
+<div data-slot="footer-bottom" class={cn("flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-border pt-6 text-sm", className)} {...rest}>
+  <span class="min-w-0 text-muted-foreground [overflow-wrap:anywhere]">{(Astro.slots.has("legal") || Astro.slots.has("legalAfter")) && <Fragment><slot name="legal" /><slot name="legalAfter" />{kitCredit && " · "}</Fragment>}{kitCredit && <a data-slot="site-credit" href={kitCredit.href} class={footerCredit}>{kitCredit.label}</a>}</span>
+  <div class="flex flex-wrap items-center gap-x-6 gap-y-2"><slot name="end" /></div>
+</div>

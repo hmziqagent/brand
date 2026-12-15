@@ -30,6 +30,7 @@ export default defineConfig({
     "buffer",
     "@solana/web3.js",
     "@solana/spl-token",
+    "@inlang/paraglide-js",
   ],
   outDir: "dist",
 });

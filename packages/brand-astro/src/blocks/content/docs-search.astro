@@ -1,28 +1,36 @@
 ---
+import type { HTMLAttributes } from "astro/types";
 import { Search } from "@lucide/astro";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import type { DocsSearchProps } from "@hmziqrs/brand-core/props";
+import { getLocale } from "$paraglide/runtime.js";
+import { brandkit_kit_docs_search } from "$paraglide/messages/brandkit_kit_docs_search.js";
 
-interface Props extends DocsSearchProps {
+interface Props extends DocsSearchProps, Omit<HTMLAttributes<"div">, keyof DocsSearchProps | "class"> {
   class?: string;
 }
 
-const { label = "Search the docs", class: className } = Astro.props;
+const { label, labels, hotkey = true, class: className, ...rest } = Astro.props;
+const text = label ?? labels?.search ?? brandkit_kit_docs_search();
+const locale = getLocale();
 ---
 
-<div data-slot="docs-search" class={cn("ml-2 hidden h-9 min-w-56 items-center gap-2 rounded-control border border-input pr-2 pl-3 text-sm transition-colors focus-within:border-foreground/30 md:flex", className)}>
+<div {...rest} data-slot="docs-search" class={cn("flex h-9 min-w-56 items-center gap-2 rounded-control border border-input pe-2 ps-3 text-sm transition-colors focus-within:border-foreground/30", className)}>
   <Search class="size-3.75 shrink-0 text-muted-foreground" />
-  <input type="search" data-docs-search aria-label={label} placeholder={label} class="h-auto w-full rounded-none border-0 bg-transparent p-0 [font:inherit] text-foreground shadow-none outline-none placeholder:text-muted-foreground" />
-  <kbd class="ml-auto hidden h-5 shrink-0 items-center rounded-control border px-2 py-0 font-sans text-xs text-muted-foreground lg:inline-flex">⌘K</kbd>
+  <input type="search" data-docs-search data-locale={locale} data-hotkey={hotkey ? undefined : "false"} aria-label={text} placeholder={text} class="h-auto w-full rounded-none border-0 bg-transparent p-0 [font:inherit] text-foreground shadow-none outline-none placeholder:text-muted-foreground" />
+  {hotkey && <kbd class="ms-auto hidden h-5 shrink-0 items-center rounded-control border px-2 py-0 font-sans text-xs text-muted-foreground lg:inline-flex">⌘K</kbd>}
 </div>
 
 <script>
-  const filter = (query: string) => {
-    const q = query.trim().toLowerCase();
-    for (const menu of document.querySelectorAll<HTMLElement>("[data-slot='docs-menu']")) {
+  import { matchesSearch } from "@hmziqrs/brand-core/i18n/format";
+
+  const filter = (field: HTMLInputElement) => {
+    const query = field.value;
+    const locale = field.dataset.locale ?? "en";
+    const scope: ParentNode = field.closest("nav") ?? document;
+    for (const menu of scope.querySelectorAll<HTMLElement>("[data-slot='docs-menu']")) {
       for (const item of menu.querySelectorAll<HTMLElement>("[data-docs-page]")) {
-        const hit = !q || (item.textContent ?? "").toLowerCase().includes(q);
-        item.toggleAttribute("hidden", !hit);
+        item.toggleAttribute("hidden", !matchesSearch(item.textContent ?? "", query, locale));
       }
       for (const group of menu.querySelectorAll<HTMLElement>("[data-docs-group]")) {
         const any = [...group.querySelectorAll<HTMLElement>("[data-docs-page]")].some((item) => !item.hidden);
@@ -33,13 +41,13 @@ const { label = "Search the docs", class: className } = Astro.props;
 
   document.addEventListener("input", (event) => {
     const field = (event.target as HTMLElement | null)?.closest<HTMLInputElement>("[data-docs-search]");
-    if (field) filter(field.value);
+    if (field) filter(field);
   });
 
   document.addEventListener("keydown", (event) => {
     if (event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey)) return;
-    const field = document.querySelector<HTMLElement>("[data-docs-search]");
-    if (!field) return;
+    const field = document.querySelector<HTMLInputElement>("[data-docs-search]");
+    if (!field || field.dataset.hotkey === "false") return;
     event.preventDefault();
     field.focus();
   });

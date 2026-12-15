@@ -175,6 +175,24 @@ describe("init", () => {
     expect(config).not.toContain("stylesheet:");
   });
 
+  test("adds the i18n scope when the project has project.inlang", () => {
+    const dir = fixture();
+    write(dir, "project.inlang/settings.json", "{}\n");
+    expect(runInit(["--non-ui"], dir, false)).toBe(0);
+    const config = read(dir, "brand.config.mjs");
+    expect(config).toContain('enable: ["messages", "locale-links", "intl", "rtl", "literal-text"]');
+    expect(config).toContain('warn: ["rtl", "literal-text"]');
+    expect(config).toContain('"**/paraglide/**"');
+    write(dir, "src/clean.ts", "export const total = 1;\n");
+    expect(run(dir, ["check", "src/clean.ts"]).status).toBe(0);
+  });
+
+  test("leaves the i18n scope out without project.inlang", () => {
+    const dir = fixture();
+    expect(runInit([], dir, false)).toBe(0);
+    expect(read(dir, "brand.config.mjs")).not.toContain("literal-text");
+  });
+
   test("--hook writes a PostToolUse hook", () => {
     const dir = fixture();
     expect(run(dir, ["init", "--non-ui", "--hook"]).status).toBe(0);

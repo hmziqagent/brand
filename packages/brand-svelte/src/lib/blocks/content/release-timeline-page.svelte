@@ -1,10 +1,13 @@
 <script lang="ts">
-	import { fill } from "@hmziqrs/brand-core/strings";
-	import { brandStrings } from "$brand/site.js";
+	import { formatDate } from "@hmziqrs/brand-core/i18n/format";
+	import { brandLocale } from "$brand/i18n.js";
+		import { brandkit_kit_changelog_latest } from "$paraglide/messages/brandkit_kit_changelog_latest.js";
+	import { brandkit_kit_changelog_empty } from "$paraglide/messages/brandkit_kit_changelog_empty.js";
+	import { brandkit_kit_changelog_in } from "$paraglide/messages/brandkit_kit_changelog_in.js";
 	import type { Snippet } from "svelte";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
-	import { dateLabel, dateTime, narrowReleases } from "@hmziqrs/brand-core/changelog";
-	import { cn } from "$brand/utils.js";
+	import { ALL_KINDS, dateTime, narrowReleases } from "@hmziqrs/brand-core/changelog";
+	import { cn } from "$brand/brand-utils.js";
 	import Section from "$brand/blocks/site/section.svelte";
 	import { type } from "@hmziqrs/brand-core/recipes";
 	import PageIntro from "$brand/blocks/site/page-intro.svelte";
@@ -16,8 +19,7 @@
 	import ReleaseTimeline from "./release-timeline.svelte";
 	import type { SpotState } from "./types.js";
 	import type { ReleaseTimelinePageProps } from "@hmziqrs/brand-core/props";
-
-	const t = brandStrings();
+	import type { HTMLAttributes } from "svelte/elements";
 
 	let {
 		releases,
@@ -34,10 +36,17 @@
 		search,
 		bare = false,
 		latest: showLatest = true,
+		labels,
 		class: className,
-	}: ReleaseTimelinePageProps & { picture?: Snippet<[v: string, spot: SpotState]>; class?: string } = $props();
+		...rest
+	}: Omit<HTMLAttributes<HTMLElement>, "class"> & ReleaseTimelinePageProps & { picture?: Snippet<[v: string, spot: SpotState]>; class?: string } = $props();
 
-	let kind = $state(t.topics.all);
+		const locale = brandLocale();
+	const latestText = $derived(labels?.latest ?? brandkit_kit_changelog_latest());
+	const emptyText = $derived(labels?.empty ?? brandkit_kit_changelog_empty());
+	const inWords = (value: string) => (labels?.in ? labels.in(value) : brandkit_kit_changelog_in({ kind: value }));
+
+	let kind = $state(ALL_KINDS);
 	let query = $state("");
 	let spot = $state<string | null>(null);
 	let opened = $state<Record<string, boolean>>({});
@@ -61,7 +70,7 @@
 {#snippet top()}
 	{#if heading !== undefined && !bare}
 		<PageIntro title={heading} {accent} lede={intro}>
-			{#if showLatest && latest}<p data-slot="release-latest" class={type.small}>{t.changelog.latest} <span class="font-medium text-foreground">v{latest.v}</span> · <time datetime={dateTime(latest.date)}>{dateLabel(latest.date)}</time></p>{/if}
+			{#if showLatest && latest}<p data-slot="release-latest" class={type.small}>{latestText} <span class="font-medium text-foreground">v{latest.v}</span> · <bdi><time datetime={dateTime(latest.date)}>{formatDate(latest.date, locale)}</time></bdi></p>{/if}
 		</PageIntro>
 	{/if}
 	{#if numbers}<BigNumbers items={numbers} class={bare ? undefined : "mt-16 md:mt-24"} />{/if}
@@ -87,11 +96,11 @@
 			</div>
 		{/snippet}
 	</ReleaseTimeline>
-	<p data-release-empty data-in-words={t.changelog.in} hidden={list.length > 0} class="text-lg text-foreground">{t.changelog.empty} “<span data-q>{query}</span>”<span data-in>{kind !== t.topics.all ? ` ${fill(t.changelog.in, { kind })}` : ""}</span>.</p>
+	<p data-release-empty data-in-words={inWords("{kind}")} hidden={list.length > 0} class="text-lg text-foreground">{emptyText} “<span data-q>{query}</span>”<span data-in>{kind !== ALL_KINDS ? ` ${inWords(kind)}` : ""}</span>.</p>
 
 	{#if links?.length}
-		<div class="mt-16 flex flex-wrap gap-3 pl-8 md:mt-24 md:pl-12">
-			{#each links as l, i (l.href + l.label)}
+		<div class="mt-16 flex flex-wrap gap-3 ps-8 md:mt-24 md:ps-12">
+			{#each links as l, i (i)}
 				<ButtonLink href={l.href} size="lg" variant={i ? "outline" : "default"} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener" : undefined}>{l.label}{#if l.external}<ArrowUpRight class="lucide" />{/if}</ButtonLink>
 			{/each}
 		</div>
@@ -99,12 +108,12 @@
 {/snippet}
 
 {#if bare}
-	<div data-slot="release-timeline-page" class={cn("flex flex-col gap-12", className)}>
+	<div {...rest} data-slot="release-timeline-page" class={cn("flex flex-col gap-12", className)}>
 		{@render top()}
 		{@render timeline()}
 	</div>
 {:else}
-	<Section data-slot="release-timeline-page" class={cn("pt-16 pb-24 md:pt-24 md:pb-32", className)}>
+	<Section {...rest} data-slot="release-timeline-page" class={cn("pt-16 pb-24 md:pt-24 md:pb-32", className)}>
 		{@render top()}
 		<div class={filters ? "mt-12" : "mt-16 md:mt-24"}>
 			{@render timeline()}

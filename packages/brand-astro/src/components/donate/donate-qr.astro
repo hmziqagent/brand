@@ -1,7 +1,7 @@
 ---
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import BrandIcon from "#brand/components/brand-icon.astro";
-import { qrPath } from "@hmziqrs/brand-core/donate/state";
+import { loadQrEncoder, noQr, qrPath } from "@hmziqrs/brand-core/donate/state";
 
 interface Props {
   value: string;
@@ -13,7 +13,8 @@ interface Props {
 
 const { value, icon, label, paper = "var(--background)", class: className } = Astro.props;
 
-const qr = qrPath(value);
+const encoder = await loadQrEncoder();
+const qr = encoder ? qrPath(value, encoder) : noQr;
 const hole = Math.round(qr.size * 0.26);
 ---
 

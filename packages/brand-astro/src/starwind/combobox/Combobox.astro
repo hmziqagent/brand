@@ -1,41 +1,71 @@
 ---
 import ComboboxPrimitive from "@starwind-ui/astro/combobox";
 import type { HTMLAttributes } from "astro/types";
-import { combobox } from "./variants";
+import type { ComboboxProps } from "@hmziqrs/brand-core/props";
+import { brandkit_kit_combobox_placeholder } from "$paraglide/messages/brandkit_kit_combobox_placeholder.js";
+import { brandkit_kit_combobox_search_placeholder } from "$paraglide/messages/brandkit_kit_combobox_search_placeholder.js";
+import { brandkit_kit_combobox_empty } from "$paraglide/messages/brandkit_kit_combobox_empty.js";
+import { cn } from "#brand/brand-utils.ts";
+import { button } from "#brand/starwind/button/variants.ts";
+import ComboboxContent from "./ComboboxContent.astro";
+import ComboboxEmpty from "./ComboboxEmpty.astro";
+import ComboboxItem from "./ComboboxItem.astro";
+import ComboboxTrigger from "./ComboboxTrigger.astro";
+import ComboboxValue from "./ComboboxValue.astro";
+import { combobox, comboboxInput } from "./variants";
 
-type Props = Omit<HTMLAttributes<"div">, "defaultValue" | "onChange"> & {
-  autoComplete?: string;
-  defaultInputValue?: string;
-  defaultOpen?: boolean;
-  defaultValue?: string | null;
-  disabled?: boolean;
-  filterMode?: "contains" | "startsWith";
-  form?: string;
-  highlightItemOnHover?: boolean;
-  locale?: string;
-  modal?: boolean;
-  name?: string;
-  readOnly?: boolean;
-  required?: boolean;
-};
+type Props = Omit<HTMLAttributes<"div">, "defaultValue" | "onChange"> &
+  ComboboxProps & {
+    autoComplete?: string;
+    defaultInputValue?: string;
+    defaultOpen?: boolean;
+    defaultValue?: string | null;
+    describedBy?: string;
+    disabled?: boolean;
+    filterMode?: "contains" | "startsWith";
+    form?: string;
+    highlightItemOnHover?: boolean;
+    invalid?: boolean;
+    label?: string;
+    locale?: string;
+    modal?: boolean;
+    name?: string;
+    options?: readonly { value: string; label: string }[];
+    readOnly?: boolean;
+    required?: boolean;
+    value?: string;
+  };
 
 const {
   autoComplete,
   defaultInputValue,
   defaultOpen = false,
   defaultValue,
+  describedBy,
   disabled = false,
   filterMode = "contains",
   form,
   highlightItemOnHover = true,
+  invalid = false,
+  label,
   locale,
   modal = false,
   name,
+  options,
+  placeholder,
   readOnly = false,
   required = false,
+  searchPlaceholder,
+  empty,
+  labels,
+  value,
   class: className,
   ...rest
 } = Astro.props;
+const placeholderText = placeholder ?? labels?.placeholder ?? brandkit_kit_combobox_placeholder();
+const searchText = searchPlaceholder ?? labels?.searchPlaceholder ?? brandkit_kit_combobox_search_placeholder();
+const emptyText = empty ?? labels?.empty ?? brandkit_kit_combobox_empty();
+const selected = options?.find((option) => option.value === value);
 ---
 
 <ComboboxPrimitive.Root
@@ -43,7 +73,7 @@ const {
   autoComplete={autoComplete}
   defaultInputValue={defaultInputValue}
   defaultOpen={defaultOpen}
-  defaultValue={defaultValue}
+  defaultValue={defaultValue ?? value ?? null}
   disabled={disabled}
   filterMode={filterMode}
   form={form}
@@ -56,5 +86,31 @@ const {
   {...rest}
   data-slot="combobox"
 >
-  <slot />
+  {
+    options && (
+      <ComboboxTrigger
+        class={cn(button({ variant: "outline" }), "w-full justify-between font-normal")}
+        aria-label={label}
+        aria-invalid={invalid ? "true" : undefined}
+        aria-describedby={describedBy}
+        disabled={disabled}
+      >
+        <ComboboxValue>{selected?.label ?? placeholderText}</ComboboxValue>
+      </ComboboxTrigger>
+    )
+  }
+  {
+    options && (
+      <ComboboxContent>
+        <div slot="header" class="border-b p-1">
+          <ComboboxPrimitive.Input class={comboboxInput()} placeholder={searchText} aria-label={label} />
+        </div>
+        <ComboboxEmpty>{emptyText}</ComboboxEmpty>
+        {options.map((option) => (
+          <ComboboxItem value={option.value}>{option.label}</ComboboxItem>
+        ))}
+      </ComboboxContent>
+    )
+  }
+  {!options && <slot />}
 </ComboboxPrimitive.Root>

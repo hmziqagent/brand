@@ -1,38 +1,42 @@
 ---
-import { ArrowRight } from "@lucide/astro";
 import * as recipes from "@hmziqrs/brand-core/recipes";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { site } from "#brand/site.ts";
 import type { Root } from "#brand/types.ts";
+import { brandkit_kit_post_read } from "$paraglide/messages/brandkit_kit_post_read.js";
 import type { PostCardProps } from "@hmziqrs/brand-core/props";
 import OutlineCard from "#brand/blocks/site/outline-card.astro";
 import CornerRings from "#brand/components/corner-rings.astro";
+import PagerLink from "#brand/components/pager-link.astro";
 import PostMeta from "./post-meta.astro";
 
 type Props = Root<"article", PostCardProps>;
 
-const { post, featured = false, as = "h2", more = site.strings.post.read, tone, class: className, ...rest } = Astro.props;
+const { post, featured = false, as = "h2", more, tone, labels, class: className, ...rest } = Astro.props;
+const readLabel = more ?? labels?.read ?? brandkit_kit_post_read();
 
 const Title = as;
 const topicTone = post.topic !== undefined ? (post.tone ?? tone?.(post.topic) ?? site.topicTone(post.topic)) : undefined;
 ---
 
 <article
-  data-slot="post-card"
+  {...rest} data-slot="post-card"
   data-post
   data-topic={post.topic}
   data-search={`${post.title} ${post.summary ?? ""}`.toLowerCase()}
-  class={cn(featured && "mb-6", className)}
-  {...rest}
+  class={cn("min-w-0", featured && "mb-6", className)}
 >
-  <OutlineCard href={post.href} class={cn("group", featured && "p-6 sm:p-12")}>
+  <OutlineCard class={cn("group", featured && "p-6 sm:p-12")}>
     {featured && <CornerRings seed={post.title} color={topicTone ? `var(--${topicTone})` : undefined} quiet class="w-[38%] [&_circle]:[stroke-width:0.5]" />}
     <PostMeta post={post} tone={tone} link={false} />
-    <Title class:list={["relative text-foreground decoration-brand-ink underline-offset-4 group-hover:underline", featured ? ["max-w-xl", recipes.type.section] : recipes.type.item]}>{post.title}</Title>
-    {post.summary && <p class={cn("relative", featured ? "max-w-[34rem] text-body text-muted-foreground" : "text-sm text-muted-foreground")}>{post.summary}</p>}
-    <span class="relative mt-auto inline-flex items-center gap-2 pt-2 text-sm font-medium text-brand-ink">
-      {more}
-      <ArrowRight class="size-3.75" />
-    </span>
+    <Title class:list={["relative [overflow-wrap:anywhere] text-foreground decoration-brand-ink underline-offset-4 group-hover:underline", featured ? ["max-w-xl", recipes.type.section] : recipes.type.item]}>{post.title}</Title>
+    {post.summary && <p class={cn("relative [overflow-wrap:anywhere]", featured ? "max-w-[34rem] text-body text-muted-foreground" : "text-sm text-muted-foreground")}>{post.summary}</p>}
+    {
+      post.href ? (
+        <PagerLink href={post.href} kind="next" label={readLabel} class="mt-auto pt-2 text-brand-ink after:absolute after:inset-0" />
+      ) : (
+        <span class="mt-auto inline-flex items-center gap-2 pt-2 text-sm font-medium text-brand-ink">{readLabel}</span>
+      )
+    }
   </OutlineCard>
 </article>

@@ -1,3 +1,4 @@
+import { matchesSearch } from "../i18n/format.ts";
 import {
   siBitcoin,
   siBitcoincash,
@@ -326,9 +327,9 @@ export function donateOptions(
 }
 
 export function searchOptions(options: readonly DonateOption[], query: string): DonateOption[] {
-  const q = query.trim().toLowerCase();
+  const q = query.trim();
   if (!q) return [...options];
   return options.filter((o) =>
-    [o.name, o.ticker, ...o.routes.map((r) => r.chain.name)].some((s) => s.toLowerCase().includes(q)),
+    [o.name, o.ticker, ...o.routes.map((r) => r.chain.name)].some((s) => matchesSearch(s, q)),
   );
 }

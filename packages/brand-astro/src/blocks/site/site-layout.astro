@@ -1,8 +1,10 @@
 ---
 import { focusRing } from "@hmziqrs/brand-core/recipes";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { site } from "#brand/site.ts";
 import type { SiteLayoutProps } from "@hmziqrs/brand-core/props";
+import { brandkit_kit_nav_skip } from "$paraglide/messages/brandkit_kit_nav_skip.js";
+import { getLocale, getTextDirection } from "$paraglide/runtime.js";
 import NavBar, { type Props as NavBarProps } from "#brand/components/nav-bar.astro";
 import SiteFooter, { type Props as SiteFooterProps } from "#brand/components/site-footer.astro";
 import SiteHead from "./site-head.astro";
@@ -19,9 +21,12 @@ export type Props = SiteLayoutProps & {
   theme?: "dark" | "light";
 };
 
+const brandLocals = Astro.locals as { locale?: string; dir?: "ltr" | "rtl"; originalPathname?: string };
+const pageLocale = brandLocals.locale ?? getLocale();
+const pageDir = brandLocals.dir ?? getTextDirection(pageLocale);
 const {
   head,
-  path = Astro.url.pathname,
+  path = brandLocals.originalPathname ?? Astro.url.pathname,
   rhythm: rhythmProp,
   nav = {},
   footer = {},
@@ -30,7 +35,9 @@ const {
   maker,
   layout,
   mainClassName,
+  labels,
 } = Astro.props;
+const skipLabel = labels?.skip ?? brandkit_kit_nav_skip();
 const wantsTheme = head?.theme !== false;
 
 const rhythm = rhythmProp ?? layout ?? "landing";
@@ -41,16 +48,16 @@ const navProps: Partial<NavBarProps> | false =
 const footerProps: Partial<SiteFooterProps> | false = footer === false ? false : { ...(siteAlias ? { wordmark: siteAlias } : {}), ...footer };
 ---
 
-<html lang={site.lang} class={theme === "dark" ? "dark" : undefined}>
+<html lang={pageLocale} dir={pageDir} class={theme === "dark" ? "dark" : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {wantsTheme && <ThemeInit fallback={theme} />}
-    <SiteHead {...head} theme={false} />
+    <SiteHead {...head} pathname={head?.pathname ?? path} theme={false} />
     <slot name="head" />
   </head>
   <body>
-    <a href="#main" data-slot="skip-link" class={cn("sr-only border bg-background text-sm text-foreground rounded-control focus-visible:not-sr-only focus-visible:absolute focus-visible:top-2 focus-visible:left-2 focus-visible:z-50 focus-visible:m-0", focusRing)}><span class="block px-3 py-2">{site.strings.nav.skip}</span></a>
+    <a href="#main" data-slot="skip-link" class={cn("sr-only border bg-background text-sm text-foreground rounded-control focus-visible:not-sr-only focus-visible:absolute focus-visible:top-2 focus-visible:start-2 focus-visible:z-50 focus-visible:m-0", focusRing)}><span class="block px-3 py-2">{skipLabel}</span></a>
     <div class="flex min-h-screen flex-col bg-background text-foreground">
       <slot name="banner" />
       {

@@ -4,11 +4,11 @@ import type { VariantProps } from "tailwind-variants";
 
 import { alert } from "./variants";
 
-type Props = HTMLAttributes<"div"> & VariantProps<typeof alert>;
+type Props = HTMLAttributes<"div"> & VariantProps<typeof alert> & { "data-slot"?: string };
 
-const { variant, role, class: className, ...rest } = Astro.props;
+const { variant, role, class: className, "data-slot": slot = "alert", ...rest } = Astro.props;
 
-const inferredRole = role ?? (variant === "error" || variant === "warning" ? "alert" : "status");
+const inferredRole = role ?? (variant === "error" || variant === "destructive" ? "alert" : "status");
 ---
 
 <div
@@ -16,7 +16,7 @@ const inferredRole = role ?? (variant === "error" || variant === "warning" ? "al
   class={alert({ variant, class: className })}
   role={inferredRole}
   {...rest}
-  data-slot="alert"
+  data-slot={slot}
 >
   <slot />
 </div>

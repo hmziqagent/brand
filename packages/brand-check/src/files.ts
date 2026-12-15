@@ -96,7 +96,16 @@ async function isDirectory(
   return (await stat(path).catch(() => null))?.isDirectory() ?? false;
 }
 
+const selfIgnored = (dir: string): boolean => {
+  const file = join(dir, ".gitignore");
+  if (!existsSync(file)) return false;
+  return readFileSync(file, "utf8")
+    .split("\n")
+    .some((rule) => rule.trim() === "*");
+};
+
 async function walk(dir: string, state: Walk): Promise<void> {
+  if (dir !== state.root && selfIgnored(dir)) return;
   const entries = (await readdir(dir, { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name));
   for (const entry of entries) {
     const path = join(dir, entry.name);

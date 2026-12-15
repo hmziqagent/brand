@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import type { Snippet } from "svelte";
 	import * as Table from "$brand/ui/table/index.js";
 	import type { DataTableProps } from "@hmziqrs/brand-core/props";
@@ -11,6 +11,7 @@
 		names = 1,
 		accent: accentColumn,
 		class: className,
+		...rest
 	}: Omit<DataTableProps, "columns" | "rows"> & {
 		columns: (Snippet | string)[];
 		rows: (Snippet | string)[][];
@@ -21,7 +22,7 @@
 	const washed = $derived(accentColumn ?? columns.length - 1);
 </script>
 
-<div data-slot="data-table" class={cn(accent && "overflow-hidden rounded-card border", className)}>
+<div data-slot="data-table" class={cn(accent && "overflow-hidden rounded-card border", className)} {...rest}>
 	<Table.Root class="text-sm">
 		<Table.Header class={cn(!accent && "[&_tr]:border-foreground")}>
 			<Table.Row class="hover:bg-transparent">

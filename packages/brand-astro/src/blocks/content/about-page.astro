@@ -1,9 +1,9 @@
 ---
-import { BookOpen, Bookmark, Compass, FileText, Layers, PenLine, Rows3 } from "@lucide/astro";
+import { BookOpen, Bookmark, Compass, FileText, Layers, PenLine, Rows3, Heart, Star, Shield, Globe, Mail, Users, Zap, Sparkles, Lightbulb, Rocket, Target, Briefcase, Code } from "@lucide/astro";
 import { aboutPageClasses, type AboutIcon } from "@hmziqrs/brand-core/about-page";
 import type { AboutPageProps } from "@hmziqrs/brand-core/props";
 import * as recipes from "@hmziqrs/brand-core/recipes";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { site } from "#brand/site.ts";
 import type { Root } from "#brand/types.ts";
 import SitePage from "#brand/blocks/site/site-page.astro";
@@ -11,11 +11,13 @@ import Prose from "#brand/blocks/site/prose.astro";
 import OutlineCard from "#brand/blocks/site/outline-card.astro";
 import IconTile from "#brand/components/icon-tile.astro";
 import Marker from "#brand/components/marker.astro";
+import ButtonLink from "#brand/blocks/site/button-link.astro";
+import CtaPanel from "./cta-panel.astro";
 import RichBlocks from "./rich-blocks.astro";
 
 type Props = Omit<Root<"section", AboutPageProps>, "title">;
 
-const { data, class: className, ...rest } = Astro.props;
+const { data, lede, note, back, class: className, ...rest } = Astro.props;
 const c = aboutPageClasses;
 const ICONS: Record<AboutIcon, typeof BookOpen> = {
   book: BookOpen,
@@ -25,11 +27,25 @@ const ICONS: Record<AboutIcon, typeof BookOpen> = {
   layers: Layers,
   pen: PenLine,
   rows: Rows3,
+  heart: Heart,
+  star: Star,
+  shield: Shield,
+  globe: Globe,
+  mail: Mail,
+  users: Users,
+  zap: Zap,
+  sparkles: Sparkles,
+  lightbulb: Lightbulb,
+  rocket: Rocket,
+  target: Target,
+  briefcase: Briefcase,
+  code: Code,
 };
 const external = (href: string) => /^https?:\/\//i.test(href) && site.isExternal(href);
 ---
 
-<SitePage title={data.title} accent={data.accent} class={className} {...rest}>
+<SitePage title={data.title} accent={data.accent} lede={lede} note={note} back={back} class={className} {...rest}>
+  <Fragment slot="actions"><slot name="actions" /></Fragment>
   <div data-slot="about-page" class={c.stack}>
     {
       data.paragraphs.length > 0 && (
@@ -134,6 +150,14 @@ const external = (href: string) => /^https?:\/\//i.test(href) && site.isExternal
       )
     }
 
-    <slot name="after" />
+    {
+      data.cta && (
+        <CtaPanel title={data.cta.title} line={data.cta.line}>
+          <Fragment slot="actions">{data.cta.href && data.cta.label && <ButtonLink href={data.cta.href} size="lg">{data.cta.label}</ButtonLink>}</Fragment>
+        </CtaPanel>
+      )
+    }
+
   </div>
+  <slot name="after" slot="after" />
 </SitePage>

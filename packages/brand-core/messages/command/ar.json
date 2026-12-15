@@ -1,0 +1,12 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "brandkit_command_dialog_description": "ابحث عن أمر لتشغيله…",
+  "brandkit_command_dialog_title": "لوحة الأوامر",
+  "brandkit_command_palette_actions": "الإجراءات",
+  "brandkit_command_palette_actions_for": "إجراءات {title}",
+  "brandkit_command_palette_nothing_matches": "لا يوجد ما يطابق “{search}”.",
+  "brandkit_command_palette_placeholder": "ابحث في الصفحات والمشاريع والأوامر…",
+  "brandkit_command_palette_search_actions": "ابحث في الإجراءات…",
+  "brandkit_command_palette_suggestions": "الاقتراحات",
+  "brandkit_command_palette_title": "لوحة الأوامر"
+}

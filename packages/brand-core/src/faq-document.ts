@@ -3,7 +3,8 @@ import type { RichBlock } from "./rich-blocks.ts";
 export type FaqDocumentEntry = {
   id: string;
   q: string;
-  a: string;
+  a?: string;
+  blocks?: readonly RichBlock[];
 };
 
 export type FaqDocumentData = {

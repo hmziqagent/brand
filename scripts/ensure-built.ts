@@ -154,5 +154,8 @@ if (import.meta.main) {
     }
     if (status !== 0) process.exit(status);
   }
+  const { compileI18n } = await import("./compile-i18n.ts");
+  const compiled = await compileI18n({ force });
+  if (compiled.length) console.log(`Compiled messages: ${compiled.join(", ")}`);
   process.exit(0);
 }

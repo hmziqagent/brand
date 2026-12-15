@@ -1,0 +1,64 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { Check, Languages } from "@lucide/astro";
+import { getLocale, baseLocale as projectBaseLocale, locales as projectLocales } from "$paraglide/runtime.js";
+import { brandkit_common_language } from "$paraglide/messages/brandkit_common_language.js";
+import { endonym } from "@hmziqrs/brand-core/i18n/locale";
+import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
+import type { LocaleSwitcherProps } from "@hmziqrs/brand-core/props";
+import { site } from "#brand/site.ts";
+import { cn } from "#brand/brand-utils.ts";
+import { ButtonVariants } from "#brand/starwind/button/index.ts";
+
+type Props = LocaleSwitcherProps & Omit<HTMLAttributes<"details">, keyof LocaleSwitcherProps | "children"> & { "data-slot"?: string };
+
+const {
+  path,
+  locale = getLocale(),
+  locales = projectLocales,
+  baseLocale = projectBaseLocale,
+  basePath = site.basePath,
+  labels,
+  "data-slot": slot = "locale-switcher",
+  class: className,
+  ...rest
+} = Astro.props as Props;
+
+const label = labels?.label ?? brandkit_common_language();
+const options = locales.map((code) => ({ code, href: localizedPath(path, code, { locales, baseLocale, basePath }) }));
+---
+
+<details data-slot={slot} data-locale={locale} class={cn("relative inline-block", className)} {...rest}>
+  <summary
+    data-slot="locale-switcher-trigger"
+    class={cn(ButtonVariants.button({ variant: "ghost", size: "sm" }), "cursor-pointer list-none [&::-webkit-details-marker]:hidden")}
+  >
+    <Languages class="lucide" aria-hidden="true" />
+    <span lang={locale}>{endonym(locale)}</span>
+    <span class="sr-only">{label}</span>
+  </summary>
+  <ul
+    data-slot="locale-switcher-list"
+    aria-label={label}
+    class="absolute end-0 z-50 mt-1 flex min-w-40 flex-col gap-1 rounded-overlay bg-popover p-1 text-popover-foreground shadow-overlay ring-1 ring-foreground/10"
+  >
+    {
+      options.map((option) => (
+        <li>
+          <a
+            href={option.href}
+            hreflang={option.code}
+            lang={option.code}
+            data-slot="locale-switcher-item"
+            data-astro-reload
+            aria-current={option.code === locale ? "true" : undefined}
+            class="flex items-center justify-between gap-3 rounded-control px-2 py-2 text-sm hover:bg-muted"
+          >
+            <span>{endonym(option.code)}</span>
+            {option.code === locale && <Check class="lucide" aria-hidden="true" />}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</details>

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { untrack, type Snippet } from "svelte";
-	import { cn, type WithElementRef } from "$brand/utils.js";
+	import { cn, type WithElementRef } from "$brand/brand-utils.js";
 	import type { HTMLAttributes } from "svelte/elements";
 	import {
 		setQuestionnaire,

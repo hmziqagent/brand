@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { cn } from "$brand/utils.js";
+	import type { HTMLAttributes } from "svelte/elements";
+	import { cn } from "$brand/brand-utils.js";
 	import { type } from "@hmziqrs/brand-core/recipes";
 	import AccentTitle from "$brand/blocks/sections/accent-title.svelte";
 	import type { Snippet } from "svelte";
@@ -12,16 +13,18 @@
 		note,
 		size = "title",
 		children,
-		class: className,
-	}: Omit<PageIntroProps, "title" | "lede"> & {
+		actions,
+		class: className, ...rest
+	}: Omit<HTMLAttributes<HTMLElement>, keyof PageIntroProps | "class" | "title"> & Omit<PageIntroProps, "title" | "lede"> & {
 		title?: Snippet | string;
 		lede?: Snippet | string;
 		children?: Snippet;
+		actions?: Snippet;
 		class?: string;
 	} = $props();
 </script>
 
-<div data-slot="page-intro" class={cn("flex max-w-[46rem] flex-col gap-6", className)}>
+<div {...rest} data-slot="page-intro" class={cn("flex max-w-[46rem] flex-col gap-6", className)}>
 	{#if typeof title === "string"}
 		<AccentTitle as="h1" {title} {accent} class={type[size]} />
 	{:else}
@@ -33,5 +36,6 @@
 		<p data-slot="page-intro-lede" class="max-w-[34rem] text-lede text-muted-foreground">{@render lede()}</p>
 	{/if}
 	{#if note}<p data-slot="page-intro-note" class={type.small}>{note}</p>{/if}
+	{#if actions}<div class="flex flex-wrap gap-3 pt-2">{@render actions()}</div>{/if}
 	{@render children?.()}
 </div>

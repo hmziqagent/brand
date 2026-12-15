@@ -9,13 +9,17 @@
 	import type { CodeLanguage } from "$brand/components/code-tokenize.js";
 	import type { DocsBlock, DocsItem, DocsTone } from "@hmziqrs/brand-core/docs-reference";
 	import type { DocsBlocksProps } from "@hmziqrs/brand-core/props";
+	import type { HTMLAttributes } from "svelte/elements";
+	import { cn } from "$brand/brand-utils.js";
 
 	let {
 		blocks,
 		prefix,
 		html,
 		codeClass,
-	}: DocsBlocksProps = $props();
+		class: className,
+		...rest
+	}: DocsBlocksProps & Omit<HTMLAttributes<HTMLElement>, keyof DocsBlocksProps | "class"> & { class?: string } = $props();
 
 	const raw = (s: string) => createRawSnippet(() => ({ render: () => `<span>${html(s)}</span>` }));
 	const tones: Record<DocsTone, "info" | "success" | "warning" | "destructive"> = { note: "info", tip: "success", caution: "warning", danger: "destructive" };
@@ -36,7 +40,7 @@
 					{/if}
 					<div class="flex min-w-0 flex-col gap-3">
 						{#if it.html}<span>{@html html(it.html)}</span>{/if}
-						{#if it.blocks}{@render renderBlocks(it.blocks)}{/if}
+						{#if it.blocks}<div data-slot="docs-blocks" class="contents">{@render renderBlocks(it.blocks)}</div>{/if}
 						{#if it.sub}{@render list(it.sub, false)}{/if}
 					</div>
 				</li>
@@ -69,16 +73,16 @@
 			</div>
 		{:else if b.kind === "aside"}
 			<Notice tone={tones[b.tone]} title={b.title} data-mine={b.mine ? "" : undefined}>
-				{#snippet children()}<div class="flex flex-col gap-3 text-foreground/85">{@render renderBlocks(b.blocks)}</div>{/snippet}
+				{#snippet children()}<div class="flex flex-col gap-3 text-foreground/85"><div data-slot="docs-blocks" class="contents">{@render renderBlocks(b.blocks)}</div></div>{/snippet}
 			</Notice>
 		{:else if b.kind === "install"}
 			<InstallBlock commands={b.commands} items={b.items} />
 		{:else if b.kind === "quote"}
-			<blockquote data-slot="docs-quote" class="border-l-2 border-primary pl-4">{@html html(b.html)}</blockquote>
+			<blockquote data-slot="docs-quote" class="border-s-2 border-primary ps-4">{@html html(b.html)}</blockquote>
 		{:else if b.kind === "hr"}
 			<hr class="my-2 border-border" />
 		{/if}
 	{/each}
 {/snippet}
 
-{@render renderBlocks(blocks)}
+<div {...rest} data-slot="docs-blocks" class={cn("contents", className)}>{@render renderBlocks(blocks)}</div>

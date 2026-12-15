@@ -28,6 +28,19 @@ const accept = (file: string) => sourceExtensions.test(file);
 const ignoredDirs = ["node_modules", "dist", "build", "coverage", ".astro", ".wrangler", ".svelte-kit", "vendor"];
 
 describe("collect", () => {
+  test("skips a generated folder whose own .gitignore ignores everything", async () => {
+    const root = join(dir, "self-ignored");
+    write(root, "src/app.ts", "export const a = 1;\n");
+    write(root, "src/paraglide/.gitignore", "# generated\n*\n");
+    write(root, "src/paraglide/runtime.js", "export const b = 2;\n");
+    write(root, "src/kept/.gitignore", "*.log\n");
+    write(root, "src/kept/view.ts", "export const c = 3;\n");
+    const found = (await collect([root], (file) => /\.(?:ts|js)$/.test(file), root)).map((file) =>
+      file.slice(root.length + 1),
+    );
+    expect(found.toSorted((a, b) => a.localeCompare(b, "en"))).toEqual(["src/app.ts", "src/kept/view.ts"]);
+  });
+
   test("uses git to skip ignored files and keeps untracked sources", async () => {
     const root = join(dir, "git");
     mkdirSync(root, { recursive: true });

@@ -1,61 +1,32 @@
 ---
+import type { HTMLAttributes } from "astro/types";
 import type { ProductHeroProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import CommandBox from "#brand/components/command-box.astro";
-import Container from "#brand/blocks/site/container.astro";
+import HeroShell from "#brand/blocks/site/hero-shell.astro";
 import AccentTitle from "./accent-title.astro";
 
-interface Props extends ProductHeroProps {
-  class?: string;
-}
+type Props = ProductHeroProps & Omit<HTMLAttributes<"section">, keyof ProductHeroProps | "children"> & { class?: string };
 
-const { title, accent, lede, install, installLabel, layout = "split", class: className } = Astro.props;
+const { title, accent, lede, install, installLabel, layout = "split", class: className, ...rest } = Astro.props;
 const centered = layout === "centered";
 const stage = Astro.slots.has("stage");
+const titleClass = cn("font-semibold text-foreground", stage && "[text-shadow:0_2px_40px_var(--background),0_0_14px_var(--background)]", centered ? "max-w-[18ch] text-display" : "max-w-[13ch] text-display");
+const ledeClass = cn("mt-2 text-lede text-pretty text-foreground/90", stage && "text-foreground [text-shadow:0_1px_24px_var(--background),0_0_10px_var(--background)]", centered ? "max-w-[44rem]" : "max-w-[34rem]");
+const actionsClass = cn("mt-2 flex flex-wrap gap-3", centered && "justify-center");
+const installClass = cn("mt-2 w-full max-w-[30rem]", centered && "mx-auto");
+const installLabelClass = cn("mb-2 text-sm font-medium text-foreground", centered && "text-center");
+const noteClass = cn("mt-2", centered && "flex justify-center");
 ---
 
-<section data-slot="product-hero" data-layout={layout} data-pointer-host class={cn("relative isolate overflow-hidden", className)}>
-  {
-    stage && (
-      <>
-        <div class="absolute inset-0 -z-10">
-          <slot name="stage" />
-        </div>
-        <div
-          aria-hidden="true"
-          data-slot="product-hero-reading"
-          class={cn(
-            "pointer-events-none absolute inset-0 -z-[5]",
-            centered
-              ? "bg-[radial-gradient(ellipse_46%_44%_at_50%_34%,color-mix(in_oklab,var(--background)_84%,transparent)_0%,color-mix(in_oklab,var(--background)_70%,transparent)_55%,transparent_100%)]"
-              : "bg-[linear-gradient(to_right,color-mix(in_oklab,var(--background)_86%,transparent)_0%,color-mix(in_oklab,var(--background)_74%,transparent)_34%,color-mix(in_oklab,var(--background)_30%,transparent)_52%,transparent_64%)]",
-          )}
-        />
-      </>
-    )
-  }
-  <Container
-    size="wide"
-    class={cn(centered ? "pt-16 pb-16 lg:pt-24" : "grid grid-cols-1 items-center gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-16 lg:py-32")}
-  >
-    <div class={cn("min-w-0", centered && "mx-auto flex max-w-[52rem] flex-col items-center text-center")}>
-      <AccentTitle
-        title={title}
-        accent={accent}
-        class={cn("font-semibold text-foreground", stage && "[text-shadow:0_2px_40px_var(--background),0_0_14px_var(--background)]", centered ? "max-w-[18ch] text-display" : "max-w-[13ch] text-display")}
-      />
-      <p class={cn("mt-8 text-lede text-pretty text-foreground/90", stage && "text-foreground [text-shadow:0_1px_24px_var(--background),0_0_10px_var(--background)]", centered ? "max-w-[44rem]" : "max-w-[34rem]")}>{lede}</p>
-      {Astro.slots.has("actions") && <div class={cn("mt-8 flex flex-wrap gap-3", centered && "justify-center")}><slot name="actions" /></div>}
-      {
-        install && (
-          <div class={cn("mt-8 w-full max-w-[30rem]", centered && "mx-auto")}>
-            {installLabel && <p class={cn("mb-2 text-sm font-medium text-foreground", centered && "text-center")}>{installLabel}</p>}
-            <CommandBox command={install} class="bg-background text-left" />
-          </div>
-        )
-      }
-      {Astro.slots.has("note") && <div class={cn("mt-6", centered && "flex justify-center")}><slot name="note" /></div>}
-    </div>
-    {Astro.slots.has("visual") && <div class={cn("relative min-w-0", centered && "mx-auto mt-12 max-w-[1120px] lg:mt-16")}><slot name="visual" /></div>}
-  </Container>
-</section>
+<HeroShell {...rest} data-slot="product-hero" data-layout={layout} align={centered ? "center" : "start"} scrim={centered ? "centered" : stage ? "reading" : false} asideSize="wide" class={cn(centered ? "pt-16 pb-16 lg:pt-24" : "py-16 lg:py-32", className)}>
+  <Fragment slot="stage"><slot name="stage" /></Fragment>
+  <Fragment slot="heading">{Astro.slots.has("heading") ? <slot name="heading" /> : <AccentTitle title={title} accent={accent} class={titleClass} />}</Fragment>
+  <Fragment slot="lede">{Astro.slots.has("lede") ? <div class={ledeClass}><slot name="lede" /></div> : <p class={ledeClass}>{lede}</p>}</Fragment>
+  <Fragment slot="actions">{Astro.slots.has("actions") && <div data-slot="product-hero-actions" class={actionsClass}><slot name="actions" /></div>}</Fragment>
+  <Fragment slot="note">
+    {install && <div class={installClass}>{installLabel && <p class={installLabelClass}>{installLabel}</p>}<CommandBox command={install} class="bg-background text-start" /></div>}
+    {Astro.slots.has("note") && <div class={noteClass}><slot name="note" /></div>}
+  </Fragment>
+  {Astro.slots.has("visual") && <Fragment slot="aside"><slot name="visual" /></Fragment>}
+</HeroShell>

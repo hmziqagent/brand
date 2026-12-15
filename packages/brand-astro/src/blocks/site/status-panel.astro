@@ -1,7 +1,7 @@
 ---
 import * as recipes from "@hmziqrs/brand-core/recipes";
 import type { StatusPanelProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import type { Root } from "#brand/types.ts";
 import IconTile from "#brand/components/icon-tile.astro";
 
@@ -13,7 +13,7 @@ const icon = Astro.slots.has("icon");
 const actions = Astro.slots.has("actions");
 ---
 
-<div data-slot="status-panel" class={cn("mx-auto flex w-full max-w-md flex-col items-center gap-6 text-center", className)} {...rest}>
+<div {...rest} data-slot="status-panel" class={cn("mx-auto flex min-w-0 w-full max-w-md flex-col items-center gap-6 text-center", className)}>
   {
     icon && (
       <IconTile tone={tone} class="size-12 [&_svg:not([class*='size-'])]:size-6">
@@ -21,10 +21,10 @@ const actions = Astro.slots.has("actions");
       </IconTile>
     )
   }
-  <div class="flex flex-col items-center gap-3">
-    <Title class={recipes.type.headline}>{title}</Title>
-    {lede && <p class={cn(recipes.type.lede, "text-pretty")}>{lede}</p>}
+  <div class="flex min-w-0 flex-col items-center gap-3">
+    <Title class={recipes.type.headline} data-slot="status-panel-title">{title}</Title>
+    {lede && <p class={cn(recipes.type.lede, "text-pretty")} data-slot="status-panel-lede">{lede}</p>}
   </div>
   <slot />
-  {actions && <div class="flex flex-wrap justify-center gap-3 pt-2"><slot name="actions" /></div>}
+  {actions && <div class="flex flex-wrap justify-center gap-3 pt-2" data-slot="status-panel-actions"><slot name="actions" /></div>}
 </div>

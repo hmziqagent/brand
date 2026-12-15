@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import type { MaterialGridProps } from "@hmziqrs/brand-core/props";
 	import { isDark, onThemeChange } from "@hmziqrs/brand-core/motion/canvas";
 	import { mountHoverGrid } from "@hmziqrs/brand-core/motion/hover-grid";
@@ -15,6 +15,7 @@
 		stainLight = "--brand",
 		cell = 56,
 		class: className,
+		...rest
 	}: MaterialGridProps & { class?: string } = $props();
 
 	let root: HTMLDivElement | undefined = $state();
@@ -36,7 +37,7 @@
 	});
 </script>
 
-<div bind:this={root} data-slot="material-grid" class={cn("absolute inset-0 isolate overflow-hidden", className)}>
+<div bind:this={root} data-slot="material-grid" class={cn("absolute inset-0 isolate overflow-hidden", className)} {...rest}>
 	<ShaderMaterial preset={dark ? preset : presetLight} rendering={live ? "live" : "image"} animated={live} controls={false} loading="eager" class="absolute inset-0 -z-20 h-full w-full" />
 	<div bind:this={grid} aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
 		<canvas bind:this={canvas} class="absolute inset-0 h-full w-full"></canvas>

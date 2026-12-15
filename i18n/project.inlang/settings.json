@@ -1,0 +1,22 @@
+{
+  "$schema": "https://inlang.com/schema/project-settings",
+  "baseLocale": "en",
+  "locales": ["en", "ar"],
+  "modules": ["../node_modules/@inlang/plugin-message-format/dist/index.js"],
+  "plugin.inlang.messageFormat": {
+    "pathPattern": [
+      "../packages/brand-core/messages/common/{locale}.json",
+      "../packages/brand-core/messages/kit/{locale}.json",
+      "../packages/brand-core/messages/app/{locale}.json",
+      "../packages/brand-core/messages/auth/{locale}.json",
+      "../packages/brand-core/messages/comments/{locale}.json",
+      "../packages/brand-core/messages/notifications/{locale}.json",
+      "../packages/brand-core/messages/command/{locale}.json",
+      "../packages/brand-core/messages/questionnaire/{locale}.json",
+      "../packages/brand-core/messages/donate/{locale}.json",
+      "../packages/brand-core/messages/live/{locale}.json",
+      "../packages/brand-core/messages/cv/{locale}.json",
+      "../packages/brand-core/messages/pricing/{locale}.json"
+    ]
+  }
+}

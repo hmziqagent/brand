@@ -1,15 +1,15 @@
 ---
+import { splitAccent } from "@hmziqrs/brand-core/accent";
 import { ArrowRight, ArrowUpRight } from "@lucide/astro";
 import * as recipes from "@hmziqrs/brand-core/recipes";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import type { Root } from "#brand/types.ts";
 import type { SectionHeadProps } from "@hmziqrs/brand-core/props";
 
 type Props = Root<"div", SectionHeadProps>;
 
 const { title, accent, lede, size = "lg", layout = "split", as, id, more, titleClass, class: className, ...rest } = Astro.props;
-const at = accent ? title.indexOf(accent) : -1;
-const parts = !accent || at < 0 ? { lead: title, hit: "", tail: "" } : { lead: title.slice(0, at), hit: accent, tail: title.slice(at + accent.length) };
+const parts = splitAccent(title, accent);
 const Heading = as ?? (size === "lg" ? "h2" : "h3");
 const aside = Astro.slots.has("aside");
 const external = more ? (more.external ?? false) : false;
@@ -17,14 +17,13 @@ const Arrow = external ? ArrowUpRight : ArrowRight;
 ---
 
 <div
-  data-slot="section-head"
+  {...rest} data-slot="section-head"
   class={cn(
     "grid gap-6",
     layout === "split" && "lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-end lg:gap-12",
     layout === "center" && "justify-items-center text-center",
     className,
   )}
-  {...rest}
 >
   <div class={cn("flex min-w-0 flex-col gap-4", layout === "center" && "items-center")}>
     <Heading
@@ -35,7 +34,7 @@ const Arrow = external ? ArrowUpRight : ArrowRight;
   </div>
   {
     ((lede && layout === "split") || aside || more) && (
-      <div class={cn("flex min-w-0 flex-col items-start gap-6", layout === "split" && "lg:items-end lg:justify-self-end", layout === "center" && "items-center")}>
+      <div class={cn("flex min-w-0 flex-col items-start gap-6", layout === "split" && "lg:items-end lg:justify-self-stretch", layout === "center" && "items-center")}>
         {lede && layout === "split" && <p class={cn(recipes.type.lede, "max-w-[46ch]")}>{lede}</p>}
         <slot name="aside" />
         {

@@ -5,7 +5,7 @@
 <script lang="ts">
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import FileCode from "@lucide/svelte/icons/file-code";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
 	import type { ProjectRowsProps } from "@hmziqrs/brand-core/props";
 	import { Button } from "$brand/ui/button/index.js";
@@ -16,14 +16,21 @@
 	import TerminalBody from "./terminal-body.svelte";
 	import TerminalLine from "./terminal-line.svelte";
 	import TerminalWindow from "./terminal-window.svelte";
+	import { brandkit_kit_project_rows_explore } from "$paraglide/messages/brandkit_kit_project_rows_explore.js";
+	import { brandkit_kit_project_rows_label } from "$paraglide/messages/brandkit_kit_project_rows_label.js";
 
 	let {
 		projects,
 		href = "#",
-		explore = "Explore",
-		label = "Projects",
+		explore,
+		label,
+		labels,
 		class: className,
+		...rest
 	}: ProjectRowsProps & { class?: string } = $props();
+
+	const navLabel = $derived(label ?? labels?.label ?? brandkit_kit_project_rows_label());
+	const exploreFor = (name: string) => (explore ? `${explore} ${name}` : (labels?.explore?.(name) ?? brandkit_kit_project_rows_explore({ name })));
 
 	let active = $state(0);
 	let seen = $state<boolean[]>([true]);
@@ -80,8 +87,8 @@
 
 {#snippet fileIcon()}<FileCode class="lucide" />{/snippet}
 
-<div data-slot="project-rows" class={cn("grid min-w-0 gap-6 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-12", className)}>
-	<nav aria-label={label} class="min-w-0">
+<div data-slot="project-rows" class={cn("grid min-w-0 gap-6 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-12", className)} {...rest}>
+	<nav aria-label={navLabel} class="min-w-0">
 		<ul class="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] lg:sticky lg:top-24 lg:flex-col lg:gap-1 lg:overflow-visible">
 			{#each projects as p, i (p.id)}
 				<li class="shrink-0">
@@ -89,11 +96,11 @@
 						type="button"
 						aria-current={active === i ? "true" : undefined}
 						onclick={() => pick(i)}
-						class="group flex w-full items-center gap-3 rounded-card px-3 py-2 text-left text-sm text-muted-foreground ring-1 ring-foreground/10 transition-[color,box-shadow] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 lg:ring-0 aria-[current=true]:text-foreground aria-[current=true]:ring-primary/60 lg:aria-[current=true]:bg-transparent lg:aria-[current=true]:ring-1 lg:aria-[current=true]:ring-foreground/15"
+						class="group flex w-full items-center gap-3 rounded-card px-3 py-2 text-start text-sm text-muted-foreground ring-1 ring-foreground/10 transition-[color,box-shadow] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 lg:ring-0 aria-[current=true]:text-foreground aria-[current=true]:ring-primary/60 lg:aria-[current=true]:bg-transparent lg:aria-[current=true]:ring-1 lg:aria-[current=true]:ring-foreground/15"
 					>
 						<Mark symbol={p.symbol} size={28} class="opacity-60 transition-opacity group-hover:opacity-100 group-aria-[current=true]:opacity-100" />
 						<span class="font-medium">{p.name}</span>
-						<span aria-hidden="true" class="ml-auto hidden size-2 bg-mark-square lg:group-aria-[current=true]:block"></span>
+						<span aria-hidden="true" class="ms-auto hidden size-2 bg-mark-square lg:group-aria-[current=true]:block"></span>
 					</button>
 				</li>
 			{/each}
@@ -112,9 +119,9 @@
 					<p class="text-sm text-muted-foreground">{p.name} · {p.category}</p>
 					<h3 class="text-section font-medium text-balance">{p.title}</h3>
 					<p class="max-w-[46ch] text-lede text-foreground/85">{p.body}</p>
-					<div><Button {href} variant="outline" size="lg">{explore} {p.name}<ArrowUpRight class="lucide" data-icon="inline-end" /></Button></div>
+					<div><Button {href} variant="outline" size="lg">{exploreFor(p.name)}<ArrowUpRight class="lucide" data-icon="inline-end" /></Button></div>
 					<ul class="mt-auto flex flex-wrap gap-2 pt-4">
-						{#each p.facts as f (f)}<li><Tag>{f}</Tag></li>{/each}
+						{#each p.facts as f, fi (fi)}<li><Tag>{f}</Tag></li>{/each}
 					</ul>
 				</div>
 				<div role="presentation" class="relative isolate flex min-h-[22rem] items-center justify-center overflow-hidden p-6 sm:p-12" onpointermove={(e) => move(e, i)} onpointerleave={() => (over = -1)}>

@@ -55,6 +55,7 @@
   "dependencies": {
     "@astrojs/markdown-remark": "7.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/noto-sans-arabic": "^5.3.1",
     "@fontsource-variable/onest": "^5.3.1",
     "@fontsource/doto": "^5.3.0",
     "@hmziqrs/brand-core": "workspace:^",
@@ -71,19 +72,22 @@
     "@astrojs/check": "^0.9.10",
     "@axe-core/playwright": "^4.13.0",
     "@hmziqrs/brand-check": "workspace:*",
+    "@inlang/paraglide-js": "3.5.1",
     "@tailwindcss/vite": "^4.3.0",
     "astro": "^7.3.5",
     "playwright": "^1.63.0",
     "tailwindcss": "^4.3.0",
     "tsup": "8.5.1",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "@inlang/plugin-message-format": "4.6.4"
   },
   "peerDependencies": {
     "@hmziqrs/brand-check": "workspace:^",
     "@tailwindcss/vite": "^4.1.0",
     "astro": "^7.0.0",
     "tailwindcss": "^4.1.0",
-    "three": "^0.184.0"
+    "three": "^0.184.0",
+    "@inlang/paraglide-js": "^2.23.0 || ^3.0.0"
   },
   "peerDependenciesMeta": {
     "@hmziqrs/brand-check": {

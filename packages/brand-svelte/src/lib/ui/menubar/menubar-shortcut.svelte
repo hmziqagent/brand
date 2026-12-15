@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn, type WithElementRef } from "$brand/utils.js";
+	import { cn, type WithElementRef } from "$brand/brand-utils.js";
 	import type { HTMLAttributes } from "svelte/elements";
 
 	let {
@@ -13,7 +13,7 @@
 <span
 	bind:this={ref}
 	data-slot="menubar-shortcut"
-	class={cn("text-muted-foreground group-focus/menubar-item:text-accent-foreground text-xs ml-auto", className)}
+	class={cn("text-muted-foreground group-focus/menubar-item:text-accent-foreground text-xs ms-auto", className)}
 	{...restProps}
 >
 	{@render children?.()}

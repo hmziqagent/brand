@@ -1,5 +1,6 @@
 ---
-import { cn } from "#brand/utils.ts";
+import { container } from "@hmziqrs/brand-core/recipes";
+import { cn } from "#brand/brand-utils.ts";
 import { ArrowUpRight, Check, ChevronDown, ChevronsUpDown, Search, Wallet } from "@lucide/astro";
 import BrandIcon from "#brand/components/brand-icon.astro";
 import Marker from "#brand/components/marker.astro";
@@ -14,8 +15,22 @@ import DonateWallet from "#brand/components/donate/donate-wallet.astro";
 import type { Root } from "#brand/types.ts";
 import type { CryptoDonateProps } from "@hmziqrs/brand-core/props";
 import type { DonateChain } from "@hmziqrs/brand-core/donate/chains";
-import { coinOf, qrLabel, routeOf, startState } from "@hmziqrs/brand-core/donate/state";
+import { coinOf, routeOf, startState } from "@hmziqrs/brand-core/donate/state";
 import type { DonateCatalog } from "./crypto-donate";
+import { brandkit_donate_coin_picker } from "$paraglide/messages/brandkit_donate_coin_picker.js";
+import { brandkit_donate_intro } from "$paraglide/messages/brandkit_donate_intro.js";
+import { brandkit_donate_no_match } from "$paraglide/messages/brandkit_donate_no_match.js";
+import { brandkit_donate_picker_empty } from "$paraglide/messages/brandkit_donate_picker_empty.js";
+import { brandkit_donate_picker_placeholder } from "$paraglide/messages/brandkit_donate_picker_placeholder.js";
+import { brandkit_donate_qr_label } from "$paraglide/messages/brandkit_donate_qr_label.js";
+import { brandkit_donate_search_label } from "$paraglide/messages/brandkit_donate_search_label.js";
+import { brandkit_donate_title } from "$paraglide/messages/brandkit_donate_title.js";
+import { brandkit_donate_address_label } from "$paraglide/messages/brandkit_donate_address_label.js";
+import { brandkit_donate_chains_prompt } from "$paraglide/messages/brandkit_donate_chains_prompt.js";
+import { brandkit_donate_warning } from "$paraglide/messages/brandkit_donate_warning.js";
+import { getLocale } from "$paraglide/runtime.js";
+import { pluralTemplatesAttr } from "@hmziqrs/brand-core/i18n/plural";
+import { donateWalletLabels } from "#brand/components/donate/wallet-labels.ts";
 
 type Props = Root<"section", CryptoDonateProps & { class?: string }>;
 
@@ -24,18 +39,81 @@ const {
   variant = "panel",
   coin,
   chain,
-  title = "Send some crypto",
-  intro = "Pick a coin, then the chain your wallet sends on. Scan the code or copy the address.",
+  title,
+  intro,
   note,
+  labels,
   class: className,
   ...rest
 } = Astro.props;
 const hasNote = Astro.slots.has("note");
 
+const t = {
+  title: labels?.title ?? brandkit_donate_title(),
+  intro: labels?.intro ?? brandkit_donate_intro(),
+  coinPicker: (name: string) => labels?.coinPicker?.(name) ?? brandkit_donate_coin_picker({ name }),
+  pickerPlaceholder: labels?.pickerPlaceholder ?? brandkit_donate_picker_placeholder(),
+  pickerSearchLabel: labels?.pickerSearchLabel ?? brandkit_donate_search_label(),
+  pickerEmpty: labels?.pickerEmpty ?? brandkit_donate_picker_empty(),
+  noMatch: (query: string) => labels?.noMatch?.(query) ?? brandkit_donate_no_match({ query }),
+  qrLabel: (ticker: string, chainName: string) => labels?.qrLabel?.(ticker, chainName) ?? brandkit_donate_qr_label({ ticker, chain: chainName }),
+};
+const wallet = donateWalletLabels({ ...labels, group: labels?.walletGroup });
+const searchLabels = { placeholder: labels?.searchPlaceholder, label: labels?.searchLabel };
+const coinLabels = { group: labels?.coinGroup, chainCount: labels?.chainCount, noMatch: labels?.noMatch };
+const chainLabels = { group: labels?.chainGroup, prompt: labels?.chainsPrompt };
+const addressLabels = { addressLabel: labels?.addressLabel, copyAddress: labels?.copyAddress, tokenContract: labels?.tokenContract, warning: labels?.warning };
+const dataLabels = {
+  "data-label-qr": t.qrLabel("{ticker}", "{chain}"),
+  "data-label-coin-picker": t.coinPicker("{name}"),
+  "data-label-address": labels?.addressLabel?.("{ticker}", "{chain}") ?? brandkit_donate_address_label({ ticker: "{ticker}", chain: "{chain}" }),
+  "data-label-warning": labels?.warning?.("{ticker}", "{chain}") ?? brandkit_donate_warning({ ticker: "{ticker}", chain: "{chain}" }),
+  "data-label-chains-prompt": pluralTemplatesAttr(
+    (count) => labels?.chainsPrompt?.("{ticker}", count) ?? brandkit_donate_chains_prompt({ ticker: "{ticker}", count }),
+    getLocale(),
+  ),
+  "data-label-wallet-group": wallet.group,
+  "data-label-send-from-browser": wallet.sendFromBrowser("{ticker}", "{chain}"),
+  "data-label-testnet": wallet.testnet,
+  "data-label-enter-amount": wallet.enterAmount("{ticker}"),
+  "data-label-wallet-holds": wallet.walletHolds("{amount}", "{ticker}", "{chain}"),
+  "data-label-rejected": wallet.rejected("{chain}"),
+  "data-label-amount": wallet.amountLabel("{ticker}"),
+  "data-label-send": wallet.send,
+  "data-label-send-all": wallet.sendAll,
+  "data-label-available": wallet.available("{amount}", "{ticker}"),
+  "data-label-from": wallet.from("{account}"),
+  "data-label-pending": wallet.pending,
+  "data-label-waiting": wallet.waiting,
+  "data-label-step-connect": wallet.connect("{wallet}"),
+  "data-label-step-connect-any": wallet.connectAny,
+  "data-label-step-network": wallet.network("{chain}"),
+  "data-label-step-approve": wallet.approve,
+  "data-label-step-chain": wallet.confirm("{chain}"),
+  "data-label-sent": wallet.sent("{amount}", "{ticker}", "{chain}"),
+  "data-label-bitcoin-pending": wallet.bitcoinPending,
+  "data-label-chain-pending": wallet.chainPending("{chain}"),
+  "data-label-view-on": wallet.viewOn("{host}"),
+  "data-label-send-another": wallet.sendAnother,
+  "data-label-wallet-missing": wallet.walletMissing("{family}", "{chain}", "{wallets}"),
+  "data-label-pay-from-app": wallet.payFromApp,
+  "data-label-open-wallet-app": wallet.openWalletApp,
+  "data-label-wallet-cancelled": wallet.cancelled,
+  "data-label-wallet-add-chain": wallet.addChain("{chain}"),
+  "data-label-wallet-not-allowed": wallet.notAllowed("{chain}"),
+  "data-label-insufficient": wallet.insufficient("{ticker}"),
+  "data-label-insufficient-fee": wallet.insufficient("{ticker}", "{native}"),
+  "data-label-wallet-refused": wallet.refused,
+};
+const QUERY = "\uE000";
+const [noMatchStart = "", noMatchEnd = ""] = t.noMatch(QUERY).split(QUERY);
+const titleText = title ?? t.title;
+const introText = intro ?? t.intro;
+
 const start = startState(options, coin, chain);
 const selected = coinOf(options, start.coinId);
 const route = routeOf(selected, start.chainId);
-const label = qrLabel(selected, route);
+const label = t.qrLabel(selected.ticker, route.chain.name);
 const seed = `${variant === "band" ? "donate band" : "donate"} ${selected.id} ${route.chain.id}`;
 
 const chains: Record<string, DonateChain> = {};
@@ -55,18 +133,18 @@ const catalog = JSON.stringify({
 
 {
   variant === "panel" && (
-    <section data-slot="crypto-donate" data-variant="panel" data-coin={selected.id} data-chain={route.chain.id} class={cn("grid min-w-0 overflow-hidden rounded-card ring-1 ring-foreground/10 md:grid-cols-[minmax(0,1fr)_21rem]", className)} {...rest}>
+    <section {...rest} {...dataLabels} data-slot="crypto-donate" data-variant="panel" data-coin={selected.id} data-chain={route.chain.id} class={cn("grid min-w-0 overflow-hidden rounded-card ring-1 ring-foreground/10 md:grid-cols-[minmax(0,1fr)_21rem]", className)}>
       <div class="flex min-w-0 flex-col gap-8 p-6 sm:p-8">
         <div>
-          <h3 class="text-section font-medium">{title}</h3>
-          <p class="mt-3 max-w-[34rem] text-base text-foreground/85">{intro}</p>
+          <h3 class="text-section font-medium">{titleText}</h3>
+          <p class="mt-3 max-w-[34rem] text-base text-foreground/85">{introText}</p>
         </div>
         <div class="flex flex-col gap-3">
-          <DonateSearch />
-          <DonateCoins options={options} coin={selected} />
+          <DonateSearch labels={searchLabels} />
+          <DonateCoins options={options} coin={selected} labels={coinLabels} />
         </div>
-        <DonateChains coin={selected} route={route} />
-        <DonateWallet coin={selected} route={route} class="border-t pt-6" />
+        <DonateChains labels={chainLabels} coin={selected} route={route} />
+        <DonateWallet labels={wallet} coin={selected} route={route} class="border-t pt-6" />
         <div class="mt-auto">
           {(note || hasNote) && (
             <p class="flex items-center gap-2 text-sm text-foreground/80">
@@ -80,7 +158,7 @@ const catalog = JSON.stringify({
         <DonateRings seed={seed} color="var(--on-brand)" class="-z-10 w-3/4 opacity-60" />
         <p class="flex items-center gap-2 text-sm font-medium" data-donate-title><BrandIcon icon={selected.icon} /><DonateText text={`${selected.ticker} · ${route.chain.name}`} data-donate-value="pair" /></p>
         <DonateQr value={route.uri} icon={selected.icon} label={label} paper="var(--brand)" class="w-44 self-center" />
-        <DonateAddress coin={selected} route={route} />
+        <DonateAddress labels={addressLabels} coin={selected} route={route} />
       </div>
       <script type="application/json" data-donate-catalog is:inline set:html={catalog}></script>
       <template data-donate-icons><Wallet class="lucide" data-donate-icon="wallet" /><ArrowUpRight class="lucide" data-donate-icon="arrow" /><Marker data-donate-marker /></template>
@@ -89,9 +167,9 @@ const catalog = JSON.stringify({
 }
 {
   variant === "compact" && (
-    <section data-slot="crypto-donate" data-variant="compact" data-coin={selected.id} data-chain={route.chain.id} class={cn("flex w-full max-w-[24rem] min-w-0 flex-col gap-6 rounded-card p-6 ring-1 ring-foreground/10", className)} {...rest}>
+    <section {...rest} {...dataLabels} data-slot="crypto-donate" data-variant="compact" data-coin={selected.id} data-chain={route.chain.id} class={cn("flex w-full max-w-[24rem] min-w-0 flex-col gap-6 rounded-card p-6 ring-1 ring-foreground/10", className)}>
       <div>
-        <h3 class="text-xl font-medium">{title}</h3>
+        <h3 class="text-xl font-medium">{titleText}</h3>
       </div>
       <div class="relative">
         <button
@@ -101,23 +179,23 @@ const catalog = JSON.stringify({
           aria-haspopup="dialog"
           aria-expanded="false"
           data-state="closed"
-          aria-label={`Coin: ${selected.name}`}
-          class="flex h-12 w-full items-center gap-3 rounded-card px-2 pr-3 text-left ring-1 ring-foreground/10 transition-shadow outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/60 motion-reduce:transition-none"
+          aria-label={t.coinPicker(selected.name)}
+          class="flex h-12 w-full items-center gap-3 rounded-card px-2 pe-3 text-start ring-1 ring-foreground/10 transition-shadow outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/60 motion-reduce:transition-none"
         >
           <span class="grid size-8 shrink-0 place-items-center rounded-control border"><BrandIcon icon={selected.icon} /></span>
           <span class="min-w-0 flex-1 truncate text-sm font-medium"><span data-donate-coin-name>{selected.name}</span> <span class="font-mono text-xs font-normal text-muted-foreground" data-donate-coin-ticker>{selected.ticker}</span></span>
           <ChevronsUpDown class="lucide size-4 text-muted-foreground" />
         </button>
         <template data-donate-picker>
-          <div data-donate-picker-panel class="absolute top-full left-0 z-50 mt-1 flex w-full flex-col overflow-hidden rounded-overlay bg-popover text-popover-foreground shadow-overlay ring-1 ring-foreground/10">
+          <div data-donate-picker-panel class="absolute top-full start-0 z-50 mt-1 flex w-full flex-col overflow-hidden rounded-overlay bg-popover text-popover-foreground shadow-overlay ring-1 ring-foreground/10">
             <div class="p-1 pb-0">
               <div class="flex h-8 w-full items-center gap-2 rounded-control border border-input/30 bg-input/30 px-2">
                 <Search class="lucide size-4 shrink-0 opacity-50" />
-                <input type="search" data-donate-picker-input placeholder="Search coins or chains…" aria-label="Search coins or chains" class="w-full bg-transparent text-sm outline-hidden" />
+                <input type="search" data-donate-picker-input placeholder={t.pickerPlaceholder} aria-label={t.pickerSearchLabel} class="w-full bg-transparent text-sm outline-hidden" />
               </div>
             </div>
             <ul role="listbox" data-donate-picker-list class="no-scrollbar max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto p-1 outline-none"></ul>
-            <template data-donate-picker-empty><p class="py-6 text-center text-sm">No coin or chain by that name.</p></template>
+            <template data-donate-picker-empty><p class="py-6 text-center text-sm">{t.pickerEmpty}</p></template>
           </div>
         </template>
         <template data-donate-picker-option>
@@ -125,14 +203,14 @@ const catalog = JSON.stringify({
             <BrandIcon icon={{ path: "" }} />
             <span data-donate-option-name></span>
             <span class="font-mono text-xs text-muted-foreground" data-donate-option-ticker></span>
-            <Check class="lucide ml-auto opacity-0" />
+            <Check class="lucide ms-auto opacity-0" />
           </li>
         </template>
       </div>
-      <DonateChains coin={selected} route={route} />
+      <DonateChains labels={chainLabels} coin={selected} route={route} />
       <DonateQr value={route.uri} icon={selected.icon} label={label} class="w-44 self-center" />
-      <DonateAddress coin={selected} route={route} />
-      <DonateWallet coin={selected} route={route} class="border-t pt-6" />
+      <DonateAddress labels={addressLabels} coin={selected} route={route} />
+      <DonateWallet labels={wallet} coin={selected} route={route} class="border-t pt-6" />
       {(note || hasNote) && (
         <p class="flex items-center gap-2 text-sm text-foreground/80">
           <Marker class="text-brand-ink" />
@@ -146,12 +224,12 @@ const catalog = JSON.stringify({
 }
 {
   variant === "rows" && (
-    <section data-slot="crypto-donate" data-variant="rows" data-coin={selected.id} data-chain={route.chain.id} class={cn("flex min-w-0 flex-col gap-8", className)} {...rest}>
+    <section {...rest} {...dataLabels} data-slot="crypto-donate" data-variant="rows" data-coin={selected.id} data-chain={route.chain.id} class={cn("flex min-w-0 flex-col gap-8", className)}>
       <div>
-        <h3 class="mt-6 text-section font-medium">{title}</h3>
-        <p class="mt-3 max-w-[34rem] text-base text-foreground/85">{intro}</p>
+        <h3 class="mt-6 text-section font-medium">{titleText}</h3>
+        <p class="mt-3 max-w-[34rem] text-base text-foreground/85">{introText}</p>
       </div>
-      <DonateSearch class="max-w-[28rem]" />
+      <DonateSearch labels={searchLabels} class="max-w-[28rem]" />
       <ul class="border-t">
         {options.map((c) => {
           const open = c.id === selected.id;
@@ -161,7 +239,7 @@ const catalog = JSON.stringify({
                 type="button"
                 aria-expanded={open ? "true" : "false"}
                 data-donate-row={c.id}
-                class="grid w-full grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-x-4 px-1 py-4 text-left outline-none transition-colors hover:bg-foreground/4 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none sm:grid-cols-[2.5rem_10rem_minmax(0,1fr)_auto]"
+                class="grid w-full grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-x-4 px-1 py-4 text-start outline-none transition-colors hover:bg-foreground/4 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none sm:grid-cols-[2.5rem_10rem_minmax(0,1fr)_auto]"
               >
                 <span class={cn("grid size-10 place-items-center rounded-[22%] border", open && "border-primary/60 text-brand-ink")}><BrandIcon icon={c.icon} class="size-4" /></span>
                 <span class="flex flex-col">
@@ -176,12 +254,12 @@ const catalog = JSON.stringify({
                 <ChevronDown class={cn("lucide size-4 text-muted-foreground transition-transform motion-reduce:transition-none", open && "rotate-180 text-brand-ink")} />
               </button>
               {open && (
-                <div data-donate-detail class="grid gap-6 px-1 pt-2 pb-8 sm:grid-cols-[11rem_minmax(0,1fr)] sm:pl-16">
+                <div data-donate-detail class="grid gap-6 px-1 pt-2 pb-8 sm:grid-cols-[11rem_minmax(0,1fr)] sm:ps-16">
                   <DonateQr value={route.uri} icon={selected.icon} label={label} class="w-44 sm:w-full" />
                   <div class="flex min-w-0 flex-col gap-6">
-                    <DonateChains coin={selected} route={route} />
-                    <DonateAddress coin={selected} route={route} class="max-w-[26rem]" />
-                    <DonateWallet coin={selected} route={route} class="max-w-[26rem]" />
+                    <DonateChains labels={chainLabels} coin={selected} route={route} />
+                    <DonateAddress labels={addressLabels} coin={selected} route={route} class="max-w-[26rem]" />
+                    <DonateWallet labels={wallet} coin={selected} route={route} class="max-w-[26rem]" />
                   </div>
                 </div>
               )}
@@ -189,7 +267,7 @@ const catalog = JSON.stringify({
           );
         })}
         <template data-donate-empty-row>
-          <li class="border-b px-1 py-6 text-sm text-muted-foreground">No coin or chain called “<span data-donate-query></span>”.</li>
+          <li class="border-b px-1 py-6 text-sm text-muted-foreground">{noMatchStart}<span data-donate-query></span>{noMatchEnd}</li>
         </template>
       </ul>
       {(note || hasNote) && (
@@ -205,17 +283,17 @@ const catalog = JSON.stringify({
 }
 {
   variant !== "panel" && variant !== "compact" && variant !== "rows" && (
-    <section data-slot="crypto-donate" data-variant="band" data-coin={selected.id} data-chain={route.chain.id} class={cn("band-brand relative isolate overflow-hidden", className)} {...rest}>
+    <section {...rest} {...dataLabels} data-slot="crypto-donate" data-variant="band" data-coin={selected.id} data-chain={route.chain.id} class={cn("band-brand relative isolate overflow-hidden", className)}>
       <DonateRings seed={seed} color="var(--on-brand)" class="-z-10 w-[42rem] max-w-full opacity-50" />
-      <div class="mx-auto grid w-full max-w-[82rem] gap-12 px-6 py-16 md:py-24 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
+      <div class={cn("mx-auto grid w-full gap-12 px-6 py-16 md:py-24 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16", container.wide)}>
         <div class="flex min-w-0 flex-col gap-8">
           <div>
-              <h3 class="text-title font-medium">{title}</h3>
-            <p class="mt-3 max-w-[34rem] text-lg text-foreground/85">{intro}</p>
+              <h3 class="text-title font-medium">{titleText}</h3>
+            <p class="mt-3 max-w-[34rem] text-lg text-foreground/85">{introText}</p>
           </div>
           <div class="flex flex-col gap-3">
-            <DonateSearch class="max-w-[28rem]" />
-            <DonateCoins options={options} coin={selected} />
+            <DonateSearch labels={searchLabels} class="max-w-[28rem]" />
+            <DonateCoins options={options} coin={selected} labels={coinLabels} />
           </div>
           {(note || hasNote) && (
             <p class="flex items-center gap-2 text-sm text-foreground/80">
@@ -229,11 +307,11 @@ const catalog = JSON.stringify({
             <DonateQr value={route.uri} icon={selected.icon} label={label} paper="var(--brand)" class="w-44 sm:w-full" />
             <div class="flex min-w-0 flex-col gap-6">
               <p class="flex items-center gap-2 text-sm font-medium" data-donate-title><BrandIcon icon={selected.icon} /><DonateText text={`${selected.ticker} · ${route.chain.name}`} data-donate-value="pair" /></p>
-              <DonateChains coin={selected} route={route} />
+              <DonateChains labels={chainLabels} coin={selected} route={route} />
             </div>
           </div>
-          <DonateAddress coin={selected} route={route} />
-          <DonateWallet coin={selected} route={route} />
+          <DonateAddress labels={addressLabels} coin={selected} route={route} />
+          <DonateWallet labels={wallet} coin={selected} route={route} />
         </div>
       </div>
       <script type="application/json" data-donate-catalog is:inline set:html={catalog}></script>

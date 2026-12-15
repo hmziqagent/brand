@@ -6,7 +6,7 @@
   },
   "aliases": {
     "components": "$brand/components",
-    "utils": "$brand/utils",
+    "utils": "$brand/brand-utils",
     "ui": "$brand/ui",
     "hooks": "$brand/hooks",
     "lib": "$brand"

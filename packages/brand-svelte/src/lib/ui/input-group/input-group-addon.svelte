@@ -4,8 +4,8 @@
 		base: "text-muted-foreground h-auto gap-2 py-2 text-sm font-medium group-data-[disabled=true]/input-group:opacity-80 [&>kbd]:rounded-control [&>svg:not([class*='size-'])]:size-4 flex cursor-text items-center justify-center select-none",
 		variants: {
 			align: {
-				"inline-start": "pl-2 has-[>button]:-ml-1 has-[>kbd]:-ml-1 order-first",
-				"inline-end": "pr-2 has-[>button]:-mr-1 has-[>kbd]:-mr-1 order-last",
+				"inline-start": "ps-2 has-[>button]:-ms-1 has-[>kbd]:-ms-1 order-first",
+				"inline-end": "pe-2 has-[>button]:-me-1 has-[>kbd]:-me-1 order-last",
 				"block-start": "px-3 pt-2 group-has-[>input]/input-group:pt-2 [.border-b]:pb-2 order-first w-full justify-start",
 				"block-end": "px-3 pb-2 group-has-[>input]/input-group:pb-2 [.border-t]:pt-2 order-last w-full justify-start",
 			},
@@ -19,7 +19,7 @@
 </script>
 
 <script lang="ts">
-	import { cn, type WithElementRef } from "$brand/utils.js";
+	import { cn, type WithElementRef } from "$brand/brand-utils.js";
 	import type { HTMLAttributes } from "svelte/elements";
 
 	let {

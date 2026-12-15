@@ -1,22 +1,29 @@
 ---
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import BrandIcon from "#brand/components/brand-icon.astro";
 import type { DonateOption, DonateRoute } from "@hmziqrs/brand-core/donate/chains";
+import { brandkit_donate_chain_group } from "$paraglide/messages/brandkit_donate_chain_group.js";
+import { brandkit_donate_chains_prompt } from "$paraglide/messages/brandkit_donate_chains_prompt.js";
 
 interface Props {
   coin: DonateOption;
   route: DonateRoute;
   class?: string;
+  labels?: Partial<{ group: string; prompt: (ticker: string, count: number) => string }>;
 }
 
-const { coin, route, class: className } = Astro.props;
+const { coin, route, class: className, labels } = Astro.props;
 const many = coin.routes.length > 1;
+const t = {
+  group: labels?.group ?? brandkit_donate_chain_group(),
+  prompt: (ticker: string, count: number) => labels?.prompt?.(ticker, count) ?? brandkit_donate_chains_prompt({ ticker, count }),
+};
 ---
 
 <template data-donate-chains>
   <div data-slot="donate-chains" class={cn("flex flex-col gap-3", className)}>
     <p class="text-sm text-muted-foreground"></p>
-    <div role="group" aria-label="Chain" class="flex flex-wrap gap-2">
+    <div role="group" aria-label={t.group} class="flex flex-wrap gap-2">
       <template data-donate-chain>
         <button
           type="button"
@@ -33,8 +40,8 @@ const many = coin.routes.length > 1;
 {
   many && (
     <div data-slot="donate-chains" class={cn("flex flex-col gap-3", className)}>
-      <p class="text-sm text-muted-foreground">{coin.ticker} is on {coin.routes.length} chains. Pick the one your wallet uses.</p>
-      <div role="group" aria-label="Chain" class="flex flex-wrap gap-2">
+      <p class="text-sm text-muted-foreground">{t.prompt(coin.ticker, coin.routes.length)}</p>
+      <div role="group" aria-label={t.group} class="flex flex-wrap gap-2">
         {coin.routes.map((r) => (
           <button
             type="button"

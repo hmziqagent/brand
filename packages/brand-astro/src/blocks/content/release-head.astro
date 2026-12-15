@@ -1,23 +1,27 @@
 ---
+import type { HTMLAttributes } from "astro/types";
 import type { ReleaseHeadProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
-import { dateLabel, dateTime } from "@hmziqrs/brand-core/changelog";
+import { cn } from "#brand/brand-utils.ts";
+import { dateTime } from "@hmziqrs/brand-core/changelog";
+import { formatDate } from "@hmziqrs/brand-core/i18n/format";
+import { getLocale } from "$paraglide/runtime.js";
 import KindTag from "./kind-tag.astro";
 import type { Release } from "./types";
 
-interface Props extends ReleaseHeadProps {
+interface Props extends ReleaseHeadProps, Omit<HTMLAttributes<"div">, keyof ReleaseHeadProps | "class"> {
   release: Release;
   class?: string;
 }
 
-const { release, level = 3, longDate = false, class: className } = Astro.props;
+const { release, level = 3, longDate = false, class: className, ...rest } = Astro.props;
 
 const H = level === 2 ? "h2" : "h3";
+const locale = getLocale();
 ---
 
-<div data-slot="release-head" class={cn("flex flex-wrap items-baseline gap-x-4 gap-y-2", className)}>
-  <H class="text-lg font-medium tabular-nums">v{release.v}</H>
-  <span class="text-sm text-muted-foreground">{longDate ? <time datetime={dateTime(release.date)}>{dateLabel(release.date)}</time> : release.date}</span>
+<div {...rest} data-slot="release-head" class={cn("flex flex-wrap items-baseline gap-x-4 gap-y-2", className)}>
+  <H class="text-lg font-medium tabular-nums"><bdi>v{release.v}</bdi></H>
+  <span class="text-sm text-muted-foreground">{longDate ? <bdi><time datetime={dateTime(release.date)}>{formatDate(release.date, locale)}</time></bdi> : release.date}</span>
   <span class="inline-flex flex-wrap gap-2">
     {release.groups.map(([kind, items]) => (
       <span data-head-kind={kind} class="contents">

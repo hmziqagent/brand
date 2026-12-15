@@ -1,21 +1,24 @@
 ---
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 import Tooltip from "#brand/starwind/tooltip/index.ts";
-import { site } from "#brand/site.ts";
 import type { CopyButtonProps } from "@hmziqrs/brand-core/props";
+import { brandkit_common_copied } from "$paraglide/messages/brandkit_common_copied.js";
+import { brandkit_common_copy } from "$paraglide/messages/brandkit_common_copy.js";
 import CopyIcons from "./copy-icons.astro";
 
 interface Props extends CopyButtonProps {
   class?: string;
 }
 
-const { text, label, copy = site.strings.code.copy, copied = site.strings.code.copied, class: className } = Astro.props;
+const { text, label, copy: copyProp, copied: copiedProp, labels, class: className, ...rest} = Astro.props;
+const copy = copyProp ?? labels?.copy ?? brandkit_common_copy();
+const copied = copiedProp ?? labels?.copied ?? brandkit_common_copied();
 ---
 
 {
   label ? (
-    <Button data-slot="copy-button" data-copy-text={text} variant="outline" size="sm" class={cn("shrink-0", className)}>
+    <Button data-slot="copy-button" data-copy-text={text} variant="outline" size="sm" class={cn("shrink-0", className)} {...rest}>
       <CopyIcons />
       <span class="grid">
         <span class="col-start-1 row-start-1 group-data-[copied]/button:invisible">{label}</span>
@@ -34,6 +37,7 @@ const { text, label, copy = site.strings.code.copy, copied = site.strings.code.c
           size="icon-sm"
           aria-label={copy}
           class={cn("text-muted-foreground hover:text-foreground", className)}
+          {...rest}
         >
           <CopyIcons />
         </Button>
@@ -46,6 +50,7 @@ const { text, label, copy = site.strings.code.copy, copied = site.strings.code.c
 }
 
 <script>
+  import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
   const timers = new WeakMap<HTMLElement, number>();
   document.addEventListener("click", (event) => {
     const button = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-slot='copy-button']");
@@ -56,6 +61,7 @@ const { text, label, copy = site.strings.code.copy, copied = site.strings.code.c
         const previous = timers.get(button);
         if (previous !== undefined) window.clearTimeout(previous);
         button.dataset.copied = "";
+        button.dispatchEvent(new CustomEvent(BRAND_EVENTS.CopyButton.event, { bubbles: true, detail: { text } }));
         const word = button.closest("[data-slot='tooltip']")?.querySelector<HTMLElement>("[data-copy-word]") ?? button.querySelector<HTMLElement>("[data-copy-word]");
         if (word) {
           word.dataset.original ??= word.textContent ?? "";

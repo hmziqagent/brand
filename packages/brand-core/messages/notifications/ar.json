@@ -1,0 +1,20 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "brandkit_notifications_list_mark_all_read": "تحديد الكل كمقروء",
+  "brandkit_notifications_list_new_count": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=zero": "لا جديد",
+        "countPlural=one": "{count} جديد",
+        "countPlural=two": "{count} جديدان",
+        "countPlural=few": "{count} جديدة",
+        "countPlural=many": "{count} جديدًا",
+        "countPlural=other": "{count} جديد"
+      }
+    }
+  ],
+  "brandkit_notifications_list_title": "الإشعارات",
+  "brandkit_notifications_list_unread": "غير مقروء"
+}

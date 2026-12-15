@@ -4,6 +4,7 @@ import {
   dateLabel,
   dragClamp,
   kindsOf,
+  ALL_KINDS,
   narrowReleases,
   hasRelease,
   parseChangelog,
@@ -61,8 +62,8 @@ describe("changeSegments", () => {
 describe("narrowReleases", () => {
   it("keeps the matching changes and drops releases with none", () => {
     expect(narrowReleases(releases, "Fixed", "").map((r) => r.v)).toEqual(["0.2.0"]);
-    expect(narrowReleases(releases, "All", "kimi")[0]?.groups.map(([k]) => k)).toEqual(["Changed"]);
-    expect(narrowReleases(releases, "All", "the docs").map((r) => r.v)).toEqual(["0.1.0"]);
+    expect(narrowReleases(releases, ALL_KINDS, "kimi")[0]?.groups.map(([k]) => k)).toEqual(["Changed"]);
+    expect(narrowReleases(releases, ALL_KINDS, "the docs").map((r) => r.v)).toEqual(["0.1.0"]);
   });
 
   it("keeps the same change objects, so a spot still finds its change", () => {

@@ -1,12 +1,14 @@
 <script lang="ts">
 	import { untrack } from "svelte";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import Pause from "@lucide/svelte/icons/pause";
 	import Play from "@lucide/svelte/icons/play";
 	import { Button } from "$brand/ui/button/index.js";
 	import { canRunScenes } from "@hmziqrs/brand-core/motion/scenes/support";
 	import type { SceneHandle } from "@hmziqrs/brand-core/motion/scenes";
 	import type { SceneProps } from "@hmziqrs/brand-core/props";
+	import { brandkit_kit_scene_pause } from "$paraglide/messages/brandkit_kit_scene_pause.js";
+	import { brandkit_kit_scene_play } from "$paraglide/messages/brandkit_kit_scene_play.js";
 
 	let {
 		kind,
@@ -15,6 +17,7 @@
 		fallback,
 		controls = true,
 		still,
+		labels,
 		class: className,
 		...rest
 	}: SceneProps & {
@@ -27,6 +30,7 @@
 	let sceneState = $state<"loading" | "moving" | "still" | "off">(canRunScenes() ? "loading" : "off");
 	let paused = $state(false);
 	let latest = untrack(() => settings);
+	const text = $derived({ pause: labels?.pause ?? brandkit_kit_scene_pause(), play: labels?.play ?? brandkit_kit_scene_play() });
 
 	$effect(() => {
 		if (!canRunScenes() || !host) return;
@@ -74,7 +78,7 @@
 	<div bind:this={host} aria-hidden="true" class="absolute inset-0"></div>
 	{#if sceneState === "off"}{@render fallback?.()}{/if}
 	{#if controls && !still}
-		<Button hidden={sceneState !== "moving"} variant="ghost" size="icon-sm" onclick={toggle} aria-label={paused ? "Play the animation" : "Pause the animation"} class="absolute right-0 bottom-0 text-muted-foreground">
+		<Button hidden={sceneState !== "moving"} variant="ghost" size="icon-sm" onclick={toggle} aria-label={paused ? text.play : text.pause} data-label-pause={text.pause} data-label-play={text.play} class="absolute end-0 bottom-0 text-muted-foreground">
 			{#if paused}<Play class="lucide" />{:else}<Pause class="lucide" />{/if}
 		</Button>
 	{/if}

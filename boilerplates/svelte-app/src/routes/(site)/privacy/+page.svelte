@@ -4,6 +4,6 @@
 	import { privacy, terms } from '#lib/example.js';
 </script>
 
-<SiteHead site="svelte-app" title="Privacy policy · svelte-app" description="What this site collects and what it does not. Example content." url="https://example.com/privacy" />
+<SiteHead site="svelte-app" title="Privacy policy · svelte-app" description="What this site collects and what it does not. Example content." url="https://example.com/privacy" canonical={false} />
 
 <LegalPage docs={[privacy, terms]} class="[--pages-top:4rem]" />

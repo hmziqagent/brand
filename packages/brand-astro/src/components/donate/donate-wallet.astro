@@ -1,20 +1,31 @@
 ---
 import { Wallet } from "@lucide/astro";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { Button } from "#brand/starwind/button/index.ts";
+import { getLocale } from "$paraglide/runtime.js";
 import type { DonateOption, DonateRoute } from "@hmziqrs/brand-core/donate/chains";
 import { famousWallets } from "@hmziqrs/brand-core/donate/wallets";
-import { familyName, payLink } from "@hmziqrs/brand-core/donate/state";
+import { familyName, payLink, walletParts } from "@hmziqrs/brand-core/donate/state";
+import type { DonateWalletLabels } from "@hmziqrs/brand-core/props";
+import { formatList } from "@hmziqrs/brand-core/i18n/format";
+import { donateWalletLabels } from "#brand/components/donate/wallet-labels.ts";
 
 interface Props {
   coin: DonateOption;
   route: DonateRoute;
   class?: string;
+  labels?: Partial<DonateWalletLabels>;
 }
 
-const { route, class: className } = Astro.props;
+const { route, class: className, labels } = Astro.props;
 const family = route.chain.family;
 const link = payLink(route);
+const locale = getLocale();
+const t = donateWalletLabels(labels);
+
+const missing = family
+  ? walletParts(t.walletMissing(familyName[family], route.chain.name, formatList(famousWallets[family].map((f) => f.name), locale, "disjunction")), famousWallets[family])
+  : [];
 ---
 
 <template data-donate-wallet-anchor data-class={className}></template>
@@ -23,22 +34,15 @@ const link = payLink(route);
     <div data-slot="donate-wallet" class={cn("flex flex-col gap-3", className)}>
       {family ? (
         <p class="text-sm text-foreground/85">
-          No {familyName[family]} wallet that reaches {route.chain.name} in this browser. Send from
-          {famousWallets[family].map((f, i, all) => (
-            <>
-              {i ? (i === all.length - 1 ? " or " : ", ") : ""}
-              <a href={f.url} target="_blank" rel="noreferrer" class="text-brand-ink underline underline-offset-3">{f.name}</a>
-            </>
-          ))}
-          , or scan the code with a phone wallet.
+          {missing.map((part) => { return part.link ? <a href={part.link.url} target="_blank" rel="noreferrer" class="text-brand-ink underline underline-offset-3">{part.link.name}</a> : part.text; })}
         </p>
       ) : (
-        <p class="text-sm text-foreground/85">Pay from a wallet app on this device, or scan the code with your phone.</p>
+        <p class="text-sm text-foreground/85">{t.payFromApp}</p>
       )}
       {link && (
         <Button href={link} variant="outline" size="sm" class="self-start">
           <Wallet class="lucide" />
-          Open in wallet app
+          {t.openWalletApp}
         </Button>
       )}
     </div>

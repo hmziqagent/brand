@@ -33,6 +33,20 @@ export const optionsSchema = z
     icons: z.boolean().default(true),
     check: z.union([z.literal(false), z.enum(["warn", "error"])]).default("warn"),
     extensions: z.array(extension).default([]),
+    i18n: z
+      .union([
+        z.literal(false),
+        z.literal("auto"),
+        z
+          .object({
+            project: z.string().min(1).optional(),
+            outdir: z.string().min(1).optional(),
+            alias: z.string().min(2).optional(),
+            strategy: z.array(z.string().min(1)).optional(),
+          })
+          .strict(),
+      ])
+      .default("auto"),
   })
   .strict();
 

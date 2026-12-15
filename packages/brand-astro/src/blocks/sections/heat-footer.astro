@@ -1,57 +1,41 @@
 ---
+import type { HTMLAttributes } from "astro/types";
 import type { HeatFooterProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { site as siteConfig } from "#brand/site.ts";
 import Container from "#brand/blocks/site/container.astro";
 import Tag from "#brand/components/tag.astro";
-import Wordmark from "#brand/components/wordmark.astro";
 import CommandBox from "#brand/components/command-box.astro";
 import HeatField from "#brand/components/heat-field.astro";
 import FitWordmark from "#brand/components/fit-wordmark.astro";
+import FooterShell from "#brand/components/footer-shell.astro";
+import FooterBrand from "#brand/components/footer-brand.astro";
 import FooterColumns from "#brand/components/footer-columns.astro";
-import FooterFamily from "#brand/components/footer-family.astro";
 import FooterSocials from "#brand/components/footer-socials.astro";
-import { toSocials, footerCredit } from "#brand/components/footer-ui.ts";
+import { toSocials } from "#brand/components/footer-ui.ts";
 
-interface Props extends HeatFooterProps {
-  class?: string;
-}
+type Props = HeatFooterProps & Omit<HTMLAttributes<"footer">, keyof HeatFooterProps | "children"> & { class?: string };
 
-const { site, maker, href = siteConfig.link("/"), tagline, columns, command, status, socials = [], legal = siteConfig.legal, credit: creditProp, aside, class: className } = Astro.props;
-const credit = creditProp === false ? false : siteConfig.credit;
+const { site, maker, href = siteConfig.link("/"), tagline, columns, command, status, socials = [], legal = siteConfig.legal, credit, family = true, size = "wide", aside, class: className, ...rest } = Astro.props;
 ---
 
-<footer data-slot="heat-footer" class={cn("relative overflow-hidden border-t border-border bg-background text-foreground", className)}>
-  <Container size="wide" class="pt-16">
-    <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-      <div class="flex flex-col gap-6">
-        <a href={href} class="inline-flex items-baseline gap-2 self-start rounded-control text-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-          <Wordmark name={site} />
-          {maker && <span class="text-base text-foreground/80">{maker}</span>}
-        </a>
-        <p class="max-w-[34ch] text-base">{tagline}</p>
-        {command && <CommandBox command={command} class="w-full max-w-sm bg-background" />}
-        {
-          status && (
-            <Tag tone="green" marker href={status.href} class="self-start">{status.label}</Tag>
-          )
-        }
-      </div>
-      <FooterColumns columns={columns} />
-    </div>
-    <FooterFamily site={site} class="mt-16 border-t border-border pt-8" />
-  </Container>
-
+<FooterShell data-slot="heat-footer" class={cn("overflow-hidden", className)} family={family ? { site } : false} size={size} credit={credit} {...rest}>
+  <Fragment slot="brand">
+    <FooterBrand site={site} maker={maker} href={href} />
+    <p class="max-w-[34ch] text-base">{tagline}</p>
+    {command && <CommandBox command={command} class="w-full max-w-sm bg-background" />}
+    {status && <Tag tone="green" marker href={status.href} class="self-start">{status.label}</Tag>}
+  </Fragment>
+  <Fragment slot="columns"><FooterColumns columns={columns} /></Fragment>
+  <Fragment slot="legal">{legal}</Fragment>
+  {(aside || Astro.slots.has("legalAfter")) && <Fragment slot="legalAfter">{aside && <Fragment>{" · "}{aside}</Fragment>}<slot name="legalAfter" /></Fragment>}
+  {(socials.length > 0 || Astro.slots.has("end")) && <Fragment slot="end">{socials.length > 0 && <FooterSocials socials={toSocials(socials)} />}<slot name="end" /></Fragment>}
   <div class="relative mt-6">
     <div class="relative h-[clamp(150px,21vw,300px)]">
       <HeatField class="[mask-image:linear-gradient(to_bottom,black_58%,transparent)]" />
     </div>
-    <Container size="wide" class="relative -mt-[clamp(52px,9.6vw,136px)]">
+    <Container size={size} class="relative -mt-[clamp(52px,9.6vw,136px)]">
       <FitWordmark name={site} max={250} />
     </Container>
-    <Container size="wide" class="relative flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pt-8 pb-12 text-sm">
-      <span class="text-muted-foreground">{aside ? `${legal} · ${aside}` : legal}{credit && <Fragment>{" · "}<a data-slot="site-credit" href={credit.href} class={footerCredit}>{credit.label}</a></Fragment>}</span>
-      {socials.length > 0 && <FooterSocials socials={toSocials(socials)} />}
-    </Container>
   </div>
-</footer>
+</FooterShell>

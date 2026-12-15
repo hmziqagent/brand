@@ -1,24 +1,26 @@
 ---
+import type { HTMLAttributes } from "astro/types";
+import { type as typeRecipe } from "@hmziqrs/brand-core/recipes";
 import type { DocsTitleProps } from "@hmziqrs/brand-core/props";
 import { ChevronRight } from "@lucide/astro";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import Rings from "#brand/components/rings.astro";
 
-interface Props extends DocsTitleProps {
+interface Props extends DocsTitleProps, Omit<HTMLAttributes<"div">, keyof DocsTitleProps | "class"> {
   class?: string;
 }
 
-const { title, lede, trail = [], seed, thin = false, class: className } = Astro.props;
+const { title, lede, trail = [], seed, thin = false, class: className, ...rest } = Astro.props;
 ---
 
-<div data-slot="docs-title" class={cn("relative", className)}>
-  {seed && <Rings seed={seed} thin={thin} aria-hidden="true" class="pointer-events-none absolute -top-10 -right-4 w-60 max-w-[40%] opacity-90" />}
-  <div class="relative">
-    <h1 class="text-headline font-medium text-balance">{title}</h1>
-    {lede && <p class="mt-4 max-w-[34rem] text-lede text-muted-foreground">{lede}</p>}
+<div {...rest} data-slot="docs-title" class={cn("relative overflow-x-clip", className)}>
+  {seed && <Rings seed={seed} thin={thin} aria-hidden="true" class="pointer-events-none absolute -top-10 -end-4 w-60 max-w-[40%] opacity-90" />}
+  <div class="relative min-w-0">
+    <h1 class="text-headline font-medium text-balance [overflow-wrap:anywhere]">{title}</h1>
+    {lede && <p class={cn("mt-4 max-w-[34rem] text-muted-foreground", typeRecipe.lede)}>{lede}</p>}
     {
       trail.length > 0 && (
-        <p class="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
+        <p class="mt-4 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
           {trail.map((step, i) => (
             <>
               {i > 0 && <ChevronRight class="size-4" />}

@@ -4,6 +4,6 @@ import LiveActivity from "#brand/components/live-activity.astro";
 import LiveNotification from "#brand/components/live-notification.astro";
 import type { LiveDemoProps } from "@hmziqrs/brand-core/props";
 type Props = LiveDemoProps;
-const { kind = "downloads", placement = "widget", autoplay = true } = Astro.props;
+const { kind = "downloads", placement = "widget", autoplay = true, ...rest} = Astro.props;
 ---
-<div data-slot="live-demo" class="min-w-0">{placement === "activity" ? <LiveActivity kind={kind} autoplay={autoplay} /> : placement === "notification" ? <LiveNotification kind={kind} autoplay={autoplay} /> : <LiveWidget kind={kind} autoplay={autoplay} />}</div>
+<div data-slot="live-demo" class="min-w-0" {...rest}>{placement === "activity" ? <LiveActivity kind={kind} autoplay={autoplay} /> : placement === "notification" ? <LiveNotification kind={kind} autoplay={autoplay} /> : <LiveWidget kind={kind} autoplay={autoplay} />}</div>

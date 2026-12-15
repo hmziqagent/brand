@@ -1,28 +1,38 @@
 ---
 import type { NotificationItem } from "@hmziqrs/brand-core/data";
 import type { NotificationListProps } from "@hmziqrs/brand-core/props";
-import { cn, type AstroPiece } from "#brand/utils.ts";
+import { cn, type AstroPiece } from "#brand/brand-utils.ts";
 import type { Root } from "#brand/types.ts";
 import { Button } from "#brand/starwind/button/index.ts";
-import Marker from "#brand/components/marker.astro";
+import ListRow from "./list-row.astro";
+import Marker from "./marker.astro";
+import { brandkit_notifications_list_mark_all_read } from "$paraglide/messages/brandkit_notifications_list_mark_all_read.js";
+import { brandkit_notifications_list_new_count } from "$paraglide/messages/brandkit_notifications_list_new_count.js";
+import { brandkit_notifications_list_title } from "$paraglide/messages/brandkit_notifications_list_title.js";
+import { brandkit_notifications_list_unread } from "$paraglide/messages/brandkit_notifications_list_unread.js";
 
 export type Notice = NotificationItem & { icon?: AstroPiece };
 
 type Props = Root<"section", Omit<NotificationListProps, "items"> & { items: Notice[] }>;
 
-const { items, label = "Notifications", class: className, ...rest } = Astro.props;
+const { items, label, labels, readable = false, onread: _onread, class: className, ...rest } = Astro.props;
+
+const title = label ?? labels?.title ?? brandkit_notifications_list_title();
+const newCount = labels?.newCount ?? ((count: number) => brandkit_notifications_list_new_count({ count }));
+const markAllRead = labels?.markAllRead ?? brandkit_notifications_list_mark_all_read();
+const unreadLabel = labels?.unread ?? brandkit_notifications_list_unread();
 
 const days = [...new Set(items.map((i) => i.day))];
 const unread = items.filter((i) => i.unread);
 ---
 
-<section data-slot="notification-list" aria-label={label} class={cn("flex flex-col overflow-hidden rounded-card ring-1 ring-foreground/10", className)} {...rest}>
+<section {...rest} data-slot="notification-list" aria-label={title} class={cn("flex flex-col overflow-hidden rounded-card ring-1 ring-foreground/10", className)}>
   <header class="flex items-center justify-between gap-3 border-b px-4 py-3">
-    <h2 class="text-sm font-medium">
-      {label}
-      {unread.length > 0 && <span class="ml-2 text-muted-foreground tabular-nums">{unread.length} new</span>}
+    <h2 class="min-w-0 text-sm font-medium [overflow-wrap:anywhere]">
+      {title}
+      {unread.length > 0 && <span class="ms-2 text-muted-foreground tabular-nums">{newCount(unread.length)}</span>}
     </h2>
-    <Button variant="ghost" size="sm" disabled={unread.length === 0} data-notice-read>Mark all as read</Button>
+    {readable && <Button variant="ghost" size="sm" disabled={unread.length === 0} data-notice-read>{markAllRead}</Button>}
   </header>
   {
     days.map((day) => (
@@ -32,30 +42,23 @@ const unread = items.filter((i) => i.unread);
           {items
             .filter((i) => i.day === day)
             .map((n) => (
-              <li>
-                <a
-                  href={n.href ?? "#"}
-                  data-notice-id={n.id}
-                  data-unread={n.unread ? "" : undefined}
-                  class="group flex gap-3 px-4 py-3 transition-colors outline-none hover:bg-foreground/5 focus-visible:bg-foreground/5"
-                >
-                  <span class="mt-1 grid size-7 shrink-0 place-items-center rounded-control border text-muted-foreground [&_svg]:size-4">
+              <li data-notice-id={n.id} data-unread={n.unread ? "" : undefined}>
+                <ListRow href={n.href} class="px-4 py-3">
+                  <span slot="leading" class="grid size-7 shrink-0 place-items-center rounded-control border text-muted-foreground [&_svg]:size-4">
                     {n.icon && <n.icon class="lucide" />}
                   </span>
-                  <span class="flex min-w-0 flex-1 flex-col gap-1">
-                    <span class={cn("text-sm", n.unread ? "font-medium text-foreground" : "text-muted-foreground")}>{n.title}</span>
-                    {n.body && <span class="truncate text-sm text-muted-foreground">{n.body}</span>}
-                  </span>
-                  <span class="flex shrink-0 flex-col items-end gap-2 text-xs text-muted-foreground">
+                  <span slot="title" class={cn("text-sm", n.unread ? "font-medium text-foreground" : "text-muted-foreground")}><bdi>{n.title}</bdi></span>
+                  <Fragment slot="meta">{n.body && <span class="truncate text-sm text-muted-foreground">{n.body}</span>}</Fragment>
+                  <span slot="actions" class="flex flex-col items-end gap-2 text-xs text-muted-foreground">
                     {n.at}
                     {n.unread && (
                       <>
                         <Marker filled class="text-brand-ink" />
-                        <span class="sr-only">Unread</span>
+                        <span class="sr-only">{unreadLabel}</span>
                       </>
                     )}
                   </span>
-                </a>
+                </ListRow>
               </li>
             ))}
         </ul>
@@ -65,6 +68,7 @@ const unread = items.filter((i) => i.unread);
 </section>
 
 <script>
+  import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
   import { mountEach } from "@hmziqrs/brand-core/page";
 
   mountEach<HTMLElement>("[data-slot='notification-list']", (root) => {
@@ -72,7 +76,7 @@ const unread = items.filter((i) => i.unread);
     if (!button) return;
     const onClick = () => {
       const ids = [...root.querySelectorAll<HTMLElement>("[data-notice-id][data-unread]")].map((el) => el.dataset.noticeId ?? "");
-      root.dispatchEvent(new CustomEvent("notification-read", { bubbles: true, detail: { ids } }));
+      root.dispatchEvent(new CustomEvent(BRAND_EVENTS.NotificationList.event, { bubbles: true, detail: { ids } }));
     };
     button.addEventListener("click", onClick);
     return () => button.removeEventListener("click", onClick);

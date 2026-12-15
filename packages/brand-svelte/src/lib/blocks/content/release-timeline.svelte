@@ -1,7 +1,8 @@
 <script lang="ts">
+	import type { HTMLAttributes } from "svelte/elements";
 	import type { Snippet } from "svelte";
-	import { cn } from "$brand/utils.js";
 	import type { ReleaseTimelineProps } from "@hmziqrs/brand-core/props";
+	import Timeline from "$brand/components/timeline.svelte";
 	import PastReleases from "./past-releases.svelte";
 	import type { Release } from "./types.js";
 
@@ -12,81 +13,18 @@
 		latest,
 		item,
 		class: className,
-	}: ReleaseTimelineProps & {
-		item?: Snippet<[release: Release, index: number]>;
-		class?: string;
-	} = $props();
+		...rest
+	}: Omit<HTMLAttributes<HTMLOListElement>, "class"> &
+		ReleaseTimelineProps & {
+			item?: Snippet<[release: Release, index: number]>;
+			class?: string;
+		} = $props();
 
 	const list = $derived(releases.slice(skip));
-
-	let ol: HTMLOListElement | undefined = $state();
-	let line = $state({ top: 0, height: 0, fill: 0 });
-	let passed = $state(0);
-
-	$effect(() => {
-		if (!rail || !ol) return;
-		const el = ol;
-		let raf = 0;
-		const measure = () => {
-			raf = 0;
-			const nodes = [...el.querySelectorAll<HTMLElement>("[data-node]")];
-			if (!nodes.length) return;
-			const box = el.getBoundingClientRect();
-			const ys = nodes.map((n) => {
-				const r = n.getBoundingClientRect();
-				return r.top + r.height / 2 - box.top;
-			});
-			const first = ys[0];
-			const last = ys[ys.length - 1];
-			const reading = window.innerHeight * 0.45 - box.top;
-			line = { top: first, height: Math.max(0, last - first), fill: Math.max(0, Math.min(last - first, reading - first)) };
-			passed = ys.filter((y) => y <= reading).length;
-		};
-		const kick = () => {
-			if (!raf) raf = requestAnimationFrame(measure);
-		};
-		const ro = new ResizeObserver(kick);
-		ro.observe(el);
-		window.addEventListener("scroll", kick, { passive: true });
-		window.addEventListener("resize", kick);
-		kick();
-		return () => {
-			cancelAnimationFrame(raf);
-			ro.disconnect();
-			window.removeEventListener("scroll", kick);
-			window.removeEventListener("resize", kick);
-		};
-	});
 </script>
 
-{#if rail}
-	<ol bind:this={ol} data-slot="release-timeline" data-variant="rail" class={cn("relative", className)}>
-		<span aria-hidden="true" class="absolute left-[calc(0.40625rem-0.5px)] w-px bg-border" style:top="{line.top}px" style:height="{line.height}px"></span>
-		<span aria-hidden="true" class="absolute left-[calc(0.40625rem-0.5px)] w-px bg-primary" style:top="{line.top}px" style:height="{line.fill}px"></span>
-		{#each list as release, i (release.v)}
-			{@const top = release.v === latest}
-			<li class="relative pb-16 pl-8 last:pb-0 md:pb-24 md:pl-12">
-				<span
-					data-node
-					aria-hidden="true"
-					class={cn("absolute top-[0.42rem] left-0 z-10 size-3.25 rounded-full border bg-background transition-colors duration-200 motion-reduce:transition-none", i < passed || top ? "border-primary" : "border-foreground/35", top && "bg-primary")}
-				></span>
-				{#if item}{@render item(release, i)}{:else}<PastReleases {release} />{/if}
-			</li>
-		{/each}
-	</ol>
-{:else}
-	<ol data-slot="release-timeline" class={cn("flex flex-col", className)}>
-		{#each list as release, i (release.v)}
-			<li
-				class={cn(
-					"relative pb-12 pl-8 last:pb-0",
-					"before:absolute before:top-[0.42rem] before:left-0 before:z-10 before:size-3.25 before:rounded-full before:border-[1.75px] before:border-primary before:bg-background",
-					i < list.length - 1 && "after:absolute after:top-[1.45rem] after:bottom-1 after:left-[calc(0.4rem-0.5px)] after:w-px after:bg-border",
-				)}
-			>
-				{#if item}{@render item(release, i)}{:else}<PastReleases {release} />{/if}
-			</li>
-		{/each}
-	</ol>
-{/if}
+{#snippet content(release: Release, i: number)}
+	{#if item}{@render item(release, i)}{:else}<PastReleases {release} />{/if}
+{/snippet}
+
+<Timeline items={list} variant={rail ? "rail" : "stack"} current={(release) => release.v === latest} item={content} {...rest} data-slot="release-timeline" class={className} />

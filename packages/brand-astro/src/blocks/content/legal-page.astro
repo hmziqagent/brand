@@ -1,16 +1,17 @@
 ---
 import { legalOther, toLegalDocument } from "@hmziqrs/brand-core/legal-page";
 import type { LegalPageProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
-import { site } from "#brand/site.ts";
+import { brandkit_kit_legal_documents } from "$paraglide/messages/brandkit_kit_legal_documents.js";
+import { cn } from "#brand/brand-utils.ts";
 import type { Root } from "#brand/types.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 import LegalDocument from "./legal-document.astro";
 
 type Props = Root<"div", LegalPageProps>;
 
-const { docs, class: className, ...rest } = Astro.props;
+const { docs, labels, class: className, ...rest } = Astro.props;
 const many = docs.length > 1;
+const documentsLabel = labels?.documents ?? brandkit_kit_legal_documents();
 ---
 
 <div data-slot="legal-page" class={cn("flex flex-col", className)} {...rest}>
@@ -21,7 +22,7 @@ const many = docs.length > 1;
         <LegalDocument doc={toLegalDocument(d)} id={`legal-doc-${d.id}`} data-legal-doc={d.id} hidden={di !== 0}>
           {
             many && (
-              <nav slot="nav" aria-label={site.strings.legal.documents} class="flex flex-wrap gap-2">
+              <nav slot="nav" aria-label={documentsLabel} class="flex flex-wrap gap-2">
                 {docs.map((t) => (
                   <Button variant={t.id === d.id ? "secondary" : "ghost"} size="sm" type="button" data-legal-tab={t.id} aria-pressed={t.id === d.id ? "true" : "false"}>
                     {t.tab}

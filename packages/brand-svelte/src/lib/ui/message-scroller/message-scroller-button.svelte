@@ -1,7 +1,9 @@
 <script lang="ts">
+	import { brandkit_kit_message_scroller_to_end } from "$paraglide/messages/brandkit_kit_message_scroller_to_end.js";
+	import { brandkit_kit_message_scroller_to_start } from "$paraglide/messages/brandkit_kit_message_scroller_to_start.js";
 	import ArrowDown from "@lucide/svelte/icons/arrow-down";
 	import { buttonVariants, type ButtonSize, type ButtonVariant } from "$brand/ui/button/index.js";
-	import { cn, type WithElementRef } from "$brand/utils.js";
+	import { cn, type WithElementRef } from "$brand/brand-utils.js";
 	import type { Snippet } from "svelte";
 	import type { HTMLButtonAttributes } from "svelte/elements";
 	import { useMessageScrollerController, type MessageScrollerButtonDirection } from "./context.svelte.js";
@@ -17,6 +19,7 @@
 		tabindex,
 		onclick,
 		children,
+		labels,
 		...restProps
 	}: WithElementRef<HTMLButtonAttributes> & {
 		direction?: MessageScrollerButtonDirection;
@@ -24,6 +27,7 @@
 		size?: ButtonSize;
 		behavior?: ScrollBehavior;
 		children?: Snippet;
+		labels?: Partial<{ toEnd: string; toStart: string }>;
 	} = $props();
 
 	const controller = useMessageScrollerController("MessageScrollerButton");
@@ -62,7 +66,7 @@
 	{:else}
 		<ArrowDown class="lucide" />
 		<span class="sr-only">
-			{direction === "end" ? "Scroll to end" : "Scroll to start"}
+			{direction === "end" ? (labels?.toEnd ?? brandkit_kit_message_scroller_to_end()) : (labels?.toStart ?? brandkit_kit_message_scroller_to_start())}
 		</span>
 	{/if}
 </button>

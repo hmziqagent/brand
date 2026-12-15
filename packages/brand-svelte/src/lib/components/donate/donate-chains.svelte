@@ -1,15 +1,30 @@
 <script lang="ts">
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
+	import { brandkit_donate_chain_group } from "$paraglide/messages/brandkit_donate_chain_group.js";
+	import { brandkit_donate_chains_prompt } from "$paraglide/messages/brandkit_donate_chains_prompt.js";
 	import BrandIcon from "../brand-icon.svelte";
 	import type { DonateState } from "../crypto-donate.svelte.js";
 
-	let { state, class: className }: { state: DonateState; class?: string } = $props();
+	let {
+		state,
+		class: className,
+		labels,
+	}: {
+		state: DonateState;
+		class?: string;
+		labels?: Partial<{ group: string; prompt: (ticker: string, count: number) => string }>;
+	} = $props();
+
+	const t = $derived({
+		group: labels?.group ?? brandkit_donate_chain_group(),
+		prompt: (ticker: string, count: number) => labels?.prompt?.(ticker, count) ?? brandkit_donate_chains_prompt({ ticker, count }),
+	});
 </script>
 
 {#if state.coin.routes.length > 1}
 	<div data-slot="donate-chains" class={cn("flex flex-col gap-3", className)}>
-		<p class="text-sm text-muted-foreground">{state.coin.ticker} is on {state.coin.routes.length} chains. Pick the one your wallet uses.</p>
-		<div role="group" aria-label="Chain" class="flex flex-wrap gap-2">
+		<p class="text-sm text-muted-foreground">{t.prompt(state.coin.ticker, state.coin.routes.length)}</p>
+		<div role="group" aria-label={t.group} class="flex flex-wrap gap-2">
 			{#each state.coin.routes as r (r.chain.id)}
 				<button
 					type="button"

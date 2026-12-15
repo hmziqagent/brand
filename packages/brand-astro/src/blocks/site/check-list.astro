@@ -1,16 +1,17 @@
 ---
-import { cn } from "#brand/utils.ts";
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "#brand/brand-utils.ts";
 import Marker from "#brand/components/marker.astro";
 import type { CheckListProps } from "@hmziqrs/brand-core/props";
 
-interface Props extends CheckListProps {
+interface Props extends CheckListProps, Omit<HTMLAttributes<"div">, keyof CheckListProps | "class"> {
   class?: string;
 }
 
-const { items, class: className } = Astro.props;
+const { items, class: className, ...rest } = Astro.props;
 ---
 
-<ul class={cn("flex flex-col gap-3", className)}>
+<ul {...rest} data-slot="check-list" class={cn("flex flex-col gap-3", className)}>
   {
     items.map((f) => (
       <li class="grid grid-cols-[0.55rem_minmax(0,1fr)] items-baseline gap-3 text-sm text-muted-foreground">

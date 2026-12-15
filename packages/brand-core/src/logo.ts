@@ -189,7 +189,7 @@ const ingotToneByMaterial: Record<string, string> = {
 export const WORDMARK_CLASS = "font-semibold leading-none tracking-[-0.02em] whitespace-nowrap";
 export const MARK_CLASS =
   "inline-grid size-[1em] shrink-0 place-items-center rounded-[22%] leading-none font-semibold tracking-[-0.02em]";
-export const FIT_PROBE_CLASS = "absolute top-0 left-0 text-8xl";
+export const FIT_PROBE_CLASS = "absolute top-0 start-0 text-8xl";
 export const FIT_TRACKING_CLASS = "tracking-[-0.045em]";
 export const FIT_NAME_CLASS = "block leading-[0.9] tracking-[-0.045em]";
 export const SIGNATURE_BLOCK_CLASS = "block pb-[0.2em] leading-[0.74]";

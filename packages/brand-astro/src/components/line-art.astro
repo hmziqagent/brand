@@ -1,13 +1,13 @@
 ---
 import { lineArt, lineArtStroke } from "@hmziqrs/brand-core/motion/line-art";
 import type { LineArtProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 
 interface Props extends LineArtProps {
   class?: string;
 }
 
-const { kind, fit = false, held = false, class: className } = Astro.props;
+const { kind, fit = false, held = false, class: className, ...rest} = Astro.props;
 const shapes = lineArt(kind, { x: 0.5, y: 0.5, on: held, still: false });
 ---
 
@@ -20,8 +20,7 @@ const shapes = lineArt(kind, { x: 0.5, y: 0.5, on: held, still: false });
   class={cn("absolute inset-0 h-full w-full", className)}
   aria-hidden="true"
   fill="none"
-  {...lineArtStroke(kind)}
->
+  {...lineArtStroke(kind)} {...rest}>
   {
     shapes.map((s) => {
       const Shape = s.tag;

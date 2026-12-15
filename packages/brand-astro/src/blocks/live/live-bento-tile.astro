@@ -1,5 +1,5 @@
 ---
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 interface Props { cols?: 2 | 3 | 4; rows?: 1 | 2; class?: string }
 const { cols = 2, rows = 1, class: className } = Astro.props;
 const lg = { 2: "lg:col-span-2", 3: "lg:col-span-3", 4: "lg:col-span-4" };

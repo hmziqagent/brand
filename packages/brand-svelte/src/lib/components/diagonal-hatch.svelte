@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import { mountDiagonalHatch, type HatchOptions } from "@hmziqrs/brand-core/motion/diagonal-hatch";
 	import type { DiagonalHatchProps } from "@hmziqrs/brand-core/props";
 
@@ -10,6 +10,7 @@
 		reach,
 		bend,
 		class: className,
+		...rest
 	}: DiagonalHatchProps & { class?: string } = $props();
 
 	const frame = $derived(variant === "frame");
@@ -34,10 +35,9 @@
 	aria-hidden="true"
 	class={cn(
 		"absolute inset-0 overflow-hidden opacity-75",
-		frame ? "[mask-image:radial-gradient(ellipse_44%_50%_at_50%_50%,transparent_42%,black_100%)]" : "[mask-image:linear-gradient(to_right,transparent_0%,rgb(0_0_0/0.15)_35%,black_80%)]",
+		frame ? "[mask-image:radial-gradient(ellipse_44%_50%_at_50%_50%,transparent_42%,black_100%)]" : "[mask-image:linear-gradient(to_right,transparent_0%,rgb(0_0_0/0.15)_35%,black_80%)] rtl:[mask-image:linear-gradient(to_left,transparent_0%,rgb(0_0_0/0.15)_35%,black_80%)]",
 		className,
-	)}
->
+	)} {...rest}>
 	{#each corners as from (from)}
 		<div class="absolute inset-0"><canvas use:hatch={{ ...options, from }} class="absolute inset-0 h-full w-full"></canvas></div>
 	{/each}

@@ -39,7 +39,7 @@
 		{/each}
 	</div>
 	<ul class="flex flex-wrap gap-x-6 gap-y-3 text-sm">
-		{#each family as f (f.name)}
+		{#each family as f, i (i)}
 			<li class="inline-flex items-center gap-2 text-muted-foreground">
 				<Mark symbol={f.symbol} />
 				{f.name}
@@ -73,7 +73,7 @@
 	{/each}
 </div>`,
 		fingerprint: `<div class="grid max-w-3xl gap-4 sm:grid-cols-3">
-	{#each projects as p (p.name)}
+	{#each projects as p, i (i)}
 		<Card.Root class="relative h-44 justify-end gap-2 bg-transparent px-6 shadow-none">
 			<CornerRings seed={p.name} color={p.color} />
 			<h3 class="relative text-lg font-medium">{p.name}</h3>
@@ -145,7 +145,7 @@
 				{/each}
 			</div>
 			<ul data-bare class="flex flex-wrap gap-x-6 gap-y-3 text-sm">
-				{#each family as f (f.name)}
+				{#each family as f, i (i)}
 					<li class="inline-flex items-center gap-2 text-muted-foreground">
 						<Mark symbol={f.symbol} />
 						{f.name}
@@ -215,7 +215,7 @@
 	</p>
 	<DocsPreview story="Fingerprint" code={code.fingerprint}>
 		<div class="grid max-w-3xl gap-4 sm:grid-cols-3">
-			{#each projects as p (p.name)}
+			{#each projects as p, i (i)}
 				<Card.Root class="relative h-44 justify-end gap-2 bg-transparent px-6 shadow-none">
 					<CornerRings seed={p.name} color={p.color} />
 					<h3 class="relative text-lg font-medium">{p.name}</h3>

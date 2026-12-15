@@ -1,0 +1,40 @@
+---
+import { slug } from "@hmziqrs/brand-core/scroll-spy";
+import { cn } from "#brand/brand-utils.ts";
+import type { SectionBlockProps } from "@hmziqrs/brand-core/props";
+import type { Root } from "#brand/types.ts";
+import BandArcs from "#brand/components/band-arcs.astro";
+import SectionHead from "#brand/blocks/sections/section-head.astro";
+import Container from "./container.astro";
+
+type Props = Root<"section", SectionBlockProps>;
+
+const { width = "wide", band, title, accent, lede, layout = "split", more, rule = false, pad = "section", id, class: className, "data-slot": slot = "section-block", "aria-labelledby": labelledBy, ...rest } = Astro.props as Props & { "data-slot"?: string };
+
+const headId = title ? (id ? `${id}-title` : slug(title)) : undefined;
+const hasHead = Astro.slots.has("head");
+const labelled = labelledBy ?? (hasHead ? undefined : headId);
+const brandBand = band === "brand" || band === "orange";
+---
+
+<section
+  {...rest}
+  data-slot={slot}
+  data-band={band}
+  id={id}
+  aria-labelledby={labelled}
+  class={cn(
+    brandBand && "band-brand relative overflow-hidden py-16 md:py-24",
+    band === "gray" && "band-gray py-16 md:py-24",
+    !band && pad === "section" && "py-24 sm:py-32",
+    className,
+  )}
+>
+  {brandBand && <BandArcs />}
+  <Container size={width === "narrow" ? "narrow" : "wide"} class={cn(brandBand && "relative")}>
+    <div class={cn("flex flex-col gap-12", rule && "border-t pt-12")}>
+      {hasHead ? <slot name="head" /> : title && <SectionHead id={headId} title={title} accent={accent} lede={lede} layout={layout} more={more} />}
+      <slot />
+    </div>
+  </Container>
+</section>

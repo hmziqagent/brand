@@ -1,9 +1,13 @@
 ---
 import "../styles/app.css";
 import SiteLayout from "#brand/blocks/site/site-layout.astro";
+import LocaleSwitcher from "#brand/components/locale-switcher.astro";
+import LocalizedHead from "#brand/components/localized-head.astro";
 import HeatFooter from "#brand/blocks/sections/heat-footer.astro";
 import type { Props as SiteHeadProps } from "#brand/blocks/site/site-head.astro";
 import { site } from "#brand/site.ts";
+import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
+import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
 import { announcement, install } from "../lib/example";
 import { latest } from "../lib/release";
 
@@ -12,18 +16,30 @@ interface Props {
 }
 
 const { head } = Astro.props;
+const locals = Astro.locals as { locale?: string; originalPathname?: string; originalPath?: string };
+const pageLocale = locals.locale ?? getLocale();
+const pagePath = locals.originalPath ?? `${locals.originalPathname ?? Astro.url.pathname}${Astro.url.search}`;
+const go = (href: string) => (href.startsWith("/") ? localizedPath(href, pageLocale, { locales, baseLocale, basePath: site.basePath }) : href);
+const navLinks = site.nav.map((item) => ("href" in item && item.href ? { ...item, href: go(item.href) } : item));
+const footerColumns = site.footer.columns.map((col) => ({
+  ...col,
+  links: col.links.map((item) => ({ ...item, href: go(item.href) })),
+}));
 ---
 
-<SiteLayout head={head} path={Astro.url.pathname} rhythm="flush" nav={{ announcement, sticky: true }}>
+<SiteLayout head={{ ...head, canonical: false }} path={locals.originalPathname ?? Astro.url.pathname} rhythm="flush" nav={{ href: go("/"), links: navLinks, cta: site.cta ? { ...site.cta, href: go(site.cta.href) } : undefined, announcement, sticky: true }}>
+  <LocalizedHead slot="head" path={pagePath} />
+  <LocaleSwitcher slot="nav-end" path={pagePath} />
   <slot />
   <HeatFooter
     slot="footer"
     site={site.wordmark}
     maker={site.maker}
+    href={go("/")}
     tagline={site.tagline ?? ""}
-    columns={[...site.footer.columns]}
+    columns={footerColumns}
     command={install}
-    status={latest ? { label: `Latest release ${latest.v}`, href: "/changelog" } : undefined}
+    status={latest ? { label: `Latest release ${latest.v}`, href: go("/changelog") } : undefined}
     socials={site.socials}
     legal={`${site.legal} MIT licensed.`}
     aside="Example footer"

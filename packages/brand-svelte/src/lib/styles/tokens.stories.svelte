@@ -163,7 +163,7 @@
 
 {#snippet tokenRows(tokens: Token[], tile: Snippet<[value: string]>)}
 	<TableBody>
-		{#each tokens as token (token.name)}
+		{#each tokens as token, i (i)}
 			<TableRow>
 				<TableCell>{token.name}</TableCell>
 				<TableCell>
@@ -176,7 +176,7 @@
 
 {#snippet swatchRows(groups: Swatch[])}
 	<TableBody>
-		{#each groups as group (group.name)}
+		{#each groups as group, i (i)}
 			<TableRow>
 				<TableCell>{group.name}</TableCell>
 				<TableCell>
@@ -212,7 +212,7 @@
 			</TableRow>
 		</TableHeader>
 		<TableBody>
-			{#each scale as step (step.name)}
+			{#each scale as step, i (i)}
 				{#if spacingUnit > 0}
 					<TableRow>
 						<TableCell>{step.name}</TableCell>
@@ -255,7 +255,7 @@
 			</TableRow>
 		</TableHeader>
 		<TableBody>
-			{#each contrast as result (result.label)}
+			{#each contrast as result, i (i)}
 				<TableRow>
 					<TableCell class="pl-6">{result.label}</TableCell>
 					<TableCell class="text-right tabular-nums">{result.ratio.dark.toFixed(1)}:1</TableCell>
@@ -273,7 +273,7 @@
 	<Table>
 		{@render propertyHead()}
 		<TableBody>
-			{#each families as token (token.name)}
+			{#each families as token, i (i)}
 				{@render typographyRow(token, 'font-family')}
 			{/each}
 		</TableBody>
@@ -284,7 +284,7 @@
 	<Table>
 		{@render propertyHead()}
 		<TableBody>
-			{#each sizes as token (token.name)}
+			{#each sizes as token, i (i)}
 				{@render typographyRow(token, 'font-size')}
 			{/each}
 		</TableBody>
@@ -295,7 +295,7 @@
 	<Table>
 		{@render propertyHead()}
 		<TableBody>
-			{#each weights as token (token.name)}
+			{#each weights as token, i (i)}
 				{@render typographyRow(token, 'font-weight')}
 			{/each}
 		</TableBody>
@@ -306,7 +306,7 @@
 	<Table>
 		{@render propertyHead()}
 		<TableBody>
-			{#each tracking as token (token.name)}
+			{#each tracking as token, i (i)}
 				{@render typographyRow(token, 'letter-spacing')}
 			{/each}
 		</TableBody>

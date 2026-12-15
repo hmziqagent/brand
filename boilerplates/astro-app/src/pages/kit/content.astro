@@ -8,6 +8,8 @@ import Byline from "#brand/blocks/content/byline.astro";
 import TopicCards from "#brand/blocks/content/topic-cards.astro";
 import PostCard from "#brand/blocks/content/post-card.astro";
 import PostContents from "#brand/blocks/content/post-contents.astro";
+import RailNav from "#brand/components/rail-nav.astro";
+import Timeline from "#brand/components/timeline.astro";
 import PostHeader from "#brand/blocks/content/post-header.astro";
 import PostList from "#brand/blocks/content/post-list.astro";
 import PostMeta from "#brand/blocks/content/post-meta.astro";
@@ -16,12 +18,22 @@ import ShareBar from "#brand/blocks/content/share-bar.astro";
 import DocsTitle from "#brand/blocks/content/docs-title.astro";
 import DocsPager from "#brand/blocks/content/docs-pager.astro";
 import DocsSearch from "#brand/blocks/content/docs-search.astro";
+import type { ContactPageData } from "@hmziqrs/brand-core/contact-page";
+import type { AboutPageData } from "@hmziqrs/brand-core/about-page";
+import type { FaqDocumentData } from "@hmziqrs/brand-core/faq-document";
+import ContactPage from "#brand/blocks/content/contact-page.astro";
+import AboutPage from "#brand/blocks/content/about-page.astro";
+import FaqDocument from "#brand/blocks/content/faq-document.astro";
 import KindTag from "#brand/blocks/content/kind-tag.astro";
 import ReleaseHead from "#brand/blocks/content/release-head.astro";
 import ReleaseNotes from "#brand/blocks/content/release-notes.astro";
 import ReleaseTimeline from "#brand/blocks/content/release-timeline.astro";
 import LegalSection from "#brand/blocks/content/legal-section.astro";
 import ContactChannels from "#brand/blocks/content/contact-channels.astro";
+import ChannelCard from "#brand/components/channel-card.astro";
+import CtaPanel from "#brand/blocks/content/cta-panel.astro";
+import PagerLink from "#brand/components/pager-link.astro";
+import NumberedHeading from "#brand/components/numbered-heading.astro";
 import Checks from "#brand/blocks/content/checks.astro";
 import InstallBlock from "#brand/blocks/content/install-block.astro";
 import "../../styles/app.css";
@@ -41,6 +53,8 @@ const posts = [
 const toc = [
   { id: "piece-blog-layout", label: "BlogLayout" },
   { id: "piece-post-header", label: "PostHeader" },
+  { id: "piece-rail-nav", label: "RailNav" },
+  { id: "piece-timeline", label: "Timeline" },
   { id: "piece-post-contents", label: "PostContents" },
   { id: "piece-share-bar", label: "ShareBar" },
 ];
@@ -51,11 +65,50 @@ const shelf = blogTopics.map((topic) => {
   const mine = blogPosts.filter((p) => p.topic === topic);
   return { topic, count: mine.length, minutes: mine.reduce((sum, p) => sum + (p.minutes ?? 0), 0), latest: mine[0]?.title };
 });
+const contactPageData: ContactPageData = {
+  title: "Contact us",
+  accent: "us",
+  paragraphs: ["Questions about the kit, a bug, or a project you want to talk through? Pick the channel that fits."],
+  channels: [
+    { name: "Email", href: "mailto:hello@example.com", value: "hello@example.com", primary: true, copyText: "hello@example.com" },
+    { name: "GitHub", href: "https://github.com/example/kit", value: "example/kit", platform: "github", external: true },
+  ],
+  elsewhere: [{ label: "Newsletter", href: "/newsletter" }],
+};
+
+const aboutPageData: AboutPageData = {
+  title: "About the kit",
+  accent: "the kit",
+  paragraphs: ["A small set of components for content sites, built on one set of tokens."],
+  groups: [
+    {
+      id: "what",
+      heading: "What it is",
+      cols: 2,
+      items: [
+        { id: "parts", icon: "layers", title: "Primitives", body: "Buttons, cards and layout pieces that share one token set." },
+        { id: "blocks", icon: "book", title: "Content blocks", body: "Posts, docs, releases and legal pages.", links: [{ label: "Docs", href: "/docs" }] },
+      ],
+    },
+  ],
+  principlesHeading: "How we work",
+  principles: [{ title: "Plain markup", body: "Every piece renders the same HTML in Svelte and Astro." }],
+  cta: { title: "Questions about the kit?", line: "Write to us and we reply within two working days.", href: "/contact", label: "Contact us" },
+};
+
+const faqDocumentData: FaqDocumentData = {
+  title: "Frequently asked questions",
+  accent: "asked questions",
+  entries: [
+    { id: "free", q: "Is it free to use?", a: "Yes. The kit is MIT licensed." },
+    { id: "install", q: "How do I install it?", a: "Add the package and import the pieces you need." },
+  ],
+};
 ---
 
 <SiteLayout rhythm="page" nav={{ maker: "the kit" }} head={{ title: "Content blocks · the kit", description: "Every content-page block the Astro kit ships.", canonical: "https://example.com/kit/content" }}>
 
-  <Container>
+  <Container size="wide">
     <PageIntro class="max-w-2xl" title="Content-page blocks" lede="The blog, docs, changelog, FAQ, legal, contact and 404 blocks, and the interactive landing pieces. The whole pages are the example pages; this page shows each block on its own." />
   </Container>
 
@@ -92,6 +145,14 @@ const shelf = blogTopics.map((topic) => {
       </div>
     </section>
 
+    <section id="piece-rail-nav" class="flex flex-col gap-4 border-t pt-8">
+      <RailNav items={[{ id: "install", label: "Install" }, { id: "quick-start", label: "Quick start" }, { id: "queries", label: "Queries", depth: 3 }, { id: "persistence", label: "Persistence" }]} current="quick-start" numbered />
+    </section>
+    <section id="piece-timeline" class="flex flex-col gap-4 border-t pt-8">
+      <Timeline items={[{ id: "plan", label: "Plan" }, { id: "build", label: "Build" }, { id: "ship", label: "Ship" }]} variant="rail">
+        <p slot="item" class="text-sm text-foreground">Step</p>
+      </Timeline>
+    </section>
     <section id="piece-post-contents" class="flex flex-col gap-8 border-t pt-8">
       <h2 class="text-lg font-medium">PostContents</h2>
       <div class="flex flex-col gap-8">
@@ -209,6 +270,27 @@ const shelf = blogTopics.map((topic) => {
       <DocsTitle title="Installation" lede="Add the dependency, set it up once, and verify it is reachable." trail={["Docs", "Getting Started"]} seed="example" class="max-w-[46rem]" />
     </section>
 
+    <section id="piece-channel-card" class="flex flex-col gap-4 border-t pt-8">
+      <ul class="grid gap-4 sm:grid-cols-2">
+        <ChannelCard href="mailto:hello@example.com" label="Email" value="hello@example.com" summary="For anything about the kit." copy copyText="hello@example.com">
+          <span slot="icon">@</span>
+        </ChannelCard>
+      </ul>
+    </section>
+    <section id="piece-cta-panel" class="flex flex-col gap-4 border-t pt-8">
+      <CtaPanel title="Still stuck?" line="Write to us and we reply within two working days.">
+        <a slot="actions" href="#" class="underline">Get in touch</a>
+      </CtaPanel>
+    </section>
+    <section id="piece-pager-link" class="flex flex-col gap-4 border-t pt-8">
+      <div class="flex gap-8">
+        <PagerLink href="#" kind="prev" />
+        <PagerLink href="#" kind="next"><b class="font-medium text-foreground">Quick Start</b></PagerLink>
+      </div>
+    </section>
+    <section id="piece-numbered-heading" class="flex flex-col gap-4 border-t pt-8">
+      <p class="text-xl font-medium"><NumberedHeading number={12} /> Information we collect</p>
+    </section>
     <section id="piece-docs-pager" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">DocsPager</h2>
       <DocsPager prev={{ title: "Introduction", href: "/docs/introduction" }} next={{ title: "Quick Start", href: "/docs/quick-start" }} class="max-w-[46rem]" />
@@ -289,6 +371,19 @@ const shelf = blogTopics.map((topic) => {
       <ContactChannels channels={cardChannels} note="Replies from a person, on weekdays. Example copy." class="max-w-xl" />
       <ContactChannels channels={[{ name: "LinkedIn", href: "https://www.linkedin.com/", platform: "linkedin", summary: "Its logo comes from core's social registry, like every other platform." }, { name: "Email", href: "mailto:hello@example.com", platform: "mail", summary: "Example copy." }]} class="max-w-xl" />
       <ContactChannels variant="cards" channels={cardChannels} note="Replies from a person · weekdays" class="max-w-3xl" />
+    </section>
+
+    <section id="piece-contact-page" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">ContactPage</h2>
+      <ContactPage data={contactPageData} />
+    </section>
+    <section id="piece-about-page" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">AboutPage</h2>
+      <AboutPage data={aboutPageData} />
+    </section>
+    <section id="piece-faq-document" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">FaqDocument</h2>
+      <FaqDocument data={faqDocumentData} />
     </section>
 
     <section id="piece-checks" class="flex flex-col gap-4 border-t pt-8">

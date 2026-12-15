@@ -14,6 +14,11 @@ import type { Tone } from "../tones.ts";
 import type { Author, DateInput, HeadingLevel, Link, Picture, PostItem, TocItem, TopicShelf } from "../vocabulary.ts";
 import type { NewsletterBandProps } from "./sections.ts";
 
+export type BylineLabels = {
+  writtenBy: string;
+  authorOn: (name: string, platform: string) => string;
+};
+
 export type BylineProps = {
   author?: Author;
   label?: string;
@@ -21,6 +26,7 @@ export type BylineProps = {
   name?: string;
   symbol?: string;
   links?: readonly { label: string; href: string }[];
+  labels?: Partial<BylineLabels>;
 };
 
 export type DocsBlocksProps = {
@@ -33,6 +39,13 @@ export type DocsBlocksProps = {
 export type DocsPagerProps = {
   prev?: { title: string; href: string };
   next?: { title: string; href: string };
+  labels?: Partial<DocsPagerLabels>;
+};
+
+export type DocsPagerLabels = {
+  label: string;
+  previous: string;
+  next: string;
 };
 
 export type DocsReferenceProps = {
@@ -40,6 +53,19 @@ export type DocsReferenceProps = {
   here?: string;
   prefix?: string;
   offset?: number;
+  labels?: Partial<DocsReferenceLabels>;
+};
+
+export type DocsReferenceLabels = {
+  pages: string;
+  menu: string;
+  edit: string;
+  github: (product: string) => string;
+  updated: (date: string) => string;
+  contents: string;
+  nav?: Partial<DocsNavLabels>;
+  search?: Partial<DocsSearchLabels>;
+  pager?: Partial<DocsPagerLabels>;
 };
 
 export type DocsTitleProps = {
@@ -52,10 +78,37 @@ export type DocsTitleProps = {
 
 export type FaqPageProps = {
   data: FaqPageData;
+  labels?: Partial<FaqPageLabels>;
+};
+
+export type FaqPageLabels = {
+  search: string;
+  topics: string;
+  reviewed: string;
+  empty: string;
+  emptyEnd: string;
+  summary: string;
+  shownOf: (shown: string) => string;
 };
 
 export type LegalPageProps = {
   docs: LegalDoc[];
+  labels?: Partial<LegalPageLabels>;
+};
+
+export type LegalPageLabels = {
+  documents: string;
+};
+
+export type MagazineIndexLabels = {
+  all: string;
+  latest: string;
+  empty: (topic: string) => string;
+  read: string;
+  furtherBack: string;
+  furtherBackHint: string;
+  shelf: string;
+  shelfLede: string;
 };
 
 export type MagazineIndexProps = {
@@ -64,12 +117,18 @@ export type MagazineIndexProps = {
   title: string;
   accent?: string;
   lede?: string;
+  labels?: Partial<MagazineIndexLabels>;
+};
+
+export type PullQuoteLabels = {
+  source: string;
 };
 
 export type PullQuoteProps = {
   variant?: "margin" | "left" | "ring" | "signed" | "tldr" | "oxide";
   repeated?: boolean;
   sign?: string;
+  labels?: Partial<PullQuoteLabels>;
 };
 
 export type ReleaseHeadProps = {
@@ -99,16 +158,33 @@ export type DocsNavProps = {
   current: string;
   go: (key: string) => string;
   query?: string;
+  labels?: Partial<DocsNavLabels>;
+};
+
+export type DocsNavLabels = {
+  label: string;
+  noMatch: (query: string) => string;
 };
 
 export type DocsSearchProps = {
   label?: string;
+  hotkey?: boolean;
+  labels?: Partial<DocsSearchLabels>;
+};
+
+export type DocsSearchLabels = {
+  search: string;
+};
+
+export type NotFoundPageLabels = {
+  next: string;
 };
 
 export type NotFoundPageProps = {
   data: NotFoundPageData;
   art?: "dots" | "rings" | false;
   seed?: string;
+  labels?: Partial<NotFoundPageLabels>;
 };
 
 export type PastReleasesProps = {
@@ -120,12 +196,21 @@ export type PastReleasesProps = {
   full?: ChangeRelease;
 };
 
+export type PostCardLabels = {
+  read: string;
+};
+
 export type PostCardProps = {
   post: PostItem;
   featured?: boolean;
   as?: HeadingLevel;
   more?: string;
   tone?: TopicTone;
+  labels?: Partial<PostCardLabels>;
+};
+
+export type PostContentsLabels = {
+  contents: string;
 };
 
 export type PostContentsProps = {
@@ -135,6 +220,11 @@ export type PostContentsProps = {
   numbered?: boolean;
   side?: "left" | "right";
   progress?: string;
+  labels?: Partial<PostContentsLabels>;
+};
+
+export type PostMetaLabels = {
+  updated: string;
 };
 
 export type PostMetaProps = {
@@ -142,6 +232,7 @@ export type PostMetaProps = {
   topicHref?: (topic: string) => string;
   link?: boolean;
   tone?: TopicTone;
+  labels?: Partial<PostMetaLabels>;
 };
 
 export type ReleaseNotesProps = {
@@ -149,6 +240,35 @@ export type ReleaseNotesProps = {
   variant?: "grouped" | "tagged" | "columns" | "tabs" | "summary";
   spots?: ChangeSpots;
   full?: ChangeRelease;
+  labels?: Partial<ReleaseNotesLabels>;
+};
+
+export type ReleaseNotesLabels = {
+  kinds: string;
+  hide: string;
+  showAll: (count: number) => string;
+};
+
+export type RailNavItem = TocItem & {
+  href?: string;
+  external?: boolean;
+  itemAttrs?: Record<string, string>;
+  linkAttrs?: Record<string, string>;
+};
+
+export type RailNavProps = {
+  items: readonly RailNavItem[];
+  current?: string;
+  numbered?: boolean;
+  kind?: "location" | "page";
+  "data-slot"?: string;
+};
+
+export type TimelineProps<T = unknown> = {
+  items: readonly T[];
+  variant?: "rail" | "stack" | "axis";
+  current?: (item: T, index: number) => boolean;
+  "data-slot"?: string;
 };
 
 export type ReleaseTimelineProps = {
@@ -172,6 +292,13 @@ export type ReleaseDeskProps = {
   links?: Link[];
   search?: string;
   latest?: boolean;
+  labels?: Partial<ReleaseDeskLabels>;
+};
+
+export type ReleaseDeskLabels = {
+  latest: string;
+  empty: string;
+  in: (kind: string) => string;
 };
 
 export type ReleaseFiltersProps = {
@@ -181,6 +308,13 @@ export type ReleaseFiltersProps = {
   folds?: number;
   open?: boolean;
   search?: string;
+  labels?: Partial<ReleaseFiltersLabels>;
+};
+
+export type ReleaseFiltersLabels = {
+  search: string;
+  openOlder: (count: number) => string;
+  fold: string;
 };
 
 export type KindTagProps = {
@@ -194,6 +328,13 @@ export type ContactChannelsProps = {
   variant?: "list" | "cards";
   cols?: 2 | 3 | 4;
   channels: ChannelData[];
+  labels?: Partial<ContactChannelsLabels>;
+};
+
+export type ContactChannelsLabels = {
+  open: string;
+  copy: string;
+  opensNewTab: string;
 };
 
 export type PostHeaderProps = {
@@ -218,6 +359,11 @@ export type PostHeaderProps = {
   back?: { label: string; href: string };
 };
 
+export type PostArticleLabels = {
+  related: string;
+  tldr: string;
+};
+
 export type PostArticleProps = {
   post: PostItem;
   url: string;
@@ -225,7 +371,7 @@ export type PostArticleProps = {
   author?: Author | false;
   tagHref?: (tag: string) => string;
   contents?: "inline" | "float";
-  share?: boolean;
+  share?: boolean | Partial<Omit<ShareBarProps, "url" | "title">>;
   back?: Link;
   header?: { width?: "narrow" | "wide"; align?: "rail" | "start"; coverMode?: "frame" | "band" };
   newsletter?: boolean | NewsletterBandProps;
@@ -236,6 +382,13 @@ export type PostArticleProps = {
   tldr?: string;
   sections?: readonly PostSection[];
   quote?: { text: string; section: string; after: number };
+  cta?: { title: string; line?: string; href?: string; label?: string };
+  labels?: Partial<PostArticleLabels>;
+};
+
+export type PostListLabels = {
+  empty: string;
+  read: string;
 };
 
 export type PostListProps = {
@@ -249,6 +402,12 @@ export type PostListProps = {
   promote?: boolean;
   tone?: TopicTone;
   pictureClass?: string;
+  labels?: Partial<PostListLabels>;
+};
+
+export type BlogIndexLabels = {
+  all: string;
+  search: string;
 };
 
 export type BlogIndexProps = {
@@ -258,6 +417,15 @@ export type BlogIndexProps = {
   lede?: string;
   search?: string;
   tone?: TopicTone;
+  labels?: Partial<BlogIndexLabels>;
+};
+
+export type ShareBarLabels = {
+  label: string;
+  more: string;
+  copy: string;
+  on: (name: string) => string;
+  sentence: string;
 };
 
 export type ShareBarProps = {
@@ -269,6 +437,15 @@ export type ShareBarProps = {
   more?: string;
   hover?: "text" | "brand";
   networks?: readonly SocialPlatform[];
+  labels?: Partial<ShareBarLabels>;
+};
+
+export type TopicCardsLabels = {
+  all: string;
+  showing: (count: number) => string;
+  posts: (count: number) => string;
+  minutes: (minutes: number) => string;
+  latest: (title: string) => string;
 };
 
 export type TopicCardsProps = {
@@ -278,6 +455,7 @@ export type TopicCardsProps = {
   value?: string;
   all?: string;
   tone?: TopicTone;
+  labels?: Partial<TopicCardsLabels>;
 };
 
 export type ReleaseTimelinePageProps = {
@@ -294,23 +472,93 @@ export type ReleaseTimelinePageProps = {
   search?: string;
   latest?: boolean;
   bare?: boolean;
+  labels?: Partial<ReleaseTimelinePageLabels>;
+};
+
+export type ReleaseTimelinePageLabels = {
+  latest: string;
+  empty: string;
+  in: (kind: string) => string;
 };
 
 export type LegalDocumentProps = {
   doc: LegalDocument;
   lede?: string;
   note?: string;
+  labels?: Partial<LegalDocumentLabels>;
+};
+
+export type LegalDocumentLabels = {
+  updated: string;
+  contents: string;
+  summary: string;
+  questions: string;
+  history: string;
+};
+
+export type ChannelCardLabels = {
+  open: string;
+  copy: string;
+  opensNewTab: string;
+};
+
+export type ChannelCardProps = {
+  href: string;
+  label: string;
+  value?: string;
+  summary?: string;
+  external?: boolean;
+  primary?: boolean;
+  copy?: boolean;
+  copyText?: string;
+  openLabel?: string;
+  copyLabel?: string;
+  variant?: "card" | "row";
+  labels?: Partial<ChannelCardLabels>;
+};
+
+export type CtaPanelProps = {
+  title: string;
+  line?: string;
+};
+
+export type PagerLinkLabels = {
+  previous: string;
+  next: string;
+};
+
+export type PagerLinkProps = {
+  href: string;
+  kind: "prev" | "next";
+  label?: string;
+  labels?: Partial<PagerLinkLabels>;
+};
+
+export type NumberedHeadingProps = {
+  number?: number;
 };
 
 export type ContactPageProps = {
   data: ContactPageData;
+  labels?: Partial<ContactPageLabels>;
+};
+
+export type ContactPageLabels = {
+  open: string;
+  copy: string;
+  opensNewTab: string;
+  elsewhere: string;
 };
 
 export type AboutPageProps = {
+  lede?: string;
+  note?: string;
+  back?: { label: string; href: string };
   data: AboutPageData;
 };
 
 export type FaqDocumentProps = {
+  open?: boolean | readonly string[];
   data: FaqDocumentData;
 };
 
@@ -318,7 +566,12 @@ export type ChecksProps = {
   items: string[];
 };
 
+export type InstallBlockLabels = {
+  packageManager: string;
+};
+
 export type InstallBlockProps = {
   commands: readonly InstallCommand[];
   items: string[];
+  labels?: Partial<InstallBlockLabels>;
 };

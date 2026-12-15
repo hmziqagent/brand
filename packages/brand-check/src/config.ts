@@ -14,6 +14,7 @@ export interface ScopeConfig {
   stylesheet?: string | readonly string[];
   defines?: string | readonly string[];
   ban?: readonly string[];
+  kit?: string | readonly string[];
   profile?: Profile;
   enable?: readonly Rule[];
   rules?: readonly Rule[];
@@ -50,6 +51,7 @@ export interface ResolvedScope {
   stylesheet: readonly string[];
   defines: readonly string[];
   ban: readonly string[];
+  kit: readonly string[];
   rules: readonly Rule[];
   classesExplicit: boolean;
   sourceRules: readonly SourceRule[];
@@ -166,7 +168,21 @@ function readScope(value: unknown, at: string, file: string): ScopeConfig {
   if (!isRecord(value)) throw new ConfigError(file, `${at} must be an object`);
   unknownKeys(
     value,
-    ["name", "paths", "html", "stylesheet", "defines", "ban", "profile", "enable", "rules", "exempt", "warn", "since"],
+    [
+      "name",
+      "paths",
+      "html",
+      "stylesheet",
+      "defines",
+      "ban",
+      "kit",
+      "profile",
+      "enable",
+      "rules",
+      "exempt",
+      "warn",
+      "since",
+    ],
     at,
     file,
   );
@@ -176,6 +192,7 @@ function readScope(value: unknown, at: string, file: string): ScopeConfig {
   const stylesheet = optionalList(value.stylesheet, `${at}.stylesheet`, file);
   const defines = optionalList(value.defines, `${at}.defines`, file);
   const ban = optionalList(value.ban, `${at}.ban`, file);
+  const kit = optionalList(value.kit, `${at}.kit`, file);
   const profile = expectProfile(value.profile, `${at}.profile`, file);
   const enable = expectEnable(value.enable, `${at}.enable`, file);
   const rules = expectRules(value.rules, `${at}.rules`, file);
@@ -189,6 +206,7 @@ function readScope(value: unknown, at: string, file: string): ScopeConfig {
     ...(stylesheet !== undefined ? { stylesheet } : {}),
     ...(defines !== undefined ? { defines } : {}),
     ...(ban !== undefined ? { ban } : {}),
+    ...(kit !== undefined ? { kit } : {}),
     ...(profile !== undefined ? { profile } : {}),
     ...(enable !== undefined ? { enable } : {}),
     ...(rules !== undefined ? { rules } : {}),
@@ -333,6 +351,12 @@ function resolvedExempt(scope: ScopeConfig, theme: readonly string[]): Record<st
   return out;
 }
 
+function kitEntry(entry: string, dir: string): string {
+  const eq = entry.indexOf("=");
+  if (eq > 0 && !/^[./]/.test(entry)) return `${entry.slice(0, eq)}=${resolve(dir, entry.slice(eq + 1))}`;
+  return resolve(dir, entry);
+}
+
 export function resolveScopes(loaded: LoadedConfig): ResolvedScope[] {
   const theme = listOf(loaded.config.theme);
   return (loaded.config.scopes ?? []).map((scope, index) => {
@@ -349,6 +373,7 @@ export function resolveScopes(loaded: LoadedConfig): ResolvedScope[] {
       stylesheet,
       defines: listOf(scope.defines).map((path) => resolve(loaded.dir, path)),
       ban: scope.ban ?? [],
+      kit: listOf(scope.kit).map((entry) => kitEntry(entry, loaded.dir)),
       rules,
       classesExplicit,
       sourceRules: rules.filter((rule): rule is SourceRule => sourceRules.some((candidate) => candidate === rule)),

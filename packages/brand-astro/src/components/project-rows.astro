@@ -1,7 +1,7 @@
 ---
 import { ArrowUpRight, FileCode } from "@lucide/astro";
 import type { ProjectRowsProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 import CodeBlock from "./code-block.astro";
 import Mark from "./mark.astro";
@@ -10,6 +10,8 @@ import Tag from "./tag.astro";
 import TerminalBody from "./terminal-body.astro";
 import TerminalLine from "./terminal-line.astro";
 import TerminalWindow from "./terminal-window.astro";
+import { brandkit_kit_project_rows_explore } from "$paraglide/messages/brandkit_kit_project_rows_explore.js";
+import { brandkit_kit_project_rows_label } from "$paraglide/messages/brandkit_kit_project_rows_label.js";
 
 export type { ProjectRow } from "@hmziqrs/brand-core/data";
 
@@ -17,11 +19,13 @@ interface Props extends ProjectRowsProps {
   class?: string;
 }
 
-const { projects, href = "#", explore = "Explore", label = "Projects", class: className } = Astro.props;
+const { projects, href = "#", explore, label, labels, class: className, ...rest} = Astro.props;
+const navLabel = label ?? labels?.label ?? brandkit_kit_project_rows_label();
+const exploreFor = (name: string) => (explore ? `${explore} ${name}` : (labels?.explore?.(name) ?? brandkit_kit_project_rows_explore({ name })));
 ---
 
-<div data-slot="project-rows" class={cn("grid min-w-0 gap-6 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-12", className)}>
-  <nav aria-label={label} class="min-w-0">
+<div data-slot="project-rows" class={cn("grid min-w-0 gap-6 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-12", className)} {...rest}>
+  <nav aria-label={navLabel} class="min-w-0">
     <ul class="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] lg:sticky lg:top-24 lg:flex-col lg:gap-1 lg:overflow-visible">
       {
         projects.map((p, i) => (
@@ -30,11 +34,11 @@ const { projects, href = "#", explore = "Explore", label = "Projects", class: cl
               type="button"
               data-project={i}
               aria-current={i === 0 ? "true" : undefined}
-              class="group flex w-full items-center gap-3 rounded-card px-3 py-2 text-left text-sm text-muted-foreground ring-1 ring-foreground/10 transition-[color,box-shadow] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 lg:ring-0 aria-[current=true]:text-foreground aria-[current=true]:ring-primary/60 lg:aria-[current=true]:bg-transparent lg:aria-[current=true]:ring-1 lg:aria-[current=true]:ring-foreground/15"
+              class="group flex w-full items-center gap-3 rounded-card px-3 py-2 text-start text-sm text-muted-foreground ring-1 ring-foreground/10 transition-[color,box-shadow] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 lg:ring-0 aria-[current=true]:text-foreground aria-[current=true]:ring-primary/60 lg:aria-[current=true]:bg-transparent lg:aria-[current=true]:ring-1 lg:aria-[current=true]:ring-foreground/15"
             >
               <Mark symbol={p.symbol} size={28} class="opacity-60 transition-opacity group-hover:opacity-100 group-aria-[current=true]:opacity-100" />
               <span class="font-medium">{p.name}</span>
-              <span aria-hidden="true" class="ml-auto hidden size-2 bg-mark-square lg:group-aria-[current=true]:block"></span>
+              <span aria-hidden="true" class="ms-auto hidden size-2 bg-mark-square lg:group-aria-[current=true]:block"></span>
             </button>
           </li>
         ))
@@ -56,7 +60,7 @@ const { projects, href = "#", explore = "Explore", label = "Projects", class: cl
             <h3 class="text-section font-medium text-balance">{p.title}</h3>
             <p class="max-w-[46ch] text-lede text-foreground/85">{p.body}</p>
             <div>
-              <Button href={href} variant="outline" size="lg">{`${explore} ${p.name}`}<ArrowUpRight class="lucide" data-icon="inline-end" /></Button>
+              <Button href={href} variant="outline" size="lg">{exploreFor(p.name)}<ArrowUpRight class="lucide" data-icon="inline-end" /></Button>
             </div>
             <ul class="mt-auto flex flex-wrap gap-2 pt-4">
               {p.facts.map((f) => (

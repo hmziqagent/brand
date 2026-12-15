@@ -1,17 +1,19 @@
 ---
 import type { PictureGridProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import type { Root } from "#brand/types.ts";
+import { brandkit_common_all } from "$paraglide/messages/brandkit_common_all.js";
 import PictureCard from "./picture-card.astro";
 
 type Props = Root<"div", PictureGridProps>;
 
-const { items, href = "#", filter, all = "All", class: className, ...rest } = Astro.props;
+const { items, href = "#", filter, all: allProp, labels, class: className, ...rest } = Astro.props;
+const all = allProp ?? labels?.all ?? brandkit_common_all();
 const groups = [all, ...new Set(items.map((p) => p.group).filter((g): g is string => Boolean(g)))];
 const count = (g: string) => (g === all ? items.length : items.filter((p) => p.group === g).length);
 ---
 
-<div data-slot="picture-grid" data-all={all} class={cn("flex min-w-0 flex-col gap-8", className)} {...rest}>
+<div {...rest} data-slot="picture-grid" data-all={all} class={cn("flex min-w-0 flex-col gap-8", className)}>
   {
     filter && (
       <div role="radiogroup" aria-label={filter} class="flex flex-wrap gap-2">

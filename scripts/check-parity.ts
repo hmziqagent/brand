@@ -1,7 +1,9 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { twinMessageProblems } from "./parity-messages.ts";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isNonEmpty, isRecord, loadRoster, NOT_YET, type Piece } from "./parity-roster.ts";
+import { checkRootSurface } from "./parity-roots.ts";
 import { blankTemplateLiterals, stripBlockComments } from "./registry-lib.ts";
 
 type Kits = {
@@ -193,6 +195,8 @@ function checkStoryRules(piece: Piece, isStory: boolean, neither: boolean): void
 }
 
 function checkPiece(piece: Piece, roster: readonly Piece[], kits: Kits): void {
+  checkRootSurface(piece, root, problems);
+  problems.push(...twinMessageProblems(piece, root, NOT_YET, roster));
   const isStory = piece.svelteFile.endsWith(".stories.svelte");
   checkPieceRules(piece, isStory);
   checkPattern(piece, roster, isStory);

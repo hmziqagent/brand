@@ -14,7 +14,10 @@ const { createRawSnippet } = await import(req.resolve("svelte"));
 
 const isFile = (path: string) => existsSync(path) && statSync(path).isFile();
 
+const paraglide = join(root, "i18n/paraglide");
+
 const ALIASES: [RegExp, string][] = [
+  [/^\$paraglide\//, `${paraglide}/`],
   [/^\$brand\//, `${lib}/`],
   [/^\$lib\//, `${lib}/`],
 ];
@@ -43,7 +46,7 @@ const runesFor = (filename: string) => (filename.split(/[/\\]/).includes("node_m
 Bun.plugin({
   name: "markup-svelte-ssr",
   setup(build) {
-    build.onResolve({ filter: /^\$(brand|lib)\// }, ({ path }) => {
+    build.onResolve({ filter: /^\$(brand|lib|paraglide)\// }, ({ path }) => {
       const hit = resolveAlias(path);
       if (!hit) throw new Error(`cannot resolve ${path}`);
       return { path: hit };

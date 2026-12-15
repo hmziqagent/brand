@@ -1,69 +1,48 @@
 ---
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import Glass from "#brand/components/glass.astro";
-import Container from "#brand/blocks/site/container.astro";
+import HeroShell from "#brand/blocks/site/hero-shell.astro";
 import AccentTitle from "./accent-title.astro";
+import type { HTMLAttributes } from "astro/types";
 import type { BrandHeroProps } from "@hmziqrs/brand-core/props";
 
-interface Props extends BrandHeroProps {
-  class?: string;
-}
+type Props = BrandHeroProps & Omit<HTMLAttributes<"section">, keyof BrandHeroProps | "children"> & { class?: string };
 
-const { title, accent, lede, align = "left", panel = false, scrim, titleClass, class: className } = Astro.props;
+const { title, accent, lede, align = "start", panel = false, scrim, titleClass, class: className, ...rest } = Astro.props;
 const center = align === "center";
 const stage = Astro.slots.has("stage");
 const ledeClass = cn("text-lede text-pretty text-foreground", center ? "mx-auto max-w-[40rem]" : "max-w-[36rem]");
 const actionsClass = cn("mt-8 flex flex-wrap gap-3", center && "justify-center");
+const headingClass = cn(
+  "font-semibold text-foreground",
+  (scrim ?? panel) && "[text-shadow:0_2px_40px_var(--background),0_0_12px_var(--background)]",
+  center ? "max-w-[15ch] text-display" : "max-w-[14ch] text-display",
+  titleClass,
+);
 ---
 
-<section data-slot="brand-hero" data-align={align} data-pointer-host class={cn("relative isolate flex min-h-[min(88svh,820px)] flex-col justify-center overflow-hidden", className)}>
-  {
-    stage && (
-      <>
-        <div class="absolute inset-0 -z-10">
-          <slot name="stage" />
-        </div>
-        {!center && (
-          <div
-            aria-hidden="true"
-            data-slot="brand-hero-reading"
-            class="pointer-events-none absolute inset-0 -z-[5] bg-[linear-gradient(to_right,color-mix(in_oklab,var(--background)_78%,transparent)_0%,color-mix(in_oklab,var(--background)_62%,transparent)_36%,color-mix(in_oklab,var(--background)_22%,transparent)_56%,transparent_68%)]"
-          />
-        )}
-      </>
-    )
-  }
-  <Container size="wide" class={cn("pointer-events-none relative py-24 lg:py-32 [&>*]:pointer-events-auto", center && "flex flex-col items-center text-center")}>
+<HeroShell data-slot="brand-hero" {...rest} align={center ? "center" : "start"} scrim={scrim === false ? false : stage && !center ? "reading" : false} class={cn("flex min-h-[min(88svh,820px)] flex-col justify-center py-24 lg:py-32", className)}>
+  <Fragment slot="stage"><slot name="stage" /></Fragment>
+  <Fragment slot="heading">
     {Astro.slots.has("wordmark") && <div data-display class={cn("mb-8 w-full", center && "flex justify-center")}><slot name="wordmark" /></div>}
-    {
-      Astro.slots.has("heading") ? (
-        <slot name="heading" />
-      ) : (
-        <AccentTitle
-          title={title}
-          accent={accent}
-          class={cn(
-            "font-semibold text-foreground",
-            (scrim ?? panel) && "[text-shadow:0_2px_40px_var(--background),0_0_12px_var(--background)]",
-            center ? "max-w-[15ch] text-display" : "max-w-[14ch] text-display",
-            titleClass,
-          )}
-        />
-      )
-    }
+    {Astro.slots.has("heading") ? <slot name="heading" /> : <AccentTitle title={title} accent={accent} class={headingClass} />}
+  </Fragment>
+  <Fragment slot="lede">
     {
       panel ? (
-        <Glass variant="smoke" class={cn("mt-12 rounded-card p-6 sm:p-8", center ? "mx-auto max-w-[44rem]" : "max-w-[40rem]")}>
+        <Glass variant="smoke" class={cn("mt-6 rounded-card p-6 sm:p-8", center ? "mx-auto max-w-[44rem]" : "max-w-[40rem]")}>
           <p class={ledeClass}>{lede}</p>
           {Astro.slots.has("actions") && <div class={actionsClass}><slot name="actions" /></div>}
         </Glass>
       ) : (
-        <div class="mt-8">
+        <div class="mt-2">
           <p class={ledeClass}>{lede}</p>
           {Astro.slots.has("actions") && <div class={actionsClass}><slot name="actions" /></div>}
         </div>
       )
     }
-    {Astro.slots.has("meta") && <div class="mt-12 w-full"><slot name="meta" /></div>}
-  </Container>
-</section>
+  </Fragment>
+  <Fragment slot="note">
+    {Astro.slots.has("meta") && <div class="mt-6 w-full"><slot name="meta" /></div>}
+  </Fragment>
+</HeroShell>

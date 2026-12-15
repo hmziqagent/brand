@@ -4,6 +4,8 @@ import { isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { rosterSiteModule } from "./presets/legacy.ts";
 export { brandLucide, loadLucideIcons, rewriteLucideImports, type LucidePackage } from "./vite-lucide.ts";
+import { brandSources, type BrandSourcesOptions } from "./vite-sources.ts";
+export { brandSources, type BrandSourcesOptions };
 
 export const TEXTURES_PATH = "_brand/textures/";
 
@@ -93,6 +95,7 @@ type Next = (error?: unknown) => void;
 interface DevServer {
   config: { base: string; logger: { warn(message: string): void } };
   middlewares: { use(handler: (req: IncomingMessage, res: ServerResponse, next: Next) => void): void };
+  watcher?: { on(event: "add" | "change" | "unlink", listener: (path: string) => void): void };
 }
 interface ResolvedConfig {
   base: string;
@@ -116,6 +119,8 @@ export interface BrandVitePlugin {
   config?(): { define?: Record<string, string>; resolve?: { alias?: { find: RegExp; replacement: string }[] } };
   configResolved?(config: ResolvedConfig): void;
   configureServer?(server: DevServer): void;
+  buildStart?(this: HookContext): void;
+  transform?(this: HookContext, code: string, id: string): null;
   resolveId?(this: HookContext, id: string): string | null;
   load?(this: HookContext, id: string, options?: { ssr?: boolean }): string | null;
   generateBundle?(this: HookContext): void;
@@ -244,6 +249,117 @@ export function brandSite(options: BrandSiteOptions): BrandVitePlugin {
       return null;
     },
   };
+}
+
+export interface BrandI18nOptions {
+  project?: string;
+  outdir?: string;
+  alias?: string;
+  strategy?: readonly string[];
+  root?: string;
+  emitTsDeclarations?: boolean;
+  paraglide?: Readonly<Record<string, unknown>>;
+  sources?: BrandSourcesOptions | false;
+}
+
+export interface InlangSettings {
+  baseLocale?: string;
+  locales?: string[];
+  modules?: string[];
+  "plugin.inlang.messageFormat"?: { pathPattern?: string | string[] };
+}
+
+const BRAND_PATTERN = /(^|\/)brand-core\/messages\/[a-z]+\/\{locale\}\.json$/;
+const OVERRIDE_PATTERN = /(^|\/)messages\/brand\/\{locale\}\.json$/;
+
+export function readInlangSettings(project: string): InlangSettings | undefined {
+  const file = join(project, "settings.json");
+  if (!existsSync(file)) return undefined;
+  return JSON.parse(readFileSync(file, "utf8")) as InlangSettings;
+}
+
+function messagePatterns(settings: InlangSettings): string[] {
+  const raw = settings["plugin.inlang.messageFormat"]?.pathPattern;
+  return (typeof raw === "string" ? [raw] : (raw ?? [])).map((pattern) => pattern.replace(/\\/g, "/"));
+}
+
+function orderIssues(patterns: readonly string[], project: string): string[] {
+  const issues: string[] = [];
+  const brand = patterns.flatMap((pattern, index) => (BRAND_PATTERN.test(pattern) ? [index] : []));
+  const lastBrand = Math.max(...brand);
+  const firstOther = patterns.findIndex((pattern) => !BRAND_PATTERN.test(pattern));
+  if (firstOther >= 0 && firstOther < lastBrand)
+    issues.push(
+      `${project}: list the brand packs first in "pathPattern", then messages/brand/{locale}.json, then the project's own files. The last file wins per key.`,
+    );
+  const override = patterns.findIndex((pattern) => OVERRIDE_PATTERN.test(pattern));
+  const other = patterns.findIndex((pattern, index) => !BRAND_PATTERN.test(pattern) && index !== override);
+  if (override >= 0 && other >= 0 && other < override)
+    issues.push(`${project}: messages/brand/{locale}.json must come right after the brand packs in "pathPattern".`);
+  return issues;
+}
+
+export function inlangSettingsIssues(settings: InlangSettings | undefined, project = "project.inlang"): string[] {
+  if (!settings) return [`${project}/settings.json is missing.`];
+  const issues: string[] = [];
+  const plugin = (settings.modules ?? []).find((entry) => /plugin-message-format/.test(entry));
+  const versionMatch = plugin?.match(/@(\d+)\./);
+  if (!plugin || (versionMatch && Number(versionMatch[1]) < 4))
+    issues.push(`${project}: add @inlang/plugin-message-format (v4 or later) to "modules".`);
+  const patterns = messagePatterns(settings);
+  if (!patterns.some((pattern) => BRAND_PATTERN.test(pattern))) {
+    issues.push(
+      `${project}: "pathPattern" lists no @hmziqrs/brand-core/messages/<pack>/{locale}.json file, so brand components have no text.`,
+    );
+    return issues;
+  }
+  for (const pack of ["common", "kit"])
+    if (!patterns.some((pattern) => pattern.endsWith(`/brand-core/messages/${pack}/{locale}.json`)))
+      issues.push(`${project}: "pathPattern" is missing the brand "${pack}" pack.`);
+  return [...issues, ...orderIssues(patterns, project)];
+}
+
+const escapeAlias = (alias: string): string => alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+export async function brandI18n(options: BrandI18nOptions = {}): Promise<BrandVitePlugin[]> {
+  const root = options.root ?? process.cwd();
+  const project = options.project ?? "./project.inlang";
+  const outdir = options.outdir ?? "./src/lib/paraglide";
+  const alias = options.alias ?? "$paraglide";
+  if (!alias.startsWith("$") || alias.includes("/"))
+    throw new Error(`brandI18n: alias "${alias}" must look like "$paraglide": a "$" name with no slash.`);
+  let paraglide: { paraglideVitePlugin(options: Record<string, unknown>): unknown };
+  try {
+    paraglide = await import("@inlang/paraglide-js");
+  } catch {
+    throw new Error(
+      "brandI18n: install @inlang/paraglide-js (2.23 or later) and @inlang/plugin-message-format (4 or later).",
+    );
+  }
+  const projectDir = resolve(root, project);
+  const issues = inlangSettingsIssues(readInlangSettings(projectDir), project);
+  const target = slash(resolve(root, outdir));
+  const compiler = paraglide.paraglideVitePlugin({
+    strategy: ["url", "baseLocale"],
+    emitTsDeclarations: options.emitTsDeclarations ?? true,
+    ...options.paraglide,
+    ...(options.strategy ? { strategy: [...options.strategy] } : {}),
+    project: projectDir,
+    outdir: target,
+    outputStructure: "message-modules",
+  }) as BrandVitePlugin | BrandVitePlugin[];
+  const plugin: BrandVitePlugin = {
+    name: "hmziq:brand:i18n",
+    enforce: "pre",
+    config() {
+      return { resolve: { alias: [{ find: new RegExp(`^${escapeAlias(alias)}/`), replacement: `${target}/` }] } };
+    },
+    configResolved(config) {
+      for (const issue of issues) config.logger.warn(`brandI18n: ${issue}`);
+    },
+  };
+  const sources = options.sources === false ? [] : [brandSources({ root, ...options.sources })];
+  return [...(Array.isArray(compiler) ? compiler : [compiler]), plugin, ...sources];
 }
 
 export interface BrandTexturesOptions {

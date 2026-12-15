@@ -6,18 +6,17 @@
 	import type { ContactPageProps } from "@hmziqrs/brand-core/props";
 	import * as recipes from "@hmziqrs/brand-core/recipes";
 	import { platformOf } from "@hmziqrs/brand-core/social";
-	import { cn } from "$brand/utils.js";
-	import { brandSite } from "$brand/site.js";
 	import SitePage from "$brand/blocks/site/site-page.svelte";
 	import Prose from "$brand/blocks/site/prose.svelte";
 	import ButtonLink from "$brand/blocks/site/button-link.svelte";
-	import CopyButton from "$brand/components/copy-button.svelte";
-	import IconTile from "$brand/components/icon-tile.svelte";
+	import ChannelCard from "$brand/components/channel-card.svelte";
 	import SocialIcon from "$brand/components/social-icon.svelte";
+	import { brandkit_kit_contact_elsewhere } from "$paraglide/messages/brandkit_kit_contact_elsewhere.js";
 
 	let {
 		data,
 		after,
+		labels,
 		class: className,
 		...rest
 	}: ContactPageProps &
@@ -26,10 +25,8 @@
 			after?: Snippet;
 		} = $props();
 
-	const site = brandSite();
 	const c = contactPageClasses;
-	const isExternal = (href: string, explicit?: boolean) =>
-		explicit ?? (/^https?:\/\//i.test(href) && site.isExternal(href));
+	const elsewhere = $derived(labels?.elsewhere ?? brandkit_kit_contact_elsewhere());
 	const channelPlatform = (name: string, platform?: (typeof data.channels)[number]["platform"]) =>
 		platform ?? platformOf(name) ?? "link";
 </script>
@@ -46,38 +43,25 @@
 
 		{#if data.channels.length > 0}
 			<ul class={c.grid}>
-				{#each data.channels as channel (channel.href)}
-					{@const tab = isExternal(channel.href, channel.external)}
-					{@const platform = channelPlatform(channel.name, channel.platform)}
-					<li class={cn(c.card, channel.primary ? c.cardPrimary : c.cardDefault)}>
-						<span class={c.cardTop}>
-							<IconTile class={c.tile}>
-								<SocialIcon {platform} />
-							</IconTile>
-							<span class={channel.primary ? c.openPrimary : c.open}>
-								{channel.openLabel ?? "Open"}
-								{#if tab}<ArrowUpRight class="size-4" aria-hidden="true" />{/if}
-							</span>
-						</span>
-						<div class={c.cardBottom}>
-							<div class={c.cardMeta}>
-								<a
-									href={channel.href}
-									target={tab ? "_blank" : undefined}
-									rel={tab ? "noopener noreferrer" : undefined}
-									class={c.cardLink}
-								>
-									{channel.name}
-									{#if tab}<span class="sr-only"> (opens in a new tab)</span>{/if}
-								</a>
-								<span class={channel.primary ? c.valuePrimary : c.valueDefault}>
-									{channel.value}
-								</span>
-							</div>
-							{#if channel.copyText}
-								<CopyButton text={channel.copyText} label={channel.copyLabel ?? "Copy"} class="relative z-10" />
-							{/if}
-						</div>
+				{#each data.channels as channel, i (i)}
+					<li class="flex min-w-0">
+						<ChannelCard
+							href={channel.href}
+							label={channel.name}
+							value={channel.value}
+							external={channel.external}
+							primary={channel.primary}
+							copy={Boolean(channel.copyText)}
+							copyText={channel.copyText}
+							openLabel={channel.openLabel}
+							copyLabel={channel.copyLabel}
+							{labels}
+							class="w-full"
+						>
+							{#snippet icon()}
+								<SocialIcon platform={channelPlatform(channel.name, channel.platform)} />
+							{/snippet}
+						</ChannelCard>
 					</li>
 				{/each}
 			</ul>
@@ -86,17 +70,11 @@
 		{#if data.elsewhere && data.elsewhere.length > 0}
 			<section aria-labelledby="contact-elsewhere" class={c.elsewhere}>
 				<h2 id="contact-elsewhere" class={recipes.type.label}>
-					{data.elsewhereHeading ?? "Elsewhere"}
+					{data.elsewhereHeading ?? elsewhere}
 				</h2>
 				<div class={c.elsewhereList}>
-					{#each data.elsewhere as item (item.href)}
-						<ButtonLink
-							href={item.href}
-							variant="outline"
-							size="sm"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
+					{#each data.elsewhere as item, i (i)}
+						<ButtonLink href={item.href} variant="outline" size="sm" target="_blank" rel="noopener noreferrer">
 							{#if item.platform}<SocialIcon platform={item.platform} />{/if}
 							{item.label}
 							{#if !item.platform}<ArrowUpRight class="size-4" aria-hidden="true" />{/if}

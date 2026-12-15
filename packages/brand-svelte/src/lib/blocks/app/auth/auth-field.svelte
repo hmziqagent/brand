@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { cn } from "$brand/utils.js";
+	import FieldRow from "$brand/blocks/app/settings/field-row.svelte";
 	import type { Snippet } from "svelte";
+	import type { HTMLAttributes } from "svelte/elements";
 
 	let {
 		label,
@@ -9,23 +10,36 @@
 		beside,
 		class: className,
 		children,
-	}: {
+		...rest
+	}: Omit<HTMLAttributes<HTMLDivElement>, "children"> & {
 		label: string;
-		for: string;
+		for?: string;
 		error?: string;
 		beside?: Snippet;
 		class?: string;
-		children: Snippet;
+		children: Snippet<[{ id: string; describedBy: string | undefined }]>;
 	} = $props();
 </script>
 
-<div data-slot="auth-field" class={cn("flex flex-col gap-2", className)}>
-	<div class="flex items-center justify-between gap-2">
-		<label class="text-sm font-medium" for={fieldFor}>{label}</label>
-		{@render beside?.()}
-	</div>
-	{@render children()}
-	{#if error}
-		<p id={`${fieldFor}-error`} class="text-sm text-destructive">{error}</p>
-	{/if}
-</div>
+{#snippet labelContent()}
+	{label}
+{/snippet}
+
+{#snippet errorContent()}
+	{error}
+{/snippet}
+
+{#snippet controlContent(attrs: { id: string; describedBy: string | undefined })}
+	{@render children(attrs)}
+{/snippet}
+
+<FieldRow
+	for={fieldFor}
+	data-slot="auth-field"
+	{beside}
+	label={labelContent}
+	error={error ? errorContent : undefined}
+	control={controlContent}
+	class={className}
+	{...rest}
+/>

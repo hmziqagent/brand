@@ -1,40 +1,49 @@
 ---
+import type { HTMLAttributes } from "astro/types";
 import { ChevronsUpDown } from "@lucide/astro";
-import { kindsOf } from "@hmziqrs/brand-core/changelog";
-import { fill } from "@hmziqrs/brand-core/strings";
+import { ALL_KINDS, kindsOf } from "@hmziqrs/brand-core/changelog";
 import type { ReleaseFiltersProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
-import { site } from "#brand/site.ts";
+import { brandkit_common_all } from "$paraglide/messages/brandkit_common_all.js";
+import { brandkit_kit_changelog_search } from "$paraglide/messages/brandkit_kit_changelog_search.js";
+import { brandkit_kit_changelog_open_older } from "$paraglide/messages/brandkit_kit_changelog_open_older.js";
+import { brandkit_kit_changelog_fold } from "$paraglide/messages/brandkit_kit_changelog_fold.js";
+import { getLocale } from "$paraglide/runtime.js";
+import { pluralTemplatesAttr } from "@hmziqrs/brand-core/i18n/plural";
+import { cn } from "#brand/brand-utils.ts";
 import SearchBox from "#brand/blocks/site/search-box.astro";
 import TopicChips from "#brand/blocks/site/topic-chips.astro";
 import { kindTone } from "./types";
 
-interface Props extends ReleaseFiltersProps {
+interface Props extends ReleaseFiltersProps, Omit<HTMLAttributes<"div">, keyof ReleaseFiltersProps | "class"> {
   class?: string;
 }
 
-const t = site.strings;
-const { releases, folds = 0, search = t.changelog.search, kind = t.topics.all, query = "", open = false, class: className } = Astro.props;
+const { releases, folds = 0, search, kind, query = "", open = false, labels, class: className, ...rest } = Astro.props;
 
-const all = t.topics.all;
-const kinds = [all, ...kindsOf(releases)];
+const all = brandkit_common_all();
+const searchLabel = search ?? labels?.search ?? brandkit_kit_changelog_search();
+const activeKind = kind ?? ALL_KINDS;
+const openOlder = (count: number) => (labels?.openOlder ? labels.openOlder(count) : brandkit_kit_changelog_open_older({ count }));
+const fold = labels?.fold ?? brandkit_kit_changelog_fold();
+const kinds = [ALL_KINDS, ...kindsOf(releases)];
+const itemText = (k: string) => (k === ALL_KINDS ? all : k);
 ---
 
-<div data-slot="release-filters" data-all={all} class={cn("flex flex-wrap items-center gap-3", className)}>
+<div {...rest} data-slot="release-filters" data-all={ALL_KINDS} class={cn("flex flex-wrap items-center gap-3", className)}>
   <div data-release-search class="contents">
-    <SearchBox label={search} value={query || undefined} class="w-full sm:w-auto sm:min-w-72" />
+    <SearchBox label={searchLabel} value={query || undefined} class="w-full sm:w-auto sm:min-w-72" />
   </div>
-  <TopicChips items={kinds} value={kind} tone={(k) => (k === all ? undefined : kindTone[k])} />
+  <TopicChips items={kinds} value={activeKind} itemText={itemText} tone={(k) => (k === ALL_KINDS ? undefined : kindTone[k])} />
   <button
     type="button"
     data-release-open-all
-    data-open={t.changelog.openOlder}
-    data-fold={t.changelog.fold}
+    data-open={pluralTemplatesAttr(openOlder, getLocale())}
+    data-fold={fold}
     hidden={folds === 0}
     aria-pressed={open ? "true" : "false"}
-    class="inline-flex h-8 items-center gap-2 rounded-full border px-3 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-foreground aria-pressed:text-foreground motion-reduce:transition-none sm:ml-auto"
+    class="inline-flex h-8 items-center gap-2 rounded-full border px-3 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-foreground aria-pressed:text-foreground motion-reduce:transition-none sm:ms-auto"
   >
     <ChevronsUpDown class="lucide size-4" />
-    <span data-label>{fill(t.changelog.openOlder, { count: folds })}</span>
+    <span data-label>{openOlder(folds)}</span>
   </button>
 </div>

@@ -74,7 +74,7 @@ pub fn view(users: &Query<Vec<User>>) -> impl IntoElement {
 		{#snippet note()}
 			<div class="flex flex-wrap items-center gap-3">
 				<ul aria-label="Platforms" class="flex flex-wrap gap-3">
-					{#each platforms as p (p.name)}
+					{#each platforms as p, i (i)}
 						<Glass as="li" variant="clear" class="flex h-10 items-center gap-3 rounded-full px-4 text-sm font-medium text-foreground"><BrandIcon icon={p.icon} class="size-4" />{p.name}</Glass>
 					{/each}
 				</ul>

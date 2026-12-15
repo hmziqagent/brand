@@ -1,0 +1,165 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "brandkit_app_bulk_action_bar_clear": "مسح التحديد",
+  "brandkit_app_bulk_action_bar_label": "إجراءات الصفوف المحددة",
+  "brandkit_app_bulk_action_bar_select_all": [
+    {
+      "declarations": ["input total", "input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=zero": "تحديد الكل {total}",
+        "countPlural=one": "تحديد الكل {total}",
+        "countPlural=two": "تحديد الكل {total}",
+        "countPlural=few": "تحديد الكل {total}",
+        "countPlural=many": "تحديد الكل {total}",
+        "countPlural=other": "تحديد الكل {total}"
+      }
+    }
+  ],
+  "brandkit_app_bulk_action_bar_selected": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=zero": "لا عناصر محددة",
+        "countPlural=one": "عنصر واحد محدد",
+        "countPlural=two": "عنصران محددان",
+        "countPlural=few": "{count} عناصر محددة",
+        "countPlural=many": "{count} عنصرًا محددًا",
+        "countPlural=other": "{count} عنصر محدد"
+      }
+    }
+  ],
+  "brandkit_app_collection_toolbar_clear_filters": "مسح الفلاتر",
+  "brandkit_app_collection_toolbar_clear_search": "مسح البحث",
+  "brandkit_app_collection_toolbar_search": "البحث…",
+  "brandkit_app_collection_toolbar_updating": "جارٍ تحديث النتائج",
+  "brandkit_app_confirm_action_failed": "حدث خطأ ما. أعد المحاولة.",
+  "brandkit_app_confirm_action_hint": "يبقى زر التأكيد معطّلًا حتى يتطابق النص.",
+  "brandkit_app_confirm_action_type_to_confirm": "اكتب {#word}{word}{/word} للتأكيد",
+  "brandkit_app_data_state_loading": "جارٍ التحميل",
+  "brandkit_app_detail_list_not_set": "غير محدد",
+  "brandkit_app_error_state_denied_description": "اطلب من مالك مساحة العمل منحك الصلاحية.",
+  "brandkit_app_error_state_denied_title": "ليست لديك صلاحية الوصول إلى هذا",
+  "brandkit_app_error_state_failed_description": "حدث خطأ من جهتنا. أعد المحاولة بعد لحظة.",
+  "brandkit_app_error_state_failed_title": "تعذّر تحميل هذا المحتوى",
+  "brandkit_app_error_state_loaded": "تم التحميل.",
+  "brandkit_app_error_state_not_found_description": "ربما حُذف، أو أن الرابط غير صحيح.",
+  "brandkit_app_error_state_not_found_title": "تعذّر العثور على ذلك",
+  "brandkit_app_error_state_offline_description": "تحقّق من اتصالك. سنعيد المحاولة عند عودتك إلى الإنترنت.",
+  "brandkit_app_error_state_offline_title": "أنت غير متصل بالإنترنت",
+  "brandkit_app_error_state_retry_failed": "تعذّر تحميل هذا المحتوى. أعد المحاولة.",
+  "brandkit_app_error_state_trying_again": "جارٍ إعادة المحاولة…",
+  "brandkit_app_filter_chip_apply": "تطبيق",
+  "brandkit_app_filter_chip_empty": "لا يوجد ما يطابق.",
+  "brandkit_app_filter_chip_filter": "تصفية…",
+  "brandkit_app_filter_chip_filter_by": "تصفية حسب {label}",
+  "brandkit_app_filter_chip_remove": "إزالة تصفية {label}",
+  "brandkit_app_filter_chip_selected": [
+    {
+      "declarations": ["input label", "input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=zero": "{label}: لا شيء محدد",
+        "countPlural=one": "{label}: عنصر واحد محدد",
+        "countPlural=two": "{label}: عنصران محددان",
+        "countPlural=few": "{label}: {count} عناصر محددة",
+        "countPlural=many": "{label}: {count} عنصرًا محددًا",
+        "countPlural=other": "{label}: {count} عنصر محدد"
+      }
+    }
+  ],
+  "brandkit_app_filter_chip_summary": "{label}: {value}",
+  "brandkit_app_inline_confirm_question": "هل أنت متأكد؟",
+  "brandkit_app_inline_confirm_yes": "نعم",
+  "brandkit_app_metric_trend_down": "انخفاض",
+  "brandkit_app_metric_trend_no_change": "لا تغيير",
+  "brandkit_app_metric_trend_points": [
+    {
+      "declarations": ["input amount", "input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=zero": "{amount} نقطة",
+        "countPlural=one": "{amount} نقطة",
+        "countPlural=two": "{amount} نقطتان",
+        "countPlural=few": "{amount} نقاط",
+        "countPlural=many": "{amount} نقطة",
+        "countPlural=other": "{amount} نقطة"
+      }
+    }
+  ],
+  "brandkit_app_metric_trend_up": "ارتفاع",
+  "brandkit_app_no_results_clear_filters": "مسح الفلاتر",
+  "brandkit_app_no_results_clear_search": "مسح البحث",
+  "brandkit_app_no_results_default_noun": "النتائج",
+  "brandkit_app_no_results_filtered_description": "جرّب إزالة أحد الفلاتر.",
+  "brandkit_app_no_results_filtered_title": "لا توجد {noun} تطابق هذه الفلاتر",
+  "brandkit_app_no_results_query_title": "لا شيء يطابق “{query}”",
+  "brandkit_app_no_results_search_description": "تحقّق من الإملاء أو ابحث عن شيء آخر.",
+  "brandkit_app_no_results_search_title": "لا شيء يطابق بحثك",
+  "brandkit_app_page_header_breadcrumb": "مسار التنقل",
+  "brandkit_app_page_header_tabs": "علامات التبويب",
+  "brandkit_app_page_tabs_label": "علامات التبويب",
+  "brandkit_app_record_sheet_discard": "تجاهل",
+  "brandkit_app_record_sheet_discard_description": "ستفقد تغييراتك.",
+  "brandkit_app_record_sheet_discard_title": "هل تريد تجاهل تغييراتك؟",
+  "brandkit_app_record_sheet_keep_editing": "متابعة التحرير",
+  "brandkit_app_select_all_checkbox_label": "تحديد كل الصفوف في هذه الصفحة",
+  "brandkit_app_shell_collapse_menu": "طيّ القائمة",
+  "brandkit_app_shell_menu_description": "الصفحات التي يمكنك زيارتها في مساحة العمل.",
+  "brandkit_app_shell_open_menu": "فتح القائمة",
+  "brandkit_app_sort_menu_sort": "ترتيب",
+  "brandkit_app_table_next_page": "الصفحة التالية",
+  "brandkit_app_table_pages": "الصفحات",
+  "brandkit_app_table_pagination_empty": "0 من 0",
+  "brandkit_app_table_pagination_range": [
+    {
+      "declarations": ["input from", "input to", "input total", "input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=zero": "{from}–{to} من {total}",
+        "countPlural=one": "{from}–{to} من {total}",
+        "countPlural=two": "{from}–{to} من {total}",
+        "countPlural=few": "{from}–{to} من {total}",
+        "countPlural=many": "{from}–{to} من {total}",
+        "countPlural=other": "{from}–{to} من {total}"
+      }
+    }
+  ],
+  "brandkit_app_table_per_page": [
+    {
+      "declarations": ["input size", "input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=zero": "{size} في الصفحة",
+        "countPlural=one": "{size} في الصفحة",
+        "countPlural=two": "{size} في الصفحة",
+        "countPlural=few": "{size} في الصفحة",
+        "countPlural=many": "{size} في الصفحة",
+        "countPlural=other": "{size} في الصفحة"
+      }
+    }
+  ],
+  "brandkit_app_table_previous_page": "الصفحة السابقة",
+  "brandkit_app_table_rows_per_page": "صفوف في كل صفحة",
+  "brandkit_app_toaster_close": "إغلاق الإشعار",
+  "brandkit_app_toaster_notifications": "الإشعارات",
+  "brandkit_app_usage_meter_limit_reached": "لقد بلغت الحد المسموح.",
+  "brandkit_app_usage_meter_no_limit": "لا يوجد حد",
+  "brandkit_app_usage_meter_of": [
+    {
+      "declarations": ["input used", "input limit", "input unit", "input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=zero": "{used} من {limit} {unit}",
+        "countPlural=one": "{used} من {limit} {unit}",
+        "countPlural=two": "{used} من {limit} {unit}",
+        "countPlural=few": "{used} من {limit} {unit}",
+        "countPlural=many": "{used} من {limit} {unit}",
+        "countPlural=other": "{used} من {limit} {unit}"
+      }
+    }
+  ],
+  "brandkit_app_workspace_switcher_create": "إنشاء مساحة عمل",
+  "brandkit_app_workspace_switcher_workspaces": "مساحات العمل"
+}

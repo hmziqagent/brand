@@ -1,11 +1,12 @@
 <script lang="ts">
 	import type { SkeletonStatsProps } from "@hmziqrs/brand-core/props";
 	import { Skeleton } from "$brand/ui/skeleton/index.js";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 
 	let {
 		count = 4,
 		class: className,
+		...rest
 	}: SkeletonStatsProps & { class?: string } = $props();
 
 	const columns: Record<number, string> = {
@@ -18,8 +19,7 @@
 <div
 	data-slot="skeleton-stats"
 	class={cn("grid grid-cols-2 gap-3", columns[count] ?? columns[4], className)}
-	aria-hidden="true"
->
+	aria-hidden="true" {...rest}>
 	{#each Array.from({ length: count }) as _, i (i)}
 		<div class="flex flex-col gap-3 rounded-card border border-border px-4 py-4">
 			<Skeleton class="h-5 w-24" />

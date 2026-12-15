@@ -1,19 +1,21 @@
 ---
+import type { HTMLAttributes } from "astro/types";
 import type { RichBlocksProps } from "@hmziqrs/brand-core/props";
 import * as recipes from "@hmziqrs/brand-core/recipes";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
+import { site } from "#brand/site.ts";
 import Marker from "#brand/components/marker.astro";
 import CodeBlock from "#brand/components/code-block.astro";
 import RichText from "./rich-text.astro";
 
-interface Props extends RichBlocksProps {
+interface Props extends RichBlocksProps, Omit<HTMLAttributes<"div">, keyof RichBlocksProps | "class"> {
   class?: string;
 }
 
-const { blocks, class: className } = Astro.props;
+const { blocks, class: className, ...rest } = Astro.props;
 ---
 
-<div data-slot="rich-blocks" class={cn("flex flex-col gap-4 text-base text-foreground/85", className)}>
+<div {...rest} data-slot="rich-blocks" class={cn("flex flex-col gap-4 text-base text-foreground/85", className)}>
   {
     blocks.map((b) =>
       b[0] === "h" ? (
@@ -50,8 +52,8 @@ const { blocks, class: className } = Astro.props;
       ) : b[0] === "defs" ? (
         <dl class="grid gap-3 sm:grid-cols-2">
           {b[1].map(([term, text, href]) => (
-            <div class="grid gap-1 border-l border-border pl-6">
-              <dt class="font-medium text-foreground">{href ? <a href={href} target="_blank" rel="noreferrer" class="hover:text-brand-ink hover:underline">{term}</a> : term}</dt>
+            <div class="grid gap-1 border-s border-border ps-6">
+              <dt class="font-medium text-foreground">{href ? <a href={href} target={site.isExternal(href) ? "_blank" : undefined} rel={site.isExternal(href) ? "noreferrer" : undefined} class="hover:text-brand-ink hover:underline">{term}</a> : term}</dt>
               <dd class="text-foreground/80">
                 <RichText text={text} />
               </dd>

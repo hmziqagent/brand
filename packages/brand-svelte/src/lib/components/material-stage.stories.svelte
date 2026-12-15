@@ -27,7 +27,7 @@
 <Story name="Product screen" asChild>
 	<MaterialStage preset="copper-sweep" title="tunnel · services" class="max-w-3xl" padding="lg">
 		<ul class="divide-y text-sm">
-			{#each services as s (s.name)}
+			{#each services as s, i (i)}
 				<li class="flex items-center gap-4 px-4 py-3">
 					<span class="font-mono text-sm">{s.name}</span>
 					<span class="text-muted-foreground">{s.what}</span>

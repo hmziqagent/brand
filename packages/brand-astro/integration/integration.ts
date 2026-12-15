@@ -11,6 +11,7 @@ import { parseOptions } from "./options.ts";
 import { requireFile, resolveFrom } from "./paths.ts";
 import { brandAliases } from "./import-graph.ts";
 import { createSources, missingSources, sourcesPlugin } from "./sources.ts";
+import { i18nPlugins } from "./i18n.ts";
 import { guardStaleCore } from "./stale-core.ts";
 import { copyTextures } from "./textures.ts";
 import { siteEnvFallback, siteEnvFile, virtualPlugin } from "./virtual.ts";
@@ -258,7 +259,7 @@ export default function brand(input: BrandOptions = {}): AstroIntegration {
         const update = baseUpdate(site, config, logger);
         const base = update.base ?? config.base;
         const extraSources: string[] = [];
-        const extensionPlugins: VitePluginOption[] = [];
+        const extensionPlugins: VitePluginOption[] = [...(await i18nPlugins(options.i18n, root, logger))];
         await runExtensions("brand:setup", {
           site,
           config,

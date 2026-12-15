@@ -6,6 +6,7 @@
 </script>
 
 <script lang="ts">
+	import { Button } from '$brand/ui/button/index.js'
 	import { Input } from '$brand/ui/input/index.js'
 	import { Switch } from '$brand/ui/switch/index.js'
 
@@ -37,6 +38,19 @@
 			orientation="horizontal"
 		>
 			{@render weeklySwitch()}
+		</SettingRow>
+	</div>
+</Story>
+
+<Story name="Row, long description" asChild>
+	<div class="max-w-2xl bg-background">
+		<SettingRow
+			label="Offline pack"
+			description="Keeps every recitation and translation on this device so it works without a connection. The pack is large, so download it on Wi-Fi, and see https://example.com/a/very/long/path/that/never/breaks/anywhere/at/all for the file list."
+			for="story-offline-pack"
+			orientation="horizontal"
+		>
+			<Button id="story-offline-pack" variant="outline" class="w-[28rem]">Download the complete offline pack for every surah</Button>
 		</SettingRow>
 	</div>
 </Story>

@@ -1,37 +1,51 @@
 <script lang="ts">
+	import type { HTMLAttributes } from "svelte/elements";
 	import type { Snippet } from "svelte";
 	import { type } from "@hmziqrs/brand-core/recipes";
 	import type { NewsletterBandProps } from "@hmziqrs/brand-core/props";
 	import type { Link } from "@hmziqrs/brand-core/vocabulary";
-	import { brandSite, brandStrings } from "$brand/site.js";
-	import Section from "$brand/blocks/site/section.svelte";
+	import { brandSite } from "$brand/site.js";
+	import { brandkit_kit_newsletter_rss } from "$paraglide/messages/brandkit_kit_newsletter_rss.js";
+	import { brandkit_kit_newsletter_submit } from "$paraglide/messages/brandkit_kit_newsletter_submit.js";
+	import { brandkit_kit_newsletter_title } from "$paraglide/messages/brandkit_kit_newsletter_title.js";
+	import SectionBlock from "$brand/blocks/site/section-block.svelte";
 	import ButtonLink from "$brand/blocks/site/button-link.svelte";
 	import NewsletterForm from "$brand/components/newsletter-form.svelte";
 
 	const site = brandSite();
-	const newsletter = site.newsletter;
-	const rssPath = newsletter?.rss ?? site.feeds.rss;
-	const t = brandStrings().newsletter;
-	const headId = "newsletter-band-title";
 
 	let {
-		title = t.title,
-		lede = newsletter?.note,
+		title: titleProp,
+		lede: ledeProp,
+		labels,
+		id,
 		form = false,
-		subscribe = newsletter?.page ? { label: t.submit, href: site.link(newsletter.page) } : false,
-		rss = rssPath ? { label: t.rss, href: site.link(rssPath) } : false,
+		newsletter: newsletterProp,
+		subscribe: subscribeProp,
+		rss: rssProp,
 		actions,
 		class: className,
-	}: NewsletterBandProps & {
+		...rest
+	}: Omit<HTMLAttributes<HTMLElement>, "class"> & NewsletterBandProps & {
 		actions?: Snippet;
 		class?: string;
 	} = $props();
 
+	const uid = $props.id();
+	const newsletter = $derived(newsletterProp ?? site.newsletter);
+	const lede = $derived(ledeProp ?? newsletter?.note);
+	const rssPath = $derived(newsletter?.rss ?? site.feeds.rss);
+	const title = $derived(titleProp ?? labels?.title ?? brandkit_kit_newsletter_title());
+	const subscribeLabel = $derived(labels?.subscribe ?? brandkit_kit_newsletter_submit());
+	const rssLabel = $derived(labels?.rss ?? brandkit_kit_newsletter_rss());
+	const subscribe = $derived(subscribeProp ?? (newsletter?.page ? { label: subscribeLabel, href: site.link(newsletter.page) } : form ? { label: subscribeLabel, href: site.link("/newsletter") } : false));
+	const rss = $derived(rssProp ?? (rssPath ? { label: rssLabel, href: site.link(rssPath) } : false));
 	const showForm = $derived(form && Boolean(newsletter));
 	const external = (link: Link) => link.external ?? site.isExternal(link.href);
+	const headId = $derived(`${id ?? uid}-title`);
 </script>
 
-<Section band="brand" data-slot="newsletter-band" aria-labelledby={headId} class={className}>
+<SectionBlock band="brand" {...rest} {id} data-slot="newsletter-band" aria-labelledby={headId} class={className}>
 	<div class="flex max-w-[46rem] flex-col gap-6">
 		<h2 id={headId} class={type.band}>{title}</h2>
 		{#if lede}<p class={type.lede}>{lede}</p>{/if}
@@ -55,4 +69,4 @@
 			</div>
 		{/if}
 	</div>
-</Section>
+</SectionBlock>

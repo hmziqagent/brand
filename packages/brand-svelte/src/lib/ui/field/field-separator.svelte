@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Separator } from "$brand/ui/separator/index.js";
-	import { cn, type WithElementRef } from "$brand/utils.js";
+	import { cn, type WithElementRef } from "$brand/brand-utils.js";
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
 

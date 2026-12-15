@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Lock from "@lucide/svelte/icons/lock";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import type { Snippet } from "svelte";
 
 	let {

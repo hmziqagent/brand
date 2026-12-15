@@ -26,8 +26,19 @@ export type CheckListProps = {
   items: string[];
 };
 
+export type CvPageLabels = {
+  contact: string;
+  experience: string;
+  skills: string;
+  projects: string;
+  print: string;
+  kind: string;
+  stack: (org: string) => string;
+};
+
 export type CvPageProps = {
   data: CvData;
+  labels?: Partial<CvPageLabels>;
 };
 
 export type HeroTitleProps = {
@@ -38,9 +49,21 @@ export type OutlineCardProps = {
   href?: string;
 };
 
+export type LinkBarLabels = {
+  copy: string;
+};
+
 export type LinkBarProps = {
   url: string;
   label?: string;
+  labels?: Partial<LinkBarLabels>;
+};
+
+export type PricingCompareLabels = {
+  onlyDifferences: string;
+  plan: string;
+  included: string;
+  notIncluded: string;
 };
 
 export type PricingCompareProps = {
@@ -49,10 +72,16 @@ export type PricingCompareProps = {
   mode?: number;
   href?: string;
   id?: string;
+  labels?: Partial<PricingCompareLabels>;
+};
+
+export type SummaryBoxLabels = {
+  label: string;
 };
 
 export type SummaryBoxProps = {
   label?: string;
+  labels?: Partial<SummaryBoxLabels>;
 };
 
 export type ButtonLinkProps = {
@@ -62,6 +91,12 @@ export type ButtonLinkProps = {
 export type ContainerProps = {
   width?: "narrow" | "default" | "wide";
   size?: "narrow" | "default" | "wide";
+};
+
+export type HeroShellProps = {
+  align?: "start" | "center";
+  scrim?: "reading" | "centered" | false;
+  asideSize?: "half" | "wide";
 };
 
 export type HeroProps = {
@@ -78,10 +113,16 @@ export type SearchBoxProps = {
   name?: string;
 };
 
+export type TopicChipsLabels = {
+  group: string;
+};
+
 export type TopicChipsProps = {
   items: readonly string[];
   value?: string;
   tone?: (item: string) => Tone | undefined;
+  itemText?: (item: string) => string;
+  labels?: Partial<TopicChipsLabels>;
 };
 
 export type PageIntroProps = {
@@ -96,14 +137,25 @@ export type FaqSectionProps = {
   faq: PricingFaqData;
 };
 
+export type ContactDirectLabels = {
+  cv: string;
+};
+
 export type ContactDirectProps = {
   data: ContactDirectData;
   symbol?: string | false;
+  labels?: Partial<ContactDirectLabels>;
+};
+
+export type AboutEssayLabels = {
+  authorOn: (name: string, platform: string) => string;
 };
 
 export type AboutEssayProps = {
   data: AboutEssayData;
   href?: string;
+  workHref?: string;
+  labels?: Partial<AboutEssayLabels>;
 };
 
 export type SiteHeadProps = Omit<
@@ -143,9 +195,19 @@ export type SectionProps = {
   rule?: boolean;
 };
 
+export type SectionBlockProps = SectionProps & {
+  pad?: "section" | "none";
+  id?: string | null;
+};
+
+export type BackLinkLabels = {
+  back: string;
+};
+
 export type BackLinkProps = {
   href: string;
   label?: string;
+  labels?: Partial<BackLinkLabels>;
 };
 
 export type PricingPageProps = {
@@ -153,11 +215,16 @@ export type PricingPageProps = {
   billing: PricingBilling;
   example?: string;
   tiers: PricingTier[];
-  compare: PricingCompareData;
-  faq: PricingFaqData;
+  compare?: PricingCompareData;
+  faq?: PricingFaqData;
   href?: string;
   mode?: number;
   id?: string;
+  labels?: Partial<PricingPageLabels>;
+};
+
+export type PricingPageLabels = {
+  examples: string;
 };
 
 export type PricingCardProps = {
@@ -203,6 +270,54 @@ export type SiteLayoutProps = {
   maker?: string;
   layout?: "landing" | "page";
   mainClassName?: string;
+  labels?: Partial<SiteLayoutLabels>;
+};
+
+export type SiteLayoutLabels = {
+  skip: string;
 };
 
 export type BrandDevCheckProps = Record<never, never>;
+
+export type LocaleSwitcherLabels = {
+  label: string;
+};
+
+export type LocaleSwitcherProps = {
+  path: string;
+  locale?: string;
+  locales?: readonly string[];
+  baseLocale?: string;
+  basePath?: string;
+  labels?: Partial<LocaleSwitcherLabels>;
+};
+
+export type LocalizedHeadProps = {
+  path: string;
+  url?: string;
+  locale?: string;
+  locales?: readonly string[];
+  baseLocale?: string;
+  basePath?: string;
+  canonical?: boolean;
+};
+
+export type LocaleSuggestLabels = {
+  title: string;
+  switch: string;
+  stay: string;
+  busy: string;
+};
+
+export type LocaleSuggestProps = {
+  path: string;
+  locale?: string;
+  locales?: readonly string[];
+  baseLocale?: string;
+  basePath?: string;
+  eligible?: () => boolean;
+  languages?: readonly string[];
+  navigate?: (href: string) => void;
+  track?: (event: "shown" | "accepted" | "declined", locale: string) => void;
+  labels?: Partial<LocaleSuggestLabels>;
+};

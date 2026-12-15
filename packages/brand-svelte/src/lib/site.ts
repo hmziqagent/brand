@@ -11,6 +11,7 @@ export function brandSite(): Site {
   return (current ??= defineSite({ id: "site", url: "https://example.com" }));
 }
 
+/** @deprecated Read brand messages from $paraglide/messages/* instead. */
 export function brandStrings(): KitStrings {
   return brandSite().strings;
 }

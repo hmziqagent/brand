@@ -1,14 +1,10 @@
 ---
-import { ArrowUpRight } from "@lucide/astro";
 import * as recipes from "@hmziqrs/brand-core/recipes";
-import { socialIcon } from "@hmziqrs/brand-core/social";
-import { cn } from "#brand/utils.ts";
-import { site } from "#brand/site.ts";
+import { cn } from "#brand/brand-utils.ts";
 import type { Root } from "#brand/types.ts";
-import IconTile from "#brand/components/icon-tile.astro";
+import ChannelCard from "#brand/components/channel-card.astro";
 import Marker from "#brand/components/marker.astro";
 import BrandIcon from "#brand/components/brand-icon.astro";
-import CopyButton from "#brand/components/copy-button.astro";
 import SocialIcon from "#brand/components/social-icon.astro";
 import type { Channel } from "./types";
 import type { ContactChannelsProps } from "@hmziqrs/brand-core/props";
@@ -20,18 +16,14 @@ type Props = Root<
   }
 >;
 
-const { channels, note, variant = "list", cols = 2, class: className, ...rest } = Astro.props;
-
-const newTab = (href: string) => /^https?:\/\//i.test(href) && site.isExternal(href);
+const { channels, note, labels, variant = "list", cols = 2, class: className, ...rest } = Astro.props;
 const mail = (href: string) => href.toLowerCase().startsWith("mailto:");
 const view = channels.map((c) => ({
   ...c,
   summary: c.summary ?? c.note,
   handle: mail(c.href) ? undefined : c.handle,
-  tab: newTab(c.href),
   logo: typeof c.icon === "object" && c.icon ? (c.icon as { path: string }) : undefined,
   Icon: typeof c.icon === "function" ? (c.icon as (props: Record<string, unknown>) => unknown) : undefined,
-  word: !c.icon && c.platform ? socialIcon(c.platform).kind === "name" : false,
 }));
 ---
 
@@ -39,95 +31,25 @@ const view = channels.map((c) => ({
   {
     variant === "cards" ? (
       <ul class={cn("grid gap-4 sm:grid-cols-2", cols === 3 && "lg:grid-cols-3", cols === 4 && "lg:grid-cols-4")}>
-        {view.map(({ Icon, ...c }) =>
-          c.copyText ? (
-            <li
-              class={cn(
-                "group/channel relative isolate flex h-full min-h-[11rem] flex-col gap-2 overflow-hidden rounded-card p-6 sm:min-h-[13.5rem]",
-                c.oxide ? "band-brand" : "ring-1 ring-foreground/10 transition-shadow hover:ring-primary/50 motion-reduce:transition-none",
-              )}
-            >
-              <span class="mb-auto flex items-start justify-between gap-3 pb-6 sm:pb-8">
-                <IconTile class={cn("rounded-control", c.word ? "size-auto min-h-11 px-3" : "size-11")}>
-                  {c.logo ? <BrandIcon icon={c.logo} class="size-5" /> : Icon ? <Icon class="size-5" /> : c.platform ? <SocialIcon platform={c.platform} /> : null}
-                </IconTile>
-                <span class={cn("inline-flex items-center gap-1 group-hover/channel:text-foreground", recipes.type.small)}>
-                  Open
-                  {c.tab && <ArrowUpRight class="size-4" aria-hidden="true" />}
-                </span>
-              </span>
-              <div class="flex items-end justify-between gap-3">
-                <div class="flex min-w-0 flex-col gap-2">
-                  <a
-                    href={c.href}
-                    target={c.tab ? "_blank" : undefined}
-                    rel={c.tab ? "noopener noreferrer" : undefined}
-                    class={cn("text-xl font-medium text-foreground no-underline after:absolute after:inset-0 group-hover/channel:underline group-hover/channel:underline-offset-4", recipes.focusRing)}
-                  >
-                    {c.name}
-                    {c.tab && <span class="sr-only"> (opens in a new tab)</span>}
-                  </a>
-                  {c.summary && <span class="truncate text-base text-muted-foreground">{c.summary}</span>}
-                  {c.handle && <span class="truncate text-sm text-foreground">{c.handle}</span>}
-                </div>
-                <CopyButton text={c.copyText} label="Copy" class="relative z-10" />
-              </div>
-            </li>
-          ) : (
-            <li class="min-w-0">
-              <a
-                href={c.href}
-                target={c.tab ? "_blank" : undefined}
-                rel={c.tab ? "noopener noreferrer" : undefined}
-                class={cn(
-                  "group/channel relative isolate flex h-full min-h-[11rem] flex-col gap-2 overflow-hidden rounded-card p-6 no-underline sm:min-h-[13.5rem]",
-                  recipes.focusRing,
-                  c.oxide ? "band-brand" : "ring-1 ring-foreground/10 transition-shadow hover:ring-primary/50 motion-reduce:transition-none",
-                )}
-              >
-                <span class="mb-auto flex items-start justify-between gap-3 pb-6 sm:pb-8">
-                  <IconTile class={cn("rounded-control", c.word ? "size-auto min-h-11 px-3" : "size-11")}>
-                    {c.logo ? <BrandIcon icon={c.logo} class="size-5" /> : Icon ? <Icon class="size-5" /> : c.platform ? <SocialIcon platform={c.platform} /> : null}
-                  </IconTile>
-                  <span class={cn("inline-flex items-center gap-1 group-hover/channel:text-foreground", recipes.type.small)}>
-                    Open
-                    {c.tab && <ArrowUpRight class="size-4" aria-hidden="true" />}
-                    {c.tab && <span class="sr-only">(opens in a new tab)</span>}
-                  </span>
-                </span>
-                <span class="text-xl font-medium text-foreground group-hover/channel:underline group-hover/channel:underline-offset-4">{c.name}</span>
-                {c.summary && <span class="text-base text-muted-foreground">{c.summary}</span>}
-                {c.handle && <span class="truncate text-sm text-foreground">{c.handle}</span>}
-              </a>
-            </li>
-          ),
-        )}
+        {view.map(({ Icon, ...c }) => (
+          <li class="flex min-w-0">
+            <ChannelCard href={c.href} label={c.name} value={c.handle} summary={c.summary} primary={c.oxide} copy={Boolean(c.copyText)} copyText={c.copyText} labels={labels} class="w-full">
+              <Fragment slot="icon">
+                {c.logo ? <BrandIcon icon={c.logo} class="size-5" /> : Icon ? <Icon class="size-5" /> : c.platform ? <SocialIcon platform={c.platform} /> : null}
+              </Fragment>
+            </ChannelCard>
+          </li>
+        ))}
       </ul>
     ) : (
       <ul class="grid grid-cols-[auto_minmax(0,1fr)_auto] gap-x-4 border-t">
         {view.map(({ Icon, ...c }) => (
           <li class="col-span-3 grid grid-cols-subgrid">
-            <a
-              href={c.href}
-              target={c.tab ? "_blank" : undefined}
-              rel={c.tab ? "noopener noreferrer" : undefined}
-              class={cn(
-                "col-span-3 grid grid-cols-subgrid items-center gap-y-1 border-b px-1 py-4 no-underline transition-colors hover:bg-muted motion-reduce:transition-none",
-                recipes.focusRing,
-              )}
-            >
-              <span class={cn("row-span-3 grid h-10 min-w-10 place-items-center justify-self-start rounded-control border", c.word && "px-3")}>
+            <ChannelCard variant="row" href={c.href} label={c.name} value={c.handle} summary={c.summary} labels={labels}>
+              <Fragment slot="icon">
                 {c.logo ? <BrandIcon icon={c.logo} class="size-4" /> : Icon ? <Icon class="size-4" /> : c.platform ? <SocialIcon platform={c.platform} /> : null}
-              </span>
-              <b class="col-start-2 font-medium">{c.name}</b>
-              <span class={cn("col-start-3 row-span-3 row-start-1 inline-flex items-center gap-2", recipes.type.small)}>
-                Open
-                {c.tab && <ArrowUpRight class="size-4" aria-hidden="true" />}
-                {c.tab && <span class="sr-only">(opens in a new tab)</span>}
-              </span>
-              {c.summary && <span class={cn("col-start-2", recipes.type.small)}>{c.summary}</span>}
-              {c.handle && <span class="col-start-2 truncate text-sm text-foreground">{c.handle}</span>}
-            </a>
+              </Fragment>
+            </ChannelCard>
           </li>
         ))}
       </ul>

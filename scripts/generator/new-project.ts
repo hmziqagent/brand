@@ -113,7 +113,7 @@ try {
   cpSync(boilerplate, dest, {
     recursive: true,
     filter: (src) =>
-      !/^(node_modules|dist|build|\.svelte-kit|\.astro|storybook-static|tsconfig\.tsbuildinfo)([\\/]|$)/.test(
+      !/^(node_modules|dist|build|\.svelte-kit|\.astro|storybook-static|tsconfig\.tsbuildinfo|src[\\/](lib[\\/])?paraglide|project\.inlang[\\/]cache)([\\/]|$)/.test(
         relative(boilerplate, src),
       ),
   });
@@ -239,6 +239,7 @@ function wireKit(): void {
     rewriteIf(join(dest, "vite.config.ts"), [
       [/['"](?:\.\.\/)+packages\/brand-core\/src\/([^'"]+)\.js['"]/g, '"@hmziqrs/brand-core/$1"'],
     ]);
+    rewrite(join(dest, "tsconfig.json"), [[/\.\.\/\.\.\/packages\/brand-svelte\/src\/lib/g, "./src/lib/brand"]]);
     rewrite(join(dest, "src/app.css"), [
       [/^@source "\.\.\/\.\.\/\.\.\/packages\/brand-svelte\/src";$/m, '@source "./lib/brand";'],
     ]);
@@ -296,6 +297,12 @@ function writeCopySources(kitDir: string): void {
   writeFileSync(file, ['@source "../";', '@source "../../../../node_modules/@hmziqrs/brand-core/src";', ""].join("\n"));
 }
 
+function projectLocales(): { baseLocale: string; locales: string[] } {
+  const settings = readJson<{ baseLocale?: string; locales?: string[] }>(join(dest, "project.inlang/settings.json"));
+  const baseLocale = settings.baseLocale ?? "en";
+  return { baseLocale, locales: settings.locales ?? [baseLocale] };
+}
+
 function makeStatic(pkgPath: string): void {
   log("Making it static");
   const pkg = readJson<PkgJson>(pkgPath);
@@ -304,9 +311,19 @@ function makeStatic(pkgPath: string): void {
   };
   if (kind === "astro") {
     delete pkg.dependencies?.["@astrojs/node"];
+    const { baseLocale, locales } = projectLocales();
+    const fallback = Object.fromEntries(
+      locales.filter((locale) => locale !== baseLocale).map((locale) => [locale, baseLocale]),
+    );
+    const i18n = JSON.stringify({
+      defaultLocale: baseLocale,
+      locales,
+      fallback,
+      routing: { prefixDefaultLocale: false, fallbackType: "rewrite" },
+    });
     rewrite(join(dest, "astro.config.ts"), [
       [/^import node from "@astrojs\/node";\n/m, ""],
-      [/(?:^\s*\/\/.*\n)*^\s*adapter: node\(.*\),\n\s*output: "server",\n/m, '  output: "static",\n'],
+      [/(?:^\s*\/\/.*\n)*^\s*adapter: node\(.*\),\n\s*output: "server",\n/m, `  output: "static",\n  i18n: ${i18n},\n`],
     ]);
     remove(
       "src/pages/app",
@@ -321,15 +338,22 @@ function makeStatic(pkgPath: string): void {
     delete pkg.dependencies?.["@sveltejs/adapter-bun"];
     delete pkg.devDependencies?.["@sveltejs/adapter-bun"];
     pkg.devDependencies = { ...pkg.devDependencies, "@sveltejs/adapter-static": "^4.0.1" };
+    const { baseLocale, locales } = projectLocales();
+    const entries = JSON.stringify([
+      "*",
+      ...locales.filter((locale) => locale !== baseLocale).map((locale) => `/${locale}`),
+    ]);
     rewrite(join(dest, "vite.config.ts"), [
       [/from ['"]@sveltejs\/adapter-bun['"];/, 'from "@sveltejs/adapter-static";'],
-      [/adapter: adapter\(\)/, "adapter: adapter(),\n\t\t\tprerender: { handleMissingId: 'ignore' }"],
+      [
+        /adapter: adapter\(\)/,
+        `adapter: adapter(),\n\t\t\tprerender: { handleMissingId: 'ignore', entries: ${entries} }`,
+      ],
     ]);
     remove(
       "src/routes/app",
       "src/routes/kit",
       "src/routes/live",
-      "src/hooks.server.ts",
       "src/lib/app",
       "src/lib/auth-form.svelte.ts",
       "src/lib/auth-frame.svelte",
@@ -342,6 +366,20 @@ function makeStatic(pkgPath: string): void {
       "src/lib/settings-tabs.ts",
     );
     writeFileSync(join(dest, "src/routes/+layout.ts"), "export const prerender = true;\n");
+    const inlangPath = join(dest, "project.inlang/settings.json");
+    if (existsSync(inlangPath)) {
+      const settings = readJson<{ "plugin.inlang.messageFormat"?: { pathPattern?: string[] }; [key: string]: unknown }>(
+        inlangPath,
+      );
+      const format = settings["plugin.inlang.messageFormat"];
+      if (format && Array.isArray(format.pathPattern)) {
+        format.pathPattern = format.pathPattern.filter(
+          (pattern) =>
+            !pattern.endsWith("/messages/app/{locale}.json") && !pattern.endsWith("/messages/auth/{locale}.json"),
+        );
+        writeJson(inlangPath, settings);
+      }
+    }
   }
   writeJson(pkgPath, pkg);
 }
@@ -353,7 +391,7 @@ function writeComponents(registry: string): void {
       tailwind: { css: "src/app.css", baseColor: "neutral" },
       aliases: {
         components: "$brand/components",
-        utils: "$brand/utils",
+        utils: "$brand/brand-utils",
         ui: "$brand/ui",
         hooks: "$brand/hooks",
         lib: "$brand",

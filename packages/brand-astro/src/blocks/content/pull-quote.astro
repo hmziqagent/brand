@@ -1,29 +1,32 @@
 ---
+import type { HTMLAttributes } from "astro/types";
 import type { PullQuoteProps } from "@hmziqrs/brand-core/props";
 import * as recipes from "@hmziqrs/brand-core/recipes";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import Marker from "#brand/components/marker.astro";
+import { brandkit_kit_pull_quote_source } from "$paraglide/messages/brandkit_kit_pull_quote_source.js";
 
-interface Props extends PullQuoteProps {
+interface Props extends PullQuoteProps, Omit<HTMLAttributes<"div">, keyof PullQuoteProps | "class"> {
   class?: string;
 }
 
-const { variant = "margin", repeated = false, sign, class: className } = Astro.props;
+const { variant = "margin", repeated = false, sign, labels, class: className, ...rest } = Astro.props;
+const source = labels?.source ?? brandkit_kit_pull_quote_source();
 
 const hidden = repeated ? "true" : undefined;
 const margins = {
-  right: "xl:absolute xl:top-1.5 xl:-right-62 xl:mb-0 xl:w-50 xl:border-t xl:pt-4 xl:pl-0 xl:text-sm xl:before:static xl:before:mb-3 xl:before:block",
-  left: "xl:absolute xl:top-1.5 xl:-left-62 xl:mb-0 xl:w-50 xl:border-t xl:pt-4 xl:pl-0 xl:text-sm xl:before:static xl:before:mb-3 xl:before:block",
+  right: "xl:absolute xl:top-1.5 xl:-end-62 xl:mb-0 xl:w-50 xl:border-t xl:pt-4 xl:ps-0 xl:text-sm xl:before:static xl:before:mb-3 xl:before:block",
+  left: "xl:absolute xl:top-1.5 xl:-start-62 xl:mb-0 xl:w-50 xl:border-t xl:pt-4 xl:ps-0 xl:text-sm xl:before:static xl:before:mb-3 xl:before:block",
 };
 ---
 
 {
   variant === "margin" || variant === "left" ? (
-    <span
+    <span {...rest} data-slot="pull-quote"
       aria-hidden={hidden}
       class={cn(
-        "relative mb-4 block pl-6 text-base font-medium",
-        "before:absolute before:top-[0.45em] before:left-0 before:size-2.25 before:rounded-full before:border-[1.75px] before:border-primary",
+        "relative mb-4 block ps-6 text-base font-medium",
+        "before:absolute before:top-[0.45em] before:start-0 before:size-2.25 before:rounded-full before:border-[1.75px] before:border-primary",
         margins[variant === "margin" ? "right" : "left"],
         className,
       )}
@@ -31,24 +34,24 @@ const margins = {
       <slot />
     </span>
   ) : variant === "ring" ? (
-    <p aria-hidden={hidden} class={cn("relative pl-6 text-base font-medium", className)}>
-      <Marker class="absolute top-[0.45em] left-0 size-2.25 text-brand-ink" />
+    <p data-slot="pull-quote" aria-hidden={hidden} class={cn("relative ps-6 text-base font-medium", className)} {...rest}>
+      <Marker class="absolute top-[0.45em] start-0 size-2.25 text-brand-ink" />
       <slot />
     </p>
   ) : variant === "signed" ? (
-    <figure aria-hidden={hidden} class={cn("border-l-2 border-primary pl-6", className)}>
+    <figure data-slot="pull-quote" aria-hidden={hidden} class={cn("border-s-2 border-primary ps-6", className)} {...rest}>
       <blockquote class="text-base font-medium">
         <slot />
       </blockquote>
       {sign && <figcaption class={cn("mt-2", recipes.type.small)}>{sign}</figcaption>}
     </figure>
   ) : variant === "oxide" ? (
-    <figure aria-hidden={hidden} class={cn("rounded-card bg-primary px-6 py-8 text-primary-foreground sm:px-8", className)}>
+    <figure data-slot="pull-quote" aria-hidden={hidden} class={cn("rounded-card bg-primary px-6 py-8 text-primary-foreground sm:px-8", className)} {...rest}>
       <blockquote class="text-section font-medium text-balance"><slot /></blockquote>
-      <figcaption class={cn("mt-6 flex items-center gap-2", recipes.type.small, "font-medium text-primary-foreground/85")}><Marker class="size-2" />{sign ?? "From this post"}</figcaption>
+      <figcaption class={cn("mt-6 flex items-center gap-2", recipes.type.small, "font-medium text-primary-foreground/85")}><Marker class="size-2" />{sign ?? source}</figcaption>
     </figure>
   ) : (
-    <div aria-hidden={hidden} class={cn("rounded-card border border-primary/45 px-6 py-6", className)}>
+    <div data-slot="pull-quote" aria-hidden={hidden} class={cn("rounded-card border border-primary/45 px-6 py-6", className)} {...rest}>
       <p class="text-body font-medium">
         <slot />
       </p>

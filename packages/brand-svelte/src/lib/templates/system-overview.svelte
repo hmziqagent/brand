@@ -90,13 +90,13 @@
 	{:else if title === "Brand"}
 		<div class="flex flex-wrap items-center gap-6"><Wordmark name="acme" class="text-xl" /><Mark symbol="Ac" material="copper-sweep" size={32} /><Tag tone="green" marker>Shipped</Tag><Tag>New</Tag></div>
 	{:else if title === "Navigation"}
-		<div class="flex flex-wrap items-center gap-3 rounded-full border py-2 pr-2 pl-4 text-sm"><Wordmark name="acme" /><span class="ml-4 text-muted-foreground">Projects</span><span class="text-muted-foreground">Writing</span><span class="ml-auto flex items-center gap-1 text-muted-foreground"><Kbd>⌘</Kbd><Kbd>K</Kbd></span><Button size="sm" class="rounded-full">Browse</Button></div>
+		<div class="flex flex-wrap items-center gap-3 rounded-full border py-2 pe-2 ps-4 text-sm"><Wordmark name="acme" /><span class="ms-4 text-muted-foreground">Projects</span><span class="text-muted-foreground">Writing</span><span class="ms-auto flex items-center gap-1 text-muted-foreground"><Kbd>⌘</Kbd><Kbd>K</Kbd></span><Button size="sm" class="rounded-full">Browse</Button></div>
 	{:else if title === "Cards"}
 		<div class="grid max-w-md grid-cols-2 gap-3"><MaterialCard title="tunnel" preset="copper-sweep" body="A public link." class="min-h-0" sizes="200px" /><MaterialCard title="oxiwake" preset="liquid-chrome" class="min-h-0" sizes="200px" /></div>
 	{:else if title === "Data and status"}
 		<div class="flex flex-wrap items-center gap-8"><RingGauge value={0.72} /><RingGauge value={0.45} /></div>
 	{:else if title === "Input and choices"}
-		<Segmented label="Billing" value={segment} onValueChange={(v) => (segment = v)} options={[{ value: "month", label: "Monthly" }, { value: "year", label: "Yearly" }]} />
+		<Segmented label="Billing" value={segment} onvaluechange={(v) => (segment = v)} options={[{ value: "month", label: "Monthly" }, { value: "year", label: "Yearly" }]} />
 	{:else if title === "Feedback and states"}
 		<div class="flex flex-wrap items-center gap-6"><span class="flex items-center gap-2 text-sm"><StatusRing />Live</span><Notice tone="success" title="Saved" class="max-w-xs" /></div>
 	{:else if title === "Surfaces and effects"}
@@ -123,7 +123,7 @@
 			</ul>
 		</section>
 
-		{#each groups as group (group.title)}
+		{#each groups as group, i (i)}
 			<section class="flex flex-col gap-6 border-t pt-12" aria-labelledby={`group-${group.title}`}>
 				<div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:items-end">
 					<div class="flex flex-col gap-2">
@@ -136,7 +136,7 @@
 					{#each group.items as item (item.id + item.name)}
 						<li>
 							<a href={href(item.id)} target="_top" class="group flex h-full flex-col gap-1 rounded-control p-4 ring-1 ring-foreground/10 transition-colors outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/50">
-								<span class="flex items-center gap-2 text-sm font-medium">{item.name}{#if item.fresh}{/if}<ArrowUpRight class="lucide ml-auto size-4 text-muted-foreground transition-colors group-hover:text-foreground" /></span>
+								<span class="flex items-center gap-2 text-sm font-medium">{item.name}{#if item.fresh}{/if}<ArrowUpRight class="lucide ms-auto size-4 text-muted-foreground transition-colors group-hover:text-foreground" /></span>
 								<span class="text-sm text-muted-foreground">{item.use}</span>
 							</a>
 						</li>

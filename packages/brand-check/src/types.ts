@@ -8,7 +8,14 @@ export type SourceRule =
   | "scale-names"
   | "classes"
   | "comments"
-  | "suppressions";
+  | "suppressions"
+  | "literal-text"
+  | "rtl"
+  | "intl"
+  | "messages"
+  | "locale-links"
+  | "kit-shadow"
+  | "sources";
 export type HtmlRule = "above-h1" | "labels" | "footer-form" | "duplicate-lede";
 export type Rule = SourceRule | HtmlRule;
 
@@ -43,6 +50,7 @@ export interface SourceOptions {
   stylesheet?: string | readonly string[];
   defines?: readonly string[];
   ban?: readonly string[];
+  kit?: readonly string[];
   since?: string;
 }
 

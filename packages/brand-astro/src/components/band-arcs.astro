@@ -1,6 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { cn, styleText } from "#brand/utils.ts";
+import { cn, styleText } from "#brand/brand-utils.ts";
 import type { BandArcsProps } from "@hmziqrs/brand-core/props";
 
 interface Props extends BandArcsProps, Omit<HTMLAttributes<"svg">, "children" | "style" | keyof BandArcsProps> {
@@ -27,7 +27,7 @@ const arcsList = Array.from({ length: 8 }, (_, i) => {
   data-slot="band-arcs"
   viewBox="0 0 400 400"
   aria-hidden="true"
-  class={cn("pointer-events-none absolute top-1/2 -right-[10%] hidden h-[170%] w-auto -translate-y-1/2 md:block", className)}
+  class={cn("pointer-events-none absolute top-1/2 -end-[10%] hidden h-[170%] w-auto -translate-y-1/2 md:block", className)}
   style={styleText(style)}
   {...rest}
 >

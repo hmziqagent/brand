@@ -1,0 +1,33 @@
+---
+import { cn } from "#brand/brand-utils.ts";
+import type { Root } from "#brand/types.ts";
+import type { HeroShellProps } from "@hmziqrs/brand-core/props";
+import Container from "./container.astro";
+
+type Props = Root<"section", HeroShellProps> & { "data-slot"?: string };
+
+const reading = "bg-[linear-gradient(to_right,color-mix(in_oklab,var(--background)_86%,transparent)_0%,color-mix(in_oklab,var(--background)_74%,transparent)_34%,color-mix(in_oklab,var(--background)_30%,transparent)_52%,transparent_64%)] rtl:bg-[linear-gradient(to_left,color-mix(in_oklab,var(--background)_86%,transparent)_0%,color-mix(in_oklab,var(--background)_74%,transparent)_34%,color-mix(in_oklab,var(--background)_30%,transparent)_52%,transparent_64%)]";
+const centered = "bg-[radial-gradient(ellipse_46%_44%_at_50%_34%,color-mix(in_oklab,var(--background)_84%,transparent)_0%,color-mix(in_oklab,var(--background)_70%,transparent)_55%,transparent_100%)]";
+
+const { align = "start", scrim = false, asideSize = "half", "data-slot": slot = "hero-shell", class: className, ...rest } = Astro.props;
+const center = align === "center";
+const scrimClass = scrim === "reading" ? reading : scrim === "centered" ? centered : undefined;
+const grid = Astro.slots.has("aside") && !center ? (asideSize === "wide" ? "lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]" : "md:grid-cols-2") : undefined;
+const copyClass = cn("flex min-w-0 flex-col gap-6", center ? "mx-auto max-w-[52rem] items-center text-center" : "max-w-xl");
+const asideClass = cn("relative min-w-0 empty:hidden", center ? "mx-auto mt-12 w-full max-w-[1120px] lg:mt-16" : asideSize === "wide" ? "max-lg:contents" : "max-md:contents");
+---
+
+<section data-slot={slot} data-align={align} data-pointer-host class={cn("relative isolate overflow-hidden", className)} {...rest}>
+  <div class="absolute inset-0 -z-10"><slot name="stage" /></div>
+  {scrimClass && <div aria-hidden="true" data-slot="hero-shell-scrim" class={cn("pointer-events-none absolute inset-0 -z-[5]", scrimClass)}></div>}
+  <Container width="wide" class={cn("relative grid items-center gap-12 pointer-events-none [&>*]:pointer-events-auto", grid)}>
+    <div data-slot="hero-copy" class={copyClass}>
+      <slot name="heading" />
+      <slot name="lede" />
+      <slot name="actions" />
+      <slot name="note" />
+    </div>
+    <div data-slot="hero-aside" class={asideClass}><slot name="aside" /></div>
+    <div data-slot="hero-below" class="mt-2 min-w-0 w-full col-span-full empty:hidden"><slot name="below" /></div>
+  </Container>
+</section>

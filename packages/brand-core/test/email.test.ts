@@ -10,6 +10,10 @@ const input = {
   unsubscribeUrl: "https://acme.test/unsubscribe?u=1&t=2",
   bodyHtml: "<h1>Hello</h1><p>Body</p>",
   preheader: "What's new this week",
+  strings: {
+    reason: (siteName: string) => `You get this email because you subscribed to ${siteName}.`,
+    unsubscribe: "Unsubscribe",
+  },
 };
 
 describe("email tokens", () => {
@@ -47,7 +51,15 @@ describe("renderEmailShell", () => {
   });
 
   it("skips an empty preheader and takes custom strings", () => {
-    const plain = renderEmailShell({ ...input, preheader: " ", lang: "de", strings: { unsubscribe: "Abmelden" } });
+    const plain = renderEmailShell({
+      ...input,
+      preheader: " ",
+      lang: "de",
+      strings: {
+        reason: (siteName: string) => `Du erhältst diese E-Mail, weil du ${siteName} abonniert hast.`,
+        unsubscribe: "Abmelden",
+      },
+    });
     expect(plain).not.toContain("display:none");
     expect(plain).toContain(">Abmelden</a>");
     expect(plain).toContain('<html lang="de"');

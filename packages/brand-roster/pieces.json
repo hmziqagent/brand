@@ -223,6 +223,17 @@
       "props": "CommandBoxProps"
     },
     {
+      "name": "WindowChrome",
+      "group": "brand",
+      "svelte": "custom-window-chrome--default",
+      "astro": "window-chrome",
+      "svelteFile": "components/window-chrome.svelte",
+      "svelteItem": "window-chrome",
+      "astroItem": "window-chrome",
+      "astroFile": "components/window-chrome.astro",
+      "props": "WindowChromeProps"
+    },
+    {
       "name": "TerminalWindow",
       "group": "brand",
       "svelte": "custom-terminal--window",
@@ -263,6 +274,16 @@
       "props": "SegmentedProps"
     },
     {
+      "name": "NumberedHeading",
+      "group": "content",
+      "svelte": "content-numbered-heading--default",
+      "astro": "numbered-heading",
+      "svelteFile": "components/numbered-heading.svelte",
+      "svelteItem": "numbered-heading",
+      "astroItem": "numbered-heading",
+      "props": "NumberedHeadingProps"
+    },
+    {
       "name": "Question",
       "group": "brand",
       "svelte": "custom-question--default",
@@ -281,6 +302,16 @@
       "svelteItem": "questions",
       "astroItem": "questions",
       "props": "QuestionsProps"
+    },
+    {
+      "name": "RailNav",
+      "group": "content",
+      "svelte": "custom-rail-nav--default",
+      "astro": "rail-nav",
+      "svelteFile": "components/rail-nav.svelte",
+      "svelteItem": "rail-nav",
+      "astroItem": "rail-nav",
+      "props": "RailNavProps"
     },
     {
       "name": "Toc",
@@ -371,6 +402,16 @@
       "svelteItem": "button-link",
       "astroItem": "button-link",
       "props": "ButtonLinkProps"
+    },
+    {
+      "name": "HeroShell",
+      "group": "site",
+      "svelte": "site-hero-shell--default",
+      "astro": "hero-shell",
+      "svelteFile": "blocks/site/hero-shell.svelte",
+      "svelteItem": "hero-shell",
+      "astroItem": "hero-shell",
+      "props": "HeroShellProps"
     },
     {
       "name": "Hero",
@@ -481,6 +522,17 @@
       "svelteItem": "pricing-compare",
       "astroItem": "pricing-compare",
       "props": "PricingCompareProps"
+    },
+    {
+      "name": "SectionBlock",
+      "group": "site",
+      "svelte": "sections-section-block--default",
+      "astro": "section-block",
+      "svelteFile": "blocks/site/section-block.svelte",
+      "svelteItem": "section-block",
+      "astroItem": "section-block",
+      "astroFile": "blocks/site/section-block.astro",
+      "props": "SectionBlockProps"
     },
     {
       "name": "FaqSection",
@@ -633,6 +685,16 @@
       "astroItem": "not yet"
     },
     {
+      "name": "PageTabs",
+      "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
+      "svelte": "app-shell-page-tabs--tabs-sticky",
+      "astro": "not yet",
+      "svelteFile": "blocks/app/shell/page-tabs.svelte",
+      "svelteItem": "page-tabs",
+      "astroItem": "not yet"
+    },
+    {
       "name": "AppPageHeader",
       "group": "app",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
@@ -663,6 +725,26 @@
       "astroItem": "not yet"
     },
     {
+      "name": "SettingsBlock",
+      "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
+      "svelte": "app-settings--block",
+      "astro": "not yet",
+      "svelteFile": "blocks/app/settings/settings-block.svelte",
+      "svelteItem": "settings-block",
+      "astroItem": "not yet"
+    },
+    {
+      "name": "SettingsFooter",
+      "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
+      "svelte": "app-settings--footer",
+      "astro": "not yet",
+      "svelteFile": "blocks/app/settings/settings-footer.svelte",
+      "svelteItem": "settings-footer",
+      "astroItem": "not yet"
+    },
+    {
       "name": "SettingsSection",
       "group": "app",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
@@ -673,6 +755,16 @@
       "astroItem": "not yet"
     },
     {
+      "name": "FieldRow",
+      "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
+      "svelte": "app-settings--field-row",
+      "astro": "not yet",
+      "svelteFile": "blocks/app/settings/field-row.svelte",
+      "svelteItem": "field-row",
+      "astroItem": "not yet"
+    },
+    {
       "name": "SettingRow",
       "group": "app",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
@@ -680,6 +772,16 @@
       "astro": "not yet",
       "svelteFile": "blocks/app/settings/setting-row.svelte",
       "svelteItem": "setting-row",
+      "astroItem": "not yet"
+    },
+    {
+      "name": "FormFooter",
+      "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
+      "svelte": "app-settings--form-footer",
+      "astro": "not yet",
+      "svelteFile": "blocks/app/settings/form-footer.svelte",
+      "svelteItem": "form-footer",
       "astroItem": "not yet"
     },
     {
@@ -923,6 +1025,26 @@
       "astroItem": "not yet"
     },
     {
+      "name": "AuthField",
+      "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
+      "svelte": "app-auth--auth-field",
+      "astro": "not yet",
+      "svelteFile": "blocks/app/auth/auth-field.svelte",
+      "svelteItem": "auth-field",
+      "astroItem": "not yet"
+    },
+    {
+      "name": "AuthDivider",
+      "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
+      "svelte": "app-auth--auth-divider",
+      "astro": "not yet",
+      "svelteFile": "blocks/app/auth/auth-divider.svelte",
+      "svelteItem": "auth-divider",
+      "astroItem": "not yet"
+    },
+    {
       "name": "SignInForm",
       "group": "app",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
@@ -1043,6 +1165,16 @@
       "astroItem": "not yet"
     },
     {
+      "name": "SegmentedMeter",
+      "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
+      "svelte": "app-metrics-segmented-meter--segmented-with-legend",
+      "astro": "not yet",
+      "svelteFile": "blocks/app/metrics/segmented-meter.svelte",
+      "svelteItem": "segmented-meter",
+      "astroItem": "not yet"
+    },
+    {
       "name": "UsageMeter",
       "group": "app",
       "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
@@ -1050,6 +1182,26 @@
       "astro": "not yet",
       "svelteFile": "blocks/app/metrics/usage-meter.svelte",
       "svelteItem": "usage-meter",
+      "astroItem": "not yet"
+    },
+    {
+      "name": "InlineConfirm",
+      "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
+      "svelte": "app-actions-inline-confirm--inline-destructive",
+      "astro": "not yet",
+      "svelteFile": "blocks/app/actions/inline-confirm.svelte",
+      "svelteItem": "inline-confirm",
+      "astroItem": "not yet"
+    },
+    {
+      "name": "Toaster",
+      "group": "app",
+      "decision": "App UI is Svelte-only; the Astro kit is for content sites and has no app or auth blocks.",
+      "svelte": "app-actions--toaster",
+      "astro": "not yet",
+      "svelteFile": "blocks/app/actions/toaster.svelte",
+      "svelteItem": "toaster",
       "astroItem": "not yet"
     },
     {
@@ -1121,6 +1273,16 @@
       "svelteItem": "post-list",
       "astroItem": "post-list",
       "props": "PostListProps"
+    },
+    {
+      "name": "PagerLink",
+      "group": "content",
+      "svelte": "content-pager-link--default",
+      "astro": "pager-link",
+      "svelteFile": "components/pager-link.svelte",
+      "svelteItem": "pager-link",
+      "astroItem": "pager-link",
+      "props": "PagerLinkProps"
     },
     {
       "name": "PostCard",
@@ -1223,6 +1385,16 @@
       "props": "DocsPagerProps"
     },
     {
+      "name": "Timeline",
+      "group": "content",
+      "svelte": "custom-timeline--rail",
+      "astro": "timeline",
+      "svelteFile": "components/timeline.svelte",
+      "svelteItem": "timeline",
+      "astroItem": "timeline",
+      "props": "TimelineProps"
+    },
+    {
       "name": "ReleaseTimeline",
       "group": "content",
       "svelte": "content-changelog-release-timeline--default",
@@ -1323,6 +1495,26 @@
       "props": "LegalSectionProps"
     },
     {
+      "name": "ChannelCard",
+      "group": "content",
+      "svelte": "content-channel-card--default",
+      "astro": "channel-card",
+      "svelteFile": "components/channel-card.svelte",
+      "svelteItem": "channel-card",
+      "astroItem": "channel-card",
+      "props": "ChannelCardProps"
+    },
+    {
+      "name": "ContactPage",
+      "group": "content",
+      "svelte": "content-contact-page--default",
+      "astro": "contact-page",
+      "svelteFile": "blocks/content/contact-page.svelte",
+      "svelteItem": "contact-page",
+      "astroItem": "contact-page",
+      "props": "ContactPageProps"
+    },
+    {
       "name": "ContactChannels",
       "group": "content",
       "svelte": "content-contact-channels--default",
@@ -1365,6 +1557,26 @@
       "props": "RichBlocksProps"
     },
     {
+      "name": "CtaPanel",
+      "group": "content",
+      "svelte": "content-cta-panel--default",
+      "astro": "cta-panel",
+      "svelteFile": "blocks/content/cta-panel.svelte",
+      "svelteItem": "cta-panel",
+      "astroItem": "cta-panel",
+      "props": "CtaPanelProps"
+    },
+    {
+      "name": "FaqDocument",
+      "group": "content",
+      "svelte": "content-faq-document--default",
+      "astro": "faq-document",
+      "svelteFile": "blocks/content/faq-document.svelte",
+      "svelteItem": "faq-document",
+      "astroItem": "faq-document",
+      "props": "FaqDocumentProps"
+    },
+    {
       "name": "FaqPage",
       "group": "content",
       "svelte": "content-faq-page--claude-multi",
@@ -1373,6 +1585,16 @@
       "svelteItem": "faq-page",
       "astroItem": "faq-page",
       "props": "FaqPageProps"
+    },
+    {
+      "name": "AboutPage",
+      "group": "content",
+      "svelte": "content-about-page--default",
+      "astro": "about-page",
+      "svelteFile": "blocks/content/about-page.svelte",
+      "svelteItem": "about-page",
+      "astroItem": "about-page",
+      "props": "AboutPageProps"
     },
     {
       "name": "NotFoundPage",
@@ -1845,6 +2067,16 @@
       "astroFile": "starwind/button/Button.astro"
     },
     {
+      "name": "IconButton",
+      "group": "app",
+      "decision": "ui primitive is Svelte-only; the Astro kit has no icon button yet.",
+      "svelte": "ui-base-icon-button--default",
+      "astro": "not yet",
+      "svelteFile": "ui/icon-button/icon-button.svelte",
+      "svelteItem": "ui-icon-button",
+      "astroItem": "not yet"
+    },
+    {
       "name": "Card",
       "group": "app",
       "svelte": "ui-base-card--default",
@@ -2190,6 +2422,56 @@
       "props": "ThemeToggleProps"
     },
     {
+      "name": "Announcement",
+      "group": "brand",
+      "svelte": "custom-announcement--default",
+      "astro": "announcement",
+      "svelteFile": "components/announcement.svelte",
+      "svelteItem": "announcement",
+      "astroItem": "announcement",
+      "props": "AnnouncementProps"
+    },
+    {
+      "name": "Banner",
+      "group": "brand",
+      "svelte": "custom-banner--card",
+      "astro": "banner",
+      "svelteFile": "components/banner.svelte",
+      "svelteItem": "banner",
+      "astroItem": "banner",
+      "props": "BannerProps"
+    },
+    {
+      "name": "LocaleSwitcher",
+      "group": "site",
+      "svelte": "custom-locale-switcher--default",
+      "astro": "locale-switcher",
+      "svelteFile": "components/locale-switcher.svelte",
+      "svelteItem": "locale-switcher",
+      "astroItem": "locale-switcher",
+      "props": "LocaleSwitcherProps"
+    },
+    {
+      "name": "LocalizedHead",
+      "group": "site",
+      "svelte": "custom-localized-head--default",
+      "astro": "localized-head",
+      "svelteFile": "components/localized-head.svelte",
+      "svelteItem": "localized-head",
+      "astroItem": "localized-head",
+      "props": "LocalizedHeadProps"
+    },
+    {
+      "name": "LocaleSuggest",
+      "group": "site",
+      "decision": "Client-only language suggestion: it reads navigator.languages after mount, so it is Svelte-only. Astro sites link LocaleSwitcher instead.",
+      "svelte": "custom-locale-suggest--default",
+      "astro": "not yet",
+      "svelteFile": "components/locale-suggest.svelte",
+      "svelteItem": "locale-suggest",
+      "astroItem": "not yet"
+    },
+    {
       "name": "NavBar",
       "group": "brand",
       "svelte": "custom-nav-bar--with-dropdowns",
@@ -2318,6 +2600,36 @@
       "svelteItem": "footer-socials",
       "astroItem": "footer-socials",
       "props": "FooterSocialsProps"
+    },
+    {
+      "name": "FooterBrand",
+      "group": "brand",
+      "svelte": "custom-footer-brand--default",
+      "astro": "footer-brand",
+      "svelteFile": "components/footer-brand.svelte",
+      "svelteItem": "footer-brand",
+      "astroItem": "footer-brand",
+      "props": "FooterBrandProps"
+    },
+    {
+      "name": "FooterBottom",
+      "group": "brand",
+      "svelte": "custom-footer-bottom--default",
+      "astro": "footer-bottom",
+      "svelteFile": "components/footer-bottom.svelte",
+      "svelteItem": "footer-bottom",
+      "astroItem": "footer-bottom",
+      "props": "FooterBottomProps"
+    },
+    {
+      "name": "FooterShell",
+      "group": "brand",
+      "svelte": "custom-footer-shell--default",
+      "astro": "footer-shell",
+      "svelteFile": "components/footer-shell.svelte",
+      "svelteItem": "footer-shell",
+      "astroItem": "footer-shell",
+      "props": "FooterShellProps"
     },
     {
       "name": "SiteFooter",
@@ -2490,6 +2802,17 @@
       "props": "ProjectRowsProps"
     },
     {
+      "name": "ListRow",
+      "group": "brand",
+      "svelte": "custom-list-row--default",
+      "astro": "list-row",
+      "svelteFile": "components/list-row.svelte",
+      "svelteItem": "list-row",
+      "astroItem": "list-row",
+      "astroFile": "components/list-row.astro",
+      "props": "ListRowProps"
+    },
+    {
       "name": "CatalogCard",
       "group": "brand",
       "svelte": "custom-catalog-card--default-and-picked",
@@ -2560,6 +2883,28 @@
       "svelteItem": "consent-banner",
       "astroItem": "consent-banner",
       "props": "ConsentBannerProps"
+    },
+    {
+      "name": "CommentList",
+      "group": "brand",
+      "svelte": "custom-comment-list--default",
+      "astro": "comment-list",
+      "svelteFile": "components/comment-list.svelte",
+      "svelteItem": "comment-list",
+      "astroItem": "comment-list",
+      "astroFile": "components/comment-list.astro",
+      "props": "CommentListProps"
+    },
+    {
+      "name": "CommentComposer",
+      "group": "brand",
+      "svelte": "custom-comment-composer--default",
+      "astro": "comment-composer",
+      "svelteFile": "components/comment-composer.svelte",
+      "svelteItem": "comment-composer",
+      "astroItem": "comment-composer",
+      "astroFile": "components/comment-composer.astro",
+      "props": "CommentComposerProps"
     },
     {
       "name": "CommentThread",

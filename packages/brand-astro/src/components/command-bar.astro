@@ -1,19 +1,21 @@
 ---
 import type { CommandBarProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import Command from "./command.astro";
 import CopyButton from "./copy-button.astro";
+import { brandkit_common_copy } from "$paraglide/messages/brandkit_common_copy.js";
 
 interface Props extends CommandBarProps {
   class?: string;
 }
 
-const { command, copy = true, class: className } = Astro.props;
+const { command, copy = true, labels, class: className, ...rest} = Astro.props;
+const copyLabel = labels?.copy ?? brandkit_common_copy();
 ---
 
-<div data-slot="command-bar" class={cn("flex w-fit max-w-full min-w-0 items-center gap-4 rounded-card border pl-6 text-sm", copy ? "py-2 pr-2" : "py-3 pr-6", className)}>
+<div data-slot="command-bar" class={cn("flex w-fit max-w-full min-w-0 items-center gap-4 rounded-card border ps-6 text-sm", copy ? "py-2 pe-2" : "py-3 pe-6", className)} {...rest}>
   <div class="min-w-0 flex-1 overflow-x-auto whitespace-nowrap">
     <Command command={command} />
   </div>
-  {copy && <CopyButton text={command} label="Copy" />}
+  {copy && <CopyButton text={command} label={copyLabel} />}
 </div>

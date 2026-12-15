@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { ScrollArea as ScrollAreaPrimitive } from "bits-ui";
-	import { cn, type WithoutChild } from "$brand/utils.js";
+	import { cn, type WithoutChild } from "$brand/brand-utils.js";
 
 	let {
 		ref = $bindable(null),
@@ -17,7 +17,7 @@
 	data-orientation={orientation}
 	{orientation}
 	class={cn(
-		"data-horizontal:h-3 data-horizontal:flex-col data-horizontal:border-t data-horizontal:border-t-transparent data-vertical:h-full data-vertical:w-3 data-vertical:border-l data-vertical:border-l-transparent flex touch-none p-0 transition-colors select-none",
+		"data-horizontal:h-3 data-horizontal:flex-col data-horizontal:border-t data-horizontal:border-t-transparent data-vertical:h-full data-vertical:w-3 data-vertical:border-s data-vertical:border-s-transparent flex touch-none p-0 transition-colors select-none",
 		className
 	)}
 	{...restProps}

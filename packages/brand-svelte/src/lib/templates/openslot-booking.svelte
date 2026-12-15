@@ -6,8 +6,10 @@
 	import Globe from "@lucide/svelte/icons/globe";
 	import Video from "@lucide/svelte/icons/video";
 	import { siApple, siGooglecalendar } from "simple-icons";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import { hash } from "@hmziqrs/brand-core/motion/rings";
+	import { formatDate } from "@hmziqrs/brand-core/i18n/format";
+	import { brandLocale } from "$brand/i18n.js";
 	import BrandIcon from "$brand/components/brand-icon.svelte";
 	import Person from "$brand/blocks/saas/person.svelte";
 	import { Button } from "$brand/ui/button/index.js";
@@ -15,6 +17,7 @@
 	import { Field, FieldGroup, FieldLabel } from "$brand/ui/field/index.js";
 	import { Input } from "$brand/ui/input/index.js";
 
+	const locale = brandLocale();
 	const all = ["9:00", "9:30", "10:00", "10:30", "11:00", "13:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30"];
 
 	function freeTimes(day: DateValue) {
@@ -32,7 +35,7 @@
 	}
 
 	function long(d: DateValue) {
-		return toJSDate(d).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+		return formatDate(toJSDate(d), locale, { weekday: "long", month: "long", day: "numeric" });
 	}
 
 	function isDisabled(d: DateValue) {
@@ -63,7 +66,7 @@
 </script>
 
 <div class={cn("grid min-w-0 overflow-hidden rounded-card border bg-background md:h-[28rem] md:grid-cols-[15rem_minmax(0,1fr)]", className)}>
-	<div class="flex flex-col gap-6 border-b p-6 md:border-r md:border-b-0">
+	<div class="flex flex-col gap-6 border-b p-6 md:border-e md:border-b-0">
 		<Person name="Lena Fischer" role="Head of sales, Oakly" />
 		<div class="flex flex-col gap-1">
 			<p class="text-xl font-medium">Intro call</p>
@@ -94,7 +97,7 @@
 
 	{#if step === "pick"}
 		<div class="grid min-h-0 sm:grid-cols-[auto_minmax(0,1fr)]">
-			<div class="flex justify-center border-b p-3 sm:border-r sm:border-b-0">
+			<div class="flex justify-center border-b p-3 sm:border-e sm:border-b-0">
 				<Calendar
 					type="single"
 					value={day}
@@ -141,7 +144,7 @@
 			}}
 			class="flex min-h-0 flex-col gap-6 overflow-y-auto p-6"
 		>
-			<Button type="button" variant="ghost" size="sm" onclick={() => (step = "pick")} class="-ml-2 w-fit text-muted-foreground">
+			<Button type="button" variant="ghost" size="sm" onclick={() => (step = "pick")} class="-ms-2 w-fit text-muted-foreground">
 				<ArrowLeft class="lucide" data-icon="inline-start" />
 				Change the time
 			</Button>

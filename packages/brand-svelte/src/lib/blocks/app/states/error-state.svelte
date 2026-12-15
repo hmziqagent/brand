@@ -1,4 +1,17 @@
 <script lang="ts">
+	import { brandkit_app_error_state_failed_title } from "$paraglide/messages/brandkit_app_error_state_failed_title.js";
+	import { brandkit_app_error_state_failed_description } from "$paraglide/messages/brandkit_app_error_state_failed_description.js";
+	import { brandkit_app_error_state_offline_title } from "$paraglide/messages/brandkit_app_error_state_offline_title.js";
+	import { brandkit_app_error_state_offline_description } from "$paraglide/messages/brandkit_app_error_state_offline_description.js";
+	import { brandkit_app_error_state_denied_title } from "$paraglide/messages/brandkit_app_error_state_denied_title.js";
+	import { brandkit_app_error_state_denied_description } from "$paraglide/messages/brandkit_app_error_state_denied_description.js";
+	import { brandkit_app_error_state_not_found_title } from "$paraglide/messages/brandkit_app_error_state_not_found_title.js";
+	import { brandkit_app_error_state_not_found_description } from "$paraglide/messages/brandkit_app_error_state_not_found_description.js";
+	import { brandkit_app_error_state_trying_again } from "$paraglide/messages/brandkit_app_error_state_trying_again.js";
+	import { brandkit_app_error_state_loaded } from "$paraglide/messages/brandkit_app_error_state_loaded.js";
+	import { brandkit_app_error_state_retry_failed } from "$paraglide/messages/brandkit_app_error_state_retry_failed.js";
+	import { brandkit_common_try_again } from "$paraglide/messages/brandkit_common_try_again.js";
+	import { brandkit_common_details } from "$paraglide/messages/brandkit_common_details.js";
 	import CircleAlert from "@lucide/svelte/icons/circle-alert";
 	import Loader2 from "@lucide/svelte/icons/loader-2";
 	import Lock from "@lucide/svelte/icons/lock";
@@ -7,7 +20,7 @@
 	import CopyButton from "$brand/components/copy-button.svelte";
 	import IconTile from "$brand/components/icon-tile.svelte";
 	import { Button } from "$brand/ui/button/index.js";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import type { ErrorStateProps } from "@hmziqrs/brand-core/props";
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
@@ -19,9 +32,11 @@
 		onRetry,
 		retry = false,
 		retrying = false,
+		reloadOnline = false,
 		retryHref,
 		actions,
 		details,
+		labels,
 		size = "page",
 		class: className,
 		...rest
@@ -34,32 +49,32 @@
 			class?: string;
 		} = $props();
 
-	const defaults = {
+	const defaults = $derived({
 		failed: {
 			icon: CircleAlert,
 			iconClass: "text-destructive",
-			title: "We couldn't load this",
-			description: "Something went wrong on our side. Try again in a moment.",
+			title: labels?.failedTitle ?? brandkit_app_error_state_failed_title(),
+			description: labels?.failedDescription ?? brandkit_app_error_state_failed_description(),
 		},
 		offline: {
 			icon: WifiOff,
 			iconClass: "text-warning",
-			title: "You're offline",
-			description: "Check your connection. We'll try again when you're back online.",
+			title: labels?.offlineTitle ?? brandkit_app_error_state_offline_title(),
+			description: labels?.offlineDescription ?? brandkit_app_error_state_offline_description(),
 		},
 		denied: {
 			icon: Lock,
 			iconClass: "text-muted-foreground",
-			title: "You don't have access to this",
-			description: "Ask a workspace owner to give you access.",
+			title: labels?.deniedTitle ?? brandkit_app_error_state_denied_title(),
+			description: labels?.deniedDescription ?? brandkit_app_error_state_denied_description(),
 		},
 		"not-found": {
 			icon: SearchX,
 			iconClass: "text-muted-foreground",
-			title: "We couldn't find that",
-			description: "It may have been deleted, or the link is wrong.",
+			title: labels?.notFoundTitle ?? brandkit_app_error_state_not_found_title(),
+			description: labels?.notFoundDescription ?? brandkit_app_error_state_not_found_description(),
 		},
-	} as const;
+	});
 	const d = $derived(defaults[kind]);
 	const Icon = $derived(d.icon);
 
@@ -78,9 +93,9 @@
 		busy = true;
 		try {
 			await onRetry();
-			announced = "Loaded.";
+			announced = text.loaded;
 		} catch {
-			announced = "We couldn't load this. Try again.";
+			announced = text.retryFailed;
 		} finally {
 			busy = false;
 		}
@@ -92,7 +107,7 @@
 		const settle = (event: Event) => {
 			if (!(event instanceof CustomEvent)) return;
 			busy = false;
-			announced = event.detail?.ok ? "Loaded." : "We couldn't load this. Try again.";
+			announced = event.detail?.ok ? text.loaded : text.retryFailed;
 		};
 		el.addEventListener("retry-settle", settle);
 		return () => el.removeEventListener("retry-settle", settle);
@@ -101,7 +116,7 @@
 	function online() {
 		if (kind !== "offline") return;
 		if (onRetry || retry) void runRetry();
-		else window.location.reload();
+		else if (reloadOnline) window.location.reload();
 	}
 
 	const sizes = {
@@ -112,6 +127,13 @@
 		page: "text-lg font-medium",
 		section: "text-base font-medium",
 	} as const;
+	const text = $derived({
+		retry: labels?.retry ?? brandkit_common_try_again(),
+		retrying: labels?.retrying ?? brandkit_app_error_state_trying_again(),
+		details: labels?.details ?? brandkit_common_details(),
+		loaded: labels?.loaded ?? brandkit_app_error_state_loaded(),
+		retryFailed: labels?.retryFailed ?? brandkit_app_error_state_retry_failed(),
+	});
 </script>
 
 <svelte:window ononline={online} />
@@ -139,16 +161,17 @@
 	>
 		<Icon class={cn("lucide size-5 shrink-0", d.iconClass)} aria-hidden="true" />
 		{@render titleLine()}
+		{#if description}{@render descriptionLine()}{/if}
 		{#if onRetry || retry}
 			<Button type="button" variant="link" size="sm" class="h-auto p-0" onclick={runRetry} disabled={pending}>
-				<span data-retry-idle class={pending ? "hidden" : undefined}>Try again</span>
+				<span data-retry-idle class={pending ? "hidden" : undefined}>{text.retry}</span>
 				<span data-retry-busy class={cn("inline-flex items-center gap-2", !pending && "hidden")}>
 					<Loader2 class="lucide animate-spin motion-reduce:animate-none" aria-hidden="true" />
-					Trying again…
+					{text.retrying}
 				</span>
 			</Button>
 		{:else if retryHref}
-			<Button variant="link" size="sm" class="h-auto p-0" href={retryHref}>Try again</Button>
+			<Button variant="link" size="sm" class="h-auto p-0" href={retryHref}>{text.retry}</Button>
 		{/if}
 		{@render actions?.()}
 		<p role="status" aria-live="polite" class="sr-only">{announced}</p>
@@ -177,20 +200,20 @@
 			<div class="mt-2 flex flex-wrap items-center justify-center gap-2">
 				{#if onRetry || retry}
 					<Button type="button" onclick={runRetry} disabled={pending}>
-						<span data-retry-idle class={pending ? "hidden" : undefined}>Try again</span>
+						<span data-retry-idle class={pending ? "hidden" : undefined}>{text.retry}</span>
 						<span data-retry-busy class={cn("inline-flex items-center gap-2", !pending && "hidden")}>
 							<Loader2 class="lucide size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
-							Trying again…
+							{text.retrying}
 						</span>
 					</Button>
 				{:else if retryHref}
-					<Button variant="outline" href={retryHref}>Try again</Button>
+					<Button variant="outline" href={retryHref}>{text.retry}</Button>
 				{/if}
 				{@render actions?.()}
 			</div>
 			{#if details}
 				<div class="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-					<span>Details</span>
+					<span>{text.details}</span>
 					<code class="font-mono">{details}</code>
 					<CopyButton text={details} class="size-6" />
 				</div>

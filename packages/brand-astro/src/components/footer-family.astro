@@ -1,20 +1,22 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import type { FooterFamilyProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { brandkit_kit_footer_family } from "$paraglide/messages/brandkit_kit_footer_family.js";
+import { cn } from "#brand/brand-utils.ts";
 import { site as config } from "#brand/site.ts";
 import Mark from "./mark.astro";
 import { footerLabel, footerLinkBox, footerLinkText } from "./footer-ui";
 
 type Props = Omit<HTMLAttributes<"div">, keyof FooterFamilyProps | "children"> & FooterFamilyProps;
 
-const { site, title = config.family.title, sites, class: className, ...rest } = Astro.props;
+const { site, title: titleProp, sites, labels, class: className, ...rest } = Astro.props;
+const title = titleProp ?? labels?.title ?? brandkit_kit_footer_family();
 const others = sites ?? (site ? config.family.sites.filter((f) => f.id !== site && f.name !== site) : config.others);
 ---
 
 {
   others.length > 0 && (
-    <div data-slot="footer-family" class={cn("flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-12", className)} {...rest}>
+    <div {...rest} data-slot="footer-family" class={cn("flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-12", className)}>
       <h2 class={cn(footerLabel, "shrink-0")}>{title}</h2>
       <ul class="flex flex-wrap gap-x-6 gap-y-3">
         {others.map((f) => (

@@ -2,7 +2,7 @@ import { tv } from "tailwind-variants";
 
 export const alertDialogBackdrop = tv({
   base: [
-    "fixed inset-0 z-50 hidden bg-black/50 duration-200",
+    "fixed inset-0 z-50 hidden bg-scrim duration-200",
     "data-starting-style:!animate-none data-starting-style:opacity-0",
     "data-[state=open]:animate-in fade-in",
     "data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards fade-out",
@@ -14,8 +14,8 @@ export const alertDialogContent = tv({
     "bg-background space-y-4 rounded-overlay border p-6 shadow-overlay sm:max-w-lg",
     "fixed top-[50%] left-[50%] z-50 w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%]",
     "data-starting-style:!animate-none data-starting-style:opacity-0",
-    "data-[state=open]:animate-in fade-in zoom-in-95 will-change-transform duration-200",
-    "data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards fade-out zoom-out-95",
+    "data-[state=open]:animate-in fade-in will-change-transform duration-200",
+    "data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards fade-out",
   ],
 });
 
@@ -28,7 +28,7 @@ export const alertDialogFooter = tv({
 });
 
 export const alertDialogHeader = tv({
-  base: "flex flex-col gap-2 text-center sm:text-left",
+  base: "flex flex-col gap-2 text-center sm:text-start",
 });
 
 export const alertDialogTitle = tv({
@@ -41,7 +41,7 @@ export const alertDialogAction = tv({
 
 export const alertDialogActionAsChild = tv({
   base: [
-    "inline-flex items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap",
+    "inline-flex items-center justify-center gap-2 rounded-button font-medium whitespace-nowrap",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
     "transition-all outline-none focus-visible:ring-3",
     "disabled:pointer-events-none disabled:opacity-50",
@@ -52,10 +52,9 @@ export const alertDialogActionAsChild = tv({
     variant: {
       default: "bg-foreground text-background hover:bg-foreground/90 focus-visible:ring-outline/50",
       primary: "bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-primary/50",
-      secondary:
-        "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] focus-visible:ring-secondary/50",
+      secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80 focus-visible:ring-secondary/50",
       outline:
-        "dark:border-input focus-visible:ring-outline/50 bg-background dark:bg-input/30 focus-visible:border-outline hover:bg-muted dark:hover:bg-input/50 hover:text-foreground border shadow-xs",
+        "dark:border-input focus-visible:ring-outline/50 bg-background dark:bg-input/30 focus-visible:border-outline hover:bg-muted dark:hover:bg-input/50 hover:text-foreground border shadow-raised",
       ghost: "hover:bg-muted hover:text-foreground focus-visible:ring-outline/50",
       info: "bg-info/10 text-info hover:bg-info/20 focus-visible:ring-info/20 dark:bg-info/20 dark:hover:bg-info/30 dark:focus-visible:ring-info/40",
       success:
@@ -86,7 +85,7 @@ export const alertDialogCancel = tv({
 
 export const alertDialogCancelAsChild = tv({
   base: [
-    "inline-flex items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap",
+    "inline-flex items-center justify-center gap-2 rounded-button font-medium whitespace-nowrap",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
     "transition-all outline-none focus-visible:ring-3",
     "disabled:pointer-events-none disabled:opacity-50",
@@ -97,10 +96,9 @@ export const alertDialogCancelAsChild = tv({
     variant: {
       default: "bg-foreground text-background hover:bg-foreground/90 focus-visible:ring-outline/50",
       primary: "bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-primary/50",
-      secondary:
-        "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] focus-visible:ring-secondary/50",
+      secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80 focus-visible:ring-secondary/50",
       outline:
-        "dark:border-input focus-visible:ring-outline/50 bg-background dark:bg-input/30 focus-visible:border-outline hover:bg-muted dark:hover:bg-input/50 hover:text-foreground border shadow-xs",
+        "dark:border-input focus-visible:ring-outline/50 bg-background dark:bg-input/30 focus-visible:border-outline hover:bg-muted dark:hover:bg-input/50 hover:text-foreground border shadow-raised",
       ghost: "hover:bg-muted hover:text-foreground focus-visible:ring-outline/50",
       info: "bg-info/10 text-info hover:bg-info/20 focus-visible:ring-info/20 dark:bg-info/20 dark:hover:bg-info/30 dark:focus-visible:ring-info/40",
       success:

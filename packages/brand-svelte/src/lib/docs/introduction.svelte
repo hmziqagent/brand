@@ -4,11 +4,11 @@
 
 	const imports = `@import "tailwindcss";
 @import "tw-animate-css";
-@import "shadcn/tailwind.css";
+@import "@hmziqrs/brand-svelte/styles/sources.css";
 @import "@fontsource-variable/onest";
 @import "@fontsource-variable/jetbrains-mono";
-@import "@hmziqrs/brand-core/theme.css";
-	@source "../node_modules/@hmziqrs/brand-core/src";`;
+@import "@fontsource-variable/noto-sans-arabic";
+@import "@hmziqrs/brand-core/theme.css";`;
 </script>
 
 <DocsPage title="hmziq brand">
@@ -86,8 +86,7 @@
 		<CodeBlock code={imports} lang="css" label="src/index.css" langChip />
 	</div>
 	<p>
-		The <code>@source</code> line makes Tailwind scan the package, so the tone class lists in
-		its <code>tones.ts</code> are picked up.
+		The <code>sources.css</code> import makes Tailwind scan both kits and register the custom variants.
 	</p>
 	<p>
 		Put <code>class="dark"</code> on <code>&lt;html&gt;</code> so dark is the default, and

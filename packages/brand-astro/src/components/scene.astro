@@ -1,13 +1,16 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { Pause, Play } from "@lucide/astro";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 import type { SceneProps } from "@hmziqrs/brand-core/props";
+import { brandkit_kit_scene_pause } from "$paraglide/messages/brandkit_kit_scene_pause.js";
+import { brandkit_kit_scene_play } from "$paraglide/messages/brandkit_kit_scene_play.js";
 
 type Props = SceneProps & Omit<HTMLAttributes<"div">, "children" | keyof SceneProps>;
 
-const { kind, seed, settings, controls = true, still, class: className, ...rest } = Astro.props;
+const { kind, seed, settings, controls = true, still, labels, class: className, ...rest } = Astro.props;
+const text = { pause: labels?.pause ?? brandkit_kit_scene_pause(), play: labels?.play ?? brandkit_kit_scene_play() };
 ---
 
 <div
@@ -34,8 +37,10 @@ const { kind, seed, settings, controls = true, still, class: className, ...rest 
         hidden
         variant="ghost"
         size="icon-sm"
-        aria-label="Pause the animation"
-        class="absolute right-0 bottom-0 text-muted-foreground"
+        aria-label={text.pause}
+        data-label-pause={text.pause}
+        data-label-play={text.play}
+        class="absolute end-0 bottom-0 text-muted-foreground"
       >
         <Pause class="group-data-[paused]/button:hidden" />
         <Play class="hidden group-data-[paused]/button:block" />
@@ -106,6 +111,6 @@ const { kind, seed, settings, controls = true, still, class: className, ...rest 
     else handle.play();
     if (paused) button.dataset.paused = "true";
     else delete button.dataset.paused;
-    button.setAttribute("aria-label", paused ? "Play the animation" : "Pause the animation");
+    button.setAttribute("aria-label", (paused ? button.dataset.labelPlay : button.dataset.labelPause) ?? "");
   });
 </script>

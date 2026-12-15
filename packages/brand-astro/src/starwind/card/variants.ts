@@ -2,9 +2,9 @@ import { tv } from "tailwind-variants";
 
 export const card = tv({
   base: [
-    "bg-card text-card-foreground group/card ring-border flex flex-col gap-(--card-spacing) rounded-xl py-(--card-spacing) ring-1",
+    "bg-card text-card-foreground group/card ring-border flex flex-col gap-(--card-spacing) rounded-card py-(--card-spacing) ring-1",
     "has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0",
-    "*:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
+    "*:[img:first-child]:rounded-t-card *:[img:last-child]:rounded-b-card",
   ],
   variants: {
     size: {
@@ -30,7 +30,7 @@ export const cardDescription = tv({
 });
 
 export const cardFooter = tv({
-  base: "bg-muted/50 flex items-center rounded-b-xl border-t p-(--card-spacing)",
+  base: "bg-muted/50 flex items-center rounded-b-card border-t p-(--card-spacing)",
 });
 
 export const cardHeader = tv({

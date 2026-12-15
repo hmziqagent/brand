@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { NavigationMenu as NavigationMenuPrimitive } from "bits-ui";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 
 	let {
 		ref = $bindable(null),
@@ -18,7 +18,7 @@
 		bind:ref
 		data-slot="navigation-menu-viewport"
 		class={cn(
-			"bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:zoom-out-90 data-open:zoom-in-90 ring-foreground/10 rounded-overlay shadow-overlay ring-1 duration-100 origin-top relative mt-2 w-full overflow-hidden",
+			"bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out ring-foreground/10 rounded-overlay shadow-overlay ring-1 duration-100 origin-top relative mt-2 w-full overflow-hidden",
 			"h-[calc(var(--bits-navigation-menu-viewport-height)_+_1rem)] md:w-[calc(var(--bits-navigation-menu-viewport-width)_+_1rem)]",
 			className
 		)}

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import emblaCarouselSvelte from "embla-carousel-svelte";
-	import { cn, type WithElementRef } from "$brand/utils.js";
+	import { cn, type WithElementRef } from "$brand/brand-utils.js";
 	import { getEmblaContext } from "./context.js";
 	import type { HTMLAttributes } from "svelte/elements";
 
@@ -12,9 +12,17 @@
 	}: WithElementRef<HTMLAttributes<HTMLDivElement>> = $props();
 
 	const emblaCtx = getEmblaContext("<Carousel.Content/>");
+
+	let node: HTMLDivElement | null = $state(null);
+	let rtl = $state(false);
+
+	$effect(() => {
+		rtl = node ? getComputedStyle(node).direction === "rtl" : false;
+	});
 </script>
 
 <div
+	bind:this={node}
 	data-slot="carousel-content"
 	class="overflow-hidden"
 	use:emblaCarouselSvelte={{
@@ -23,6 +31,7 @@
 			slides: "[data-embla-slide]",
 			...emblaCtx.options,
 			axis: emblaCtx.orientation === "horizontal" ? "x" : "y",
+			direction: rtl ? "rtl" : "ltr",
 		},
 		plugins: emblaCtx.plugins,
 	}}

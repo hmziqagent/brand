@@ -1,10 +1,21 @@
 ---
 import { CircleCheck, CircleX, Info, LoaderCircle, TriangleAlert, X } from "@lucide/astro";
 import type { HTMLAttributes } from "astro/types";
+import { brandkit_kit_toast_title } from "$paraglide/messages/brandkit_kit_toast_title.js";
+import { brandkit_kit_toast_description } from "$paraglide/messages/brandkit_kit_toast_description.js";
+import { brandkit_kit_toast_action } from "$paraglide/messages/brandkit_kit_toast_action.js";
+import { brandkit_common_close } from "$paraglide/messages/brandkit_common_close.js";
 
 import "./styles.css";
 import ToastPrimitive from "@starwind-ui/astro/toast";
 import { toastAction, toastClose, toastContent, toastDescription, toastItem, toastTitle, toastViewport } from "./variants";
+
+type ToastLabels = {
+  title: string;
+  description: string;
+  action: string;
+  close: string;
+};
 
 type Props = HTMLAttributes<"div"> & {
   position?: "top-left" | "top-center" | "top-right" | "bottom-left" | "bottom-center" | "bottom-right";
@@ -12,6 +23,7 @@ type Props = HTMLAttributes<"div"> & {
   gap?: string;
   peek?: string;
   duration?: number;
+  labels?: Partial<ToastLabels>;
 };
 
 const {
@@ -22,8 +34,14 @@ const {
   peek = "1rem",
   position = "bottom-right",
   style,
+  labels,
   ...rest
 } = Astro.props;
+
+const titleLabel = labels?.title ?? brandkit_kit_toast_title();
+const descriptionLabel = labels?.description ?? brandkit_kit_toast_description();
+const actionLabel = labels?.action ?? brandkit_kit_toast_action();
+const closeLabel = labels?.close ?? brandkit_common_close();
 
 const viewportStyle = [`--gap: ${gap}`, `--peek: ${peek}`, style].filter(Boolean).join("; ");
 ---
@@ -46,19 +64,19 @@ const viewportStyle = [`--gap: ${gap}`, `--peek: ${peek}`, style].filter(Boolean
       >
         <ToastPrimitive.Content class={toastContent()} data-slot="toast-content">
           <ToastPrimitive.Title class={toastTitle({ variant: "default" })} data-slot="toast-title">
-            <ToastPrimitive.TitleText data-slot="toast-title-text">Title</ToastPrimitive.TitleText>
+            <ToastPrimitive.TitleText data-slot="toast-title-text">{titleLabel}</ToastPrimitive.TitleText>
           </ToastPrimitive.Title>
 
           <ToastPrimitive.Description class={toastDescription()} data-slot="toast-description">
-            Description
+            {descriptionLabel}
           </ToastPrimitive.Description>
 
           <ToastPrimitive.Action class={toastAction()} data-slot="toast-action">
-            Action
+            {actionLabel}
           </ToastPrimitive.Action>
         </ToastPrimitive.Content>
 
-        <ToastPrimitive.Close class={toastClose()} data-slot="toast-close">
+        <ToastPrimitive.Close class={toastClose()} aria-label={closeLabel} data-slot="toast-close">
           <X class="size-4" />
         </ToastPrimitive.Close>
       </ToastPrimitive.Root>
@@ -74,19 +92,19 @@ const viewportStyle = [`--gap: ${gap}`, `--peek: ${peek}`, style].filter(Boolean
           <ToastPrimitive.Title class={toastTitle({ variant: "success" })} data-slot="toast-title">
             <CircleCheck />
 
-            <ToastPrimitive.TitleText data-slot="toast-title-text">Title</ToastPrimitive.TitleText>
+            <ToastPrimitive.TitleText data-slot="toast-title-text">{titleLabel}</ToastPrimitive.TitleText>
           </ToastPrimitive.Title>
 
           <ToastPrimitive.Description class={toastDescription()} data-slot="toast-description">
-            Description
+            {descriptionLabel}
           </ToastPrimitive.Description>
 
           <ToastPrimitive.Action class={toastAction()} data-slot="toast-action">
-            Action
+            {actionLabel}
           </ToastPrimitive.Action>
         </ToastPrimitive.Content>
 
-        <ToastPrimitive.Close class={toastClose()} data-slot="toast-close">
+        <ToastPrimitive.Close class={toastClose()} aria-label={closeLabel} data-slot="toast-close">
           <X class="size-4" />
         </ToastPrimitive.Close>
       </ToastPrimitive.Root>
@@ -102,19 +120,19 @@ const viewportStyle = [`--gap: ${gap}`, `--peek: ${peek}`, style].filter(Boolean
           <ToastPrimitive.Title class={toastTitle({ variant: "error" })} data-slot="toast-title">
             <CircleX />
 
-            <ToastPrimitive.TitleText data-slot="toast-title-text">Title</ToastPrimitive.TitleText>
+            <ToastPrimitive.TitleText data-slot="toast-title-text">{titleLabel}</ToastPrimitive.TitleText>
           </ToastPrimitive.Title>
 
           <ToastPrimitive.Description class={toastDescription()} data-slot="toast-description">
-            Description
+            {descriptionLabel}
           </ToastPrimitive.Description>
 
           <ToastPrimitive.Action class={toastAction()} data-slot="toast-action">
-            Action
+            {actionLabel}
           </ToastPrimitive.Action>
         </ToastPrimitive.Content>
 
-        <ToastPrimitive.Close class={toastClose()} data-slot="toast-close">
+        <ToastPrimitive.Close class={toastClose()} aria-label={closeLabel} data-slot="toast-close">
           <X class="size-4" />
         </ToastPrimitive.Close>
       </ToastPrimitive.Root>
@@ -130,19 +148,19 @@ const viewportStyle = [`--gap: ${gap}`, `--peek: ${peek}`, style].filter(Boolean
           <ToastPrimitive.Title class={toastTitle({ variant: "warning" })} data-slot="toast-title">
             <TriangleAlert />
 
-            <ToastPrimitive.TitleText data-slot="toast-title-text">Title</ToastPrimitive.TitleText>
+            <ToastPrimitive.TitleText data-slot="toast-title-text">{titleLabel}</ToastPrimitive.TitleText>
           </ToastPrimitive.Title>
 
           <ToastPrimitive.Description class={toastDescription()} data-slot="toast-description">
-            Description
+            {descriptionLabel}
           </ToastPrimitive.Description>
 
           <ToastPrimitive.Action class={toastAction()} data-slot="toast-action">
-            Action
+            {actionLabel}
           </ToastPrimitive.Action>
         </ToastPrimitive.Content>
 
-        <ToastPrimitive.Close class={toastClose()} data-slot="toast-close">
+        <ToastPrimitive.Close class={toastClose()} aria-label={closeLabel} data-slot="toast-close">
           <X class="size-4" />
         </ToastPrimitive.Close>
       </ToastPrimitive.Root>
@@ -158,19 +176,19 @@ const viewportStyle = [`--gap: ${gap}`, `--peek: ${peek}`, style].filter(Boolean
           <ToastPrimitive.Title class={toastTitle({ variant: "info" })} data-slot="toast-title">
             <Info />
 
-            <ToastPrimitive.TitleText data-slot="toast-title-text">Title</ToastPrimitive.TitleText>
+            <ToastPrimitive.TitleText data-slot="toast-title-text">{titleLabel}</ToastPrimitive.TitleText>
           </ToastPrimitive.Title>
 
           <ToastPrimitive.Description class={toastDescription()} data-slot="toast-description">
-            Description
+            {descriptionLabel}
           </ToastPrimitive.Description>
 
           <ToastPrimitive.Action class={toastAction()} data-slot="toast-action">
-            Action
+            {actionLabel}
           </ToastPrimitive.Action>
         </ToastPrimitive.Content>
 
-        <ToastPrimitive.Close class={toastClose()} data-slot="toast-close">
+        <ToastPrimitive.Close class={toastClose()} aria-label={closeLabel} data-slot="toast-close">
           <X class="size-4" />
         </ToastPrimitive.Close>
       </ToastPrimitive.Root>
@@ -186,19 +204,19 @@ const viewportStyle = [`--gap: ${gap}`, `--peek: ${peek}`, style].filter(Boolean
           <ToastPrimitive.Title class={toastTitle({ variant: "loading" })} data-slot="toast-title">
             <LoaderCircle class="animate-spin motion-reduce:animate-none" />
 
-            <ToastPrimitive.TitleText data-slot="toast-title-text">Title</ToastPrimitive.TitleText>
+            <ToastPrimitive.TitleText data-slot="toast-title-text">{titleLabel}</ToastPrimitive.TitleText>
           </ToastPrimitive.Title>
 
           <ToastPrimitive.Description class={toastDescription()} data-slot="toast-description">
-            Description
+            {descriptionLabel}
           </ToastPrimitive.Description>
 
           <ToastPrimitive.Action class={toastAction()} data-slot="toast-action">
-            Action
+            {actionLabel}
           </ToastPrimitive.Action>
         </ToastPrimitive.Content>
 
-        <ToastPrimitive.Close class={toastClose()} data-slot="toast-close">
+        <ToastPrimitive.Close class={toastClose()} aria-label={closeLabel} data-slot="toast-close">
           <X class="size-4" />
         </ToastPrimitive.Close>
       </ToastPrimitive.Root>

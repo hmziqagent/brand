@@ -1,8 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { cn, mergeStyle } from "#brand/utils.ts";
+import { cn, mergeStyle } from "#brand/brand-utils.ts";
 import { arcs, hash, ringMoves, ringPresets, rng } from "@hmziqrs/brand-core/motion/rings";
 import type { RingsProps } from "@hmziqrs/brand-core/props";
+import { brandkit_kit_rings_label } from "$paraglide/messages/brandkit_kit_rings_label.js";
 import RingCircles from "./ring-circles.astro";
 import "@hmziqrs/brand-core/rings.css";
 
@@ -10,7 +11,8 @@ type Props = RingsProps & Omit<HTMLAttributes<"svg">, "children" | "style" | key
   style?: string | Record<string, string>;
 };
 
-const { seed, label = "Rings like layers, one of them in the brand color", motion = "still", paused, thin = false, speed = 1, class: className, style, ...rest } = Astro.props;
+const { seed, label, labels, motion = "still", paused, thin = false, speed = 1, class: className, style, ...rest } = Astro.props;
+const ariaLabel = label ?? labels?.label ?? brandkit_kit_rings_label();
 
 const random = rng(hash(seed) + 7);
 const accent = 3 + Math.floor(random() * 3);
@@ -24,7 +26,7 @@ const { moves, css } = ringMoves(typeof motion === "string" ? ringPresets[motion
   data-paused={paused || undefined}
   viewBox="0 0 520 440"
   role="img"
-  aria-label={label}
+  aria-label={ariaLabel}
   class={cn("h-auto w-full", className)}
   style={mergeStyle(center, style)}
   {...rest}

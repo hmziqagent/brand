@@ -1,0 +1,11 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "brandkit_comments_thread_add": "أضف تعليقًا",
+  "brandkit_comments_thread_author": "الكاتب",
+  "brandkit_comments_thread_markdown": "تنسيق Markdown مدعوم.",
+  "brandkit_comments_thread_placeholder": "اكتب شيئًا لطيفًا ومفيدًا",
+  "brandkit_comments_thread_post": "نشر",
+  "brandkit_comments_thread_reply": "رد",
+  "brandkit_comments_thread_replying_to": "الرد على {name}",
+  "brandkit_comments_thread_title": "التعليقات"
+}

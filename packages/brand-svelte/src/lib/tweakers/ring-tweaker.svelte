@@ -4,7 +4,7 @@
 	import Play from "@lucide/svelte/icons/play";
 	import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
 	import { siGithub } from "simple-icons";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import BrandIcon from "$brand/components/brand-icon.svelte";
 	import Rings from "$brand/components/rings.svelte";
 	import Segmented from "$brand/components/segmented.svelte";
@@ -177,13 +177,13 @@
 </script>
 
 {#snippet Direction({ reverse, onChange }: { reverse: boolean; onChange: (reverse: boolean) => void })}
-	<Segmented label="Direction" options={directions} value={reverse ? "ccw" : "cw"} onValueChange={(v) => onChange(v === "ccw")} />
+	<Segmented label="Direction" options={directions} value={reverse ? "ccw" : "cw"} onvaluechange={(v) => onChange(v === "ccw")} />
 {/snippet}
 
 {#snippet preview()}
 		<div class="flex flex-col gap-4">
 			<div class="flex flex-wrap items-center gap-3">
-				<Segmented label="Site" options={sites.map((s) => ({ value: s, label: s }))} value={seed} onValueChange={(v) => (seed = v)} />
+				<Segmented label="Site" options={sites.map((s) => ({ value: s, label: s }))} value={seed} onvaluechange={(v) => (seed = v)} />
 				<Segmented
 					label="Show"
 					options={[
@@ -191,7 +191,7 @@
 						{ value: "hero", label: "In the hero" },
 					]}
 					value={view}
-					onValueChange={(v) => (view = v as "rings" | "hero")}
+					onvaluechange={(v) => (view = v as "rings" | "hero")}
 				/>
 				<Segmented
 					label="Mode"
@@ -200,7 +200,7 @@
 						{ value: "light", label: "Light" },
 					]}
 					value={mode}
-					onValueChange={(v) => (mode = v as "dark" | "light")}
+					onvaluechange={(v) => (mode = v as "dark" | "light")}
 				/>
 				{#if moving}
 					<Button variant="outline" size="sm" onclick={() => (paused = !paused)}>
@@ -248,7 +248,7 @@
 			{ value: "orbit", label: "Dot goes round" },
 		]}
 		value={t.brand}
-		onValueChange={(v) => set("brand", v as BrandKind)}
+		onvaluechange={(v) => set("brand", v as BrandKind)}
 	/>
 	{#if t.brand === "turn"}
 		{@render Setting({ label: "One full turn takes", value: t.turn.seconds, ...ranges.turn.seconds, format: seconds, onChange: (v) => set("turn", { seconds: v }) })}
@@ -274,7 +274,7 @@
 			{ value: "turn", label: "One turns" },
 		]}
 		value={t.gray}
-		onValueChange={(v) => set("gray", v as GrayKind)}
+		onvaluechange={(v) => set("gray", v as GrayKind)}
 	/>
 	{#if t.gray === "ripple"}
 		{@render Setting({ label: "A wave every", value: t.ripple.every, ...ranges.ripple.every, format: seconds, onChange: (v) => set("ripple", { every: v }) })}
@@ -288,7 +288,7 @@
 				{ value: "in", label: "Outside in" },
 			]}
 			value={t.ripple.inward ? "in" : "out"}
-			onValueChange={(v) => set("ripple", { inward: v === "in" })}
+			onvaluechange={(v) => set("ripple", { inward: v === "in" })}
 		/>
 	{/if}
 	{#if t.gray === "dial"}

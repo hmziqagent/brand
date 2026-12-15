@@ -1,0 +1,12 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "brandkit_command_dialog_description": "Search for a command to run…",
+  "brandkit_command_dialog_title": "Command palette",
+  "brandkit_command_palette_actions": "Actions",
+  "brandkit_command_palette_actions_for": "Actions for {title}",
+  "brandkit_command_palette_nothing_matches": "Nothing matches “{search}”.",
+  "brandkit_command_palette_placeholder": "Search pages, projects and commands…",
+  "brandkit_command_palette_search_actions": "Search actions…",
+  "brandkit_command_palette_suggestions": "Suggestions",
+  "brandkit_command_palette_title": "Command palette"
+}

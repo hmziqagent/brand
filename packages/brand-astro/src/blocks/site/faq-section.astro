@@ -1,27 +1,30 @@
 ---
+import type { HTMLAttributes } from "astro/types";
 import type { FaqSectionProps } from "@hmziqrs/brand-core/props";
+import SectionBlock from "./section-block.astro";
 import SectionHead from "#brand/blocks/sections/section-head.astro";
 import Questions from "#brand/components/questions.astro";
 import Question from "#brand/components/question.astro";
 
-interface Props extends FaqSectionProps {
+interface Props extends FaqSectionProps, Omit<HTMLAttributes<"section">, keyof FaqSectionProps | "class" | "title"> {
   class?: string;
 }
 
-const { faq, class: className } = Astro.props;
+const { faq, class: className, ...rest } = Astro.props;
+const answers = Astro.slots.has("default") ? await Promise.all(faq.items.map((item) => Astro.slots.render("default", [item]))) : undefined;
 ---
 
-<section data-slot="faq-section" class={className}>
+<SectionBlock {...rest} data-slot="faq-section" pad="none" class={className}>
   <div class="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
     <SectionHead title={faq.title} lede={faq.lede} layout="stack" titleClass="max-w-[12ch]" class="lg:sticky lg:top-[calc(var(--pricing-top,0px)+2rem)] lg:self-start" />
     <Questions class="max-w-none">
       {
         faq.items.map((item, i) => (
           <Question number={i + 1} open={i === 0} question={item.q}>
-            <p class="text-sm text-foreground/85">{item.a}</p>
+            {answers !== undefined ? <Fragment set:html={answers[i]} /> : <p class="text-sm text-foreground/85">{item.a}</p>}
           </Question>
         ))
       }
     </Questions>
   </div>
-</section>
+</SectionBlock>

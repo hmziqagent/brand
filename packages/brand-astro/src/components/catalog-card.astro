@@ -1,16 +1,16 @@
 ---
 import type { CatalogCardProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
+import type { Root } from "#brand/types.ts";
 import BrandIcon from "./brand-icon.astro";
 import Tag from "./tag.astro";
+import ListRow from "./list-row.astro";
 
 export type { CatalogItem } from "@hmziqrs/brand-core/data";
 
-interface Props extends CatalogCardProps {
-  class?: string;
-}
+type Props = Root<"button", CatalogCardProps>;
 
-const { item, picked = false, class: className } = Astro.props;
+const { item, picked = false, onpick: _onpick, class: className, ...rest } = Astro.props;
 ---
 
 <button
@@ -20,9 +20,10 @@ const { item, picked = false, class: className } = Astro.props;
   aria-pressed={picked ? "true" : "false"}
   aria-label={item.label}
   class={cn(
-    "group flex min-h-[13.5rem] min-w-0 flex-col gap-6 rounded-card p-6 text-left ring-1 ring-foreground/10 transition-shadow duration-200 outline-none hover:ring-foreground/30 focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:not-focus-visible:ring-2 aria-pressed:not-focus-visible:ring-primary motion-reduce:transition-none",
+    "group flex min-h-[13.5rem] min-w-0 flex-col gap-6 rounded-card p-6 text-start ring-1 ring-foreground/10 transition-shadow duration-200 outline-none hover:ring-foreground/30 focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:not-focus-visible:ring-2 aria-pressed:not-focus-visible:ring-primary motion-reduce:transition-none",
     className,
   )}
+  {...rest}
 >
   <span class="flex items-center justify-between gap-3">
     <span class="grid size-10 shrink-0 place-items-center rounded-full text-base text-foreground ring-1 ring-foreground/15 transition-colors group-aria-pressed:bg-primary group-aria-pressed:text-primary-foreground group-aria-pressed:ring-primary">
@@ -37,17 +38,17 @@ const { item, picked = false, class: className } = Astro.props;
     {item.tag && <Tag tone="brand">{item.tag}</Tag>}
   </span>
   <span class="flex flex-col gap-1">
-    <span class="text-xl font-medium text-foreground">{item.title}</span>
+    <span class="text-xl font-medium text-foreground [overflow-wrap:anywhere]">{item.title}</span>
     {item.line && <span class="text-sm text-foreground/80">{item.line}</span>}
   </span>
   {
     item.rows?.length ? (
       <span class="mt-auto flex flex-col gap-2 text-sm">
         {item.rows.map((row) => (
-          <span class="flex items-center justify-between gap-3">
-            <span class="text-foreground/75">{row.label}</span>
-            <Tag class="min-w-0 truncate tabular-nums">{row.value}</Tag>
-          </span>
+          <ListRow as="span" class="text-sm">
+            <span slot="title" class="text-foreground/75">{row.label}</span>
+            <Tag slot="actions" class="min-w-0 shrink truncate tabular-nums">{row.value}</Tag>
+          </ListRow>
         ))}
       </span>
     ) : null
@@ -55,11 +56,12 @@ const { item, picked = false, class: className } = Astro.props;
 </button>
 
 <script>
+  import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
   document.addEventListener("click", (e) => {
     const card = (e.target as Element | null)?.closest<HTMLButtonElement>("[data-slot='catalog-card']");
     if (!card) return;
     const group = card.closest("[data-catalog]") ?? card.parentElement;
     for (const other of group?.querySelectorAll<HTMLButtonElement>("[data-slot='catalog-card']") ?? []) other.setAttribute("aria-pressed", String(other === card));
-    card.dispatchEvent(new CustomEvent("catalog-pick", { bubbles: true, detail: { id: card.dataset.value } }));
+    card.dispatchEvent(new CustomEvent(BRAND_EVENTS.CatalogCard.event, { bubbles: true, detail: { id: card.dataset.value } }));
   });
 </script>

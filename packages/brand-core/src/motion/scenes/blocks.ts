@@ -1,15 +1,5 @@
-import {
-  AmbientLight,
-  DirectionalLight,
-  Group,
-  HemisphereLight,
-  Mesh,
-  PlaneGeometry,
-  Raycaster,
-  ShadowMaterial,
-  Vector2,
-} from "three";
-import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import * as THREE from "three";
+import * as THREE_RoundedBoxGeometry from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { lit, type SceneBuilder } from "./stage.ts";
 
 const SIDE = 0.94;
@@ -30,7 +20,7 @@ const easeIn = (p: number) => p ** 3;
 const clamp = (p: number) => Math.min(1, Math.max(0, p));
 
 export const blocks: SceneBuilder = ({ scene, host, camera, random, moving }) => {
-  const pointer = new Vector2();
+  const pointer = new THREE.Vector2();
   const tilt = { x: 0, y: 0 };
   let inside = false;
   const move = (event: PointerEvent) => {
@@ -43,13 +33,13 @@ export const blocks: SceneBuilder = ({ scene, host, camera, random, moving }) =>
   };
   window.addEventListener("pointermove", move, { passive: true });
   document.addEventListener("pointerleave", away);
-  const ray = new Raycaster();
-  const root = new Group();
+  const ray = new THREE.Raycaster();
+  const root = new THREE.Group();
   root.rotation.set(0.5, -0.66, 0);
   scene.add(root);
 
-  scene.add(new HemisphereLight(0xffffff, 0x808080, 1.1), new AmbientLight(0xffffff, 0.35));
-  const sun = new DirectionalLight(0xffffff, 2.2);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x808080, 1.1), new THREE.AmbientLight(0xffffff, 0.35));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.2);
   sun.position.set(-3, 7, 4);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
@@ -58,13 +48,13 @@ export const blocks: SceneBuilder = ({ scene, host, camera, random, moving }) =>
   Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 0.5, far: 20 });
   root.add(sun, sun.target);
 
-  const floor = new Mesh(new PlaneGeometry(14, 14), new ShadowMaterial({ opacity: 0.28 }));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ opacity: 0.28 }));
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = FLOOR;
   floor.receiveShadow = true;
   root.add(floor);
 
-  const box = new RoundedBoxGeometry(SIDE, SIDE, SIDE, 4, 0.1);
+  const box = new THREE_RoundedBoxGeometry.RoundedBoxGeometry(SIDE, SIDE, SIDE, 4, 0.1);
   const stone = lit("ink", 0.14, 0.7);
   const brand = lit("accent", 1, 0.4);
 
@@ -81,7 +71,7 @@ export const blocks: SceneBuilder = ({ scene, host, camera, random, moving }) =>
 
   const pieces = order.map((cell, i) => {
     const hero = i === order.length - 1;
-    const mesh = new Mesh(box, hero ? brand : stone);
+    const mesh = new THREE.Mesh(box, hero ? brand : stone);
     if (hero) mesh.onBeforeRender = () => brand.emissive.copy(brand.color).multiplyScalar(0.6);
     mesh.castShadow = true;
     mesh.receiveShadow = true;

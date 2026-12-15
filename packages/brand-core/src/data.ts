@@ -26,6 +26,7 @@ export type BookTone = "oxide" | "ink" | "paper";
 export type ExperienceRole = { org: string; role: string; dates: string; year: string; line: string; now?: boolean };
 
 export type StackDiscipline = {
+  href?: string;
   n: string;
   name: string;
   title: string;
@@ -100,6 +101,7 @@ export type PricingTier = {
   note: string[];
   cta: string;
   act: string;
+  href?: string;
   pick?: boolean;
   badge?: string;
   items: string[];
@@ -274,7 +276,7 @@ export type NewsletterMessage = "invalid" | "captcha" | "sending" | "done" | "bu
 export type AuthProvider = {
   id: string;
   label: string;
-  href: string;
+  href?: string;
 };
 
 export type FlowStepData = {

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import type { AppTableFrameProps } from "@hmziqrs/brand-core/props";
 
 	let {
@@ -20,7 +20,7 @@
 		stickyFirstColumn &&
 			cn(
 				"[&_[data-slot=table]_tr>:first-child]:sticky",
-				"[&_[data-slot=table]_tr>:first-child]:left-0",
+				"[&_[data-slot=table]_tr>:first-child]:start-0",
 				"[&_[data-slot=table]_tr>:first-child]:z-10",
 				"[&_[data-slot=table]_tr>:first-child]:bg-background",
 				"[&_[data-slot=table]_tr>:first-child]:max-sm:min-w-0",

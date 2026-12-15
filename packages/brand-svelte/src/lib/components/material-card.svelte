@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { cn } from "$brand/utils.js";
+	import type { HTMLAttributes } from "svelte/elements";
+	import { cn } from "$brand/brand-utils.js";
 	import { shaderLooks } from "@hmziqrs/brand-core/shaders/catalog";
 	import { materialFor } from "@hmziqrs/brand-core/shaders/materials";
 	import ShaderMaterial from "./shader-material.svelte";
@@ -19,7 +20,8 @@
 		animated = false,
 		sizes = "(min-width: 1024px) 33vw, 100vw",
 		class: className,
-	}: MaterialCardProps & { body?: Snippet | string; footer?: Snippet; class?: string } = $props();
+		...rest
+	}: Omit<HTMLAttributes<HTMLElement>, "class"> & MaterialCardProps & { body?: Snippet | string; footer?: Snippet; class?: string } = $props();
 
 	const material = $derived(preset ?? materialFor(seed ?? title));
 	const materialName = $derived(shaderLooks.find((look) => look.id === material)?.name ?? material);
@@ -31,7 +33,7 @@
 {/snippet}
 
 {#snippet chip()}
-	{#if named}<Glass variant="clear" as="span" class="pointer-events-none absolute top-3 left-3 rounded-full px-3 py-1 text-xs">{materialName}</Glass>{/if}
+	{#if named}<Glass variant="clear" as="span" class="pointer-events-none absolute top-3 start-3 rounded-full px-3 py-1 text-xs">{materialName}</Glass>{/if}
 {/snippet}
 
 {#snippet words()}
@@ -43,7 +45,7 @@
 {/snippet}
 
 <article
-	data-slot="material-card"
+	{...rest} data-slot="material-card"
 	class={cn(
 		"group/material relative isolate flex min-h-[26rem] flex-col justify-end overflow-hidden rounded-card p-3 ring-1 ring-foreground/10 transition-[box-shadow] has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring",
 		href && "hover:ring-primary/50",

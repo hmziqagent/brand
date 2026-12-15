@@ -1,15 +1,15 @@
 ---
 import type { HeatFieldProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 
 interface Props extends HeatFieldProps {
   class?: string;
 }
 
-const { cell = 8, lens = 170, lift = 0.9, class: className } = Astro.props;
+const { cell = 8, lens = 170, lift = 0.9, class: className, ...rest} = Astro.props;
 ---
 
-<span data-slot="heat-field" data-options={JSON.stringify({ cell, lens, lift })} class={cn("pointer-events-none absolute inset-0 block", className)} aria-hidden="true">
+<span data-slot="heat-field" data-options={JSON.stringify({ cell, lens, lift })} class={cn("pointer-events-none absolute inset-0 block", className)} aria-hidden="true" {...rest}>
   <canvas class="block h-full w-full"></canvas>
   <span data-heat-base class="hidden text-brand"></span>
   <span data-heat-hot class="hidden text-brand dark:text-yellow"></span>

@@ -4,19 +4,20 @@ import { isCurrent } from "@hmziqrs/brand-core/site";
 import type { NavBarProps } from "@hmziqrs/brand-core/props";
 import type { NavChild, NavItem } from "@hmziqrs/brand-core/vocabulary";
 import { focusRing } from "@hmziqrs/brand-core/recipes";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { site as config } from "#brand/site.ts";
 import Container from "#brand/blocks/site/container.astro";
 import Wordmark from "./wordmark.astro";
 import Glass from "./glass.astro";
 import NavBarMenu, { type MenuItem } from "./nav-bar-menu.astro";
 import NavBarActions from "./nav-bar-actions.astro";
-import NavBarAnnouncement from "./nav-bar-announcement.astro";
+import Announcement from "./announcement.astro";
+import { brandkit_common_more } from "$paraglide/messages/brandkit_common_more.js";
 
 export type { NavChild };
 /** @deprecated use NavItem */
 export type NavLink = NavItem;
-export type NavAnnouncement = { text: string; href: string; preset?: string };
+export type NavAnnouncement = import("@hmziqrs/brand-core/props").AnnouncementItem;
 
 export type Props = NavBarProps & Omit<HTMLAttributes<"header">, "children" | keyof NavBarProps>;
 
@@ -36,8 +37,9 @@ const {
   maker: makerProp,
   href = config.link("/"),
   site: siteAlias,
-  size: _size,
+  size = "wide",
   rowClass,
+  labels,
   class: className,
   ...rest
 } = Astro.props;
@@ -62,25 +64,25 @@ const links: MenuItem[] = (linksProp ?? config.nav).map((item) => {
 });
 
 const half = Math.ceil(links.length / 2);
-const actions = { links, cta, secondary, github, toggle };
+const actions = { links, cta, secondary, github, toggle, labels, size };
 const hasStart = Astro.slots.has("start");
 const hasEnd = Astro.slots.has("end") || Astro.slots.has("extra");
 const hasMenu = Astro.slots.has("menu");
 const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control text-lg", focusRing);
 ---
 
-{announcement && <NavBarAnnouncement announcement={announcement} storageKey={announcementKey} />}
+{announcement && <Announcement announcement={announcement} storageKey={announcementKey} labels={labels?.closeAnnouncement ? { dismiss: labels.closeAnnouncement } : undefined} />}
 {
   variant === "floating" ? (
     <div data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "" : undefined} class={cn("relative z-40 px-4 pt-4", sticky && "sticky top-0", className)} {...rest}>
-      <Glass as="header" variant="clear" class="mx-auto flex h-14 max-w-4xl items-center gap-4 rounded-full py-2 pr-2 pl-6">
+      <Glass as="header" variant="clear" class="mx-auto flex h-14 max-w-4xl items-center gap-4 rounded-full py-2 pe-2 ps-6">
         <a href={href} class={brandClass}>
           <Wordmark name={wordmark} />
           {maker && <span class="hidden text-[0.78em] text-muted-foreground sm:inline">{maker}</span>}
         </a>
         {hasStart && <slot name="start" />}
-        <div class={cn(align === "end" && "ml-auto")}>
-          <NavBarMenu links={links} align={align} />
+        <div class={cn(align === "end" ? "ms-auto" : "me-auto")}>
+          <NavBarMenu links={links} align={align} labels={labels} />
         </div>
         <NavBarActions {...actions} pill>
           {hasEnd && <Fragment slot="end"><slot name="end" /><slot name="extra" /></Fragment>}
@@ -97,10 +99,10 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
       {...rest}
     >
       {variant === "centered" ? (
-        <Container size="wide" class={cn("grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-4", rowClass)}>
+        <Container {size} class={cn("grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-4", rowClass)}>
           <div class="flex min-w-0 items-center gap-2">
             {hasStart && <slot name="start" />}
-            <NavBarMenu links={links.slice(0, half)} />
+            <NavBarMenu links={links.slice(0, half)} labels={labels} />
           </div>
           <a href={href} class={brandClass}>
             <Wordmark name={wordmark} />
@@ -108,7 +110,7 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
           </a>
           <div class="flex items-center justify-end gap-2">
             <div class="hidden lg:block">
-              <NavBarMenu links={links.slice(half)} align="end" label={config.strings.nav.more} />
+              <NavBarMenu links={links.slice(half)} align="end" label={labels?.more ?? brandkit_common_more()} />
             </div>
             <NavBarActions {...actions}>
               {hasEnd && <Fragment slot="end"><slot name="end" /><slot name="extra" /></Fragment>}
@@ -117,14 +119,14 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
           </div>
         </Container>
       ) : (
-        <Container size="wide" class={cn("flex h-14 items-center gap-6", rowClass)}>
+        <Container {size} class={cn("flex h-14 items-center gap-6", rowClass)}>
           <a href={href} class={brandClass}>
             <Wordmark name={wordmark} />
             {maker && <span class="hidden text-[0.78em] text-muted-foreground sm:inline">{maker}</span>}
           </a>
           {hasStart && <slot name="start" />}
-          <div class={cn(align === "end" ? "ml-auto" : "mr-auto")}>
-            <NavBarMenu links={links} align={align} />
+          <div class={cn(align === "end" ? "ms-auto" : "me-auto")}>
+            <NavBarMenu links={links} align={align} labels={labels} />
           </div>
           <NavBarActions {...actions}>
             {hasEnd && <Fragment slot="end"><slot name="end" /><slot name="extra" /></Fragment>}
@@ -146,7 +148,6 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
 </style>
 
 <script>
-  import { onPage } from "@hmziqrs/brand-core/page";
 
   const timers = new WeakMap<HTMLElement, number>();
   const hovered = new WeakMap<HTMLElement, number>();
@@ -196,16 +197,6 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
     timers.set(item, window.setTimeout(() => setOpen(item, false), 150));
   });
 
-  function dismissAnnouncement(target: Element | null) {
-    const dismiss = target?.closest("[data-nav-bar-dismiss]");
-    const strip = dismiss?.closest<HTMLElement>("[data-slot='nav-bar-announcement']");
-    if (!strip) return;
-    strip.hidden = true;
-    try {
-      localStorage.setItem(strip.dataset.key ?? "", strip.dataset.text ?? "");
-    } catch {}
-  }
-
   function closeNavPhone(target: Element | null) {
     const phone = target?.closest("[data-nav-bar-phone]") ?? null;
     closePhone(target?.closest("a[data-nav-bar-link]") ? null : phone);
@@ -220,7 +211,6 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
       return;
     }
     if (!target?.closest("[data-slot='navigation-menu-content']")) closeAll();
-    dismissAnnouncement(target);
     closeNavPhone(target);
   });
 
@@ -237,13 +227,5 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
   document.addEventListener("focusout", (event) => {
     const item = (event.target as Element | null)?.closest<HTMLElement>("[data-nav-bar-item]");
     if (item && !item.contains(event.relatedTarget as Node | null) && triggerOf(item)?.getAttribute("aria-expanded") === "true") setOpen(item, false);
-  });
-
-  onPage(() => {
-    for (const strip of document.querySelectorAll<HTMLElement>("[data-slot='nav-bar-announcement']")) {
-      try {
-        if (localStorage.getItem(strip.dataset.key ?? "") === strip.dataset.text) strip.hidden = true;
-      } catch {}
-    }
   });
 </script>

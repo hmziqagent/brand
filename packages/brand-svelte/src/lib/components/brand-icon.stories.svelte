@@ -27,7 +27,7 @@
 			{ icon: siGithub, name: 'GitHub' },
 			{ icon: siX, name: 'X' },
 			{ icon: siBluesky, name: 'Bluesky' },
-		] as s (s.name)}
+		] as s, i (i)}
 			<a href="/" class="flex items-center gap-2 hover:text-foreground">
 				<BrandIcon icon={s.icon} />
 				{s.name}

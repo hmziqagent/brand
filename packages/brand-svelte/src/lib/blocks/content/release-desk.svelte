@@ -1,11 +1,15 @@
 <script lang="ts">
-	import { fill } from "@hmziqrs/brand-core/strings";
-	import { brandStrings } from "$brand/site.js";
+	import type { HTMLAttributes } from "svelte/elements";
+	import { formatDate } from "@hmziqrs/brand-core/i18n/format";
+	import { brandLocale } from "$brand/i18n.js";
+		import { brandkit_kit_changelog_latest } from "$paraglide/messages/brandkit_kit_changelog_latest.js";
+	import { brandkit_kit_changelog_empty } from "$paraglide/messages/brandkit_kit_changelog_empty.js";
+	import { brandkit_kit_changelog_in } from "$paraglide/messages/brandkit_kit_changelog_in.js";
 	import type { Snippet } from "svelte";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
-	import { dateLabel, dateTime, narrowReleases, type ChangeSpots } from "@hmziqrs/brand-core/changelog";
+	import { ALL_KINDS, dateTime, narrowReleases, type ChangeSpots } from "@hmziqrs/brand-core/changelog";
 	import { type } from "@hmziqrs/brand-core/recipes";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import ProductHero from "$brand/blocks/sections/product-hero.svelte";
 	import MaterialWash from "$brand/components/material-wash.svelte";
 	import DragWindow from "$brand/components/drag-window.svelte";
@@ -17,8 +21,6 @@
 	import ReleaseFilters from "./release-filters.svelte";
 	import type { SpotState } from "./types.js";
 	import type { ReleaseDeskProps } from "@hmziqrs/brand-core/props";
-
-	const t = brandStrings();
 
 	let {
 		releases,
@@ -35,10 +37,16 @@
 		links,
 		search,
 		latest: latestLine = true,
-		class: className,
-	}: ReleaseDeskProps & { window: Snippet<[spot: SpotState]>; class?: string } = $props();
+		labels,
+		class: className, ...rest
+	}: Omit<HTMLAttributes<HTMLElement>, "class"> & ReleaseDeskProps & { window: Snippet<[spot: SpotState]>; class?: string } = $props();
 
-	let kind = $state(t.topics.all);
+		const locale = brandLocale();
+	const latestText = $derived(labels?.latest ?? brandkit_kit_changelog_latest());
+	const emptyText = $derived(labels?.empty ?? brandkit_kit_changelog_empty());
+	const inWords = (value: string) => (labels?.in ? labels.in(value) : brandkit_kit_changelog_in({ kind: value }));
+
+	let kind = $state(ALL_KINDS);
 	let query = $state("");
 	let spot = $state<string | null>(null);
 	let opened = $state<Record<string, boolean>>({});
@@ -60,12 +68,12 @@
 	const allOpen = $derived(folds.length > 0 && folds.every((r) => opened[r.v]));
 </script>
 
-<div data-slot="release-desk" class={cn("pb-24 md:pb-32", className)}>
+<div {...rest} data-slot="release-desk" class={cn("pb-24 md:pb-32", className)}>
 	<ProductHero {title} {accent} {lede}>
-		{#snippet note()}{#if latestLine && latest}<p data-slot="release-latest" class={type.small}>{t.changelog.latest} <span class="font-medium text-foreground">v{latest.v}</span> · <time datetime={dateTime(latest.date)}>{dateLabel(latest.date)}</time></p>{/if}{/snippet}
+		{#snippet note()}{#if latestLine && latest}<p data-slot="release-latest" class={type.small}>{latestText} <span class="font-medium text-foreground">v{latest.v}</span> · <bdi><time datetime={dateTime(latest.date)}>{formatDate(latest.date, locale)}</time></bdi></p>{/if}{/snippet}
 		{#snippet stage()}<MaterialWash {preset} />{/snippet}
 		{#snippet visual()}
-			<DragWindow title={windowTitle} bounds="[data-slot=product-hero]" class="lg:ml-auto lg:max-w-[40rem]">
+			<DragWindow title={windowTitle} bounds="[data-slot=product-hero]" class="lg:ms-auto lg:max-w-[40rem]">
 				{@render win(box)}
 			</DragWindow>
 		{/snippet}
@@ -97,11 +105,11 @@
 				</li>
 			{/each}
 		</ol>
-		<p data-release-empty data-in-words={t.changelog.in} hidden={list.length > 0} class="border-t border-border pt-8 text-lg text-foreground">{t.changelog.empty} “<span data-q>{query}</span>”<span data-in>{kind !== t.topics.all ? ` ${fill(t.changelog.in, { kind })}` : ""}</span>.</p>
+		<p data-release-empty data-in-words={inWords("{kind}")} hidden={list.length > 0} class="border-t border-border pt-8 text-lg text-foreground">{emptyText} “<span data-q>{query}</span>”<span data-in>{kind !== ALL_KINDS ? ` ${inWords(kind)}` : ""}</span>.</p>
 
 		{#if links?.length}
 			<div class="flex flex-wrap gap-3 border-t border-border pt-12">
-				{#each links as l, i (l.href + l.label)}
+				{#each links as l, i (i)}
 					<ButtonLink href={l.href} size="lg" variant={i ? "outline" : "default"} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener" : undefined}>{l.label}{#if l.external}<ArrowUpRight class="lucide" />{/if}</ButtonLink>
 				{/each}
 			</div>

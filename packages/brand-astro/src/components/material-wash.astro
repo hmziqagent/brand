@@ -1,16 +1,16 @@
 ---
 import type { MaterialWashProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import ShaderMaterial from "./shader-material.astro";
 
 interface Props extends MaterialWashProps {
   class?: string;
 }
 
-const { preset = "copper-sweep", class: className } = Astro.props;
+const { preset = "copper-sweep", class: className, ...rest} = Astro.props;
 ---
 
-<div data-slot="material-wash" class={cn("absolute inset-0 overflow-hidden", className)}>
+<div data-slot="material-wash" class={cn("absolute inset-0 overflow-hidden", className)} {...rest}>
   <ShaderMaterial preset={preset} rendering="image" animated={false} controls={false} loading="eager" sizes="100vw" class="absolute inset-0 h-full w-full" />
   <div aria-hidden="true" class="absolute inset-0 bg-background/42 dark:bg-background/56"></div>
 </div>

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn, styleText } from "$brand/utils.js";
+	import { cn, styleText } from "$brand/brand-utils.js";
 	import { WORDMARK_CLASS, logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial } from "@hmziqrs/brand-core/logo";
 	import { shaderPosters } from "@hmziqrs/brand-core/shaders/posters";
 	import { letterStyle } from "./logo-style.js";
@@ -36,7 +36,7 @@
 </script>
 
 {#if !l}
-	<span data-slot="wordmark" class={cn(WORDMARK_CLASS, className)} style={styleText(style)} {...rest}>{name}<i aria-hidden="true" class="ml-[0.07em] inline-block size-[0.36em] bg-primary" ></i></span>
+	<span data-slot="wordmark" class={cn(WORDMARK_CLASS, className)} style={styleText(style)} {...rest}>{name}<i aria-hidden="true" class="ms-[0.07em] inline-block size-[0.36em] bg-primary" ></i></span>
 {:else}
 	<span
 		data-slot="wordmark"

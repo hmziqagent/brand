@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Checkbox } from "$brand/ui/checkbox/index.js";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import type { RowCheckboxProps } from "@hmziqrs/brand-core/props";
 	import type { ComponentProps } from "svelte";
 

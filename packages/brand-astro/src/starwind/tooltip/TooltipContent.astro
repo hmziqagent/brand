@@ -1,7 +1,12 @@
 ---
 import TooltipPrimitive from "@starwind-ui/astro/tooltip";
 import type { HTMLAttributes } from "astro/types";
+import { brandkit_kit_tooltip_default } from "$paraglide/messages/brandkit_kit_tooltip_default.js";
 import { tooltipCaret, tooltipContent, tooltipPositioner } from "./variants";
+
+type TooltipContentLabels = {
+  text: string;
+};
 
 type Props = Omit<HTMLAttributes<"div">, "tabindex" | "tabIndex"> & {
   side?: "top" | "right" | "bottom" | "left";
@@ -11,6 +16,7 @@ type Props = Omit<HTMLAttributes<"div">, "tabindex" | "tabIndex"> & {
   positionerClass?: string;
   portalContainer?: string;
   disablePortal?: boolean;
+  labels?: Partial<TooltipContentLabels>;
 };
 
 const {
@@ -22,8 +28,10 @@ const {
   avoidCollisions = true,
   portalContainer,
   disablePortal = false,
+  labels,
   ...rest
 } = Astro.props;
+const defaultText = labels?.text ?? brandkit_kit_tooltip_default();
 ---
 
 <TooltipPrimitive.Portal
@@ -48,7 +56,7 @@ const {
       {...rest}
       data-slot="tooltip-content"
     >
-      <slot>My tooltip!</slot>
+      <slot>{defaultText}</slot>
 
       <TooltipPrimitive.Arrow class={tooltipCaret()} data-slot="tooltip-arrow">
         <slot name="icon">

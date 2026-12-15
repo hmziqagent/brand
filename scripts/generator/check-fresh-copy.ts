@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
@@ -71,8 +71,7 @@ try {
     console.log("== Type-checking the copy (bun run check)");
     run("bun", ["run", "check"], dest);
   }
-  if (isStatic && !existsSync(join(dest, kind === "astro" ? "dist/index.html" : "build/index.html")))
-    throw new Error("the static build wrote no index.html");
+  if (isStatic) checkLocales(join(dest, kind === "astro" ? "dist" : "build"));
   console.log(`\ncheck:fresh-copy ${kind}: PASS`);
   console.log(
     `(registry served from the local dist/registries build; core: ${coreNote}; the live registry is ${REGISTRY_BASE}/r/${kind}/)`,
@@ -86,6 +85,32 @@ try {
 } finally {
   server.kill();
   packed?.cleanup();
+}
+
+function checkLocales(out: string): void {
+  const settings = JSON.parse(readFileSync(join(dest, "project.inlang/settings.json"), "utf8")) as {
+    baseLocale: string;
+    locales: string[];
+  };
+  const rtl = new Set(["ar", "fa", "he", "ur"]);
+  const pages = settings.locales.map((locale) => {
+    const page =
+      locale === settings.baseLocale
+        ? "index.html"
+        : [`${locale}/index.html`, `${locale}.html`].find((file) => existsSync(join(out, file)));
+    if (page === undefined || !existsSync(join(out, page)))
+      throw new Error(`the static build wrote no ${locale} home page`);
+    const html = readFileSync(join(out, page), "utf8").match(/<html[^>]*>/)?.[0] ?? "";
+    const dir = rtl.has(locale.split("-")[0] ?? locale) ? "rtl" : "ltr";
+    if (!html.includes(`lang="${locale}"`) || !html.includes(`dir="${dir}"`))
+      throw new Error(`${page} opens with ${html || "no <html>"}, not lang="${locale}" dir="${dir}"`);
+    if (locale !== settings.baseLocale) {
+      const inner = [`${locale}/about/index.html`, `${locale}/about.html`].find((file) => existsSync(join(out, file)));
+      if (inner === undefined) throw new Error(`the static build wrote no ${locale} /about page`);
+    }
+    return page;
+  });
+  console.log(`== Static build has ${pages.join(", ")} with the right lang and dir`);
 }
 
 function run(command: string, argv: string[], cwd: string): void {

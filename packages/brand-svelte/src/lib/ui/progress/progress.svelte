@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Progress as ProgressPrimitive } from "bits-ui";
 	import { setContext } from "svelte";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import type { Snippet } from "svelte";
 
 	let {

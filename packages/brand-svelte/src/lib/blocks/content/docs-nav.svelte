@@ -1,7 +1,12 @@
 <script lang="ts">
+	import type { HTMLAttributes } from "svelte/elements";
 	import type { Snippet } from "svelte";
-	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
-	import { cn } from "$brand/utils.js";
+	import { brandkit_kit_docs_nav } from "$paraglide/messages/brandkit_kit_docs_nav.js";
+	import { brandkit_kit_docs_no_match } from "$paraglide/messages/brandkit_kit_docs_no_match.js";
+	import { matchesSearch } from "@hmziqrs/brand-core/i18n/format";
+	import { brandLocale } from "$brand/i18n.js";
+	import { cn } from "$brand/brand-utils.js";
+	import RailNav from "$brand/components/rail-nav.svelte";
 	import type { DocsNavProps } from "@hmziqrs/brand-core/props";
 
 	let {
@@ -9,40 +14,36 @@
 		current,
 		go,
 		query = "",
+		labels,
 		inside,
-		class: className,
-	}: DocsNavProps & { inside?: Snippet; class?: string } = $props();
+		class: className, ...rest
+	}: Omit<HTMLAttributes<HTMLElement>, "class"> & DocsNavProps & { inside?: Snippet; class?: string } = $props();
 
-	const q = $derived(query.trim().toLowerCase());
-	const groups = $derived(menu.map((g) => ({ ...g, pages: g.pages.filter((p) => !q || p.title.toLowerCase().includes(q)) })).filter((g) => g.pages.length > 0));
+	const label = $derived(labels?.label ?? brandkit_kit_docs_nav());
+	const noMatch = (value: string) => (labels?.noMatch ? labels.noMatch(value) : brandkit_kit_docs_no_match({ query: value }));
+	const groups = $derived(menu.map((g) => ({ ...g, pages: g.pages.filter((p) => matchesSearch(p.title, query, brandLocale())) })).filter((g) => g.pages.length > 0));
 </script>
 
-<nav data-slot="docs-menu" aria-label="Docs" class={cn("flex flex-col gap-6 text-sm", className)}>
-	{#each groups as g (g.group ?? "top")}
-		<div class="flex flex-col gap-2">
+<nav {...rest} data-slot="docs-menu" aria-label={label} class={cn("flex flex-col gap-6 text-sm", className)}>
+	{#each groups as g, gi (gi)}
+		<div data-docs-group class="flex flex-col gap-2">
 			{#if g.group}<h2 class="text-xs font-medium text-muted-foreground">{g.group}</h2>{/if}
-			<ul class="flex flex-col border-l">
-				{#each g.pages as p (p.title)}
-					<li>
-						{#if p.key}
-							<a
-								href={go(p.key)}
-								aria-current={p.key === current ? "page" : undefined}
-								class="-ml-px flex border-l border-transparent py-2 pl-4 text-muted-foreground no-underline transition-colors hover:text-foreground aria-[current=page]:border-primary aria-[current=page]:text-foreground motion-reduce:transition-none"
-							>
-								{p.title}
-							</a>
-							{#if p.key === current && inside}{@render inside()}{/if}
-						{:else}
-							<a href={p.href} target="_blank" rel="noreferrer" class="-ml-px flex items-center gap-1 border-l border-transparent py-2 pl-4 text-muted-foreground no-underline transition-colors hover:text-foreground motion-reduce:transition-none">
-								{p.title}<ArrowUpRight class="lucide size-4 opacity-70" />
-							</a>
-						{/if}
-					</li>
-				{/each}
-			</ul>
+			<RailNav
+				items={g.pages.map((p) => ({
+					id: p.key ?? p.href ?? "",
+					label: p.title,
+					href: p.key ? go(p.key) : p.href,
+					external: !p.key,
+					itemAttrs: { "data-docs-page": "" },
+					linkAttrs: p.key ? { "data-docs-key": p.key } : undefined,
+				}))}
+				{current}
+				kind="page"
+			>
+				{#snippet after()}{#if inside}{@render inside()}{/if}{/snippet}
+			</RailNav>
 		</div>
 	{:else}
-		<p class="text-sm text-muted-foreground">No page matches “{query}”.</p>
+		<p class="text-sm text-muted-foreground">{noMatch(query)}</p>
 	{/each}
 </nav>

@@ -1,17 +1,25 @@
 ---
 import SidebarPrimitive from "@starwind-ui/astro/sidebar";
 import type { HTMLAttributes } from "astro/types";
+import { brandkit_kit_sidebar_toggle } from "$paraglide/messages/brandkit_kit_sidebar_toggle.js";
 import { sidebarRail } from "./variants";
 
-type Props = HTMLAttributes<"button">;
+type SidebarRailLabels = {
+  toggle: string;
+};
 
-const { class: className, ...rest } = Astro.props;
+type Props = HTMLAttributes<"button"> & {
+  labels?: Partial<SidebarRailLabels>;
+};
+
+const { class: className, labels, ...rest } = Astro.props;
+const toggleLabel = labels?.toggle ?? brandkit_kit_sidebar_toggle();
 ---
 
 <SidebarPrimitive.Rail
   class={sidebarRail({ class: className })}
   data-sidebar="rail"
-  aria-label="Toggle Sidebar"
+  aria-label={toggleLabel}
   tabindex="-1"
   {...rest}
   data-slot="sidebar-rail"

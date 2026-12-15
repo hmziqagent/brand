@@ -25,19 +25,26 @@
 	import Check from "@lucide/svelte/icons/check";
 	import KeyRound from "@lucide/svelte/icons/key-round";
 	import { siApple, siLinux } from "simple-icons";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
 	import { advanceLoop, bumpPatch, fillVersion, installerStatuses, installerView, loopHeight, loopPath, loopPoint, loopStage, loopStart, loopStops, loopWidth, nearestOnLoop } from "@hmziqrs/brand-core/motion/release-loop";
+	import { brandkit_kit_release_loop_installers } from "$paraglide/messages/brandkit_kit_release_loop_installers.js";
+	import { brandkit_kit_release_loop_label } from "$paraglide/messages/brandkit_kit_release_loop_label.js";
 	import BrandIcon from "./brand-icon.svelte";
 
 	let {
 		version = "0.3.1",
 		steps = releaseSteps,
 		installers = releaseInstallers,
-		label = "Release",
-		listLabel = "Installers for this release",
+		label: labelProp,
+		listLabel: listLabelProp,
+		labels,
 		class: className,
+		...rest
 	}: ReleaseLoopProps & { class?: string } = $props();
+
+	const label = $derived(labelProp ?? labels?.label ?? brandkit_kit_release_loop_label());
+	const listLabel = $derived(listLabelProp ?? labels?.installers ?? brandkit_kit_release_loop_installers());
 
 	const siWindows = { path: "M0 3.449 9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801" };
 	const icon = (os: string) => (os === "mac" ? siApple : os === "linux" ? siLinux : siWindows);
@@ -83,11 +90,12 @@
 	}
 </script>
 
-<div bind:this={root} data-slot="release-loop" class={cn("grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-center lg:gap-12", className)}>
+<div bind:this={root} data-slot="release-loop" class={cn("grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-center lg:gap-12", className)} {...rest}>
 	<div class="min-w-0 sm:py-16">
 		<div
 			bind:this={box}
 			role="presentation"
+			dir="ltr"
 			class="relative mx-auto hidden w-full max-w-[1000px] cursor-crosshair touch-pan-y sm:block"
 			style:aspect-ratio={`${loopWidth} / ${loopHeight}`}
 			onpointermove={aim}
@@ -101,15 +109,15 @@
 				{/each}
 				<circle cx={point.x} cy={point.y} r="4.5" fill="var(--primary)" />
 			</svg>
-			{#each steps as step, n (step.label)}
+			{#each steps as step, n (n)}
 				{@const s = loopStops[n]}
 				<div
 					class={cn(
 						"pointer-events-none absolute w-40 -translate-x-1/2 text-center",
 						n === 0 && "-translate-y-[calc(100%+16px)]",
 						n === 2 && "translate-y-[16px]",
-						n === 1 && "-translate-y-1/2 translate-x-[calc(-100%-20px)] text-right",
-						n === 3 && "translate-x-[20px] -translate-y-1/2 text-left",
+						n === 1 && "-translate-y-1/2 translate-x-[calc(-100%-20px)] text-end",
+						n === 3 && "translate-x-[20px] -translate-y-1/2 text-start",
 					)}
 					style:left="{(s.x / loopWidth) * 100}%"
 					style:top="{(s.y / loopHeight) * 100}%"
@@ -132,7 +140,7 @@
 				<p class="mt-3 grid text-sm text-foreground/85 *:col-start-1 *:row-start-1">{#each logs as l, n (n)}<span aria-hidden="true" class="invisible">{l}</span>{/each}<span>{log}</span></p>
 			</div>
 			<ol class="mt-3 grid grid-cols-2 gap-2">
-				{#each steps as step, n (step.label)}
+				{#each steps as step, n (n)}
 					<li data-active={n === stage.active || undefined} class="group/step rounded-card p-3 ring-1 ring-foreground/10 transition-shadow data-active:ring-primary">
 						<p class="text-sm font-medium text-foreground group-data-active/step:text-brand-ink"><span class="text-muted-foreground tabular-nums">0{n + 1}</span> {step.label}</p>
 						<p class="mt-1 text-xs text-muted-foreground">{step.detail}</p>
@@ -159,9 +167,9 @@
 						<span class="truncate font-mono text-xs text-muted-foreground group-data-bar/row:invisible">{r.target}</span>
 					</span>
 				</span>
-				<span class="flex shrink-0 flex-col items-end gap-1 text-right">
+				<span class="flex shrink-0 flex-col items-end gap-1 text-end">
 					<span class="grid text-xs text-muted-foreground *:col-start-1 *:row-start-1 group-data-[state=published]/row:text-foreground group-data-[state=signed]/row:text-foreground">
-						{#each statuses as s, n (n)}<span aria-hidden="true" class="invisible pl-6">{s}</span>{/each}
+						{#each statuses as s, n (n)}<span aria-hidden="true" class="invisible ps-6">{s}</span>{/each}
 						<span class="flex items-center justify-end gap-2">
 							<span class="grid size-4 place-items-center *:col-start-1 *:row-start-1">
 								<i class="invisible size-2 rounded-full bg-green group-data-[state=published]/row:visible"></i>

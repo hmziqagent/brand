@@ -1,12 +1,12 @@
 ---
 import type { DiagonalHatchProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 
 interface Props extends DiagonalHatchProps {
   class?: string;
 }
 
-const { variant = "corner", spacing = 9, angle = -38, reach, bend, class: className } = Astro.props;
+const { variant = "corner", spacing = 9, angle = -38, reach, bend, class: className, ...rest} = Astro.props;
 const frame = variant === "frame";
 const corners = frame ? ["top-right", "bottom-left"] : ["top-right"];
 const options = { spacing, angle, reach: reach ?? (frame ? 200 : 190), bend: bend ?? (frame ? 0.4 : 0.38) };
@@ -18,10 +18,9 @@ const options = { spacing, angle, reach: reach ?? (frame ? 200 : 190), bend: ben
   aria-hidden="true"
   class={cn(
     "absolute inset-0 overflow-hidden opacity-75",
-    frame ? "[mask-image:radial-gradient(ellipse_44%_50%_at_50%_50%,transparent_42%,black_100%)]" : "[mask-image:linear-gradient(to_right,transparent_0%,rgb(0_0_0/0.15)_35%,black_80%)]",
+    frame ? "[mask-image:radial-gradient(ellipse_44%_50%_at_50%_50%,transparent_42%,black_100%)]" : "[mask-image:linear-gradient(to_right,transparent_0%,rgb(0_0_0/0.15)_35%,black_80%)] rtl:[mask-image:linear-gradient(to_left,transparent_0%,rgb(0_0_0/0.15)_35%,black_80%)]",
     className,
-  )}
->
+  )} {...rest}>
   {
     corners.map((from) => (
       <div class="absolute inset-0">

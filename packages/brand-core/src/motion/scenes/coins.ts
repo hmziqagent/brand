@@ -1,15 +1,8 @@
-import {
-  CylinderGeometry,
-  DoubleSide,
-  Group,
-  Mesh,
-  ShapeGeometry,
-  type BufferGeometry,
-  type MeshBasicMaterial,
-} from "three";
-import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js";
-import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js";
-import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
+import * as THREE from "three";
+import * as THREE_LineSegments2 from "three/examples/jsm/lines/LineSegments2.js";
+import * as THREE_LineSegmentsGeometry from "three/examples/jsm/lines/LineSegmentsGeometry.js";
+import * as THREE_SVGLoader from "three/examples/jsm/loaders/SVGLoader.js";
+import type { BufferGeometry, MeshBasicMaterial } from "three";
 import { FAINT, flat, line, type Built, type SceneBuilder } from "./stage.ts";
 
 export const coinLayouts = ["orbit", "flip", "stack", "helix", "rain", "wall"] as const;
@@ -17,12 +10,12 @@ export type CoinLayout = (typeof coinLayouts)[number];
 
 const SEGMENTS = 72;
 const FALLBACK = "M12 2a10 10 0 1 1 0 20a10 10 0 1 1 0-20zM12 5a7 7 0 1 0 0 14a7 7 0 1 0 0-14z";
-const loader = new SVGLoader();
+const loader = new THREE_SVGLoader.SVGLoader();
 
 function logoGeometry(d: string, size: number) {
   const data = loader.parse(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="${d}"/></svg>`);
-  const geometry = new ShapeGeometry(
-    data.paths.flatMap((p) => SVGLoader.createShapes(p)),
+  const geometry = new THREE.ShapeGeometry(
+    data.paths.flatMap((p) => THREE_SVGLoader.SVGLoader.createShapes(p)),
     6,
   );
   geometry.translate(-12, -12, 0);
@@ -31,7 +24,7 @@ function logoGeometry(d: string, size: number) {
 }
 
 function logo(d: string, size: number, z: number, back: boolean, material: MeshBasicMaterial) {
-  const mesh = new Mesh(logoGeometry(d, size), material);
+  const mesh = new THREE.Mesh(logoGeometry(d, size), material);
   mesh.position.z = z;
   if (back) mesh.rotation.y = Math.PI;
   return mesh;
@@ -57,24 +50,27 @@ function ring(radius: number, depths: number[], squash = 1) {
 }
 
 function segments(positions: number[], material: ReturnType<typeof line>) {
-  const lines = new LineSegments2(new LineSegmentsGeometry().setPositions(positions), material);
+  const lines = new THREE_LineSegments2.LineSegments2(
+    new THREE_LineSegmentsGeometry.LineSegmentsGeometry().setPositions(positions),
+    material,
+  );
   lines.frustumCulled = false;
   return lines;
 }
 
 function coin(icon: string, radius: number, hero: boolean) {
-  const group = new Group();
-  const pivot = new Group();
+  const group = new THREE.Group();
+  const pivot = new THREE.Group();
   group.add(pivot);
   const thick = radius * (hero ? 0.16 : 0.14);
   const half = thick / 2;
-  const body: BufferGeometry = new CylinderGeometry(radius, radius, thick, SEGMENTS, 1).rotateX(Math.PI / 2);
+  const body: BufferGeometry = new THREE.CylinderGeometry(radius, radius, thick, SEGMENTS, 1).rotateX(Math.PI / 2);
   const face = flat(hero ? "accent" : "paper");
   const side = flat(hero ? "accent" : "paper", hero ? 0.72 : 1);
-  pivot.add(new Mesh(body, [side, face, face]));
+  pivot.add(new THREE.Mesh(body, [side, face, face]));
 
   const glyph = flat(hero ? "paper" : "ink", hero ? 1 : 0.8);
-  glyph.side = DoubleSide;
+  glyph.side = THREE.DoubleSide;
   const size = radius * 1.05;
   const faces = [logo(icon, size, half + 0.002, false, glyph), logo(icon, size, -half - 0.002, true, glyph)];
   pivot.add(...faces);
@@ -111,13 +107,13 @@ function coin(icon: string, radius: number, hero: boolean) {
 }
 
 type CoinHandle = ReturnType<typeof coin>;
-type Ctx = { root: Group; hero: string; others: string[]; random: () => number; make: typeof coin };
+type Ctx = { root: THREE.Group; hero: string; others: string[]; random: () => number; make: typeof coin };
 
 const layouts: Record<CoinLayout, (c: Ctx) => Built> = {
   orbit({ make, root, hero, others, random }) {
     const big = make(hero, 1.45, true).group;
     root.add(big);
-    const orbit = new Group();
+    const orbit = new THREE.Group();
     orbit.rotation.set(0.38, 0, -0.22);
     root.add(orbit);
     const start = random() * Math.PI * 2;
@@ -260,7 +256,7 @@ const layouts: Record<CoinLayout, (c: Ctx) => Built> = {
     const cols = 11;
     const rows = 3;
     const step = 0.92;
-    const cells: { c: Group; col: number; row: number }[] = [];
+    const cells: { c: THREE.Group; col: number; row: number }[] = [];
     let k = 0;
     for (let row = 0; row < rows; row++) {
       for (let col = 0; col < cols; col++) {
@@ -288,7 +284,7 @@ export const coins: SceneBuilder = ({ scene, random, settings }) => {
   const list = icons.length ? icons : [FALLBACK];
   const pick = Math.min(Math.max(0, Number(settings?.pick ?? 0)), list.length - 1);
   const layout = coinLayouts.includes(settings?.layout as CoinLayout) ? (settings?.layout as CoinLayout) : "orbit";
-  const root = new Group();
+  const root = new THREE.Group();
   scene.add(root);
   const made: CoinHandle[] = [];
   const make: typeof coin = (...args) => {

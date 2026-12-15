@@ -1,15 +1,17 @@
 <script lang="ts">
-	import { cn } from "$brand/utils.js";
-
+	import { cn } from "$brand/brand-utils.js";
+	import { brandLocale } from "$brand/i18n.js";
+	import { formatNumber } from "@hmziqrs/brand-core/i18n/format";
 	import type { RollingNumberProps } from "@hmziqrs/brand-core/props";
 
-	let { value, format = {}, locale = "en-US", class: className }: RollingNumberProps & { class?: string } = $props();
+	let { value, format = {}, locale, class: className, ...rest}: RollingNumberProps & { class?: string } = $props();
 
-	const text = $derived(new Intl.NumberFormat(locale, format).format(value));
+	const current = brandLocale();
+	const text = $derived(formatNumber(value, locale ?? current, format));
 	const chars = $derived([...text].reverse().map((c, i) => ({ c, key: i })).reverse());
 </script>
 
-<span data-slot="rolling-number" class={cn("inline-flex tabular-nums", className)}>
+<span data-slot="rolling-number" class={cn("inline-flex tabular-nums", className)} {...rest}>
 	<span class="sr-only">{text}</span>
 	{#each chars as { c, key } (key)}
 		{#if c >= "0" && c <= "9"}

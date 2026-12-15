@@ -8,6 +8,7 @@ import type { Command } from "./command.ts";
 export const initUsage = `Usage: hmziq-brand init [options]
 
 Scaffolds brand.config.ts, oxlint.config.ts and .oxfmtrc.json.
+With project.inlang/settings.json, adds an i18n scope: messages, locale-links, intl and rtl, and literal-text as a warning.
 On Node without type stripping it writes brand.config.mjs and oxlint.config.mjs.
   --non-ui   skip the UI scope; keep only comments and suppressions
   --hook     add a .claude/settings.json PostToolUse hook calling hmziq-brand hook
@@ -108,9 +109,22 @@ function uiScope(stylesheet: string | null): string {
     },`;
 }
 
-function brandConfig(nonUi: boolean, stylesheet: string | null, typescript: unknown): string {
-  const scopes = nonUi ? repoScope() : [uiScope(stylesheet), repoScope()].join("\n");
-  const body = `  scopes: [\n${scopes}\n  ],`;
+function i18nScope(): string {
+  const rules = ["messages", "locale-links", "intl", "rtl", "literal-text"];
+  return `    {
+      name: "i18n",
+      paths: ["src"],
+      rules: [],
+      enable: [${rules.map((rule) => `"${rule}"`).join(", ")}],
+      warn: ["rtl", "literal-text"],
+      exempt: { "*": ["**/paraglide/**"] },
+    },`;
+}
+
+function brandConfig(nonUi: boolean, stylesheet: string | null, typescript: unknown, i18n: boolean): string {
+  const parts = nonUi ? [repoScope()] : [uiScope(stylesheet), repoScope()];
+  if (i18n) parts.push(i18nScope());
+  const body = `  scopes: [\n${parts.join("\n")}\n  ],`;
   if (!typescript) return `export default {\n${body}\n};\n`;
   return `import { defineConfig } from "@hmziqrs/brand-check";
 
@@ -182,7 +196,8 @@ export function runInit(argv: string[], cwd: string, typescript: unknown = proce
     return 0;
   }
   const brandName = typescript ? "brand.config.ts" : "brand.config.mjs";
-  writeBrand(cwd, brandName, brandConfig(options.nonUi, findStylesheet(cwd), typescript), options.force);
+  const i18n = existsSync(join(cwd, "project.inlang", "settings.json"));
+  writeBrand(cwd, brandName, brandConfig(options.nonUi, findStylesheet(cwd), typescript, i18n), options.force);
   const legacy = [".oxlintrc.json", ".oxlintrc.jsonc"].find((name) => existsSync(join(cwd, name)));
   const oxlintName = typescript ? "oxlint.config.ts" : "oxlint.config.mjs";
   if (legacy !== undefined) {

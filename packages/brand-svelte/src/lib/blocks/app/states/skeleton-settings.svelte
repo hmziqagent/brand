@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Skeleton } from "$brand/ui/skeleton/index.js";
-	import { cn } from "$brand/utils.js";
+	import SettingsFooter from "$brand/blocks/app/settings/settings-footer.svelte";
+	import { cn } from "$brand/brand-utils.js";
 	import type { SkeletonSettingsProps } from "@hmziqrs/brand-core/props";
 
 	let {
@@ -10,6 +11,7 @@
 		control,
 		footer = false,
 		class: className,
+		...rest
 	}: SkeletonSettingsProps & { class?: string } = $props();
 
 	const rowList = $derived(
@@ -42,8 +44,7 @@
 <div
 	data-slot="skeleton-settings"
 	class={cn("flex flex-col gap-6 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-x-12", className)}
-	aria-hidden="true"
->
+	aria-hidden="true" {...rest}>
 	<div class="flex flex-col gap-2 lg:pt-6">
 		<Skeleton class="h-6 w-32" />
 		<Skeleton class={cn("w-full max-w-72", shapeOf(sectionDescription, description))} />
@@ -81,14 +82,11 @@
 			{/each}
 		</div>
 		{#if footer}
-			<div class="border-t border-border px-4 py-4 sm:px-6">
-				<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-					<div class="min-h-6"></div>
-					<div class="flex flex-wrap items-center gap-2 sm:justify-end">
-						<Skeleton class="h-9 w-28" />
-					</div>
-				</div>
-			</div>
+			<SettingsFooter>
+				{#snippet actions()}
+					<Skeleton class="h-9 w-28" />
+				{/snippet}
+			</SettingsFooter>
 		{/if}
 	</div>
 </div>

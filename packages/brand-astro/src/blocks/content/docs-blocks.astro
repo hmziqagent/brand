@@ -4,17 +4,19 @@ import Notice from "#brand/components/notice.astro";
 import Marker from "#brand/components/marker.astro";
 import CheckList from "#brand/blocks/site/check-list.astro";
 import Table from "#brand/starwind/table/index.ts";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import type { CodeLanguage } from "#brand/components/code-tokenize.ts";
 import type { DocsTone } from "@hmziqrs/brand-core/docs-reference";
 import type { DocsBlocksProps } from "@hmziqrs/brand-core/props";
+import type { Root } from "#brand/types.ts";
 
-type Props = DocsBlocksProps;
+type Props = Root<"div", DocsBlocksProps>;
 
-const { blocks, prefix, html, codeClass } = Astro.props;
+const { blocks, prefix, html, codeClass, class: className, ...rest } = Astro.props;
 const tones: Record<DocsTone, "info" | "success" | "warning" | "destructive"> = { note: "info", tip: "success", caution: "warning", danger: "destructive" };
 ---
 
+<div {...rest} data-slot="docs-blocks" class={cn("contents", className)}>
 {
   blocks.map((b) => {
     if (b.kind === "p") return <p set:html={html(b.html)} />;
@@ -93,8 +95,9 @@ const tones: Record<DocsTone, "info" | "success" | "warning" | "destructive"> = 
           <CheckList items={b.items} />
         </div>
       );
-    if (b.kind === "quote") return <blockquote data-slot="docs-quote" class="border-l-2 border-primary pl-4" set:html={html(b.html)} />;
+    if (b.kind === "quote") return <blockquote data-slot="docs-quote" class="border-s-2 border-primary ps-4" set:html={html(b.html)} />;
     if (b.kind === "hr") return <hr class="my-2 border-border" />;
     return null;
   })
 }
+</div>

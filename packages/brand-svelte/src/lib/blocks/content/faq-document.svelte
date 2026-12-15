@@ -11,6 +11,7 @@
 
 	let {
 		data,
+		open = false,
 		after,
 		class: className,
 		...rest
@@ -21,14 +22,15 @@
 		} = $props();
 
 	const c = faqDocumentClasses;
+	const isOpen = (id: string) => (typeof open === 'boolean' ? open : open.includes(id));
 </script>
 
 <SitePage title={data.title} accent={data.accent} class={className} {after} {...rest}>
 	<div data-slot="faq-document" class={c.stack}>
 		<Questions>
 			{#each data.entries as entry, i (entry.id)}
-				<Question id={entry.id} number={i + 1} question={entry.q} open={i === 0}>
-					<p class={c.answer}>{entry.a}</p>
+				<Question id={entry.id} number={i + 1} question={entry.q} open={isOpen(entry.id)}>
+					<RichBlocks blocks={entry.blocks ?? [['p', entry.a ?? ''] as const]} class={c.answer} />
 				</Question>
 			{/each}
 		</Questions>

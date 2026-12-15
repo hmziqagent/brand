@@ -3,11 +3,17 @@ import ToastPrimitive from "@starwind-ui/astro/toast";
 import { X } from "@lucide/astro";
 import type { HTMLAttributes } from "astro/types";
 import type { VariantProps } from "tailwind-variants";
+import { brandkit_common_close } from "$paraglide/messages/brandkit_common_close.js";
 import { toastClose, toastContent, toastItem } from "./variants";
 
-type Props = HTMLAttributes<"div"> & VariantProps<typeof toastItem>;
+type CloseLabels = { close: string };
 
-const { class: className, variant = "default", ...rest } = Astro.props;
+type Props = HTMLAttributes<"div"> & VariantProps<typeof toastItem> & {
+  labels?: Partial<CloseLabels>;
+};
+
+const { class: className, variant = "default", labels, ...rest } = Astro.props;
+const closeLabel = labels?.close ?? brandkit_common_close();
 ---
 
 <ToastPrimitive.Root
@@ -20,7 +26,7 @@ const { class: className, variant = "default", ...rest } = Astro.props;
     <slot />
   </ToastPrimitive.Content>
 
-  <ToastPrimitive.Close class={toastClose()} data-slot="toast-close">
+  <ToastPrimitive.Close class={toastClose()} aria-label={closeLabel} data-slot="toast-close">
     <X class="size-4" />
   </ToastPrimitive.Close>
 </ToastPrimitive.Root>

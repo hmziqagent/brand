@@ -3,7 +3,7 @@ import type { MaterialStageProps } from "@hmziqrs/brand-core/props";
 import type { Root } from "#brand/types.ts";
 import { shaderLooks } from "@hmziqrs/brand-core/shaders/catalog";
 import { materialFor } from "@hmziqrs/brand-core/shaders/materials";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import ShaderMaterial from "#brand/components/shader-material.astro";
 
 type Props = Root<"div", MaterialStageProps>;
@@ -28,7 +28,7 @@ const pad = { sm: "p-3 sm:p-6", md: "p-4 sm:p-8 md:p-12", lg: "p-6 sm:p-12 md:p-
 
 <div data-slot="material-stage" class={cn("relative isolate overflow-hidden rounded-card ring-1 ring-foreground/10", pad[padding], className)} {...rest}>
   <ShaderMaterial preset={material} rendering={animated ? "live" : "image"} animated={animated} controls={animated} sizes={sizes} class="absolute inset-0 -z-10" />
-  {named && <span class="absolute top-3 left-3 rounded-full border bg-background px-3 py-1 text-xs">{materialName}</span>}
+  {named && <span class="absolute top-3 start-3 rounded-full border bg-background px-3 py-1 text-xs">{materialName}</span>}
   {
     window === "none" ? (
       <slot />

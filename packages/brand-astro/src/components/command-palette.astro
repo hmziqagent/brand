@@ -2,10 +2,20 @@
 import type { CommandPaletteAction, CommandPaletteItem } from "@hmziqrs/brand-core/data";
 import type { CommandPaletteProps } from "@hmziqrs/brand-core/props";
 import { CornerDownLeft } from "@lucide/astro";
-import { cn, type AstroPiece, pageId } from "#brand/utils.ts";
+import { cn, type AstroPiece, pageId } from "#brand/brand-utils.ts";
 import type { Root } from "#brand/types.ts";
 import { Kbd } from "#brand/starwind/kbd/index.ts";
 import Glass from "#brand/components/glass.astro";
+import ListRow from "#brand/components/list-row.astro";
+import { getLocale } from "$paraglide/runtime.js";
+import { brandkit_common_open } from "$paraglide/messages/brandkit_common_open.js";
+import { brandkit_command_palette_actions } from "$paraglide/messages/brandkit_command_palette_actions.js";
+import { brandkit_command_palette_actions_for } from "$paraglide/messages/brandkit_command_palette_actions_for.js";
+import { brandkit_command_palette_nothing_matches } from "$paraglide/messages/brandkit_command_palette_nothing_matches.js";
+import { brandkit_command_palette_placeholder } from "$paraglide/messages/brandkit_command_palette_placeholder.js";
+import { brandkit_command_palette_search_actions } from "$paraglide/messages/brandkit_command_palette_search_actions.js";
+import { brandkit_command_palette_suggestions } from "$paraglide/messages/brandkit_command_palette_suggestions.js";
+import { brandkit_command_palette_title } from "$paraglide/messages/brandkit_command_palette_title.js";
 
 export type PaletteAction = CommandPaletteAction & { icon?: AstroPiece };
 export type PaletteItem = Omit<CommandPaletteItem, "actions"> & { icon?: AstroPiece; actions?: PaletteAction[] };
@@ -13,30 +23,48 @@ export type PaletteGroup = { heading: string; items: PaletteItem[] };
 
 type Props = Root<"div", Omit<CommandPaletteProps, "groups"> & { groups: PaletteGroup[] }>;
 
-const { groups, open = false, modal = true, placeholder = "Search pages, projects and commands…", class: className, ...rest } = Astro.props;
+const { groups, open = false, modal = true, placeholder, hotkey = true, labels, class: className, ...rest } = Astro.props;
+
+const t = {
+  title: labels?.title ?? brandkit_command_palette_title(),
+  placeholder: placeholder ?? labels?.placeholder ?? brandkit_command_palette_placeholder(),
+  suggestions: labels?.suggestions ?? brandkit_command_palette_suggestions(),
+  nothingMatches: labels?.nothingMatches ?? ((query: string) => brandkit_command_palette_nothing_matches({ search: query })),
+  open: labels?.open ?? brandkit_common_open(),
+  actions: labels?.actions ?? brandkit_command_palette_actions(),
+  searchActions: labels?.searchActions ?? brandkit_command_palette_search_actions(),
+  actionsFor: labels?.actionsFor ?? ((title: string) => brandkit_command_palette_actions_for({ title })),
+};
 
 const items = groups.flatMap((group) => group.items);
 const current = items[0];
 const currentActions = current?.actions ?? [];
 const Host = modal ? "dialog" : "div";
 const uid = pageId(Astro.locals, "command-palette");
+const locale = getLocale();
 ---
 
 <Host
   data-command-dialog={modal || undefined}
-  aria-label={modal ? "Command palette" : undefined}
+  aria-label={modal ? t.title : undefined}
   class={modal ? "fixed top-[14vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 bg-transparent p-0 outline-none backdrop:bg-background/50 open:animate-in open:fade-in-0 motion-reduce:animate-none" : "contents"}
 >
   <Glass
     data-command-palette
     data-open={open && modal ? "" : undefined}
+    data-locale={locale}
+    data-hotkey={hotkey ? undefined : "false"}
+    data-label-open={t.open}
+    data-label-nothing-matches={t.nothingMatches("{search}")}
+    data-label-actions-for={t.actionsFor("{title}")}
+    data-slot="command-palette"
     variant="smoke"
     class={cn("relative flex flex-col overflow-hidden rounded-overlay shadow-overlay", className)}
     {...rest}
   >
     <div role="presentation" data-command-body>
       <div role="application" data-command-root tabindex="-1" class="flex flex-col">
-        <label for={`${uid}-input`} data-command-input-label class="sr-only">Command palette</label>
+        <label for={`${uid}-input`} data-command-input-label class="sr-only">{t.title}</label>
         <div class="flex h-14 items-center gap-3 px-6">
           <input
             id={`${uid}-input`}
@@ -46,7 +74,7 @@ const uid = pageId(Astro.locals, "command-palette");
             aria-autocomplete="list"
             aria-controls={`${uid}-list`}
             data-command-input
-            placeholder={placeholder}
+            placeholder={t.placeholder}
             autocomplete="off"
             autocorrect="off"
             spellcheck="false"
@@ -59,7 +87,7 @@ const uid = pageId(Astro.locals, "command-palette");
           id={`${uid}-list`}
           tabindex="0"
           role="listbox"
-          aria-label="Suggestions..."
+          aria-label={t.suggestions}
           data-command-list
           class="max-h-[22rem] overflow-y-auto border-t px-2 py-2 outline-none [scrollbar-width:thin] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
         >
@@ -72,35 +100,36 @@ const uid = pageId(Astro.locals, "command-palette");
                     {group.items.map((item) => {
                       const Icon = item.icon;
                       return (
-                      <div
-                        id={`${uid}-option-${items.indexOf(item)}`}
-                        role="option"
-                        aria-selected="false"
-                        aria-disabled="false"
-                        data-command-item
-                        data-value={item.id}
-                        data-group=""
-                        data-title={item.title}
-                        data-primary={item.primary}
-                        data-href={item.href}
-                        data-keywords={JSON.stringify([item.title, item.subtitle ?? "", item.kind ?? "", ...(item.keywords ?? [])])}
-                        data-actions={JSON.stringify((item.actions ?? []).map((action) => ({ label: action.label, shortcut: action.shortcut, href: action.href })))}
-                        class="group/item flex h-11 cursor-default items-center gap-3 rounded-control px-3 text-sm outline-none data-selected:bg-foreground/8"
-                      >
-                        <span class="grid size-7 shrink-0 place-items-center rounded-control border text-muted-foreground transition-colors group-data-selected/item:border-primary/50 group-data-selected/item:text-brand-ink [&_svg]:size-4">
-                          {Icon && <Icon class="lucide" />}
-                        </span>
-                        <span class="truncate">{item.title}</span>
-                        {item.subtitle && <span class="truncate text-muted-foreground">{item.subtitle}</span>}
-                        <span class="ml-auto flex shrink-0 items-center gap-3 pl-3 text-xs text-muted-foreground">
-                          {item.shortcut && <span class="flex gap-1">{item.shortcut.map((key) => <Kbd class="bg-foreground/8">{key}</Kbd>)}</span>}
-                          {item.kind && <span>{item.kind}</span>}
-                        </span>
-                        {(item.actions ?? []).map((action, j) => {
-                          const ActionIcon = action.icon;
-                          return ActionIcon && <template data-action-icon={j}><ActionIcon class="lucide" /></template>;
-                        })}
-                      </div>
+                        <ListRow
+                          id={`${uid}-option-${items.indexOf(item)}`}
+                          role="option"
+                          aria-selected="false"
+                          aria-disabled="false"
+                          data-command-item
+                          data-value={item.id}
+                          data-group=""
+                          data-title={item.title}
+                          data-primary={item.primary}
+                          data-href={item.href}
+                          data-keywords={JSON.stringify([item.title, item.subtitle ?? "", item.kind ?? "", ...(item.keywords ?? [])])}
+                          data-actions={JSON.stringify((item.actions ?? []).map((action) => ({ label: action.label, shortcut: action.shortcut, href: action.href })))}
+                          href={item.href}
+                          class="group/item min-h-11 cursor-default rounded-control px-3 py-2 text-sm outline-none data-selected:bg-foreground/8"
+                        >
+                          <span slot="leading" class="grid size-7 shrink-0 place-items-center rounded-control border text-muted-foreground transition-colors group-data-selected/item:border-primary/50 group-data-selected/item:text-brand-ink [&_svg]:size-4">
+                            {Icon && <Icon class="lucide" />}
+                          </span>
+                          <span slot="title">{item.title}</span>
+                          <span slot="meta" class="text-muted-foreground">{item.subtitle}</span>
+                          <span slot="actions" class="flex items-center gap-3 text-xs text-muted-foreground">
+                            {item.shortcut && <span class="flex gap-1">{item.shortcut.map((key) => <Kbd class="bg-foreground/8">{key}</Kbd>)}</span>}
+                            {item.kind && <span>{item.kind}</span>}
+                            {(item.actions ?? []).map((action, j) => {
+                              const ActionIcon = action.icon;
+                              return ActionIcon && <template data-action-icon={j}><ActionIcon class="lucide" /></template>;
+                            })}
+                          </span>
+                        </ListRow>
                       );
                     })}
                   </div>
@@ -114,15 +143,15 @@ const uid = pageId(Astro.locals, "command-palette");
         </div>
 
         <div class="flex h-11 items-center gap-3 border-t px-4 text-xs">
-          <span class="flex min-w-0 items-center gap-2 text-muted-foreground"><slot name="context" /></span>
+          <span class="min-w-0 flex-1 truncate text-muted-foreground"><slot name="context" /></span>
           {
             current && (
               <button
                 type="button"
                 data-command-open
-                class="ml-auto flex items-center gap-2 rounded-control px-2 py-1 font-medium transition-colors outline-none hover:bg-foreground/8 focus-visible:ring-3 focus-visible:ring-ring/50"
+                class="ms-auto flex shrink-0 items-center gap-2 rounded-control px-2 py-1 font-medium transition-colors outline-none hover:bg-foreground/8 focus-visible:ring-3 focus-visible:ring-ring/50"
               >
-                <span data-command-primary>{current.primary ?? "Open"}</span>
+                <span data-command-primary>{current.primary ?? t.open}</span>
                 <Kbd class="bg-foreground/8"><CornerDownLeft class="lucide" /></Kbd>
               </button>
             )
@@ -131,14 +160,14 @@ const uid = pageId(Astro.locals, "command-palette");
             {
               currentActions.length > 0 && (
                 <>
-                  <span aria-hidden="true" class="h-4 w-px bg-border"></span>
+                  <span aria-hidden="true" class="h-4 w-px shrink-0 bg-border"></span>
                   <button
                     type="button"
                     aria-expanded="false"
                     data-command-actions-toggle
-                    class="flex items-center gap-2 rounded-control px-2 py-1 text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-expanded:text-foreground"
+                    class="flex shrink-0 items-center gap-2 rounded-control px-2 py-1 text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-expanded:text-foreground"
                   >
-                    Actions<span class="flex gap-1"><Kbd class="bg-foreground/8">⌘</Kbd><Kbd class="bg-foreground/8">K</Kbd></span>
+                    {t.actions}<span class="flex gap-1"><Kbd class="bg-foreground/8">⌘</Kbd><Kbd class="bg-foreground/8">K</Kbd></span>
                   </button>
                 </>
               )
@@ -152,14 +181,14 @@ const uid = pageId(Astro.locals, "command-palette");
               data-command-actions-toggle
               class="flex items-center gap-2 rounded-control px-2 py-1 text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-expanded:text-foreground"
             >
-              Actions<span class="flex gap-1"><Kbd class="bg-foreground/8">⌘</Kbd><Kbd class="bg-foreground/8">K</Kbd></span>
+              {t.actions}<span class="flex gap-1"><Kbd class="bg-foreground/8">⌘</Kbd><Kbd class="bg-foreground/8">K</Kbd></span>
             </button>
           </template>
         </div>
       </div>
 
       <template data-command-actions-panel>
-        <Glass variant="smoke" class="absolute right-3 bottom-13 w-72 overflow-hidden rounded-overlay shadow-overlay">
+        <Glass variant="smoke" class="absolute end-3 bottom-13 w-72 overflow-hidden rounded-overlay shadow-overlay">
           <div role="application" data-command-actions-root>
             <div role="listbox" data-command-actions-list class="p-2">
               <p data-command-actions-title class="px-3 pt-2 pb-1 text-xs font-medium text-muted-foreground"></p>
@@ -171,7 +200,7 @@ const uid = pageId(Astro.locals, "command-palette");
               aria-expanded="true"
               aria-autocomplete="list"
               data-command-actions-input
-              placeholder="Search actions…"
+              placeholder={t.searchActions}
               class="h-10 w-full border-t bg-transparent px-4 text-sm outline-none placeholder:text-muted-foreground"
             />
           </div>
@@ -183,8 +212,9 @@ const uid = pageId(Astro.locals, "command-palette");
 </Host>
 
 <script>
+  import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
   import { mountEach } from "@hmziqrs/brand-core/page";
-  import { computeCommandScore } from "@hmziqrs/brand-core/command-score";
+  import { searchScore } from "@hmziqrs/brand-core/command-score";
 
   type Action = { label: string; shortcut?: string[]; href?: string };
 
@@ -236,7 +266,7 @@ const uid = pageId(Astro.locals, "command-palette");
     el.append(label);
     if (action.shortcut?.length) {
       const wrap = document.createElement("span");
-      wrap.className = "ml-auto";
+      wrap.className = "ms-auto";
       const keys = document.createElement("span");
       keys.className = "flex gap-1";
       keys.append(...action.shortcut.map(key));
@@ -260,6 +290,11 @@ const uid = pageId(Astro.locals, "command-palette");
     private readonly panelTemplate: HTMLTemplateElement;
     private readonly emptyTemplate: HTMLTemplateElement;
     private readonly keyTemplate: HTMLTemplateElement;
+    private readonly openLabel: string;
+    private readonly nothingMatchesLabel: string;
+    private readonly actionsForLabel: string;
+    private readonly locale: string;
+    private readonly hotkey: boolean;
     private readonly keyOf = (label: string) => {
       const el = needChild<HTMLElement>(this.keyTemplate.content).cloneNode(true) as HTMLElement;
       el.textContent = label;
@@ -286,6 +321,11 @@ const uid = pageId(Astro.locals, "command-palette");
       this.panelTemplate = need<HTMLTemplateElement>(palette, "[data-command-actions-panel]");
       this.emptyTemplate = need<HTMLTemplateElement>(palette, "[data-command-empty-template]");
       this.keyTemplate = need<HTMLTemplateElement>(palette, "[data-command-key]");
+      this.openLabel = palette.dataset.labelOpen ?? "";
+      this.nothingMatchesLabel = palette.dataset.labelNothingMatches ?? "";
+      this.actionsForLabel = palette.dataset.labelActionsFor ?? "";
+      this.locale = palette.dataset.locale ?? "en";
+      this.hotkey = palette.dataset.hotkey !== "false";
     }
 
     private options() {
@@ -306,7 +346,7 @@ const uid = pageId(Astro.locals, "command-palette");
 
     private syncFooter() {
       const el = this.currentEl();
-      if (this.primary) this.primary.textContent = el?.dataset.primary ?? "Open";
+      if (this.primary) this.primary.textContent = el?.dataset.primary ?? this.openLabel;
       if (this.actionsGroup) this.actionsGroup.replaceChildren(...(el && parseActions(el).length ? [this.actionsTemplate.content.cloneNode(true)] : []));
     }
 
@@ -321,10 +361,10 @@ const uid = pageId(Astro.locals, "command-palette");
     private filter() {
       const search = this.input.value;
       const scores = new Map<HTMLElement, number>(
-        this.options().map((el): [HTMLElement, number] => [el, search && el.dataset.value ? computeCommandScore(el.dataset.value, search, JSON.parse(el.dataset.keywords ?? "[]") as string[]) : 0]),
+        this.options().map((el): [HTMLElement, number] => [el, searchScore(JSON.parse(el.dataset.keywords ?? "[]") as string[], search, this.locale)]),
       );
       const score = (el: HTMLElement) => scores.get(el) ?? 0;
-      for (const el of this.options()) el.hidden = Boolean(search) && !(score(el) > 0);
+      for (const el of this.options()) el.hidden = !(score(el) > 0);
       const order = new Map<HTMLElement, number>(this.options().map((el, i): [HTMLElement, number] => [el, i]));
       const sorted = [...this.options()].sort((a, b) => score(b) - score(a) || (order.get(a) ?? 0) - (order.get(b) ?? 0));
       for (const el of sorted) el.parentElement?.append(el);
@@ -332,13 +372,13 @@ const uid = pageId(Astro.locals, "command-palette");
       const groupOrder = new Map<HTMLElement, number>(this.groups().map((el, i): [HTMLElement, number] => [el, i]));
       const sortedGroups = [...this.groups()].sort((a, b) => groupScore(b) - groupScore(a) || (groupOrder.get(a) ?? 0) - (groupOrder.get(b) ?? 0));
       for (const group of sortedGroups) {
-        group.hidden = Boolean(search) && !group.querySelector("[data-command-item]:not([hidden])");
+        group.hidden = !group.querySelector("[data-command-item]:not([hidden])");
         this.viewport.append(group);
       }
       this.viewport.querySelector("[data-command-empty]")?.remove();
       if (this.options().length && !this.visible().length) {
         const empty = needChild<HTMLElement>(this.emptyTemplate.content).cloneNode(true) as HTMLElement;
-        empty.textContent = `Nothing matches “${search}”.`;
+        empty.textContent = this.nothingMatchesLabel.replace("{search}", () => search);
         this.viewport.prepend(empty);
       }
       this.highlight(this.visible()[0] ?? null);
@@ -355,9 +395,9 @@ const uid = pageId(Astro.locals, "command-palette");
 
     private filterPanel() {
       if (!this.panel || !this.panelInput) return;
-      const q = this.panelInput.value.trim().toLowerCase();
+      const q = this.panelInput.value;
       const target = need<HTMLElement>(this.panel, "[data-command-actions-items]");
-      target.replaceChildren(...this.panelActions.filter(({ action }) => action.label.toLowerCase().includes(q)).map((entry) => paletteAction(this.panelActionFor, this.keyOf, entry)));
+      target.replaceChildren(...this.panelActions.filter(({ action }) => searchScore([action.label], q, this.locale) > 0).map((entry) => paletteAction(this.panelActionFor, this.keyOf, entry)));
       this.highlightPanel(target.querySelector<HTMLElement>("[data-command-item]"));
     }
 
@@ -389,8 +429,9 @@ const uid = pageId(Astro.locals, "command-palette");
       if (!actions.length) return;
       this.panel = needChild<HTMLElement>(this.panelTemplate.content).cloneNode(true) as HTMLElement;
       need(this.panel, "[data-command-actions-title]").textContent = el.dataset.title ?? "";
+      need(this.panel, "[data-command-actions-root]").setAttribute("aria-label", this.actionsForLabel.replace("{title}", () => el.dataset.title ?? ""));
       this.panelInput = this.panel.querySelector<HTMLInputElement>("[data-command-actions-input]");
-      this.panelActions = actions.map((action, j) => ({ action, icon: el.querySelector<HTMLTemplateElement>(`:scope > template[data-action-icon="${j}"]`) }));
+      this.panelActions = actions.map((action, j) => ({ action, icon: el.querySelector<HTMLTemplateElement>(`template[data-action-icon="${j}"]`) }));
       this.panelAc = new AbortController();
       this.body.append(this.panel);
       this.panelInput?.addEventListener("input", () => this.filterPanel(), { signal: this.panelAc.signal });
@@ -406,7 +447,7 @@ const uid = pageId(Astro.locals, "command-palette");
 
     private choose(el: HTMLElement, action?: Action) {
       const href = action ? action.href : el.dataset.href;
-      this.palette.dispatchEvent(new CustomEvent("select", { bubbles: true, detail: { id: el.dataset.value, action: action?.label } }));
+      this.palette.dispatchEvent(new CustomEvent(BRAND_EVENTS.CommandPalette.event, { bubbles: true, detail: { id: el.dataset.value, action: action?.label } }));
       this.removePanel();
       if (this.dialog?.open) this.dialog.close();
       if (href) location.assign(href);
@@ -434,7 +475,7 @@ const uid = pageId(Astro.locals, "command-palette");
       }, { signal });
       this.body.addEventListener("click", (event) => this.onClick(event), { signal });
       this.body.addEventListener("keydown", (event) => this.onKeydown(event), { signal });
-      window.addEventListener("keydown", (event) => this.onWindowKeydown(event), { signal });
+      if (this.hotkey) window.addEventListener("keydown", (event) => this.onWindowKeydown(event), { signal });
       const dialog = this.dialog;
       if (!dialog) return;
       dialog.addEventListener("click", (event) => {

@@ -7,7 +7,7 @@
 	let { kind, count, tone, ...rest }: KindTagProps & Omit<HTMLAttributes<HTMLSpanElement>, keyof KindTagProps> = $props();
 </script>
 
-<Tag tone={tone ?? KIND_TONE[kind]} data-kind={kind} {...rest}>
+<Tag {...rest} data-slot="kind-tag" tone={tone ?? KIND_TONE[kind]} data-kind={kind}>
 	{kind}
 	{#if count !== undefined}{` ${count}`}{/if}
 </Tag>

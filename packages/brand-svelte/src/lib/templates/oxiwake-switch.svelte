@@ -3,7 +3,7 @@
 	import Sun from "@lucide/svelte/icons/sun";
 	import HorizonRings from "$brand/components/horizon-rings.svelte";
 	import StatusRing from "$brand/components/status-ring.svelte";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 
 	let { awake = $bindable(true), motion = true, class: className }: { awake?: boolean; motion?: boolean; class?: string } = $props();
 
@@ -27,7 +27,7 @@
 		<div class="px-6 pt-8 pb-2 md:px-12 md:pt-12 md:pb-6">
 			<HorizonRings seed="oxiwake" {awake} ripple={motion} />
 		</div>
-		<div class="flex flex-col gap-6 border-t p-6 md:border-t-0 md:border-l md:p-12">
+		<div class="flex flex-col gap-6 border-t p-6 md:border-t-0 md:border-s md:p-12">
 			<div role="group" aria-label="Keep this computer awake" class="grid grid-cols-2 gap-1 rounded-control border p-1">
 				<button type="button" aria-pressed={!awake} onclick={() => (awake = false)} class="flex h-10 items-center justify-center gap-2 rounded-control text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-foreground aria-pressed:text-background">
 					<Moon class="lucide size-4" />ow off
@@ -40,7 +40,7 @@
 				<StatusRing state={awake ? "on" : "off"} color="var(--foreground)" />{awake ? "Staying awake" : "Free to sleep"}
 			</p>
 			<dl class="flex flex-col divide-y border-y text-sm">
-				{#each rows as row (row.label)}
+				{#each rows as row, i (i)}
 					<div class="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3 py-3">
 						<dt class="text-muted-foreground">{row.label}</dt>
 						<dd>{row.value}</dd>

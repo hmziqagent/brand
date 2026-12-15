@@ -1,10 +1,11 @@
 <script lang="ts">
+	import type { HTMLAttributes } from "svelte/elements";
 	import { type } from '@hmziqrs/brand-core/recipes';
 	import { cvLatest, cvProjectItems, cvProjectsLine, cvRoleKey, type CvData } from '@hmziqrs/brand-core/cv-page';
 	import Printer from '@lucide/svelte/icons/printer';
 	import Download from '@lucide/svelte/icons/download';
 	import { socialIcon, type SocialPlatform } from '@hmziqrs/brand-core/social';
-	import { cn } from '$brand/utils.js';
+	import { cn } from '$brand/brand-utils.js';
 	import Container from '$brand/blocks/site/container.svelte';
 	import ButtonLink from '$brand/blocks/site/button-link.svelte';
 	import { Button } from '$brand/ui/button/index.js';
@@ -15,8 +16,23 @@
 	import ReleaseTimeline from '$brand/blocks/content/release-timeline.svelte';
 	import type { Release } from '$brand/blocks/content/types.js';
 	import type { CvPageProps } from '@hmziqrs/brand-core/props';
+	import { brandkit_cv_contact } from '$paraglide/messages/brandkit_cv_contact.js';
+	import { brandkit_cv_experience } from '$paraglide/messages/brandkit_cv_experience.js';
+	import { brandkit_cv_print } from '$paraglide/messages/brandkit_cv_print.js';
+	import { brandkit_cv_projects } from '$paraglide/messages/brandkit_cv_projects.js';
+	import { brandkit_cv_projects_kind } from '$paraglide/messages/brandkit_cv_projects_kind.js';
+	import { brandkit_cv_skills } from '$paraglide/messages/brandkit_cv_skills.js';
+	import { brandkit_cv_stack } from '$paraglide/messages/brandkit_cv_stack.js';
 
-	let { data: cv, class: className }: CvPageProps & { class?: string } = $props();
+	let { data: cv, labels, class: className, ...rest }: Omit<HTMLAttributes<HTMLElement>, "class"> & CvPageProps & { class?: string } = $props();
+
+	const contactLabel = $derived(labels?.contact ?? brandkit_cv_contact());
+	const experienceLabel = $derived(labels?.experience ?? brandkit_cv_experience());
+	const skillsLabel = $derived(labels?.skills ?? brandkit_cv_skills());
+	const projectsLabel = $derived(labels?.projects ?? brandkit_cv_projects());
+	const printLabel = $derived(labels?.print ?? brandkit_cv_print());
+	const kindLabel = $derived(labels?.kind ?? brandkit_cv_projects_kind());
+	const stackLabel = (org: string) => labels?.stack?.(org) ?? brandkit_cv_stack({ org });
 
 	const platformFor = (id: CvData['contact'][number]['id']): SocialPlatform => (id === 'email' ? 'mail' : id);
 	const named = (id: CvData['contact'][number]['id']) => socialIcon(platformFor(id)).kind === 'name';
@@ -38,17 +54,17 @@
 			<span class={cn('text-sm', x.now ? 'text-brand-ink' : 'text-muted-foreground')}>{x.dates}</span>
 		</p>
 		<ul class="mt-1 flex max-w-[52rem] flex-col gap-3 print:gap-1">
-			{#each x.lines as line (line)}
+			{#each x.lines as line, k (k)}
 				<li class="grid grid-cols-[0.5rem_minmax(0,1fr)] items-baseline gap-3 text-base text-foreground/90 print:text-[9.5pt]"><Marker class="-translate-y-[0.1em] text-brand-ink" /><span>{line}</span></li>
 			{/each}
 		</ul>
-		<ul class="mt-1 flex flex-wrap gap-2" aria-label={`${x.org} stack`}>
-			{#each x.stack as s (s)}<li><Tag>{s}</Tag></li>{/each}
+		<ul class="mt-1 flex flex-wrap gap-2" aria-label={stackLabel(x.org)}>
+			{#each x.stack as s, k (k)}<li><Tag>{s}</Tag></li>{/each}
 		</ul>
 	</div>
 {/snippet}
 
-<div data-slot="cv-page" class={cn('cv pb-24 md:pb-32 print:pb-0', className)}>
+<div {...rest} data-slot="cv-page" class={cn('cv pb-24 md:pb-32 print:pb-0', className)}>
 	<Container size="wide" class="grid items-start gap-x-16 gap-y-12 pt-16 md:pt-24 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] print:grid-cols-[minmax(0,1.6fr)_minmax(0,0.6fr)] print:gap-x-8 print:pt-0">
 		<header class="min-w-0">
 			<h1 class="text-title font-semibold text-foreground print:mt-2 print:text-[30pt]">{cv.name}</h1>
@@ -61,7 +77,7 @@
 			</div>
 		</header>
 
-		<aside aria-label="Contact" class="flex min-w-0 flex-col gap-8 lg:pt-12 print:gap-3 print:pt-6">
+		<aside aria-label={contactLabel} class="flex min-w-0 flex-col gap-8 lg:pt-12 print:gap-3 print:pt-6">
 			<ul class="flex flex-col">
 				{#each cv.contact as c (c.id)}
 					<li>
@@ -81,10 +97,10 @@
 			<div class="flex flex-col gap-3 print:hidden">
 				<p class={type.label}>{cv.download.title}</p>
 				<div class="flex flex-wrap gap-2">
-					{#each cv.download.files as [label, href] (label)}
+					{#each cv.download.files as [label, href], k (k)}
 						<ButtonLink {href} variant="outline" target="_blank" rel="noreferrer"><Download class="lucide" data-icon="inline-start" />{label}</ButtonLink>
 					{/each}
-					<Button onclick={() => window.print()}><Printer class="lucide" data-icon="inline-start" />Print this page</Button>
+					<Button onclick={() => window.print()}><Printer class="lucide" data-icon="inline-start" />{printLabel}</Button>
 				</div>
 			</div>
 		</aside>
@@ -93,7 +109,7 @@
 	<Container size="wide" class="mt-32 md:mt-32 print:mt-8">
 		<section aria-labelledby="cv-experience" class="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,0.5fr)_minmax(0,1.5fr)] print:block">
 			<div class="lg:sticky lg:top-[calc(var(--pages-top,0px)+2rem)] lg:self-start">
-				<h2 id="cv-experience" class={head}>Experience</h2>
+				<h2 id="cv-experience" class={head}>{experienceLabel}</h2>
 				<p class={cn('mt-4 print:mt-1 print:mb-4', type.small)}>{cv.span}</p>
 			</div>
 			<ReleaseTimeline releases={rail} rail {latest} item={role} class="min-w-0" />
@@ -102,13 +118,13 @@
 
 	<Container size="wide" class="mt-32 md:mt-32 print:mt-8">
 		<section aria-labelledby="cv-skills" class="print:break-inside-avoid grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,0.5fr)_minmax(0,1.5fr)] print:block">
-			<h2 id="cv-skills" class={cn(head, 'print:mb-3')}>Skills</h2>
+			<h2 id="cv-skills" class={cn(head, 'print:mb-3')}>{skillsLabel}</h2>
 			<div class="grid gap-12 sm:grid-cols-3 print:grid-cols-3 print:gap-6">
-				{#each cv.skills as g (g.group)}
+				{#each cv.skills as g, k (k)}
 					<div class="min-w-0">
 						<h3 class={cn('border-b border-border pb-3 print:pb-1', type.label)}>{g.group}</h3>
 						<ul class="mt-4 flex flex-wrap gap-2 print:mt-2">
-							{#each g.items as s (s)}<li><Tag class="h-7 px-3 text-sm print:h-5 print:px-2 print:text-[8pt]">{s}</Tag></li>{/each}
+							{#each g.items as s, k (k)}<li><Tag class="h-7 px-3 text-sm print:h-5 print:px-2 print:text-[8pt]">{s}</Tag></li>{/each}
 						</ul>
 					</div>
 				{/each}
@@ -119,10 +135,10 @@
 	<Container size="wide" class="mt-32 md:mt-32 print:mt-8">
 		<section aria-labelledby="cv-projects">
 			<div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-3">
-				<h2 id="cv-projects" class={head}>Projects</h2>
+				<h2 id="cv-projects" class={head}>{projectsLabel}</h2>
 				<p class={type.small}>{cvProjectsLine(cv.projects, cv.counts)}</p>
 			</div>
-			<PictureGrid items={projects} filter="Kind" class="mt-12 print:mt-4" />
+			<PictureGrid items={projects} filter={kindLabel} class="mt-12 print:mt-4" />
 		</section>
 	</Container>
 

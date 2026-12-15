@@ -1,9 +1,17 @@
 ---
+import { splitAccent } from "@hmziqrs/brand-core/accent";
 import * as recipes from "@hmziqrs/brand-core/recipes";
-import { fill } from "@hmziqrs/brand-core/strings";
 import type { MagazineIndexProps } from "@hmziqrs/brand-core/props";
-import { cn, pageId } from "#brand/utils.ts";
+import { cn, pageId } from "#brand/brand-utils.ts";
 import { site } from "#brand/site.ts";
+import { brandkit_common_all } from "$paraglide/messages/brandkit_common_all.js";
+import { brandkit_kit_post_read } from "$paraglide/messages/brandkit_kit_post_read.js";
+import { brandkit_kit_topics_latest } from "$paraglide/messages/brandkit_kit_topics_latest.js";
+import { brandkit_kit_topics_empty } from "$paraglide/messages/brandkit_kit_topics_empty.js";
+import { brandkit_kit_topics_further_back } from "$paraglide/messages/brandkit_kit_topics_further_back.js";
+import { brandkit_kit_topics_further_back_hint } from "$paraglide/messages/brandkit_kit_topics_further_back_hint.js";
+import { brandkit_kit_topics_shelf } from "$paraglide/messages/brandkit_kit_topics_shelf.js";
+import { brandkit_kit_topics_shelf_lede } from "$paraglide/messages/brandkit_kit_topics_shelf_lede.js";
 import Container from "#brand/blocks/site/container.astro";
 import EmptyNote from "#brand/blocks/site/empty-note.astro";
 import TopicChips from "#brand/blocks/site/topic-chips.astro";
@@ -22,10 +30,18 @@ type Props = Root<
   }
 >;
 
-const { posts, lead, topics, tone, title, accent, lede, class: className, ...rest } = Astro.props;
+const { posts, lead, topics, tone, title, accent, lede, labels, class: className, ...rest } = Astro.props;
 const toneOf = (topic: string) => tone?.(topic) ?? site.topicTone(topic);
-const words = site.strings.topics;
-const all = words.all;
+const all = labels?.all ?? brandkit_common_all();
+const words = {
+  latest: labels?.latest ?? brandkit_kit_topics_latest(),
+  empty: labels?.empty ?? ((topic: string) => brandkit_kit_topics_empty({ topic })),
+  read: labels?.read ?? brandkit_kit_post_read(),
+  furtherBack: labels?.furtherBack ?? brandkit_kit_topics_further_back(),
+  furtherBackHint: labels?.furtherBackHint ?? brandkit_kit_topics_further_back_hint(),
+  shelf: labels?.shelf ?? brandkit_kit_topics_shelf(),
+  shelfLede: labels?.shelfLede ?? brandkit_kit_topics_shelf_lede(),
+};
 
 const latestId = `${pageId(Astro.locals, "magazine")}-latest`;
 const start = posts.find((p) => p.title === lead);
@@ -37,12 +53,11 @@ const shelf: TopicShelf[] = topics.map((t) => {
   const mine = posts.filter((p) => p.topic === t);
   return { topic: t, count: mine.length, minutes: mine.reduce((sum, p) => sum + (p.minutes ?? 0), 0), latest: mine[0]?.title, tone: tone?.(t) };
 });
-const at = accent ? title.indexOf(accent) : -1;
-const parts = !accent || at < 0 ? { lead: title, hit: "", tail: "" } : { lead: title.slice(0, at), hit: accent, tail: title.slice(at + accent.length) };
+const parts = splitAccent(title, accent);
 const sectionTitle = `${recipes.type.section} text-foreground`;
 ---
 
-<div data-slot="magazine-index" data-latest={latestId} data-all={all} class={cn("pb-32", className)} {...rest}>
+<div {...rest} data-slot="magazine-index" data-latest={latestId} data-all={all} class={cn("pb-32", className)}>
   <Container size="wide" class="pt-12 md:pt-16">
     <h1 class:list={[recipes.type.display, "text-foreground"]}>{parts.lead}{parts.hit && <span class="text-brand-display">{parts.hit}</span>}{parts.tail}</h1>
     {lede && <p class={cn("mt-6 md:mt-8", recipes.type.lede)}>{lede}</p>}
@@ -51,7 +66,7 @@ const sectionTitle = `${recipes.type.section} text-foreground`;
   {
     start && (
       <Container size="wide" class="mt-16 md:mt-24">
-        <PictureCard title={start.title} summary={start.summary} image={start.cover} art={start.art} href={start.href} as="h2" size="xl" layout="split" more={site.strings.post.read} loading="eager">
+        <PictureCard title={start.title} summary={start.summary} image={start.cover} art={start.art} href={start.href} as="h2" size="xl" layout="split" more={words.read} loading="eager">
           <Fragment slot="head">
             <PostMeta post={start} tone={tone} link={false} />
           </Fragment>
@@ -68,7 +83,7 @@ const sectionTitle = `${recipes.type.section} text-foreground`;
     {
       groups.map((g) => (
         <div data-topic-group={g.topic} hidden={g.topic !== all} class="contents">
-          {g.list.length === 0 && <EmptyNote>{fill(words.empty, { topic: g.topic })}</EmptyNote>}
+          {g.list.length === 0 && <EmptyNote>{words.empty(g.topic)}</EmptyNote>}
           {g.big.length > 0 && (
             <div class="mt-12 grid gap-x-8 gap-y-16 md:grid-cols-2">
               {g.big.map((p) => (

@@ -3,7 +3,21 @@ import type { ShaderHandle, ShaderRenderOptions } from "./renderer.ts";
 
 export type ShaderStatus = "loading" | "ready" | "fallback";
 export type ShaderExport = (width: number) => Promise<Blob>;
+export type ShaderMountLabels = {
+  play: string;
+  pause: string;
+  playLabel: string;
+  pauseLabel: string;
+  waiting: string;
+  starting: string;
+  ready: string;
+  staticImage: string;
+  posterFailed: string;
+  gpuUnavailable: string;
+  invalidRecipe: string;
+};
 export type ShaderMountOptions = {
+  labels: ShaderMountLabels;
   onStatus?: (status: ShaderStatus, message: string) => void;
   onTime?: (time: number) => void;
   onExport?: (exportPng: ShaderExport | undefined) => void;
@@ -82,14 +96,14 @@ function reportShader(parts: ReportParts, next: ShaderStatus, text: string) {
   badge.title = text;
 }
 
-function pauseUi(button: HTMLButtonElement | null, paused: boolean) {
+function pauseUi(button: HTMLButtonElement | null, paused: boolean, labels: ShaderMountLabels) {
   if (!button) return;
-  button.setAttribute("aria-label", paused ? "Play shader animation" : "Pause shader animation");
+  button.setAttribute("aria-label", paused ? labels.play : labels.pause);
   button.setAttribute("aria-pressed", String(paused));
   button.querySelector<SVGElement>("svg:first-of-type")?.classList.toggle("hidden", paused);
   button.querySelector<SVGElement>("svg:last-of-type")?.classList.toggle("hidden", !paused);
   const label = button.querySelector<HTMLElement>("[data-shader-label]");
-  if (label) label.textContent = paused ? "Play" : "Pause";
+  if (label) label.textContent = paused ? labels.playLabel : labels.pauseLabel;
 }
 
 function swapPosterFor(shader: ShaderRoot, image: HTMLImageElement | null, posters: Posters) {
@@ -109,6 +123,7 @@ function posterFails(
   shader: ShaderRoot,
   image: HTMLImageElement | null,
   report: (status: ShaderStatus, text: string) => void,
+  labels: ShaderMountLabels,
 ) {
   if (!image || shader.dataset.posterState === "failed") return;
   const src = shader.dataset.posterSrc ?? "";
@@ -119,7 +134,7 @@ function posterFails(
     return;
   }
   shader.dataset.posterState = "failed";
-  report("fallback", "The preset image could not be loaded. The page content is still available.");
+  report("fallback", labels.posterFailed);
 }
 
 function shaderRenderOptions(shader: HTMLElement, paused: boolean): ShaderRenderOptions {
@@ -139,23 +154,19 @@ async function startShader(
   fail: (text: string) => void,
   onTime: (time: number) => void,
 ): Promise<ShaderHandle | undefined> {
-  try {
-    const { mountShader } = await import("./renderer.js");
-    return await mountShader(canvas, initial, signal, fail, onTime);
-  } catch (error) {
-    fail(detail(error, "GPU unavailable. Showing the preset snapshot."));
-    return undefined;
-  }
+  const { mountShader } = await import("./renderer.js");
+  return mountShader(canvas, initial, signal, fail, onTime);
 }
 
 function initialOptions(
   renderOptions: () => ShaderRenderOptions,
   fail: (text: string) => void,
+  labels: ShaderMountLabels,
 ): ShaderRenderOptions | undefined {
   try {
     return renderOptions();
   } catch (error) {
-    fail(detail(error, "Invalid shader recipe."));
+    fail(detail(error, labels.invalidRecipe));
     return undefined;
   }
 }
@@ -165,13 +176,14 @@ function autoStart(
   canvas: HTMLCanvasElement | null,
   report: (status: ShaderStatus, text: string) => void,
   start: () => void,
+  labels: ShaderMountLabels,
 ): IntersectionObserver | undefined {
   if (shader.dataset.rendering === "image") {
-    report("ready", "Static image. No shader device or animation loop.");
+    report("ready", labels.staticImage);
     return undefined;
   }
   if (!canvas) return undefined;
-  report("loading", "Waiting for the shader preview to enter view.");
+  report("loading", labels.waiting);
   if (shader.dataset.loading === "eager") {
     start();
     return undefined;
@@ -195,7 +207,8 @@ function animatedTurnedOn(records: MutationRecord[], shader: ShaderRoot): boolea
   );
 }
 
-export function mountShaderMaterial(root: HTMLElement, options: ShaderMountOptions = {}): () => void {
+export function mountShaderMaterial(root: HTMLElement, options: ShaderMountOptions): () => void {
+  const labels = options.labels;
   const shader = root as ShaderRoot;
   const image = shader.querySelector<HTMLImageElement>("[data-shader-poster]");
   const canvas = shader.querySelector<HTMLCanvasElement>("[data-shader-canvas]");
@@ -222,18 +235,18 @@ export function mountShaderMaterial(root: HTMLElement, options: ShaderMountOptio
     setExport(undefined);
     report("fallback", text);
   };
-  const setPauseUi = () => pauseUi(button, paused);
+  const setPauseUi = () => pauseUi(button, paused, labels);
   const renderOptions = () => shaderRenderOptions(shader, paused);
   const push = () => {
     if (!handle) return;
     try {
       handle.update(renderOptions());
     } catch (error) {
-      fail(detail(error, "Invalid shader recipe."));
+      fail(detail(error, labels.invalidRecipe));
     }
   };
   const swapPoster = () => swapPosterFor(shader, image, posters);
-  const posterFailed = () => posterFails(shader, image, report);
+  const posterFailed = () => posterFails(shader, image, report, labels);
   const togglePause = () => {
     if (!handle) return;
     paused = !paused;
@@ -247,8 +260,8 @@ export function mountShaderMaterial(root: HTMLElement, options: ShaderMountOptio
   const start = () => {
     if (started || signal.aborted || !canvas) return;
     started = true;
-    report("loading", "Starting WebGPU.");
-    const initial = initialOptions(renderOptions, fail);
+    report("loading", labels.starting);
+    const initial = initialOptions(renderOptions, fail, labels);
     if (!initial) return;
     void startShader(canvas, initial, signal, fail, (time) => {
       shader.dispatchEvent(new CustomEvent("shader:time", { bubbles: true, detail: { time } }));
@@ -260,10 +273,10 @@ export function mountShaderMaterial(root: HTMLElement, options: ShaderMountOptio
         handle = mounted;
         push();
         setExport((width) => mounted.png(width));
-        report("ready", "WebGPU ready.");
+        report("ready", labels.ready);
         setPauseUi();
       })
-      .catch((error: unknown) => fail(detail(error, "GPU unavailable. Showing the preset snapshot.")));
+      .catch((error: unknown) => fail(detail(error, labels.gpuUnavailable)));
   };
   const watched = new MutationObserver((records) => {
     if (records.some((record) => record.attributeName === "data-preset")) swapPoster();
@@ -278,7 +291,7 @@ export function mountShaderMaterial(root: HTMLElement, options: ShaderMountOptio
   button?.addEventListener("click", togglePause);
   image?.addEventListener("error", posterFailed);
   watched.observe(shader, { attributes: true, attributeOldValue: true, attributeFilter: WATCHED });
-  const observer = autoStart(shader, canvas, report, start);
+  const observer = autoStart(shader, canvas, report, start, labels);
   if (image && image.complete && image.naturalWidth === 0 && image.getAttribute("src")) posterFailed();
 
   return () => {

@@ -1,36 +1,35 @@
 ---
 import type { ProductWindowProps } from "@hmziqrs/brand-core/props";
 import { type } from "@hmziqrs/brand-core/recipes";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import ShaderMaterial from "./shader-material.astro";
 import Glass from "./glass.astro";
+import WindowChrome from "./window-chrome.astro";
+import { brandkit_kit_product_window_live } from "$paraglide/messages/brandkit_kit_product_window_live.js";
 
 interface Props extends ProductWindowProps {
   class?: string;
 }
 
-const { preset = "chalk-dunes", panel = false, chrome = true, title = "", live = false, class: className } = Astro.props;
+const { preset = "chalk-dunes", panel = false, chrome = true, title = "", live = false, labels, class: className, ...rest} = Astro.props;
+const liveLabel = labels?.live ?? brandkit_kit_product_window_live();
 ---
 
-<div data-slot="product-window" class={cn("relative isolate", panel && "overflow-hidden rounded-card p-3 sm:p-8", className)}>
+<div data-slot="product-window" class={cn("relative isolate", panel && "overflow-hidden rounded-card p-3 sm:p-8", className)} {...rest}>
   {panel && <ShaderMaterial preset={preset} rendering="image" animated={false} controls={false} sizes="(min-width: 1024px) 50vw, 100vw" class="absolute inset-0 -z-10 bg-transparent" />}
   <Glass variant="frost" class="overflow-hidden rounded-overlay border border-background/25 shadow-overlay dark:border-foreground/25">
     {
       chrome && (
-        <div class="relative flex h-11 items-center border-b border-foreground/10 px-4">
-          <span aria-hidden="true" class="flex gap-2">
-            <i class="size-3 rounded-full bg-red" />
-            <i class="size-3 rounded-full bg-yellow-fill" />
-            <i class="size-3 rounded-full bg-green" />
-          </span>
-          <span class="absolute inset-x-24 truncate text-center text-sm text-foreground/70">{title}</span>
-          {live && (
-            <span class={cn(type.small, "ml-auto flex items-center gap-2")}>
-              <span class="size-2 rounded-full bg-primary animate-pulse motion-reduce:animate-none" />
-              Live
-            </span>
-          )}
-        </div>
+        <WindowChrome title={title}>
+          <Fragment slot="actions">
+            {live && (
+              <span class={cn("flex items-center gap-2", type.small)}>
+                <span class="size-2 rounded-full bg-primary animate-pulse motion-reduce:animate-none" />
+                {liveLabel}
+              </span>
+            )}
+          </Fragment>
+        </WindowChrome>
       )
     }
     <div class={cn(chrome && "px-4 py-6 sm:px-6 sm:py-8")}><slot /></div>

@@ -1,6 +1,6 @@
-import { Group, Mesh, PlaneGeometry } from "three";
-import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js";
-import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js";
+import * as THREE from "three";
+import * as THREE_LineSegments2 from "three/examples/jsm/lines/LineSegments2.js";
+import * as THREE_LineSegmentsGeometry from "three/examples/jsm/lines/LineSegmentsGeometry.js";
 import { FAINT, flat, line, moveSegments, type SceneBuilder } from "./stage.ts";
 
 const ROWS = 7;
@@ -9,7 +9,7 @@ const STEP = 0.55;
 const SIDE = STEP * 0.72;
 
 export const tiles: SceneBuilder = ({ scene, random }) => {
-  const field = new Group();
+  const field = new THREE.Group();
   field.rotation.set(-0.55, 0, 0.06);
   scene.add(field);
 
@@ -22,10 +22,10 @@ export const tiles: SceneBuilder = ({ scene, random }) => {
   const wave = (t: number, c: { row: number; col: number }) => 0.22 * Math.sin(t * 0.55 + c.col * 0.38 + c.row * 0.3);
 
   const positions = new Float32Array(cells.length * 24);
-  const outlines = new LineSegmentsGeometry().setPositions(positions);
-  const lines = new LineSegments2(outlines, line("ink", 1, FAINT));
+  const outlines = new THREE_LineSegmentsGeometry.LineSegmentsGeometry().setPositions(positions);
+  const lines = new THREE_LineSegments2.LineSegments2(outlines, line("ink", 1, FAINT));
   lines.frustumCulled = false;
-  const square = new Mesh(new PlaneGeometry(SIDE, SIDE), flat("accent"));
+  const square = new THREE.Mesh(new THREE.PlaneGeometry(SIDE, SIDE), flat("accent"));
   square.position.set(...at(pick), 0);
   field.add(lines, square);
 

@@ -1,15 +1,19 @@
 ---
+import type { HTMLAttributes } from "astro/types";
 import ReleaseHead from "./release-head.astro";
 import ReleaseNotes from "./release-notes.astro";
 import type { PastReleasesProps } from "@hmziqrs/brand-core/props";
 
-interface Props extends PastReleasesProps {
+interface Props extends PastReleasesProps, Omit<HTMLAttributes<"div">, keyof PastReleasesProps | "class"> {
   open?: boolean;
+  class?: string;
 }
 
-const { release, fold = true, open = false, level = 3, longDate = false, spots, full } = Astro.props;
+const { release, fold = true, open = false, level = 3, longDate = false, spots, full, class: className, ...rest } = Astro.props;
 ---
 
-<ReleaseHead release={release} level={level} longDate={longDate} />
+<div {...rest} data-slot="past-releases" class={className}>
+  <ReleaseHead release={release} level={level} longDate={longDate} />
 {release.title && <p class="mt-3 text-xl font-medium text-balance text-foreground">{release.title}</p>}
 <ReleaseNotes release={release} variant={fold ? "summary" : "grouped"} open={open} spots={spots} full={full} />
+</div>

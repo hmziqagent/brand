@@ -4,52 +4,40 @@
 </script>
 
 <script lang="ts">
-	import { cn } from "$brand/utils.js";
-	import * as Avatar from "$brand/ui/avatar/index.js";
-	import { Button } from "$brand/ui/button/index.js";
-	import { Textarea } from "$brand/ui/textarea/index.js";
-	import Tag from "./tag.svelte";
+	import { cn } from "$brand/brand-utils.js";
 	import type { CommentThreadProps } from "@hmziqrs/brand-core/props";
+	import type { Snippet } from "svelte";
+	import type { HTMLAttributes } from "svelte/elements";
+	import CommentList from "./comment-list.svelte";
+	import CommentComposer from "./comment-composer.svelte";
+	import { brandkit_comments_thread_title } from "$paraglide/messages/brandkit_comments_thread_title.js";
 
 	let {
 		comments,
-		label = "Comments",
+		label,
+		labels,
+		composer = true,
 		onpost,
 		class: className,
-	}: CommentThreadProps & {
-		onpost?: (body: string, replyTo?: ThreadComment) => void;
-		class?: string;
-	} = $props();
+		...rest
+	}: Omit<CommentThreadProps, "composer"> &
+		Omit<HTMLAttributes<HTMLElement>, keyof CommentThreadProps | "children"> & {
+			composer?: boolean | Snippet;
+			class?: string;
+		} = $props();
 
 	const uid = $props.id();
-	let draft = $state("");
+	const title = $derived(label ?? labels?.title ?? brandkit_comments_thread_title());
 	let replyTo = $state<ThreadComment | undefined>();
 	const count = $derived(comments.reduce((n, c) => n + 1 + (c.replies?.length ?? 0), 0));
-	const initials = (name: string) => name.split(" ").map((w) => w[0]).join("").slice(0, 2);
 </script>
 
-{#snippet comment(c: ThreadComment, nested: boolean)}
-	<li class="flex gap-3">
-		<Avatar.Root size={nested ? "sm" : "default"}><Avatar.Fallback class="bg-transparent text-xs font-medium ring-1 ring-foreground/15">{initials(c.name)}</Avatar.Fallback></Avatar.Root>
-		<div class="flex min-w-0 flex-1 flex-col gap-2">
-			<p class="flex flex-wrap items-center gap-2 text-sm"><span class="font-medium">{c.name}</span>{#if c.author}<Tag>Author</Tag>{/if}<span class="text-muted-foreground">{c.at}</span></p>
-			<p class="text-sm">{c.body}</p>
-			<div><button type="button" onclick={() => { replyTo = c; document.getElementById(`${uid}-box`)?.focus(); }} class="rounded-control text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">Reply</button></div>
-			{#if c.replies?.length}
-				<ul class="mt-3 flex flex-col gap-6 border-l pl-4">{#each c.replies as r (r.id)}{@render comment(r, true)}{/each}</ul>
-			{/if}
-		</div>
-	</li>
-{/snippet}
-
-<section data-slot="comment-thread" aria-labelledby={`${uid}-title`} class={cn("flex flex-col gap-6", className)}>
-	<h2 id={`${uid}-title`} class="text-lg font-medium">{label} <span class="text-muted-foreground tabular-nums">{count}</span></h2>
-	<ul class="flex flex-col gap-8">{#each comments as c (c.id)}{@render comment(c, false)}{/each}</ul>
-	<form class="flex flex-col gap-3 rounded-card p-4 ring-1 ring-foreground/10" onsubmit={(e) => { e.preventDefault(); if (draft.trim()) { onpost?.(draft.trim(), replyTo); draft = ""; replyTo = undefined; } }}>
-		<label for={`${uid}-box`} class="text-sm font-medium">
-			{#if replyTo}Replying to {replyTo.name} <button type="button" onclick={() => (replyTo = undefined)} class="ml-1 text-sm font-normal text-muted-foreground underline-offset-4 hover:underline">Cancel</button>{:else}Add a comment{/if}
-		</label>
-		<Textarea id={`${uid}-box`} bind:value={draft} rows={3} placeholder="Say something kind and useful" />
-		<div class="flex items-center justify-between gap-3"><span class="text-xs text-muted-foreground">Markdown works.</span><Button type="submit" size="sm" disabled={!draft.trim()}>Post</Button></div>
-	</form>
+<section {...rest} data-slot="comment-thread" aria-labelledby={`${uid}-title`} class={cn("flex flex-col gap-6", className)}>
+	<h2 id={`${uid}-title`} class="text-lg font-medium">{title} <span class="text-muted-foreground tabular-nums">{count}</span></h2>
+	<CommentList {comments} {labels} onreply={(c) => (replyTo = c)} />
+	{#if typeof composer === "function"}
+		{@render composer()}
+	{:else if composer}
+		<CommentComposer {labels} bind:replyTo {onpost} />
+	{/if}
 </section>

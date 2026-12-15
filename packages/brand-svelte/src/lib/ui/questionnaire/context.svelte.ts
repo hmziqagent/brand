@@ -572,13 +572,21 @@ export class QuestionnaireController {
       event.preventDefault();
       return true;
     }
-    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return false;
+    const step = this.horizontalStep(event);
+    if (!step) return false;
     if (isTextLike(event.target as Element) || isRadio(event.target as Element)) return false;
     event.preventDefault();
     if (event.repeat) return true;
-    if (event.key === "ArrowLeft") this.goPrevious();
+    if (step === "back") this.goPrevious();
     else if (item.status !== "unanswered") this.goNext();
     return true;
+  }
+
+  private horizontalStep(event: KeyboardEvent): "back" | "forward" | undefined {
+    const rtl = getComputedStyle(event.target as Element).direction === "rtl";
+    if (event.key === (rtl ? "ArrowRight" : "ArrowLeft")) return "back";
+    if (event.key === (rtl ? "ArrowLeft" : "ArrowRight")) return "forward";
+    return undefined;
   }
 
   private handleEnterKey(

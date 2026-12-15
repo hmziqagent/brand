@@ -58,3 +58,8 @@ skills-lock.json
 
 # Copied from the root CHANGELOG.md by scripts/release.ts
 packages/*/CHANGELOG.md
+
+# Paraglide output, compiled by scripts/compile-i18n.ts
+i18n/paraglide
+**/src/lib/paraglide
+**/src/paraglide

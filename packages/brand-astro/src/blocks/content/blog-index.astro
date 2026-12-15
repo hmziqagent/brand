@@ -1,7 +1,9 @@
 ---
 import type { BlogIndexProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { site } from "#brand/site.ts";
+import { brandkit_common_all } from "$paraglide/messages/brandkit_common_all.js";
+import { brandkit_kit_topics_search } from "$paraglide/messages/brandkit_kit_topics_search.js";
 import type { Root } from "#brand/types.ts";
 import Container from "#brand/blocks/site/container.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
@@ -11,12 +13,13 @@ import PostList from "./post-list.astro";
 
 type Props = Root<"section", BlogIndexProps>;
 
-const { posts, topics, title, lede, tone, search = site.strings.topics.search, class: className, ...rest } = Astro.props;
+const { posts, topics, title, lede, tone, search, labels, class: className, ...rest } = Astro.props;
 const toneOf = (topic: string) => tone?.(topic) ?? site.topicTone(topic);
-const all = site.strings.topics.all;
+const all = labels?.all ?? brandkit_common_all();
+const searchLabel = search ?? labels?.search ?? brandkit_kit_topics_search();
 ---
 
-<section data-slot="blog-index" data-all={all} class={cn("pt-16 pb-32 md:pt-24", className)} {...rest}>
+<section {...rest} data-slot="blog-index" data-all={all} class={cn("pt-16 pb-32 md:pt-24", className)}>
   <Container size="wide">
     {
       title !== undefined ? (
@@ -32,7 +35,7 @@ const all = site.strings.topics.all;
   <Container size="wide" class="mt-12">
     <div class="mb-8 flex flex-wrap items-center gap-3">
       <div data-blog-index-search class="contents">
-        <SearchBox label={search} class="w-auto min-w-64" />
+        <SearchBox label={searchLabel} class="w-auto min-w-64" />
       </div>
       <TopicChips items={[all, ...topics]} value={all} tone={(t) => (t === all ? undefined : toneOf(t))} />
     </div>

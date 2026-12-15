@@ -52,6 +52,7 @@ const {
       data-size={size}
       data-slot="combobox-content"
     >
+      <slot name="header" />
       <ComboboxPrimitive.List class={comboboxList()} data-slot="combobox-list">
         <slot />
       </ComboboxPrimitive.List>

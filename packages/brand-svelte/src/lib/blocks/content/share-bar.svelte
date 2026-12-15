@@ -1,38 +1,56 @@
 <script lang="ts">
-	import { fill } from "@hmziqrs/brand-core/strings";
+	import type { HTMLAttributes } from "svelte/elements";
 	import { canShare, shareHref, shareOrder, socialIcon, socialLabel, socialPlatforms } from "@hmziqrs/brand-core/social";
 	import { focusRing, type } from "@hmziqrs/brand-core/recipes";
-	import { brandSite, brandStrings } from "$brand/site.js";
-	import { cn } from "$brand/utils.js";
+	import { brandSite } from "$brand/site.js";
+	import { brandLocale } from "$brand/i18n.js";
+	import { brandkit_kit_share_label } from "$paraglide/messages/brandkit_kit_share_label.js";
+	import { brandkit_kit_share_more } from "$paraglide/messages/brandkit_kit_share_more.js";
+	import { brandkit_kit_share_copy } from "$paraglide/messages/brandkit_kit_share_copy.js";
+	import { brandkit_kit_share_on } from "$paraglide/messages/brandkit_kit_share_on.js";
+	import { brandkit_kit_share_sentence } from "$paraglide/messages/brandkit_kit_share_sentence.js";
+	import { cn } from "$brand/brand-utils.js";
 	import LinkBar from "$brand/blocks/site/link-bar.svelte";
 	import CopyButton from "$brand/components/copy-button.svelte";
 	import SocialIcon from "$brand/components/social-icon.svelte";
 	import type { ShareBarProps } from "@hmziqrs/brand-core/props";
 
-	const t = brandStrings();
+	const locale = brandLocale();
 
 	let {
 		url,
 		title,
 		variant = "bar",
 		hover = "text",
-		label = t.share.label,
+		label: labelProp,
 		via = brandSite().handle("x"),
-		more = t.share.more,
+		more: moreProp,
+		labels,
 		networks: platforms = shareOrder,
-		class: className,
-	}: ShareBarProps & { class?: string } = $props();
+		class: className, ...rest
+	}: Omit<HTMLAttributes<HTMLElement>, "class"> & ShareBarProps & { class?: string } = $props();
 
+	const label = $derived(labelProp ?? labels?.label ?? brandkit_kit_share_label());
+	const more = $derived(moreProp ?? labels?.more ?? brandkit_kit_share_more());
+	const copyLabel = $derived(labels?.copy ?? brandkit_kit_share_copy());
+	const sentenceLabel = $derived(labels?.sentence ?? brandkit_kit_share_sentence());
+	const onLabel = $derived(labels?.on ?? ((name: string) => brandkit_kit_share_on({ name })));
 	const networks = $derived(
 		platforms.filter(canShare).map((platform) => ({
 			platform,
 			name: socialLabel(platform),
-			on: fill(t.share.on, { name: socialLabel(platform) }),
+			on: onLabel(socialLabel(platform)),
 			written: socialIcon(platform).kind === "name",
 			href: shareHref(platform, { url, title, via }),
 			tone: socialPlatforms[platform].tone,
 		})),
 	);
+	const sentence = $derived.by(() => {
+		let index = 0;
+		return new Intl.ListFormat(locale, { type: "disjunction", style: "long" })
+			.formatToParts(networks.map((n) => n.name))
+			.map((part) => (part.type === "element" ? { network: networks[index++], text: "" } : { network: undefined, text: part.value }));
+	});
 
 	const hoverClasses: Record<string, string> = {
 		text: "hover:text-foreground",
@@ -51,11 +69,11 @@
 </script>
 
 {#if variant === "bar"}
-	<div data-slot="share-bar" data-variant={variant} class={cn("flex flex-col gap-4 border-t pt-6", className)}>
+	<div {...rest} data-slot="share-bar" data-variant={variant} class={cn("flex flex-col gap-4 border-t pt-6", className)}>
 		<p class={type.label}>{label}</p>
 		<LinkBar {url} />
 		<div class="flex flex-wrap items-center gap-2">
-			<span class={cn("mr-2", type.small)}>{more}</span>
+			<span class={cn("me-2", type.small)}>{more}</span>
 			{#each networks as n (n.platform)}
 				<a href={n.href} target="_blank" rel="noopener noreferrer" aria-label={n.on} title={n.on} class={cn(round(n.written), hoverClass(n.tone))}>
 					<SocialIcon platform={n.platform} class={n.written ? "text-sm" : undefined} />
@@ -64,8 +82,8 @@
 		</div>
 	</div>
 {:else if variant === "tiles"}
-	<div data-slot="share-bar" data-variant={variant} aria-label={label} class={cn("flex flex-wrap items-center gap-2", className)}>
-		<CopyButton text={url} label={t.share.copy} />
+	<div {...rest} data-slot="share-bar" data-variant={variant} aria-label={label} class={cn("flex flex-wrap items-center gap-2", className)}>
+		<CopyButton text={url} label={copyLabel} />
 		{#each networks as n (n.platform)}
 			<a
 				href={n.href}
@@ -83,7 +101,7 @@
 		{/each}
 	</div>
 {:else if variant === "rings"}
-	<div data-slot="share-bar" data-variant={variant} aria-label={label} class={cn("flex flex-wrap items-center gap-2", className)}>
+	<div {...rest} data-slot="share-bar" data-variant={variant} aria-label={label} class={cn("flex flex-wrap items-center gap-2", className)}>
 		{#each networks as n (n.platform)}
 			<a href={n.href} target="_blank" rel="noopener noreferrer" aria-label={n.on} title={n.on} class={cn(round(n.written), hoverClass(n.tone))}>
 				<SocialIcon platform={n.platform} class={n.written ? "text-sm" : undefined} />
@@ -91,10 +109,10 @@
 		{/each}
 	</div>
 {:else}
-	<p data-slot="share-bar" data-variant={variant} class={cn("text-sm", className)}>
-		{t.share.sentence}
-		{#each networks as n, i (n.platform)}
-			{#if i > 0}{i === networks.length - 1 ? `, ${t.share.or} ` : ", "}{/if}<a href={n.href} target="_blank" rel="noopener noreferrer" class={cn("rounded-control font-medium text-brand-ink underline underline-offset-3 transition-colors motion-reduce:transition-none", focusRing, hoverClass(n.tone))}>{n.name}</a>
+	<p {...rest} data-slot="share-bar" data-variant={variant} class={cn("text-sm", className)}>
+		{sentenceLabel}
+		{#each sentence as part, i (i)}
+			{#if part.network}<a href={part.network.href} target="_blank" rel="noopener noreferrer" class={cn("rounded-control font-medium text-brand-ink underline underline-offset-3 transition-colors motion-reduce:transition-none", focusRing, hoverClass(part.network.tone))}>{part.network.name}</a>{:else}{part.text}{/if}
 		{/each}
 		.
 	</p>

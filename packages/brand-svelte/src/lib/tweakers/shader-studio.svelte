@@ -228,13 +228,13 @@
 	<div class="flex flex-col gap-6">
 		<div class="flex flex-wrap items-center justify-between gap-3">
 			<div class="flex flex-col gap-1">
-				<h1 class="text-xl font-semibold">{recipe.name}{#if edited}<span class="ml-2 text-sm font-normal text-muted-foreground">Edited</span>{/if}</h1>
+				<h1 class="text-xl font-semibold">{recipe.name}{#if edited}<span class="ms-2 text-sm font-normal text-muted-foreground">Edited</span>{/if}</h1>
 				<p class="text-sm text-muted-foreground">{shaderLooks.length} looks · {shaderAlgorithms.length} material algorithms</p>
 			</div>
 			<Button variant="outline" size="sm" onclick={saveLook}>Save look</Button>
 		</div>
 		<div class="flex flex-wrap items-center gap-3">
-			<Segmented class="max-w-full" label="Preview" options={[{ value: "texture", label: "Texture" }, { value: "text", label: "With text" }]} value={withText ? "text" : "texture"} onValueChange={(value) => withText = value === "text"} />
+			<Segmented class="max-w-full" label="Preview" options={[{ value: "texture", label: "Texture" }, { value: "text", label: "With text" }]} value={withText ? "text" : "texture"} onvaluechange={(value) => withText = value === "text"} />
 			<Button variant="outline" size="sm" disabled={status !== "ready"} aria-pressed={compare >= 0} onclick={() => compare = compare < 0 ? .5 : -1}>Compare A / mix</Button>
 			<Button variant="outline" size="sm" onclick={() => stage?.requestFullscreen().catch(() => notify("Fullscreen is unavailable.", true))}>Fullscreen</Button>
 		</div>
@@ -249,8 +249,8 @@
 				</div>
 			{/if}
 			{#if compare >= 0}
-				<div class="pointer-events-none absolute inset-y-0 border-l border-foreground/70" style:left={`${compare * 100}%`}></div>
-				<div class="pointer-events-none absolute top-3 right-3 left-3 flex justify-between text-xs"><span class="rounded-control bg-background/80 px-2 py-1">Layer A</span><span class="rounded-control bg-background/80 px-2 py-1">Mix</span></div>
+				<div class="pointer-events-none absolute inset-y-0 border-s border-foreground/70" style:left={`${compare * 100}%`}></div>
+				<div class="pointer-events-none absolute top-3 end-3 start-3 flex justify-between text-xs"><span class="rounded-control bg-background/80 px-2 py-1">Layer A</span><span class="rounded-control bg-background/80 px-2 py-1">Mix</span></div>
 			{/if}
 		</div>
 		<fieldset disabled={status !== "ready"} inert={status !== "ready"} class="flex min-w-0 flex-wrap items-center gap-3 disabled:opacity-50">
@@ -268,12 +268,12 @@
 		{#if message}<p role="status" class={messageError ? "text-sm text-destructive" : "text-sm text-success"}>{message}</p>{/if}
 		<section class="flex flex-col gap-4 border-t pt-6" aria-label="Starting looks">
 			<div class="flex flex-wrap items-center justify-between gap-3"><h2 class="text-base font-medium">Starting points</h2><span class="text-sm text-muted-foreground">{filteredLooks.length} looks</span></div>
-			<Segmented class="max-w-full" label="Filter starting looks" options={[{ value: "all", label: "All" }, { value: "new", label: "New" }, { value: "previous", label: "Previous" }, { value: "mono", label: "Monochrome" }, { value: "original", label: "Original" }]} value={filter} onValueChange={(value) => filter = value} />
+			<Segmented class="max-w-full" label="Filter starting looks" options={[{ value: "all", label: "All" }, { value: "new", label: "New" }, { value: "previous", label: "Previous" }, { value: "mono", label: "Monochrome" }, { value: "original", label: "Original" }]} value={filter} onvaluechange={(value) => filter = value} />
 			<Input aria-label="Search starting looks" placeholder="Search materials" bind:value={search} />
 			{@render Toggle({ label: "Keep palette when switching looks", checked: keepPalette, onChange: (value) => keepPalette = value })}
 			<div class="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
 				{#each filteredLooks as look (look.id)}
-					<button type="button" aria-label={`Load ${look.name}`} aria-pressed={look.id === recipe.id} onclick={() => applyLook(look)} class="overflow-hidden rounded-card border text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-primary aria-pressed:ring-1 aria-pressed:ring-primary">
+					<button type="button" aria-label={`Load ${look.name}`} aria-pressed={look.id === recipe.id} onclick={() => applyLook(look)} class="overflow-hidden rounded-card border text-start outline-none focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-primary aria-pressed:ring-1 aria-pressed:ring-primary">
 						<img src={shaderPosters[look.id].src} srcset={shaderPosters[look.id].srcset} sizes="(min-width: 1280px) 20vw, (min-width: 640px) 33vw, 50vw" width="960" height="600" decoding="async" alt="" loading="lazy" class="aspect-[3/2] w-full object-cover" />
 						<span class="block px-3 py-2 text-xs font-medium">{look.name}</span>
 					</button>
@@ -297,7 +297,7 @@
 {/snippet}
 
 {#snippet layerGroup()}
-	<Segmented class="max-w-full" label="Edit layer" options={[{ value: "a", label: "Layer A" }, { value: "b", label: "Layer B" }]} value={activeLayer} onValueChange={(value) => activeLayer = value as "a" | "b"} />
+	<Segmented class="max-w-full" label="Edit layer" options={[{ value: "a", label: "Layer A" }, { value: "b", label: "Layer B" }]} value={activeLayer} onvaluechange={(value) => activeLayer = value as "a" | "b"} />
 	{@render choice("Material algorithm", String(recipe[activeLayer].mode), algorithms, (value) => updateLayer("mode", Number(value)))}
 	<p class="text-sm text-muted-foreground">{shaderAlgorithms[recipe[activeLayer].mode].note}</p>
 	{#if activeLayer === "b" && recipe.mix === 0}<p class="text-sm text-muted-foreground">Layer B is at 0%. Increase its amount to see it.</p>{/if}

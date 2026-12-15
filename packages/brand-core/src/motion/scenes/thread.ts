@@ -1,6 +1,6 @@
-import { CatmullRomCurve3, Group, Mesh, SphereGeometry, Vector3 } from "three";
-import { Line2 } from "three/examples/jsm/lines/Line2.js";
-import { LineGeometry } from "three/examples/jsm/lines/LineGeometry.js";
+import * as THREE from "three";
+import * as THREE_Line2 from "three/examples/jsm/lines/Line2.js";
+import * as THREE_LineGeometry from "three/examples/jsm/lines/LineGeometry.js";
 import { FAINT, flat, line, movePoints, type SceneBuilder } from "./stage.ts";
 
 const LENGTH = 44;
@@ -11,7 +11,7 @@ const DRIFT = 0.08;
 const TAIL_SAMPLES = 28;
 
 export const thread: SceneBuilder = ({ scene, random }) => {
-  const group = new Group();
+  const group = new THREE.Group();
   scene.add(group);
 
   const threads = [-0.5, 0, 0.5].map((lift, n) => {
@@ -23,30 +23,30 @@ export const thread: SceneBuilder = ({ scene, random }) => {
       speed: 0.18 + random() * 0.2,
       reach: 0.35 + random() * 0.35,
     }));
-    const curve = new CatmullRomCurve3(
-      knots.map((k) => new Vector3(k.x, k.y, k.z)),
+    const curve = new THREE.CatmullRomCurve3(
+      knots.map((k) => new THREE.Vector3(k.x, k.y, k.z)),
       false,
       "catmullrom",
       0.5,
     );
     const points = new Float32Array(SAMPLES * 3);
-    const geometry = new LineGeometry();
+    const geometry = new THREE_LineGeometry.LineGeometry();
     geometry.setPositions(points);
-    const drawn = new Line2(geometry, line("ink", 1.25, n === 1 ? FAINT * 2 : FAINT));
+    const drawn = new THREE_Line2.Line2(geometry, line("ink", 1.25, n === 1 ? FAINT * 2 : FAINT));
     drawn.frustumCulled = false;
     group.add(drawn);
     return { knots, curve, points, geometry };
   });
 
   const tail = new Float32Array(TAIL_SAMPLES * 3);
-  const tailGeometry = new LineGeometry();
+  const tailGeometry = new THREE_LineGeometry.LineGeometry();
   tailGeometry.setPositions(tail);
-  const tailLine = new Line2(tailGeometry, line("accent", 2.5));
+  const tailLine = new THREE_Line2.Line2(tailGeometry, line("accent", 2.5));
   tailLine.frustumCulled = false;
-  const dot = new Mesh(new SphereGeometry(0.09, 20, 12), flat("accent"));
+  const dot = new THREE.Mesh(new THREE.SphereGeometry(0.09, 20, 12), flat("accent"));
   group.add(tailLine, dot);
 
-  const p = new Vector3();
+  const p = new THREE.Vector3();
   const start = random() * Math.PI * 2;
   return {
     size: [9, 3.2],

@@ -1,17 +1,20 @@
 <script lang="ts">
+	import { brandkit_kit_calendar_previous_month } from "$paraglide/messages/brandkit_kit_calendar_previous_month.js";
 	import { Calendar as CalendarPrimitive } from "bits-ui";
 	import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left';
 	import { buttonVariants, type ButtonVariant } from "$brand/ui/button/index.js";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 
 	let {
 		ref = $bindable(null),
 		class: className,
 		children,
+		labels,
 		variant = "ghost",
 		...restProps
 	}: CalendarPrimitive.PrevButtonProps & {
 		variant?: ButtonVariant;
+		labels?: Partial<{ previousMonth: string }>;
 	} = $props();
 </script>
 
@@ -20,13 +23,12 @@
 	class={cn(
 		buttonVariants({ variant }),
 		"size-(--cell-size) bg-transparent p-0 select-none disabled:opacity-50",
-		"rtl:rotate-180",
 		className
 	)}
 	{...restProps}
 >
 	{#snippet child({ props })}
-		<button {...props} aria-label="Go to the Previous Month">
+		<button {...props} aria-label={labels?.previousMonth ?? brandkit_kit_calendar_previous_month()}>
 			{#if children}
 				{@render children?.()}
 			{:else}

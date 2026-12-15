@@ -2,7 +2,27 @@ import { typeSizes } from "@hmziqrs/brand-core/recipes";
 import { createCn } from "cn/config";
 import type { Attachment } from "svelte/attachments";
 
-export const cn = createCn({ extend: { theme: { text: [...typeSizes] } } });
+export type BrandCnTokens = { text?: readonly string[]; radius?: readonly string[]; shadow?: readonly string[] };
+
+type BrandCn = ReturnType<typeof createCn>;
+
+const brandCnConfig = (tokens: BrandCnTokens) => ({
+  extend: {
+    theme: {
+      text: [...typeSizes, ...(tokens.text ?? [])],
+      radius: [...(tokens.radius ?? [])],
+      shadow: [...(tokens.shadow ?? [])],
+    },
+  },
+});
+
+let brandCn: BrandCn = createCn(brandCnConfig({}));
+
+export const cn: BrandCn = (...inputs) => brandCn(...inputs);
+
+export function setBrandCn(tokens: BrandCnTokens): void {
+  brandCn = createCn(brandCnConfig(tokens));
+}
 
 export type WithoutChild<T> = T extends { child?: unknown } ? Omit<T, "child"> : T;
 export type WithoutChildren<T> = T extends { children?: unknown } ? Omit<T, "children"> : T;

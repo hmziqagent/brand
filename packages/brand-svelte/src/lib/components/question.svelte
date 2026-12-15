@@ -3,8 +3,9 @@
 	import type { HTMLAttributes } from "svelte/elements";
 	import Minus from "@lucide/svelte/icons/minus";
 	import Plus from "@lucide/svelte/icons/plus";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import Marker from "./marker.svelte";
+	import NumberedHeading from "./numbered-heading.svelte";
 	import Tag from "./tag.svelte";
 
 	let {
@@ -27,14 +28,14 @@
 		{#if number === undefined}
 			<Marker class="text-muted-foreground group-open/q:bg-current group-open/q:text-brand-ink" />
 		{:else}
-			<span class="min-w-8 tabular-nums text-brand-ink">{String(number).padStart(2, "0")}</span>
+			<NumberedHeading {number} class="text-brand-ink" />
 		{/if}
 		<span>{#if typeof question === "string"}{question}{:else if question}{@render question()}{/if}</span>
-		{#if topic}<Tag class="ml-auto">{topic}</Tag>{/if}
-		<span class={cn("text-muted-foreground", topic ? "ml-3" : "ml-auto")} aria-hidden="true">
+		{#if topic}<Tag class="ms-auto">{topic}</Tag>{/if}
+		<span class={cn("text-muted-foreground", topic ? "ms-3" : "ms-auto")} aria-hidden="true">
 			<Plus class="lucide size-4 group-open/q:hidden" />
 			<Minus class="lucide hidden size-4 group-open/q:block" />
 		</span>
 	</summary>
-	<div class={cn("max-w-2xl pr-8 pb-6 text-sm text-muted-foreground", number === undefined ? "pl-6" : "pl-12")}>{@render children?.()}</div>
+	<div class={cn("max-w-2xl pe-8 pb-6 text-sm text-muted-foreground", number === undefined ? "ps-6" : "ps-12")}>{@render children?.()}</div>
 </details>

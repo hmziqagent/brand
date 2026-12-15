@@ -2,9 +2,13 @@
 import { ArrowUpRight } from "@lucide/astro";
 import * as recipes from "@hmziqrs/brand-core/recipes";
 import type { ReleaseDeskProps } from "@hmziqrs/brand-core/props";
-import { dateLabel, dateTime } from "@hmziqrs/brand-core/changelog";
-import { cn } from "#brand/utils.ts";
-import { site } from "#brand/site.ts";
+import { dateTime } from "@hmziqrs/brand-core/changelog";
+import { formatDate } from "@hmziqrs/brand-core/i18n/format";
+import { brandkit_kit_changelog_latest } from "$paraglide/messages/brandkit_kit_changelog_latest.js";
+import { brandkit_kit_changelog_empty } from "$paraglide/messages/brandkit_kit_changelog_empty.js";
+import { brandkit_kit_changelog_in } from "$paraglide/messages/brandkit_kit_changelog_in.js";
+import { getLocale } from "$paraglide/runtime.js";
+import { cn } from "#brand/brand-utils.ts";
 import type { Root } from "#brand/types.ts";
 import ProductHero from "#brand/blocks/sections/product-hero.astro";
 import MaterialWash from "#brand/components/material-wash.astro";
@@ -18,17 +22,21 @@ import ReleaseFilters from "./release-filters.astro";
 
 type Props = Root<"div", ReleaseDeskProps>;
 
-const { releases, title, accent, lede, preset = "copper-sweep", windowTitle, numbers, filters = false, open = 4, spots, links, search, latest: latestLine = true, class: className, ...rest } = Astro.props;
+const { releases, title, accent, lede, preset = "copper-sweep", windowTitle, numbers, filters = false, open = 4, spots, links, search, latest: latestLine = true, labels, class: className, ...rest } = Astro.props;
 
 const latest = releases[0];
 const folds = Math.max(0, releases.length - open);
+const locale = getLocale();
+const latestText = labels?.latest ?? brandkit_kit_changelog_latest();
+const emptyText = labels?.empty ?? brandkit_kit_changelog_empty();
+const inWords = labels?.in ?? ((kind: string) => brandkit_kit_changelog_in({ kind }));
 ---
 
-<div data-slot="release-desk" data-releases data-spots data-keep={open} class={cn("pb-24 md:pb-32", className)} {...rest}>
+<div {...rest} data-slot="release-desk" data-releases data-spots data-keep={open} class={cn("pb-24 md:pb-32", className)}>
   <ProductHero title={title} accent={accent} lede={lede}>
-    {latestLine && latest && <p slot="note" data-slot="release-latest" class={recipes.type.small}>{site.strings.changelog.latest} <span class="font-medium text-foreground">v{latest.v}</span> · <time datetime={dateTime(latest.date)}>{dateLabel(latest.date)}</time></p>}
+    {latestLine && latest && <p slot="note" data-slot="release-latest" class={recipes.type.small}>{latestText} <span class="font-medium text-foreground">v{latest.v}</span> · <bdi><time datetime={dateTime(latest.date)}>{formatDate(latest.date, locale)}</time></bdi></p>}
     <MaterialWash slot="stage" preset={preset} />
-    <DragWindow slot="visual" title={windowTitle} bounds="[data-slot=product-hero]" class="lg:ml-auto lg:max-w-[40rem]">
+    <DragWindow slot="visual" title={windowTitle} bounds="[data-slot=product-hero]" class="lg:ms-auto lg:max-w-[40rem]">
       <slot />
     </DragWindow>
   </ProductHero>
@@ -59,7 +67,7 @@ const folds = Math.max(0, releases.length - open);
         );
       })}
     </ol>
-    <p data-release-empty data-in-words={site.strings.changelog.in} hidden class="border-t border-border pt-8 text-lg text-foreground">{site.strings.changelog.empty} “<span data-q></span>”<span data-in></span>.</p>
+    <p data-release-empty data-in-words={inWords("{kind}")} hidden class="border-t border-border pt-8 text-lg text-foreground">{emptyText} “<span data-q></span>”<span data-in></span>.</p>
 
     {
       links && links.length > 0 && (

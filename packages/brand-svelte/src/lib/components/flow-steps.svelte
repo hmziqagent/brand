@@ -6,7 +6,7 @@
 </script>
 
 <script lang="ts">
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import type { FlowStepsProps } from "@hmziqrs/brand-core/props";
 	import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
 	import { observeFlowWires, type FlowWire } from "@hmziqrs/brand-core/motion/flow-wires";
@@ -15,6 +15,7 @@
 		steps,
 		content,
 		class: className,
+		...rest
 	}: Omit<FlowStepsProps, "steps"> & { steps: FlowStep[]; content?: Snippet<[number]>; class?: string } = $props();
 
 	const offsets = ["lg:mt-0", "lg:mt-24", "lg:mt-6", "lg:mt-32"];
@@ -36,7 +37,7 @@
 	});
 </script>
 
-<div bind:this={board} data-slot="flow-steps" class={cn("relative grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-16", className)}>
+<div bind:this={board} data-slot="flow-steps" class={cn("relative grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-16", className)} {...rest}>
 	<svg aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full overflow-visible" viewBox={`0 0 ${box.w || 1} ${box.h || 1}`}>
 		{#each wires as p, i (i)}
 			<path d={p.d} fill="none" stroke="var(--border)" stroke-width="6" stroke-linecap="round" />
@@ -59,8 +60,8 @@
 		{/each}
 	</svg>
 
-	{#each steps as s, i (s.name)}
-		<div class={cn("relative pl-6 lg:pl-0", offsets[i % offsets.length])}>
+	{#each steps as s, i (i)}
+		<div class={cn("relative ps-6 lg:ps-0", offsets[i % offsets.length])}>
 			<article
 				bind:this={nodes[i]}
 				data-hot={hot === i || undefined}
@@ -72,7 +73,7 @@
 				<header class="flex h-11 items-center gap-2 border-b border-foreground/10 px-4">
 					{#if s.icon}<s.icon class="lucide size-4 text-brand-ink" />{/if}
 					<span class="text-sm font-medium text-foreground">{s.name}</span>
-					<span class="ml-auto text-xs text-foreground/80">{s.when}</span>
+					<span class="ms-auto text-xs text-foreground/80">{s.when}</span>
 				</header>
 				<div class="p-4">{@render content?.(i)}</div>
 			</article>

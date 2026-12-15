@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import { shaderLooks } from "@hmziqrs/brand-core/shaders/catalog";
 	import { materialFor } from "@hmziqrs/brand-core/shaders/materials";
 	import ShaderMaterial from "./shader-material.svelte";
@@ -18,6 +18,7 @@
 		sizes = "(min-width: 1024px) 60vw, 100vw",
 		class: className,
 		children,
+		...rest
 	}: MaterialStageProps & { class?: string; children: Snippet } = $props();
 
 	const material = $derived(preset ?? materialFor(seed));
@@ -30,9 +31,9 @@
 	<div class="min-w-0">{@render children()}</div>
 {/snippet}
 
-<div data-slot="material-stage" class={cn("relative isolate overflow-hidden rounded-card ring-1 ring-foreground/10", pad[padding], className)}>
+<div data-slot="material-stage" class={cn("relative isolate overflow-hidden rounded-card ring-1 ring-foreground/10", pad[padding], className)} {...rest}>
 	<ShaderMaterial preset={material} rendering={animated ? "live" : "image"} {animated} controls={animated} {sizes} class="absolute inset-0 -z-10" />
-	{#if named}<span class="absolute top-3 left-3 rounded-full border bg-background px-3 py-1 text-xs">{materialName}</span>{/if}
+	{#if named}<span class="absolute top-3 start-3 rounded-full border bg-background px-3 py-1 text-xs">{materialName}</span>{/if}
 	{#if window === "none"}
 		{@render children()}
 	{:else}

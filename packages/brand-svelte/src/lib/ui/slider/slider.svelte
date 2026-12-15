@@ -1,11 +1,13 @@
 <script lang="ts">
 	import { Slider as SliderPrimitive } from "bits-ui";
-	import { cn, type WithoutChildrenOrChild } from "$brand/utils.js";
+	import { cn, type WithoutChildrenOrChild } from "$brand/brand-utils.js";
+	import { brandDirection } from "$brand/i18n.js";
 
 	let {
 		ref = $bindable(null),
 		value = $bindable(),
 		orientation = "horizontal",
+		dir = brandDirection(),
 		class: className,
 		"aria-label": ariaLabel = undefined,
 		"aria-labelledby": ariaLabelledby = undefined,
@@ -18,6 +20,7 @@
 	bind:value={value as never}
 	data-slot="slider"
 	{orientation}
+	{dir}
 	class={cn(
 		"data-vertical:min-h-40 relative flex w-full touch-none items-center select-none data-disabled:opacity-50 data-vertical:h-full data-vertical:w-auto data-vertical:flex-col",
 		className
@@ -45,7 +48,7 @@
 				index={thumb.index}
 				aria-label={ariaLabel}
 				aria-labelledby={ariaLabelledby}
-				class="border-primary ring-ring/50 size-4 rounded-full border bg-white shadow-sm transition-[color,box-shadow] hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden block shrink-0 select-none disabled:pointer-events-none disabled:opacity-50"
+				class="border-primary ring-ring/50 size-4 rounded-full border bg-background shadow-raised transition-[color,box-shadow] hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden block shrink-0 select-none disabled:pointer-events-none disabled:opacity-50"
 			/>
 		{/each}
 	{/snippet}

@@ -1,11 +1,16 @@
 <script lang="ts">
-	import { cn } from "$brand/utils.js";
+	import { onMount } from "svelte";
+	import { cn } from "$brand/brand-utils.js";
 	import BrandIcon from "../brand-icon.svelte";
-	import { qrPath } from "../crypto-donate.svelte.js";
+	import { loadQrEncoder, noQr, qrPath, type QrEncoder } from "../crypto-donate.svelte.js";
 
 	let { value, icon, label, paper = "var(--background)", class: className }: { value: string; icon: { path: string }; label: string; paper?: string; class?: string } = $props();
 
-	const qr = $derived(qrPath(value));
+	let encoder: QrEncoder | undefined = $state();
+	const qr = $derived(encoder ? qrPath(value, encoder) : noQr);
+	onMount(async () => {
+		encoder = await loadQrEncoder();
+	});
 	const hole = $derived(Math.round(qr.size * 0.26));
 
 	let canvas: HTMLCanvasElement | undefined = $state();

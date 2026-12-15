@@ -1,7 +1,7 @@
 ---
 import type { CodeBlockProps } from "@hmziqrs/brand-core/props";
-import { cn, pageId } from "#brand/utils.ts";
-import { site } from "#brand/site.ts";
+import { brandkit_kit_code_versions } from "$paraglide/messages/brandkit_kit_code_versions.js";
+import { cn, pageId } from "#brand/brand-utils.ts";
 import { tokenize, type CodeFile, type CodeLanguage } from "./code-tokenize";
 import CodeTokens from "./code-tokens.astro";
 import CopyButton from "./copy-button.astro";
@@ -12,7 +12,8 @@ interface Props extends CodeBlockProps {
   class?: string;
 }
 
-const { code = "", lang = "text", label, files, copy = true, langChip = false, class: className } = Astro.props;
+const { code = "", lang = "text", label, files, copy = true, langChip = false, labels, class: className, ...rest} = Astro.props;
+const versionsLabel = labels?.versions ?? brandkit_kit_code_versions();
 
 const list: CodeFile[] = files ?? [{ label: label ?? "", code, lang }];
 const id = pageId(Astro.locals, "code");
@@ -20,13 +21,13 @@ const bar = Boolean(files || label || langChip);
 const panels = list.map((f, i) => ({ ...f, lines: tokenize(f.code, f.lang ?? "text"), panelId: `${id}-panel-${i}` }));
 ---
 
-<div data-slot="code-block" class={cn("relative overflow-hidden rounded-card border", className)}>
+<div data-slot="code-block" class={cn("relative overflow-hidden rounded-card border", className)} {...rest}>
   {
     bar && (
-      <div class="flex h-10 items-center justify-between gap-4 border-b pr-2 pl-4">
+      <div class="flex h-10 items-center justify-between gap-4 border-b pe-2 ps-4">
         <div class="flex min-w-0 items-center gap-3">
           {files ? (
-            <div role="tablist" aria-label={site.strings.code.versions} class="-ml-2 flex gap-1">
+            <div role="tablist" aria-label={versionsLabel} class="-ms-2 flex gap-1">
               {panels.map((f, i) => (
                 <button
                   type="button"
@@ -53,7 +54,7 @@ const panels = list.map((f, i) => ({ ...f, lines: tokenize(f.code, f.lang ?? "te
   {
     copy &&
       !bar && (
-        <div class="absolute top-2 right-2 rounded-control bg-background">
+        <div class="absolute top-2 end-2 rounded-control bg-background">
           <CopyButton text={panels[0].code} />
         </div>
       )
@@ -63,6 +64,7 @@ const panels = list.map((f, i) => ({ ...f, lines: tokenize(f.code, f.lang ?? "te
       <pre
         id={f.panelId}
         data-slot="code-panel"
+        dir="ltr"
         data-code={f.code}
         hidden={i !== 0}
         role={files ? "tabpanel" : undefined}
@@ -70,7 +72,7 @@ const panels = list.map((f, i) => ({ ...f, lines: tokenize(f.code, f.lang ?? "te
         tabindex="0"
         class={cn(
           "overflow-x-auto px-4 py-4 font-mono outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset text-code text-(--code-foreground)",
-          copy && !bar && "pr-12",
+          copy && !bar && "pe-12",
         )}
       ><code>{f.lines.map((line, j) => (<Fragment><CodeTokens line={line} />{j < f.lines.length - 1 ? "\n" : null}</Fragment>))}</code></pre>
     ))

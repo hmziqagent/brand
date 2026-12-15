@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from '$brand/utils.js';
+	import { cn } from '$brand/brand-utils.js';
 
 	let { spot = $bindable(null), class: className }: { spot?: string | null; class?: string } = $props();
 

@@ -1,13 +1,16 @@
 ---
 import type { RollingNumberProps } from "@hmziqrs/brand-core/props";
 import type { Root } from "#brand/types.ts";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
+import { formatNumber } from "@hmziqrs/brand-core/i18n/format";
+import { getLocale } from "$paraglide/runtime.js";
 
 type Props = Root<"span", RollingNumberProps>;
 
-const { value, format = {}, locale = "en-US", class: className, ...rest } = Astro.props;
+const { value, format = {}, locale: localeProp, class: className, ...rest } = Astro.props;
 
-const text = new Intl.NumberFormat(locale, format).format(value);
+const locale = localeProp ?? getLocale();
+const text = formatNumber(value, locale, format);
 const chars = [...text].map((c, j, all) => ({ c, pos: all.length - 1 - j }));
 const digits = [..."0123456789"];
 ---
@@ -31,6 +34,7 @@ const digits = [..."0123456789"];
 
 <script>
   import { mountEach } from "@hmziqrs/brand-core/page";
+  import { formatNumber } from "@hmziqrs/brand-core/i18n/format";
 
   const digits = "0123456789";
   const isDigit = (c: string) => c >= "0" && c <= "9";
@@ -70,8 +74,8 @@ const digits = [..."0123456789"];
   const update = (root: HTMLElement) => {
     const { value, locale, format } = root.dataset;
     const numeric = Number(value);
-    if (!Number.isFinite(numeric)) return;
-    const text = new Intl.NumberFormat(locale || "en-US", parseFormat(format)).format(numeric);
+    if (!Number.isFinite(numeric) || !locale) return;
+    const text = formatNumber(numeric, locale, parseFormat(format));
     const label = root.querySelector<HTMLElement>(".sr-only");
     if (label) label.textContent = text;
     const chars = [...text];

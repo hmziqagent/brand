@@ -1,8 +1,9 @@
 <script lang="ts">
 	import Inbox from "@lucide/svelte/icons/inbox";
+	import * as Empty from "$brand/ui/empty/index.js";
 	import IconTile from "$brand/components/icon-tile.svelte";
 	import Rings from "$brand/components/rings.svelte";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
 	import type { EmptyStateProps } from "@hmziqrs/brand-core/props";
@@ -29,6 +30,8 @@
 			class?: string;
 		} = $props();
 
+	const isRings = $derived(art === "rings");
+	const showIcon = $derived(art === "icon");
 	const Art = $derived(icon ?? Inbox);
 
 	const sizes = {
@@ -43,26 +46,21 @@
 	} as const;
 </script>
 
-<div
+<Empty.Root
 	data-slot="empty-state"
-	class={cn(
-		"flex w-full min-w-0 flex-1 flex-col items-center justify-center text-center",
-		art === "rings" && "flex-row text-left",
-		sizes[size],
-		className,
-	)}
+	class={cn("rounded-none p-0", isRings && "flex-row text-start", sizes[size], className)}
 	{...rest}
 >
-	{#if art === "rings"}
+	{#if isRings}
 		<div class="w-20 shrink-0 opacity-50" aria-hidden="true">
 			<Rings {seed} />
 		</div>
-	{:else}
+	{:else if showIcon}
 		<IconTile>
 			<Art class="lucide" />
 		</IconTile>
 	{/if}
-	<div class={cn("flex min-w-0 max-w-sm flex-col gap-2", art === "rings" && "items-start")}>
+	<Empty.Header class={cn("min-w-0 max-w-sm", isRings && "items-start text-start")}>
 		<svelte:element this={Title} class={titleSizes[size]}>
 			{#if typeof title === "string"}{title}{:else}{@render title()}{/if}
 		</svelte:element>
@@ -74,9 +72,9 @@
 			</p>
 		{/if}
 		{#if actions}
-			<div class={cn("mt-2 flex flex-wrap gap-2", art === "rings" ? "justify-start" : "justify-center")}>
+			<Empty.Content class={cn("w-auto max-w-full flex-row flex-wrap gap-2", isRings ? "justify-start" : "justify-center")}>
 				{@render actions()}
-			</div>
+			</Empty.Content>
 		{/if}
-	</div>
-</div>
+	</Empty.Header>
+</Empty.Root>

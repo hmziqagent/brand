@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn, type WithElementRef, type WithoutChildren } from "$brand/utils.js";
+	import { cn, type WithElementRef, type WithoutChildren } from "$brand/brand-utils.js";
 	import type { HTMLAttributes } from "svelte/elements";
 
 	let {
@@ -12,6 +12,6 @@
 <div
 	bind:this={ref}
 	data-slot="skeleton"
-	class={cn("bg-muted rounded-md animate-pulse motion-reduce:animate-none", className)}
+	class={cn("bg-muted rounded-control animate-pulse motion-reduce:animate-none", className)}
 	{...restProps}
 ></div>

@@ -2,9 +2,18 @@
 import { ArrowUpRight } from "@lucide/astro";
 import { siGithub } from "simple-icons";
 import type { FaqPageProps } from "@hmziqrs/brand-core/props";
-import { faqCount, faqNumber, faqTopics, faqWords } from "@hmziqrs/brand-core/faq-search";
+import { brandkit_kit_faq_search } from "$paraglide/messages/brandkit_kit_faq_search.js";
+import { brandkit_kit_faq_topics } from "$paraglide/messages/brandkit_kit_faq_topics.js";
+import { brandkit_kit_faq_reviewed } from "$paraglide/messages/brandkit_kit_faq_reviewed.js";
+import { brandkit_kit_faq_empty } from "$paraglide/messages/brandkit_kit_faq_empty.js";
+import { brandkit_kit_faq_empty_end } from "$paraglide/messages/brandkit_kit_faq_empty_end.js";
+import { brandkit_kit_faq_summary } from "$paraglide/messages/brandkit_kit_faq_summary.js";
+import { brandkit_kit_faq_count } from "$paraglide/messages/brandkit_kit_faq_count.js";
+import { brandkit_kit_faq_topic_count } from "$paraglide/messages/brandkit_kit_faq_topic_count.js";
+import { brandkit_kit_faq_shown_of } from "$paraglide/messages/brandkit_kit_faq_shown_of.js";
+import { faqNumber, faqTopics, faqWords } from "@hmziqrs/brand-core/faq-search";
 import * as recipes from "@hmziqrs/brand-core/recipes";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { site } from "#brand/site.ts";
 import type { Root } from "#brand/types.ts";
 import Section from "#brand/blocks/site/section.astro";
@@ -13,40 +22,50 @@ import SearchBox from "#brand/blocks/site/search-box.astro";
 import EmptyNote from "#brand/blocks/site/empty-note.astro";
 import Questions from "#brand/components/questions.astro";
 import Question from "#brand/components/question.astro";
-import Toc from "#brand/components/toc.astro";
+import CtaPanel from "#brand/blocks/content/cta-panel.astro";
+import RailNav from "#brand/components/rail-nav.astro";
 import BrandIcon from "#brand/components/brand-icon.astro";
 import RichText from "./rich-text.astro";
 import RichBlocks from "./rich-blocks.astro";
 
 type Props = Root<"div", FaqPageProps>;
 
-const { data, class: className, ...rest } = Astro.props;
+const { data, labels, class: className, ...rest } = Astro.props;
 const { intro, entries } = data;
 const topics = faqTopics(entries);
-const words = site.strings.faq;
-const github = /(^|\.)github\.com\//i.test(intro.close.primary.href.replace(/^https?:\/\//, ""));
+const searchLabel = labels?.search ?? brandkit_kit_faq_search();
+const topicsLabel = labels?.topics ?? brandkit_kit_faq_topics();
+const reviewedLabel = labels?.reviewed ?? brandkit_kit_faq_reviewed();
+const emptyLabel = labels?.empty ?? brandkit_kit_faq_empty();
+const emptyEndLabel = labels?.emptyEnd ?? brandkit_kit_faq_empty_end();
+const topicTotal = new Set(entries.map((e) => e.topic)).size;
+const summary = labels?.summary ?? brandkit_kit_faq_summary({ questions: brandkit_kit_faq_count({ count: entries.length }), topics: brandkit_kit_faq_topic_count({ count: topicTotal }) });
+const shownOf = (shown: string) => (labels?.shownOf ? labels.shownOf(shown) : brandkit_kit_faq_shown_of({ shown, total: entries.length }));
+const primary = intro.close.primary;
+const primaryExternal = primary ? site.isExternal(primary.href) : false;
+const github = /(^|\.)github\.com\//i.test((primary?.href ?? "").replace(/^https?:\/\//, ""));
 ---
 
-<div data-slot="faq-page" data-top="96" data-total={entries.length} class={cn("flex flex-col gap-16 md:gap-24", className)} {...rest}>
+<div {...rest} data-slot="faq-page" data-top="96" data-total={entries.length} class={cn("flex flex-col gap-16 md:gap-24", className)}>
   <Section>
     <div class="flex flex-col gap-6">
       <h1 class={cn("max-w-[14ch]", recipes.type.title)}>{intro.title[0]}<span class="text-brand-display">{intro.title[1]}</span></h1>
       <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
         <p class={cn(recipes.type.lede, "max-w-[38rem]")}><RichText text={intro.lede} /></p>
         <div class="flex w-full max-w-[26rem] flex-col gap-2">
-          <SearchBox label={words.search} class="h-11" />
-          <p data-faq-count class={recipes.type.small} aria-live="polite">{faqCount(entries, entries.length, "")}</p>
+          <SearchBox label={searchLabel} class="h-11" />
+          <p data-faq-count class={recipes.type.small} aria-live="polite" data-faq-of={shownOf("{shown}")} data-faq-all={summary}>{summary}</p>
         </div>
       </div>
-      <p class={recipes.type.small}>{words.reviewed} <time datetime={intro.reviewed}>{intro.reviewed}</time></p>
+      <p class={recipes.type.small}>{reviewedLabel} <time datetime={intro.reviewed}>{intro.reviewed}</time></p>
     </div>
   </Section>
 
   <Section>
     <div class="grid gap-12 lg:grid-cols-[12rem_minmax(0,1fr)] xl:gap-16">
-      <aside aria-label={words.topics} class="sticky top-[calc(var(--nav-h,0px)+2rem)] hidden self-start text-sm lg:block">
-        <p class={cn("mb-3", recipes.type.label)}>{words.topics}</p>
-        <Toc items={topics.map((t) => ({ id: t.id, label: t.topic }))} current={topics[0]?.id} />
+      <aside aria-label={topicsLabel} class="sticky top-[calc(var(--nav-h,0px)+2rem)] hidden self-start text-sm lg:block">
+        <p class={cn("mb-3", recipes.type.label)}>{topicsLabel}</p>
+        <RailNav items={topics.map((t) => ({ id: t.id, label: t.topic }))} current={topics[0]?.id} data-slot="faq-topics" />
       </aside>
 
       <div class="flex min-w-0 flex-col gap-16">
@@ -60,7 +79,7 @@ const github = /(^|\.)github\.com\//i.test(intro.close.primary.href.replace(/^ht
               <Questions class="max-w-none">
                 {t.items.map((e) => (
                   <div data-faq-question data-words={faqWords(e)} data-first={e.id === entries[0].id ? "" : undefined}>
-                    <Question id={e.id} number={faqNumber(entries, e.id)} open={e.id === entries[0].id} class="scroll-mt-[calc(var(--nav-h,0px)+2rem)] [&>div]:max-w-[46rem] max-sm:[&>div]:pr-0 max-sm:[&>div]:pl-0">
+                    <Question id={e.id} number={faqNumber(entries, e.id)} open={e.id === entries[0].id} class="scroll-mt-[calc(var(--nav-h,0px)+2rem)] [&>div]:max-w-[46rem] max-sm:[&>div]:pe-0 max-sm:[&>div]:ps-0">
                       <span slot="question" class="text-lg text-foreground">{e.q}</span>
                       <RichBlocks blocks={e.blocks} class="pt-1" />
                     </Question>
@@ -71,19 +90,15 @@ const github = /(^|\.)github\.com\//i.test(intro.close.primary.href.replace(/^ht
           ))
         }
         <div data-faq-empty hidden>
-          <EmptyNote>{words.empty} “<span data-faq-query></span>”. {words.emptyEnd}</EmptyNote>
+          <EmptyNote>{emptyLabel} “<span data-faq-query></span>”. {emptyEndLabel}</EmptyNote>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-x-12 gap-y-6 rounded-card p-6 ring-1 ring-foreground/10 sm:p-12">
-          <div class="max-w-[34rem]">
-            <h2 class={recipes.type.section}>{intro.close.title}</h2>
-            <p class={cn("mt-3", recipes.type.lede)}>{intro.close.line}</p>
-          </div>
-          <div class="flex flex-wrap gap-3">
-            <ButtonLink href={intro.close.primary.href} size="lg" class="px-6" target="_blank" rel="noopener noreferrer">{github && <BrandIcon icon={siGithub} data-icon="inline-start" />}{intro.close.primary.label}<ArrowUpRight class="lucide" data-icon="inline-end" /></ButtonLink>
-            <ButtonLink href={intro.close.secondary.href} size="lg" variant="outline" class="px-6">{intro.close.secondary.label}</ButtonLink>
-          </div>
-        </div>
+        <CtaPanel title={intro.close.title} line={intro.close.line}>
+          <Fragment slot="actions">
+            {primary && <ButtonLink href={primary.href} size="lg" class="px-6" target={primaryExternal ? "_blank" : undefined} rel={primaryExternal ? "noopener noreferrer" : undefined}>{github && <BrandIcon icon={siGithub} data-icon="inline-start" />}{primary.label}<ArrowUpRight class="lucide" data-icon="inline-end" /></ButtonLink>}
+            {intro.close.secondary && <ButtonLink href={intro.close.secondary.href} size="lg" variant="outline" class="px-6">{intro.close.secondary.label}</ButtonLink>}
+          </Fragment>
+        </CtaPanel>
       </div>
     </div>
   </Section>
@@ -99,7 +114,7 @@ const github = /(^|\.)github\.com\//i.test(intro.close.primary.href.replace(/^ht
 
   function spy(root: HTMLElement) {
     stop.get(root)?.();
-    const links = [...root.querySelectorAll<HTMLAnchorElement>("[data-slot='toc'] a")].filter((a) => !a.closest("li")?.hidden);
+    const links = [...root.querySelectorAll<HTMLAnchorElement>("[data-slot='faq-topics'] a")].filter((a) => !a.closest("li")?.hidden);
     const ids = links.map((a) => decodeURIComponent(a.hash.slice(1)));
     const mark = (id: string) => {
       for (const a of links) {
@@ -107,7 +122,7 @@ const github = /(^|\.)github\.com\//i.test(intro.close.primary.href.replace(/^ht
         else a.removeAttribute("aria-current");
       }
     };
-    for (const a of root.querySelectorAll("[data-slot='toc'] a")) a.removeAttribute("aria-current");
+    for (const a of root.querySelectorAll("[data-slot='faq-topics'] a")) a.removeAttribute("aria-current");
     if (ids.length) mark(ids[0]);
     stop.set(root, scrollSpy(ids, mark));
   }
@@ -126,7 +141,7 @@ const github = /(^|\.)github\.com\//i.test(intro.close.primary.href.replace(/^ht
     topic.hidden = mine === 0;
     const count = topic.querySelector("[data-faq-topic-count]");
     if (count) count.textContent = String(mine);
-    const link = root.querySelector<HTMLAnchorElement>(`[data-slot='toc'] a[href='#${CSS.escape(topic.id)}']`);
+    const link = root.querySelector<HTMLAnchorElement>(`[data-slot='faq-topics'] a[href='#${CSS.escape(topic.id)}']`);
     const item = link?.closest("li");
     if (item) item.hidden = mine === 0;
     return mine;
@@ -134,13 +149,11 @@ const github = /(^|\.)github\.com\//i.test(intro.close.primary.href.replace(/^ht
 
   function narrow(root: HTMLElement, query: string) {
     const needle = faqNeedle(query);
-    const total = Number(root.dataset.total ?? 0);
     let shown = 0;
     const topics = [...root.querySelectorAll<HTMLElement>("[data-faq-topic]")];
     for (const topic of topics) shown += filterTopic(root, topic, needle);
-    const topicCount = new Set(topics.map((t) => t.id)).size;
-    const line = root.querySelector("[data-faq-count]");
-    if (line) line.textContent = needle ? `${shown} of ${total} questions` : `${total} questions · ${topicCount} topics`;
+    const line = root.querySelector<HTMLElement>("[data-faq-count]");
+    if (line) line.textContent = needle ? (line.dataset.faqOf ?? "").replace("{shown}", String(shown)) : (line.dataset.faqAll ?? "");
     const empty = root.querySelector<HTMLElement>("[data-faq-empty]");
     if (empty) empty.hidden = shown > 0;
     const echo = root.querySelector("[data-faq-query]");

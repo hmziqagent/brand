@@ -15,6 +15,7 @@ const {
   class: className,
   ...rest
 } = Astro.props;
+const buttonVariant = variant === "default" ? "foreground" : variant === "primary" ? "default" : variant === "error" ? "destructive" : variant;
 ---
 
 {
@@ -30,7 +31,7 @@ const {
     </div>
   ) : (
     <Button
-      variant={variant}
+      variant={buttonVariant}
       size={size}
       class={alertDialogAction({ class: className })}
       {...rest}

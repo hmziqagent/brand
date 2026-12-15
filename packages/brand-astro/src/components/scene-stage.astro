@@ -1,15 +1,15 @@
 ---
 import type { SceneStageProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import Scene from "./scene.astro";
 
 interface Props extends SceneStageProps {
   class?: string;
 }
 
-const { kind = "lattice", seed, settings, class: className } = Astro.props;
+const { kind = "lattice", seed, settings, class: className, ...rest} = Astro.props;
 ---
 
-<div data-slot="scene-stage" class={cn("absolute inset-0 overflow-hidden", className)}>
-  <Scene kind={kind} seed={seed} settings={settings} class="absolute inset-y-0 right-0 w-full opacity-60 [mask-image:linear-gradient(to_right,transparent,black_45%)] lg:w-[64%] lg:opacity-100" />
+<div data-slot="scene-stage" class={cn("absolute inset-0 overflow-hidden", className)} {...rest}>
+  <Scene kind={kind} seed={seed} settings={settings} class="absolute inset-y-0 end-0 w-full opacity-60 [mask-image:linear-gradient(to_right,transparent,black_45%)] rtl:[mask-image:linear-gradient(to_left,transparent,black_45%)] lg:w-[64%] lg:opacity-100" />
 </div>

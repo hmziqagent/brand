@@ -5,6 +5,8 @@ import { classes, harvest, loadTailwind, type Tailwind } from "./src/rules/class
 import { colors } from "./src/rules/colors.ts";
 import { comments } from "./src/rules/comments.ts";
 import { controls } from "./src/rules/controls.ts";
+import { intl, literalText, localeLinks, messages, rtl } from "./src/rules/i18n.ts";
+import { kitMap, kitShadow, sourcesFindings } from "./src/rules/kit.ts";
 import { checkPage } from "./src/rules/html.ts";
 import { labels } from "./src/rules/labels.ts";
 import { motion } from "./src/rules/motion.ts";
@@ -15,6 +17,8 @@ import type { Finding, HtmlOptions, HtmlRule, Rule, SourceOptions } from "./src/
 
 export type { Exemption, Finding, HtmlOptions, HtmlRule, Rule, SourceOptions, SourceRule } from "./src/types.ts";
 export { MissingRootError } from "./src/files.ts";
+export { checkI18n, i18nFailed, placeholdersIn } from "./src/i18n.ts";
+export type { I18nFinding, I18nLevel, I18nOptions } from "./src/i18n.ts";
 export { allRules, htmlRules, optInRules, sourceRules } from "./src/rules.ts";
 export {
   ConfigError,
@@ -29,7 +33,18 @@ export {
 } from "./src/config.ts";
 export type { BrandConfig, LegacyConfig, LoadedConfig, Profile, ResolvedScope, ScopeConfig } from "./src/config.ts";
 
-const scanners = { colors, motion, controls, labels, "above-h1": aboveH1Source };
+const scanners = {
+  colors,
+  motion,
+  controls,
+  labels,
+  "above-h1": aboveH1Source,
+  "literal-text": literalText,
+  rtl,
+  intl,
+  messages,
+  "locale-links": localeLinks,
+};
 const gates = { comments, suppressions };
 
 type ScannerKey = keyof typeof scanners;
@@ -138,17 +153,36 @@ function scanBrandFile(file: string, source: string, scan: BrandScan): Finding[]
   return findings;
 }
 
+function sinceFiles(files: readonly string[], since: string | undefined, cwd: string): readonly string[] {
+  if (since === undefined) return files;
+  const changed = changedSince(since, cwd);
+  return files.filter((file) => changed.has(file));
+}
+
 async function checkBrand(ctx: RunCtx, requested: readonly Rule[]): Promise<Finding[]> {
   const files = await collect(ctx.roots, (file) => sourceExtensions.test(file), ctx.cwd);
   const contents = await readFiles(files);
   const classCtx = requested.includes("classes") ? await prepareClasses(files, contents, ctx) : null;
+  const kit = ctx.options.kit !== undefined && ctx.options.kit.length > 0 ? kitMap(ctx.options.kit, ctx.cwd) : null;
   const scan: BrandScan = {
     rules: requested.filter(isScanner),
     scaleRules: requested.filter(isScaleRule),
     exempt: exemption(ctx.options.exempt, ctx.cwd),
     classCtx,
   };
-  return files.flatMap((file) => scanBrandFile(file, contents.get(file) ?? "", scan));
+  const found = sinceFiles(files, ctx.options.since, ctx.cwd).flatMap((file) =>
+    scanBrandFile(file, contents.get(file) ?? "", scan),
+  );
+  if (kit === null) return found;
+  if (requested.includes("kit-shadow"))
+    found.push(...files.filter((file) => !scan.exempt(file, "kit-shadow")).flatMap((file) => kitShadow(file, kit)));
+  if (requested.includes("sources") && ctx.options.stylesheet !== undefined)
+    found.push(
+      ...sourcesFindings(files, contents, kit, [ctx.options.stylesheet].flat()).filter(
+        (finding) => !scan.exempt(finding.file, "sources"),
+      ),
+    );
+  return found;
 }
 
 export async function checkHtml(dir: string, options: HtmlOptions = {}): Promise<Finding[]> {

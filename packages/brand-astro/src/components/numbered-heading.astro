@@ -1,0 +1,20 @@
+---
+import { formatInteger } from "@hmziqrs/brand-core/i18n/format";
+import { getLocale } from "$paraglide/runtime.js";
+import type { NumberedHeadingProps } from "@hmziqrs/brand-core/props";
+import { cn } from "#brand/brand-utils.ts";
+import type { Root } from "#brand/types.ts";
+
+type Props = Root<"span", NumberedHeadingProps>;
+
+const { number, class: className, ...rest } = Astro.props;
+const locale = getLocale();
+---
+
+{
+  number !== undefined && (
+    <span {...rest} data-slot="numbered-heading" class={cn("inline-block min-w-8 tabular-nums", className)}>
+      {formatInteger(number, locale, 2)}
+    </span>
+  )
+}

@@ -1,131 +1,24 @@
 ---
-import type { ThreadComment } from "@hmziqrs/brand-core/data";
 import type { CommentThreadProps } from "@hmziqrs/brand-core/props";
-import { cn, pageId } from "#brand/utils.ts";
+import { cn, pageId } from "#brand/brand-utils.ts";
 import type { Root } from "#brand/types.ts";
-import { Button } from "#brand/starwind/button/index.ts";
-import { Textarea } from "#brand/starwind/textarea/index.ts";
-import Tag from "#brand/components/tag.astro";
+import CommentList from "./comment-list.astro";
+import CommentComposer from "./comment-composer.astro";
+import { brandkit_comments_thread_title } from "$paraglide/messages/brandkit_comments_thread_title.js";
 
-type Props = Root<"section", Partial<CommentThreadProps> & { comment?: ThreadComment; nested?: boolean }>;
+type Props = Root<"section", Partial<Omit<CommentThreadProps, "onpost">>>;
 
-const { comments = [], comment, nested = false, label = "Comments", class: className, ...rest } = Astro.props;
+const { comments = [], label, labels, composer = true, class: className, ...rest } = Astro.props;
 
+const title = label ?? labels?.title ?? brandkit_comments_thread_title();
 const count = comments.reduce((n, c) => n + 1 + (c.replies?.length ?? 0), 0);
-const initials = (name: string) => name.split(" ").map((w) => w[0]).join("").slice(0, 2);
 const uid = pageId(Astro.locals, "comment-thread");
-const avatar = "size-8 rounded-full after:rounded-full data-[size=lg]:size-10 data-[size=sm]:size-6 group/avatar relative flex shrink-0 select-none after:absolute after:inset-0 after:border after:border-border after:mix-blend-darken dark:after:mix-blend-lighten";
-const fallback = "bg-muted text-muted-foreground rounded-full flex size-full items-center justify-center text-sm group-data-[size=sm]/avatar:text-xs";
 ---
 
-{
-  comment ? (
-    <li class="flex gap-3">
-      <span data-slot="avatar" data-size={nested ? "sm" : "default"} class={cn(avatar)}>
-        <span data-slot="avatar-fallback" class={cn(fallback, "bg-transparent text-xs font-medium ring-1 ring-foreground/15")}>{initials(comment.name)}</span>
-      </span>
-      <div class="flex min-w-0 flex-1 flex-col gap-2">
-        <p class="flex flex-wrap items-center gap-2 text-sm">
-          <span class="font-medium">{comment.name}</span>
-          {comment.author && <Tag>Author</Tag>}
-          <span class="text-muted-foreground">{comment.at}</span>
-        </p>
-        <p class="text-sm">{comment.body}</p>
-        <div>
-          <button
-            type="button"
-            data-comment-reply={JSON.stringify(comment)}
-            class="rounded-control text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
-          >
-            Reply
-          </button>
-        </div>
-        {comment.replies?.length ? (
-          <ul class="mt-3 flex flex-col gap-6 border-l pl-4">
-            {comment.replies.map((reply) => <Astro.self comment={reply} nested />)}
-          </ul>
-        ) : null}
-      </div>
-    </li>
-  ) : (
-    <section data-slot="comment-thread" aria-labelledby={`${uid}-title`} class={cn("flex flex-col gap-6", className)} {...rest}>
-      <h2 id={`${uid}-title`} class="text-lg font-medium">
-        {label} <span class="text-muted-foreground tabular-nums">{count}</span>
-      </h2>
-      <ul class="flex flex-col gap-8">
-        {comments.map((c) => <Astro.self comment={c} />)}
-      </ul>
-      <form class="flex flex-col gap-3 rounded-card p-4 ring-1 ring-foreground/10">
-        <label for={`${uid}-box`} class="text-sm font-medium">Add a comment</label>
-        <Textarea id={`${uid}-box`} rows={3} placeholder="Say something kind and useful" class="flex field-sizing-content min-h-16 border-input bg-transparent px-3 py-2 text-base shadow-raised transition-[color,box-shadow] md:text-sm placeholder:text-muted-foreground dark:bg-input/30 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 rounded-control outline-none disabled:cursor-not-allowed disabled:opacity-50" />
-        <div class="flex items-center justify-between gap-3">
-          <span class="text-xs text-muted-foreground">Markdown works.</span>
-          <Button type="submit" size="sm" disabled>Post</Button>
-        </div>
-      </form>
-      <template data-comment-cancel>
-        <button type="button" class="ml-1 text-sm font-normal text-muted-foreground underline-offset-4 hover:underline">Cancel</button>
-      </template>
-    </section>
-  )
-}
-
-<script>
-  import { mountEach } from "@hmziqrs/brand-core/page";
-
-  mountEach<HTMLElement>("[data-slot='comment-thread']", (root) => {
-    const form = root.querySelector<HTMLFormElement>("form");
-    const label = form?.querySelector<HTMLLabelElement>("label");
-    const box = form?.querySelector<HTMLTextAreaElement>("textarea");
-    const post = form?.querySelector<HTMLButtonElement>("button[type='submit']");
-    const cancel = root.querySelector<HTMLTemplateElement>("template[data-comment-cancel]");
-    if (!form || !label || !box || !post || !cancel) return;
-
-    let replyTo: unknown;
-    const sync = () => {
-      post.disabled = !box.value.trim();
-    };
-    const setReply = (target?: unknown, name = "") => {
-      replyTo = target;
-      if (!target) {
-        label.replaceChildren("Add a comment");
-        return;
-      }
-      const cancelButton = cancel.content.firstElementChild;
-      if (!cancelButton) return;
-      const button = cancelButton.cloneNode(true);
-      label.replaceChildren(`Replying to ${name} `, button);
-    };
-    const onReply = (event: Event) => {
-      const button = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-comment-reply]");
-      if (!button) return;
-      const target = JSON.parse(button.dataset.commentReply ?? "null");
-      setReply(target, target.name);
-      box.focus();
-    };
-    const onLabelClick = (event: Event) => {
-      if ((event.target as HTMLElement | null)?.closest("button")) setReply();
-    };
-    const onSubmit = (event: SubmitEvent) => {
-      event.preventDefault();
-      const body = box.value.trim();
-      if (!body) return;
-      root.dispatchEvent(new CustomEvent("comment-post", { bubbles: true, detail: { body, replyTo } }));
-      box.value = "";
-      setReply();
-      sync();
-    };
-
-    root.addEventListener("click", onReply);
-    label.addEventListener("click", onLabelClick);
-    form.addEventListener("submit", onSubmit);
-    box.addEventListener("input", sync);
-    sync();
-    return () => {
-      root.removeEventListener("click", onReply);
-      label.removeEventListener("click", onLabelClick);
-      form.removeEventListener("submit", onSubmit);
-      box.removeEventListener("input", sync);
-    };
-  });
-</script>
+<section {...rest} data-slot="comment-thread" aria-labelledby={`${uid}-title`} class={cn("flex flex-col gap-6", className)}>
+  <h2 id={`${uid}-title`} class="text-lg font-medium">
+    {title} <span class="text-muted-foreground tabular-nums">{count}</span>
+  </h2>
+  <CommentList comments={comments} labels={labels} />
+  {composer && (Astro.slots.has("composer") ? <slot name="composer" /> : <CommentComposer labels={labels} />)}
+</section>

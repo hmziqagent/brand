@@ -1,0 +1,85 @@
+---
+import type { CommentListProps } from "@hmziqrs/brand-core/props";
+import type { ThreadComment } from "@hmziqrs/brand-core/data";
+import type { Root } from "#brand/types.ts";
+import { cn } from "#brand/brand-utils.ts";
+import Tag from "./tag.astro";
+import { brandkit_comments_thread_author } from "$paraglide/messages/brandkit_comments_thread_author.js";
+import { brandkit_comments_thread_reply } from "$paraglide/messages/brandkit_comments_thread_reply.js";
+
+type Props = Root<"ul", Partial<CommentListProps>> & {
+  renderItem?: (comment: ThreadComment) => Promise<string>;
+};
+
+const { comments = [], labels, renderItem, class: className, ...rest } = Astro.props;
+
+const t = {
+  reply: labels?.reply ?? brandkit_comments_thread_reply(),
+  author: labels?.author ?? brandkit_comments_thread_author(),
+};
+
+const initials = (name: string) => name.split(" ").map((w) => w[0]).join("").slice(0, 2);
+const list = "flex flex-col gap-8 [&_ul]:mt-3 [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-6 [&_ul]:border-s [&_ul]:ps-4 [&_ul_[data-slot=avatar]]:size-6";
+const avatar = "size-8 rounded-full after:rounded-full data-[size=lg]:size-10 data-[size=sm]:size-6 group/avatar relative flex shrink-0 select-none after:absolute after:inset-0 after:border after:border-border after:mix-blend-darken dark:after:mix-blend-lighten";
+const fallback = "bg-muted text-muted-foreground rounded-full flex size-full items-center justify-center text-sm group-data-[size=sm]/avatar:text-xs";
+
+const item =
+  renderItem ??
+  (Astro.slots.has("default") ? (comment: ThreadComment) => Astro.slots.render("default", [comment]) : undefined);
+const rendered = item ? await Promise.all(comments.map((comment) => item(comment))) : [];
+---
+
+<ul {...rest} data-slot="comment-list" class={cn(list, className)}>
+  {
+    comments.map((comment, i) => (
+      <li class="flex gap-3">
+        {item ? (
+          <div class="flex min-w-0 flex-1 flex-col gap-2">
+            <Fragment set:html={rendered[i]} />
+            {comment.replies?.length ? <Astro.self comments={comment.replies} labels={labels} renderItem={item} /> : null}
+          </div>
+        ) : (
+          <>
+            <span data-slot="avatar" data-size="default" class={cn(avatar)}>
+              <span data-slot="avatar-fallback" class={cn(fallback, "bg-transparent text-xs font-medium ring-1 ring-foreground/15")}>{initials(comment.name)}</span>
+            </span>
+            <div class="flex min-w-0 flex-1 flex-col gap-2">
+              <p class="flex flex-wrap items-center gap-2 text-sm">
+                <span class="font-medium"><bdi>{comment.name}</bdi></span>
+                {comment.author && <Tag>{t.author}</Tag>}
+                <span class="text-muted-foreground">{comment.at}</span>
+              </p>
+              <p class="text-sm [overflow-wrap:anywhere]">{comment.body}</p>
+              <div>
+                <button
+                  type="button"
+                  data-comment-reply={JSON.stringify(comment)}
+                  class="rounded-control text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+                >
+                  {t.reply}
+                </button>
+              </div>
+              {comment.replies?.length ? <Astro.self comments={comment.replies} labels={labels} /> : null}
+            </div>
+          </>
+        )}
+      </li>
+    ))
+  }
+</ul>
+
+<script>
+  import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
+  import { mountEach } from "@hmziqrs/brand-core/page";
+
+  mountEach<HTMLElement>("[data-slot='comment-list']", (root) => {
+    const onClick = (event: Event) => {
+      const button = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-comment-reply]");
+      if (!button || button.closest("[data-slot='comment-list']") !== root) return;
+      const comment = JSON.parse(button.dataset.commentReply ?? "null");
+      button.dispatchEvent(new CustomEvent(BRAND_EVENTS.CommentList.event, { bubbles: true, detail: { comment } }));
+    };
+    root.addEventListener("click", onClick);
+    return () => root.removeEventListener("click", onClick);
+  });
+</script>

@@ -1,6 +1,6 @@
 ---
-import { cn } from "#brand/utils.ts";
-import { site } from "#brand/site.ts";
+import { cn } from "#brand/brand-utils.ts";
+import { brandkit_kit_share_copy } from "$paraglide/messages/brandkit_kit_share_copy.js";
 import CopyButton from "#brand/components/copy-button.astro";
 import type { LinkBarProps } from "@hmziqrs/brand-core/props";
 
@@ -8,10 +8,11 @@ interface Props extends LinkBarProps {
   class?: string;
 }
 
-const { url, label = site.strings.share.copy, class: className } = Astro.props;
+const { url, label, labels, class: className, ...rest} = Astro.props;
+const copyLabel = label ?? labels?.copy ?? brandkit_kit_share_copy();
 ---
 
-<div data-slot="link-bar" class={cn("flex w-fit max-w-full min-w-0 items-center gap-4 rounded-card border py-2 pr-2 pl-6", className)}>
-  <code class="min-w-0 flex-1 overflow-x-auto font-mono text-sm whitespace-nowrap">{url.replace("https://", "")}</code>
-  <CopyButton text={url} label={label} />
+<div data-slot="link-bar" class={cn("flex w-fit max-w-full min-w-0 items-center gap-4 rounded-card border py-2 pe-2 ps-6", className)} {...rest}>
+  <code dir="ltr" class="min-w-0 flex-1 overflow-x-auto text-start font-mono text-sm whitespace-nowrap">{url.replace("https://", "")}</code>
+  <CopyButton text={url} label={copyLabel} />
 </div>

@@ -6,9 +6,15 @@ import { dateLabel } from "../src/changelog";
 const now = new Date("2026-10-01T12:00:00Z");
 
 describe("relativeDate", () => {
-  it("says Just now inside a minute", () => {
-    expect(relativeDate("2026-10-01T11:59:31Z", now)).toBe("Just now");
-    expect(relativeDate("2026-10-01T12:00:00Z", now)).toBe("Just now");
+  it("says Now inside a minute", () => {
+    expect(relativeDate("2026-10-01T11:59:31Z", now)).toBe("Now");
+    expect(relativeDate("2026-10-01T12:00:00Z", now)).toBe("Now");
+  });
+
+  it("speaks the given locale with Western digits for Arabic", () => {
+    expect(relativeDate("2026-09-30", now, "ar")).toBe("أمس");
+    expect(relativeDate("2026-09-28T12:00:00Z", now, "ar")).toBe("قبل 3 أيام");
+    expect(relativeDate("2026-10-01T12:00:00Z", now, "ar")).toBe("الآن");
   });
 
   it("counts minutes, then hours", () => {
@@ -50,6 +56,11 @@ describe("formatDate", () => {
   it("writes the month in full on request", () => {
     expect(formatDate("2026-09-03", { month: "long" })).toBe("September 3, 2026");
     expect(formatDate("2026-09-XX", { month: "long" })).toBe("September 2026");
+  });
+
+  it("writes the date in the given locale", () => {
+    expect(formatDate("2026-09-03", { locale: "ar" })).toMatch(/^3 سبتمبر،? 2026$/);
+    expect(formatDate("2026-09-XX", { locale: "ar", month: "long" })).toBe("سبتمبر 2026");
   });
 
   it("writes a month with no day as the month and year", () => {

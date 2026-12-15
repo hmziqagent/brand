@@ -1,0 +1,250 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "brandkit_kit_book_aria": "{title}. {action}",
+  "brandkit_kit_book_steps_show_cover": "Show the cover",
+  "brandkit_kit_book_steps_turn": "Turn it over",
+  "brandkit_kit_book_turn": "Turn the book over",
+  "brandkit_kit_breadcrumb_label": "Breadcrumb",
+  "brandkit_kit_calendar_next_month": "Go to next month",
+  "brandkit_kit_calendar_previous_month": "Go to previous month",
+  "brandkit_kit_calendar_selected_day": "{date}, selected",
+  "brandkit_kit_calendar_today_day": "Today, {date}",
+  "brandkit_kit_calendar_today_selected_day": "Today, {date}, selected",
+  "brandkit_kit_carousel_next_slide": "Next slide",
+  "brandkit_kit_carousel_previous_slide": "Previous slide",
+  "brandkit_kit_carousel_role": "Carousel",
+  "brandkit_kit_carousel_slide": "Slide",
+  "brandkit_kit_changelog_empty": "No change matches",
+  "brandkit_kit_changelog_fold": "Fold the older releases",
+  "brandkit_kit_changelog_hide": "Hide the changes",
+  "brandkit_kit_changelog_in": "in {kind}",
+  "brandkit_kit_changelog_kinds": "Kinds of change",
+  "brandkit_kit_changelog_latest": "Latest",
+  "brandkit_kit_changelog_latest_release": "Latest release",
+  "brandkit_kit_changelog_open_older": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "Open the {count} older release",
+        "countPlural=other": "Open all {count} older releases"
+      }
+    }
+  ],
+  "brandkit_kit_changelog_search": "Search the changes",
+  "brandkit_kit_changelog_show_all": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "Show the {count} change",
+        "countPlural=other": "Show all {count} changes"
+      }
+    }
+  ],
+  "brandkit_kit_code_versions": "Versions",
+  "brandkit_kit_combobox_clear_selection": "Clear selection",
+  "brandkit_kit_combobox_empty": "No results.",
+  "brandkit_kit_combobox_placeholder": "Select an option",
+  "brandkit_kit_combobox_search_placeholder": "Search…",
+  "brandkit_kit_combobox_toggle_suggestions": "Toggle suggestions",
+  "brandkit_kit_consent_accept": "Accept all",
+  "brandkit_kit_consent_acknowledge": "Got it",
+  "brandkit_kit_consent_analytics": "Analytics",
+  "brandkit_kit_consent_analytics_note": "Counts visits so we can see which pages help.",
+  "brandkit_kit_consent_choose": "Choose",
+  "brandkit_kit_consent_decline": "Only essential",
+  "brandkit_kit_consent_essential": "Essential",
+  "brandkit_kit_consent_essential_label": "Essential, always on",
+  "brandkit_kit_consent_essential_note": "Sign-in and security. Always on.",
+  "brandkit_kit_consent_lede": "We use essential cookies to make the site work. With your yes, we'd also use a few to understand visits.",
+  "brandkit_kit_consent_notice_lede": "We use essential cookies and privacy-friendly analytics to keep the site working and fast. They are always on.",
+  "brandkit_kit_consent_policy": "How we use them",
+  "brandkit_kit_consent_save": "Save my choices",
+  "brandkit_kit_consent_title": "Cookies",
+  "brandkit_kit_contact_cv": "CV",
+  "brandkit_kit_contact_elsewhere": "Elsewhere",
+  "brandkit_kit_contact_opens_new_tab": "(opens in a new tab)",
+  "brandkit_kit_docs_edit": "Edit this page on GitHub",
+  "brandkit_kit_docs_github": "{product} on GitHub",
+  "brandkit_kit_docs_menu": "Pages",
+  "brandkit_kit_docs_nav": "Docs",
+  "brandkit_kit_docs_no_match": "No page matches “{query}”.",
+  "brandkit_kit_docs_pager": "Previous and next",
+  "brandkit_kit_docs_pages": "Docs pages",
+  "brandkit_kit_docs_search": "Search the docs",
+  "brandkit_kit_docs_updated": "Last updated {date}",
+  "brandkit_kit_drag_window_drag": "drag",
+  "brandkit_kit_faq_count": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{count} question",
+        "countPlural=other": "{count} questions"
+      }
+    }
+  ],
+  "brandkit_kit_faq_empty": "No questions match",
+  "brandkit_kit_faq_empty_end": "Try another word.",
+  "brandkit_kit_faq_reviewed": "Reviewed",
+  "brandkit_kit_faq_search": "Search questions",
+  "brandkit_kit_faq_shown_of": [
+    {
+      "declarations": ["input shown", "input total", "local totalPlural = total: plural"],
+      "selectors": ["totalPlural"],
+      "match": {
+        "totalPlural=one": "{shown} of {total} question",
+        "totalPlural=other": "{shown} of {total} questions"
+      }
+    }
+  ],
+  "brandkit_kit_faq_summary": "{questions} · {topics}",
+  "brandkit_kit_faq_topic_count": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{count} topic",
+        "countPlural=other": "{count} topics"
+      }
+    }
+  ],
+  "brandkit_kit_faq_topics": "Topics",
+  "brandkit_kit_file_drop_label": "Upload files",
+  "brandkit_kit_file_drop_prompt": "Drop files here {#or}or{/or} {#choose}choose them{/choose}",
+  "brandkit_kit_file_drop_remove": "Remove {name}",
+  "brandkit_kit_file_drop_uploading": "Uploading {name}",
+  "brandkit_kit_footer_columns": "Footer",
+  "brandkit_kit_footer_family": "More sites",
+  "brandkit_kit_footer_follow_rss": "Or follow the {#rss}RSS feed{/rss}",
+  "brandkit_kit_footer_rss": "RSS feed",
+  "brandkit_kit_footer_socials": "Elsewhere",
+  "brandkit_kit_form_actions_save_changes": "Save changes",
+  "brandkit_kit_form_actions_unsaved": "You have unsaved changes",
+  "brandkit_kit_glyph_footer_hint": "Run the cursor through the name",
+  "brandkit_kit_install_package_manager": "Package manager",
+  "brandkit_kit_legal_contents": "Contents",
+  "brandkit_kit_legal_documents": "Legal documents",
+  "brandkit_kit_legal_history": "Every change is in the GitHub history",
+  "brandkit_kit_legal_kind": "Legal",
+  "brandkit_kit_legal_questions": "Questions",
+  "brandkit_kit_legal_summary": "The short version",
+  "brandkit_kit_legal_updated": "Last updated",
+  "brandkit_kit_locale_suggest_busy": "Switching…",
+  "brandkit_kit_locale_suggest_stay": "Stay here",
+  "brandkit_kit_locale_suggest_switch": "Switch",
+  "brandkit_kit_locale_suggest_title": "Switch to {language}?",
+  "brandkit_kit_message_scroller_messages": "Messages",
+  "brandkit_kit_message_scroller_to_end": "Scroll to end",
+  "brandkit_kit_message_scroller_to_start": "Scroll to start",
+  "brandkit_kit_nav_close_announcement": "Close the announcement",
+  "brandkit_kit_nav_github": "GitHub",
+  "brandkit_kit_nav_main": "Main",
+  "brandkit_kit_nav_skip": "Skip to content",
+  "brandkit_kit_newsletter_busy": "Too many tries from here. Try again in {time}.",
+  "brandkit_kit_newsletter_captcha": "Finish the check above the button, then try again.",
+  "brandkit_kit_newsletter_done": "Almost there. Check your inbox and confirm your address.",
+  "brandkit_kit_newsletter_failed": "That didn't go through. Check the address and try again.",
+  "brandkit_kit_newsletter_invalid": "Enter an email address like you@example.com.",
+  "brandkit_kit_newsletter_label": "Email address",
+  "brandkit_kit_newsletter_offline": "Couldn't reach the server. Check your connection and try again.",
+  "brandkit_kit_newsletter_placeholder": "you@example.com",
+  "brandkit_kit_newsletter_rss": "RSS",
+  "brandkit_kit_newsletter_sending": "Subscribing…",
+  "brandkit_kit_newsletter_submit": "Subscribe",
+  "brandkit_kit_newsletter_title": "Get the next post by email.",
+  "brandkit_kit_not_found_next": "Try one of these",
+  "brandkit_kit_pagination_label": "Pagination",
+  "brandkit_kit_pagination_more_pages": "More pages",
+  "brandkit_kit_pagination_next_page": "Go to next page",
+  "brandkit_kit_pagination_previous_page": "Go to previous page",
+  "brandkit_kit_person_card_on": "{name} on {platform}",
+  "brandkit_kit_post_author_on": "{name} on {platform}",
+  "brandkit_kit_post_contents": "On this page",
+  "brandkit_kit_post_empty": "No posts match that. Try another word or topic.",
+  "brandkit_kit_post_read": "Read the post",
+  "brandkit_kit_post_related": "More from the blog",
+  "brandkit_kit_post_tldr": "TL;DR",
+  "brandkit_kit_post_updated": "Updated",
+  "brandkit_kit_post_written_by": "Written by",
+  "brandkit_kit_product_window_live": "Live",
+  "brandkit_kit_project_rows_explore": "Explore {name}",
+  "brandkit_kit_project_rows_label": "Projects",
+  "brandkit_kit_pull_quote_source": "From this post",
+  "brandkit_kit_release_loop_installers": "Installers for this release",
+  "brandkit_kit_release_loop_label": "Release",
+  "brandkit_kit_rings_label": "Rings like layers, one of them in the brand color",
+  "brandkit_kit_scene_pause": "Pause the animation",
+  "brandkit_kit_scene_play": "Play the animation",
+  "brandkit_kit_setting_row_save_failed": "Couldn't save.",
+  "brandkit_kit_setting_row_saving": "Saving",
+  "brandkit_kit_shader_gpu_unavailable": "GPU unavailable. Showing the preset snapshot.",
+  "brandkit_kit_shader_invalid_recipe": "Invalid shader recipe.",
+  "brandkit_kit_shader_pause": "Pause shader animation",
+  "brandkit_kit_shader_play": "Play shader animation",
+  "brandkit_kit_shader_poster_failed": "The preset image could not be loaded. The page content is still available.",
+  "brandkit_kit_shader_ready": "WebGPU ready.",
+  "brandkit_kit_shader_starting": "Starting WebGPU.",
+  "brandkit_kit_shader_static_image": "Static image. No shader device or animation loop.",
+  "brandkit_kit_shader_static_preview": "Static preset preview",
+  "brandkit_kit_shader_waiting": "Waiting for the shader preview to enter view.",
+  "brandkit_kit_share_copy": "Copy link",
+  "brandkit_kit_share_label": "Share this post",
+  "brandkit_kit_share_more": "Or share on",
+  "brandkit_kit_share_on": "Share on {name}",
+  "brandkit_kit_share_sentence": "Share this page on",
+  "brandkit_kit_sheet_close": "Close sheet",
+  "brandkit_kit_sidebar_mobile_description": "Mobile navigation sidebar",
+  "brandkit_kit_sidebar_title": "Sidebar",
+  "brandkit_kit_sidebar_toggle": "Toggle Sidebar",
+  "brandkit_kit_spinner_label": "Loading",
+  "brandkit_kit_summary_box_label": "The short version",
+  "brandkit_kit_theme_to_dark": "Switch to dark",
+  "brandkit_kit_theme_to_light": "Switch to light",
+  "brandkit_kit_theme_toggle": "Dark mode",
+  "brandkit_kit_toast_action": "Action",
+  "brandkit_kit_toast_description": "Description",
+  "brandkit_kit_toast_title": "Title",
+  "brandkit_kit_tooltip_default": "My tooltip!",
+  "brandkit_kit_topics_empty": "No posts in {topic} yet.",
+  "brandkit_kit_topics_further_back": "Further back",
+  "brandkit_kit_topics_further_back_hint": "Point at a title to see its drawing",
+  "brandkit_kit_topics_group": "Topic",
+  "brandkit_kit_topics_latest": "Latest",
+  "brandkit_kit_topics_latest_title": "Latest: {title}",
+  "brandkit_kit_topics_minutes": [
+    {
+      "declarations": ["input minutes", "local minutesPlural = minutes: plural"],
+      "selectors": ["minutesPlural"],
+      "match": {
+        "minutesPlural=one": "{minutes} min of reading",
+        "minutesPlural=other": "{minutes} min of reading"
+      }
+    }
+  ],
+  "brandkit_kit_topics_posts": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{count} post",
+        "countPlural=other": "{count} posts"
+      }
+    }
+  ],
+  "brandkit_kit_topics_search": "Search posts",
+  "brandkit_kit_topics_shelf": "Read by category.",
+  "brandkit_kit_topics_shelf_lede": "Pick one to filter the latest posts. Pick it again to see everything.",
+  "brandkit_kit_topics_showing": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "Showing {count} post",
+        "countPlural=other": "Showing {count} posts"
+      }
+    }
+  ],
+  "brandkit_kit_topics_start_here": "Start here"
+}

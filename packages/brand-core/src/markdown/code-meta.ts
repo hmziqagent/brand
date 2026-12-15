@@ -13,7 +13,7 @@ import { brandCode } from "../code-theme.ts";
 import { el, text } from "./hast.ts";
 
 const blockClass = "relative overflow-hidden rounded-card border";
-const barClass = "flex h-10 items-center justify-between gap-4 border-b pr-2 pl-4";
+const barClass = "flex h-10 items-center justify-between gap-4 border-b pe-2 ps-4";
 const preClass =
   "overflow-x-auto px-4 py-4 font-mono outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset text-code text-(--code-foreground)";
 

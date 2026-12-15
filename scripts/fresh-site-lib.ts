@@ -119,6 +119,38 @@ export function packPackages(
   return tarballs;
 }
 
+export const FRESH_PACKS = [
+  "common",
+  "kit",
+  "comments",
+  "notifications",
+  "command",
+  "questionnaire",
+  "donate",
+  "live",
+  "cv",
+  "pricing",
+] as const;
+
+export function freshInlangSettings(packs: readonly string[] = FRESH_PACKS): string {
+  return `${JSON.stringify(
+    {
+      $schema: "https://inlang.com/schema/project-settings",
+      baseLocale: "en",
+      locales: ["en"],
+      modules: ["./node_modules/@inlang/plugin-message-format/dist/index.js"],
+      "plugin.inlang.messageFormat": {
+        pathPattern: [
+          ...packs.map((pack) => `./node_modules/@hmziqrs/brand-core/messages/${pack}/{locale}.json`),
+          "./messages/{locale}.json",
+        ],
+      },
+    },
+    null,
+    2,
+  )}\n`;
+}
+
 export function freshSite(options: { prefix: string; name: string; keep: boolean }): FreshSite {
   const { keep } = options;
   let temp = "";
@@ -146,6 +178,8 @@ export function freshSite(options: { prefix: string; name: string; keep: boolean
 
   const astroKit = packageManifest(join(root, "packages/brand-astro"));
   const pin = (dep: string): string => astroKit.devDependencies?.[dep] ?? astroKit.peerDependencies?.[dep] ?? "latest";
+  const repo = packageManifest(root);
+  const rootPin = (dep: string): string => repo.devDependencies?.[dep] ?? pin(dep);
   const write = (path: string, text: string) => {
     mkdirSync(dirname(join(app, path)), { recursive: true });
     writeFileSync(join(app, path), text);
@@ -166,6 +200,8 @@ export function freshSite(options: { prefix: string; name: string; keep: boolean
           astro: pin("astro"),
           tailwindcss: pin("tailwindcss"),
           "@tailwindcss/vite": pin("@tailwindcss/vite"),
+          "@inlang/paraglide-js": rootPin("@inlang/paraglide-js"),
+          "@inlang/plugin-message-format": rootPin("@inlang/plugin-message-format"),
         },
         overrides: {
           "@hmziqrs/brand-core": tarballs["@hmziqrs/brand-core"],
@@ -177,6 +213,8 @@ export function freshSite(options: { prefix: string; name: string; keep: boolean
     ),
   );
   write("src/styles/global.css", `@import "tailwindcss";\n@import "#brand/styles/index.css";\n`);
+  write("project.inlang/settings.json", freshInlangSettings());
+  write("messages/en.json", `{ "$schema": "https://inlang.com/schema/inlang-message-format" }\n`);
 
   console.log(`Fresh package site at ${temp}`);
   run("bun", ["install"], app);

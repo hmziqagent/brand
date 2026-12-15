@@ -8,8 +8,8 @@ import LiveBentoCard from "#brand/components/live-bento-card.astro";
 import LiveDemo from "#brand/blocks/live/live-demo.astro";
 ---
 <SiteLayout rhythm="page" nav={{ maker: "the kit" }} head={{ title: "Live components | the kit", description: "Live activities, notifications, widgets and page examples.", canonical: "https://example.com/kit/live" }}>
-  <Container><PageIntro title="Live components" lede="Charts, rings, presence and sync, with automatic updates." /></Container>
-  <Container class="flex flex-col gap-12">
+  <Container size="wide"><PageIntro title="Live components" lede="Charts, rings, presence and sync, with automatic updates." /></Container>
+  <Container size="wide" class="flex flex-col gap-12">
     <section id="piece-material-text"><h2 class="mb-4 text-lg font-medium">Material text</h2><MaterialText class="w-full max-w-2xl" /><div data-carbon-example class="mt-6 grid min-h-80 w-full max-w-2xl items-center rounded-card bg-primary text-on-brand p-6 sm:min-h-[28rem] sm:p-12"><MaterialText look={{material:"carbon-twill",text:"Carbon\nfiber.",align:"center",size:144,weight:800,zoom:.5,tintAmount:0}} /></div></section>
     <section id="piece-live-bento-card"><h2 class="mb-4 text-lg font-medium">Live Bento card</h2><LiveBentoCard label="Product preview" class="max-w-2xl" /></section>
     <section id="piece-live-activity"><h2 class="mb-4 text-lg font-medium">Live activity</h2><LiveDemo kind="build" placement="activity" /></section>

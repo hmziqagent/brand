@@ -80,7 +80,7 @@ async function loadCore(): Promise<Core | Exit> {
 
 function optionalCss(specifier: string, cwd: string): string | undefined {
   const require = createRequire(join(cwd, "package.json"));
-  for (const path of [() => require.resolve(specifier), () => fileURLToPath(import.meta.resolve(specifier))]) {
+  for (const path of [() => fileURLToPath(import.meta.resolve(specifier)), () => require.resolve(specifier)]) {
     try {
       return readFileSync(path(), "utf8");
     } catch {}

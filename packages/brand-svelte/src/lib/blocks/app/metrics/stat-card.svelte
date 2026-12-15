@@ -1,7 +1,7 @@
 <script lang="ts">
 	import ErrorState from "$brand/blocks/app/states/error-state.svelte";
 	import { Skeleton } from "$brand/ui/skeleton/index.js";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import type { HTMLAttributes } from "svelte/elements";
 	import type { Snippet } from "svelte";
 	import type { StatCardProps } from "@hmziqrs/brand-core/props";
@@ -52,7 +52,7 @@
 	{:else if status === "error"}
 		<ErrorState size="compact" {onRetry} {retryHref} />
 	{:else}
-		<span class="text-xl font-medium">{#if typeof value === "string"}{value}{:else}{@render value()}{/if}</span>
+		<span class="min-w-0 text-xl font-medium [overflow-wrap:anywhere]">{#if typeof value === "string"}{value}{:else}{@render value()}{/if}</span>
 		{#if trend}<MetricTrend {...trend} />{/if}
 		{#if hint}
 			<p class="text-sm text-muted-foreground">

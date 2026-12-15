@@ -2,8 +2,8 @@
 import LiveWidget from "#brand/components/live-widget.astro";
 import type { LiveActivityProps } from "@hmziqrs/brand-core/props";
 interface Props extends LiveActivityProps { class?: string }
-const { kind = "build" } = Astro.props;
+const { kind = "build", ...rest} = Astro.props;
 ---
 {Astro.slots.has("controls") ? (
-  <LiveWidget {...Astro.props} kind={kind} presentation="activity"><Fragment slot="controls"><slot name="controls" /></Fragment></LiveWidget>
-) : <LiveWidget {...Astro.props} kind={kind} presentation="activity" />}
+  <LiveWidget kind={kind} presentation="activity" data-slot="live-activity" {...rest}><Fragment slot="controls"><slot name="controls" /></Fragment></LiveWidget>
+) : <LiveWidget kind={kind} presentation="activity" data-slot="live-activity" {...rest} />}

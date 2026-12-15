@@ -7,7 +7,9 @@
 	import LayoutDashboard from "@lucide/svelte/icons/layout-dashboard";
 	import Radio from "@lucide/svelte/icons/radio";
 	import { hash, rng } from "@hmziqrs/brand-core/motion/rings";
-	import { cn } from "$brand/utils.js";
+	import { formatDate, formatNumber } from "@hmziqrs/brand-core/i18n/format";
+	import { brandLocale } from "$brand/i18n.js";
+	import { cn } from "$brand/brand-utils.js";
 	import AppWindow from "$brand/blocks/saas/app-window.svelte";
 	import Mark from "$brand/components/mark.svelte";
 	import Marker from "$brand/components/marker.svelte";
@@ -19,7 +21,8 @@
 		{ key: "retention", label: "Retention", icon: Grid3x3 }, { key: "live", label: "Live", icon: Radio },
 	] as const;
 	const titles: Record<Screen, string> = { overview: "Overview", funnels: "Pricing to team", retention: "Coming back", live: "Live" };
-	const fmt = (n: number) => n.toLocaleString("en-US");
+	const locale = brandLocale();
+	const fmt = (n: number) => formatNumber(n, locale);
 	function series(days: number) {
 		const random = rng(hash(`sightline ${days}`));
 		const start = new Date(2026, 8, 27 - days);
@@ -29,7 +32,7 @@
 			const weekend = d.getDay() === 0 || d.getDay() === 6;
 			const base = (weekend ? 1100 : 1750) * (1 + i / days / 4);
 			return {
-				day: d.toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+				day: formatDate(d, locale, { month: "short", day: "numeric" }),
 				current: Math.round(base + random() * 420),
 				previous: Math.round(base * 0.86 + random() * 380),
 			};
@@ -161,8 +164,8 @@
 
 <AppWindow url={`app.sightline.io/paperplane/${screen}`}>
 	<div class="grid md:h-[33rem] md:grid-cols-[12.5rem_minmax(0,1fr)]">
-		<nav aria-label="Sightline app" class="flex min-w-0 flex-col gap-4 border-b p-3 md:border-r md:border-b-0">
-			<span class="flex items-center gap-3 rounded-control px-2 py-1 text-sm font-medium"><Mark symbol="Pp" size={24} />Paperplane<ChevronsUpDown class="lucide ml-auto size-4 text-muted-foreground" /></span>
+		<nav aria-label="Sightline app" class="flex min-w-0 flex-col gap-4 border-b p-3 md:border-e md:border-b-0">
+			<span class="flex items-center gap-3 rounded-control px-2 py-1 text-sm font-medium"><Mark symbol="Pp" size={24} />Paperplane<ChevronsUpDown class="lucide ms-auto size-4 text-muted-foreground" /></span>
 			<ul class="flex gap-1 overflow-x-auto md:flex-col">
 				{#each screens as { key, label, icon: Icon } (key)}
 					<li>
@@ -179,14 +182,14 @@
 			<div class="flex min-h-13 flex-wrap items-center justify-between gap-2 border-b px-4 py-2">
 				<p class="text-sm font-medium">{titles[screen]}</p>
 				{#if screen === "overview"}
-					<Segmented label="Date range" value={range} onValueChange={(v) => (range = v as Range)} options={[{ value: "7", label: "7 days" }, { value: "30", label: "30 days" }, { value: "90", label: "90 days" }]} />
+					<Segmented label="Date range" value={range} onvaluechange={(v) => (range = v as Range)} options={[{ value: "7", label: "7 days" }, { value: "30", label: "30 days" }, { value: "90", label: "90 days" }]} />
 				{/if}
 			</div>
 			<div class="min-h-0 flex-1 overflow-auto p-4">
 				{#if screen === "overview"}
 					<div class="flex flex-col gap-4">
 						<ul class="grid gap-px overflow-hidden rounded-card border bg-border sm:grid-cols-3">
-							{#each stats as s (s.label)}
+							{#each stats as s, i (i)}
 								{@const up = s.delta >= 0}
 								<li class="flex flex-col gap-1 bg-background px-4 py-3">
 									<span class="text-xs text-muted-foreground">{s.label}</span>
@@ -234,8 +237,8 @@
 							<ul class="flex flex-col gap-2">
 								{#each pages as [path, share] (path)}
 									<li class="grid grid-cols-[minmax(0,1fr)_3rem] items-center gap-3 text-xs">
-										<span class="relative flex h-6 items-center overflow-hidden rounded-control px-2"><i class="absolute inset-y-0 left-0 rounded-control bg-primary/10 dark:bg-primary/20" style="width: {share * 250}%" aria-hidden="true"></i><span class="relative truncate font-mono">{path}</span></span>
-										<span class="text-right text-muted-foreground tabular-nums">{fmt(Math.round(total * share))}</span>
+										<span class="relative flex h-6 items-center overflow-hidden rounded-control px-2"><i class="absolute inset-y-0 start-0 rounded-control bg-primary/10 dark:bg-primary/20" style="width: {share * 250}%" aria-hidden="true"></i><span class="relative truncate font-mono">{path}</span></span>
+										<span class="text-end text-muted-foreground tabular-nums">{fmt(Math.round(total * share))}</span>
 									</li>
 								{/each}
 							</ul>
@@ -250,8 +253,8 @@
 								{@const kept = Math.round((n / prev) * 100)}
 								<li class="flex flex-col gap-2">
 									<span class="flex items-baseline justify-between gap-3 text-xs">
-										<span><span class="mr-2 text-muted-foreground tabular-nums">{i + 1}</span>{step_}</span>
-										<span class="text-muted-foreground tabular-nums">{fmt(n)}{#if i > 0}<span class="ml-2">{kept}% kept</span>{/if}</span>
+										<span><span class="me-2 text-muted-foreground tabular-nums">{i + 1}</span>{step_}</span>
+										<span class="text-muted-foreground tabular-nums">{fmt(n)}{#if i > 0}<span class="ms-2">{kept}% kept</span>{/if}</span>
 									</span>
 									<span class="h-7 overflow-hidden rounded-control bg-foreground/5" aria-hidden="true"><i class="block h-full rounded-control bg-primary" style="width: {(n / funnel[0][1]) * 100}%"></i></span>
 								</li>
@@ -267,14 +270,14 @@
 								<caption class="sr-only">Share of each week's new people who came back, by week</caption>
 								<thead>
 									<tr class="text-muted-foreground">
-										<th scope="col" class="pb-1 text-left font-normal">Week of</th>
+										<th scope="col" class="pb-1 text-start font-normal">Week of</th>
 										{#each Array.from({ length: 7 }, (_, i) => i) as i (i)}<th scope="col" class="pb-1 font-normal">{i === 0 ? "Start" : `+${i}`}</th>{/each}
 									</tr>
 								</thead>
 								<tbody>
 									{#each cohorts as [week, values] (week)}
 										<tr>
-											<th scope="row" class="pr-2 text-left font-normal whitespace-nowrap text-muted-foreground">{week}</th>
+											<th scope="row" class="pe-2 text-start font-normal whitespace-nowrap text-muted-foreground">{week}</th>
 											{#each Array.from({ length: 7 }, (_, i) => i) as i (i)}
 												{@const v = values[i]}
 												<td class={cn("h-8 min-w-10 rounded-control", v === undefined ? "" : heat(v))}>{v === undefined ? "" : `${v}%`}</td>

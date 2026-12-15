@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { brandLocale } from '$brand/i18n.js';
+	const locale = brandLocale();
 	import { page } from '$app/state';
 	import DetailList from '$brand/blocks/app/details/detail-list.svelte';
 	import DetailSection from '$brand/blocks/app/details/detail-section.svelte';
@@ -18,8 +20,8 @@
 
 	const load = new DemoLoad(page.url.searchParams.get('state'), { denied: true });
 
-	const longDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-	const shortDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+	const longDate = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' });
+	const shortDate = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' });
 	const price = `$${billing.price.amount} per ${billing.price.per}`;
 </script>
 

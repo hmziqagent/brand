@@ -1,36 +1,47 @@
 ---
 import BrandIcon from "#brand/components/brand-icon.astro";
 import type { DonateOption } from "@hmziqrs/brand-core/donate/chains";
+import { brandkit_donate_chain_count } from "$paraglide/messages/brandkit_donate_chain_count.js";
+import { brandkit_donate_coin_group } from "$paraglide/messages/brandkit_donate_coin_group.js";
+import { brandkit_donate_no_match } from "$paraglide/messages/brandkit_donate_no_match.js";
 
 interface Props {
   options: readonly DonateOption[];
   coin: DonateOption;
   class?: string;
+  labels?: Partial<{ group: string; chainCount: (count: number) => string; noMatch: (query: string) => string }>;
 }
 
-const { options, coin, class: className } = Astro.props;
+const { options, coin, class: className, labels } = Astro.props;
+const t = {
+  group: labels?.group ?? brandkit_donate_coin_group(),
+  chainCount: (count: number) => labels?.chainCount?.(count) ?? brandkit_donate_chain_count({ count }),
+  noMatch: (query: string) => labels?.noMatch?.(query) ?? brandkit_donate_no_match({ query }),
+};
+const QUERY = "\uE000";
+const [noMatchStart = "", noMatchEnd = ""] = t.noMatch(QUERY).split(QUERY);
 ---
 
 <div data-slot="donate-coins" class={className}>
-  <div role="group" aria-label="Coin" class="grid grid-cols-2 gap-2 sm:grid-cols-3">
+  <div role="group" aria-label={t.group} class="grid grid-cols-2 gap-2 sm:grid-cols-3">
     {
       options.map((c) => (
         <button
           type="button"
           aria-pressed={c.id === coin.id ? "true" : "false"}
           data-donate-coin={c.id}
-          class="flex min-w-0 items-center gap-3 rounded-card p-2 pr-3 text-left ring-1 ring-foreground/10 transition-[box-shadow,background-color] outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/60 aria-pressed:bg-primary/10 aria-pressed:ring-primary/60 motion-reduce:transition-none dark:aria-pressed:bg-primary/15"
+          class="flex min-w-0 items-center gap-3 rounded-card p-2 pe-3 text-start ring-1 ring-foreground/10 transition-[box-shadow,background-color] outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/60 aria-pressed:bg-primary/10 aria-pressed:ring-primary/60 motion-reduce:transition-none dark:aria-pressed:bg-primary/15"
         >
           <span class="grid size-8 shrink-0 place-items-center rounded-control border"><BrandIcon icon={c.icon} /></span>
           <span class="flex min-w-0 flex-col">
             <span class="truncate text-sm font-medium">{c.name}</span>
-            <span class="truncate font-mono text-xs text-muted-foreground">{c.ticker}{c.routes.length > 1 ? ` · ${c.routes.length} chains` : ""}</span>
+            <span class="truncate font-mono text-xs text-muted-foreground">{c.ticker}{c.routes.length > 1 ? ` · ${t.chainCount(c.routes.length)}` : ""}</span>
           </span>
         </button>
       ))
     }
   </div>
   <template data-donate-empty>
-    <p class="rounded-card px-4 py-6 text-center text-sm text-muted-foreground ring-1 ring-foreground/10">No coin or chain called “<span data-donate-query></span>”.</p>
+    <p class="rounded-card px-4 py-6 text-center text-sm text-muted-foreground ring-1 ring-foreground/10">{noMatchStart}<span data-donate-query></span>{noMatchEnd}</p>
   </template>
 </div>

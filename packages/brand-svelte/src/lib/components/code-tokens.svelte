@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { styleText } from "$brand/utils.js";
+	import { styleText } from "$brand/brand-utils.js";
 	import type { Token } from "./code-tokenize.js";
 
 	let { line }: { line: Token[] } = $props();

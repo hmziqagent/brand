@@ -2,8 +2,9 @@
 import LiveWidget from "#brand/components/live-widget.astro";
 import type { LiveNotificationProps } from "@hmziqrs/brand-core/props";
 interface Props extends LiveNotificationProps { class?: string }
-const { kind = "sync" } = Astro.props;
+const { kind = "sync", ...rest} = Astro.props;
 ---
-{Astro.slots.has("controls") ? (
-  <LiveWidget {...Astro.props} kind={kind} presentation="notification"><Fragment slot="controls"><slot name="controls" /></Fragment></LiveWidget>
-) : <LiveWidget {...Astro.props} kind={kind} presentation="notification" />}
+<LiveWidget kind={kind} presentation="notification" data-slot="live-notification" {...rest}>
+  {Astro.slots.has("controls") && <Fragment slot="controls"><slot name="controls" /></Fragment>}
+  {Astro.slots.has("icon") && <Fragment slot="icon"><slot name="icon" /></Fragment>}
+</LiveWidget>

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
 	import Send from "@lucide/svelte/icons/send";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import CodeLines from "$brand/components/code-lines.svelte";
 	import Marker from "$brand/components/marker.svelte";
 	import Tag from "$brand/components/tag.svelte";
@@ -89,7 +89,7 @@
 {/snippet}
 
 <div class="min-w-0 overflow-hidden rounded-card border">
-	<div class="flex h-12 items-center justify-between gap-3 border-b pr-2 pl-4">
+	<div class="flex h-12 items-center justify-between gap-3 border-b pe-2 ps-4">
 		<span class="text-sm font-medium">Deliveries</span>
 		<span class="flex gap-2">
 			{#if sent}
@@ -105,7 +105,7 @@
 		</span>
 	</div>
 	<div class="grid md:h-[25rem] md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-		<ul class="h-60 overflow-auto border-b md:h-auto md:border-r md:border-b-0" aria-label="Events">
+		<ul class="h-60 overflow-auto border-b md:h-auto md:border-e md:border-b-0" aria-label="Events">
 			{#each events as e (e.id)}
 				{@const s = status(e, shown[e.id] ?? e.attempts.length)}
 				<li class="border-b last:border-b-0">
@@ -113,7 +113,7 @@
 						type="button"
 						aria-pressed={e.id === picked}
 						onclick={() => (picked = e.id)}
-						class="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 border-l-2 border-transparent py-3 pr-4 pl-4 text-left transition-colors outline-none hover:bg-muted/40 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset aria-pressed:border-primary"
+						class="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 border-s-2 border-transparent py-3 pe-4 ps-4 text-start transition-colors outline-none hover:bg-muted/40 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset aria-pressed:border-primary"
 					>
 						<span class="truncate font-mono text-sm">{e.type}</span>
 						<Tag tone={s.tone} marker={Boolean(s.tone)}>

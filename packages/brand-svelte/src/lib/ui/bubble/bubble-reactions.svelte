@@ -9,8 +9,8 @@
 				bottom: "bottom-0 translate-y-3/4",
 			},
 			align: {
-				start: "left-3",
-				end: "right-3",
+				start: "start-3",
+				end: "end-3",
 			},
 		},
 		defaultVariants: {
@@ -25,7 +25,7 @@
 
 <script lang="ts">
 	import type { Snippet } from "svelte";
-	import { cn, type WithElementRef, type WithoutChildren } from "$brand/utils.js";
+	import { cn, type WithElementRef, type WithoutChildren } from "$brand/brand-utils.js";
 	import type { HTMLAttributes } from "svelte/elements";
 
 	let {

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "brandkit_cv_contact": "Contact",
+  "brandkit_cv_experience": "Experience",
+  "brandkit_cv_print": "Print this page",
+  "brandkit_cv_projects": "Projects",
+  "brandkit_cv_projects_kind": "Kind",
+  "brandkit_cv_skills": "Skills",
+  "brandkit_cv_stack": "{org} stack"
+}

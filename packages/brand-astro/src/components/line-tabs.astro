@@ -1,6 +1,6 @@
 ---
 import type { LineTabsProps } from "@hmziqrs/brand-core/props";
-import { cn, pageId } from "#brand/utils.ts";
+import { cn, pageId } from "#brand/brand-utils.ts";
 import type { Root } from "#brand/types.ts";
 
 type Props = Root<"div", LineTabsProps>;
@@ -12,7 +12,7 @@ const current = value ?? tabs[0]?.value ?? "";
 const items = tabs.map((t, i) => ({ ...t, tab: `${uid}-tab-${i}`, panel: `${uid}-panel-${i}`, selected: t.value === current }));
 ---
 
-<div data-slot="line-tabs" class={cn("flex flex-col gap-6", className)} {...rest}>
+<div {...rest} data-slot="line-tabs" class={cn("flex flex-col gap-6", className)}>
   <div role="tablist" aria-label={label} class="flex gap-6 overflow-x-auto border-b">
     {
       items.map((t) => (
@@ -85,7 +85,8 @@ const items = tabs.map((t, i) => ({ ...t, tab: `${uid}-tab-${i}`, panel: `${uid}
       const at = all.indexOf(event.target as HTMLButtonElement);
       if (at < 0) return;
       event.preventDefault();
-      const step = event.key === "ArrowRight" ? 1 : all.length - 1;
+      const rtl = getComputedStyle(list).direction === "rtl";
+      const step = event.key === (rtl ? "ArrowLeft" : "ArrowRight") ? 1 : all.length - 1;
       const next = all[(at + step) % all.length];
       next.focus();
       select(next);

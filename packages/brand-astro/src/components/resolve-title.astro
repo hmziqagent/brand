@@ -1,18 +1,18 @@
 ---
 import "@hmziqrs/brand-core/resolve-title.css";
 import type { ResolveTitleProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { titleWords } from "@hmziqrs/brand-core/motion/resolve-title";
 
 interface Props extends ResolveTitleProps {
   class?: string;
 }
 
-const { text, as: Tag = "h1", class: className } = Astro.props;
+const { text, as: Tag = "h1", class: className, ...rest} = Astro.props;
 const words = titleWords(text);
 ---
 
-<Tag data-slot="resolve-title" aria-label={text} data-wait class={cn(className)}>{words.map((w, wi) => (<>{wi > 0 && " "}<span aria-hidden="true" class="inline-block whitespace-nowrap">{w.map((l) => <span data-ch class="inline-block" style={`--i: ${l.i}; --o: ${l.off}; --d: ${Math.abs(l.off)};`}>{l.c}</span>)}</span></>))}</Tag>
+<Tag data-slot="resolve-title" aria-label={text} data-wait class={cn(className)} {...rest}>{words.map((w, wi) => (<>{wi > 0 && " "}<span aria-hidden="true" class="inline-block whitespace-nowrap">{w.map((l) => <span data-ch class="inline-block" style={`--i: ${l.i}; --o: ${l.off}; --d: ${Math.abs(l.off)};`}>{l.c}</span>)}</span></>))}</Tag>
 
 <script>
   import { glowTitle, revealTitle } from "@hmziqrs/brand-core/motion/resolve-title";

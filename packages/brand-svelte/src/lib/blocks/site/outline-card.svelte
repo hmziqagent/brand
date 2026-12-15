@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import { focusRing } from "@hmziqrs/brand-core/recipes";
 	import type { Snippet } from "svelte";
 	import type { OutlineCardProps } from "@hmziqrs/brand-core/props";

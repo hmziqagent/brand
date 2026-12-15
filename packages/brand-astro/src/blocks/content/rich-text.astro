@@ -1,14 +1,31 @@
 ---
-import { changeSegments, type ChangeSegment } from "@hmziqrs/brand-core/changelog";
-import { cn } from "#brand/utils.ts";
+import type { ChangeSegment } from "@hmziqrs/brand-core/changelog";
+import { changeSegments } from "@hmziqrs/brand-core/changelog";
+import type { Root } from "#brand/types.ts";
+import { cn } from "#brand/brand-utils.ts";
+import { site } from "#brand/site.ts";
 
-interface Props {
-  text?: string;
-  segments?: ChangeSegment[];
-}
+type Props = Root<"span", { text?: string; segments?: ChangeSegment[]; inner?: boolean }>;
 
-const { text = "", segments } = Astro.props;
+const { text = "", segments, inner = false, class: className, ...rest } = Astro.props;
 const list = segments ?? changeSegments(text);
+const external = (href?: string) => site.isExternal(href ?? "");
 ---
 
-{list.map((s) => s.kind === "code" ? <code class={cn("rounded-control bg-muted px-2 py-1 font-mono text-[0.88em] text-foreground [font-variant-ligatures:none]", s.value.length <= 28 ? "whitespace-nowrap" : "break-words")}>{s.value}</code> : s.kind === "bold" ? <strong class="font-medium text-foreground"><Astro.self segments={s.inner ?? []} /></strong> : s.kind === "link" ? <a href={s.href} target={s.href?.startsWith("#") ? undefined : "_blank"} rel={s.href?.startsWith("#") ? undefined : "noreferrer"} class="text-brand-ink underline decoration-brand-ink/45 underline-offset-3 hover:decoration-brand-ink"><Astro.self segments={changeSegments(s.value)} /></a> : s.value)}
+{
+  inner ? (
+    list.map((s) =>
+      s.kind === "code" ? (
+        <code class={cn("rounded-control bg-muted px-2 py-1 font-mono text-[0.88em] text-foreground [font-variant-ligatures:none]", s.value.length <= 28 ? "whitespace-nowrap" : "break-words")}>{s.value}</code>
+      ) : s.kind === "bold" ? (
+        <strong class="font-medium text-foreground"><Astro.self segments={s.inner ?? []} inner /></strong>
+      ) : s.kind === "link" ? (
+        <a href={s.href} target={external(s.href) ? "_blank" : undefined} rel={external(s.href) ? "noreferrer" : undefined} class="text-brand-ink underline decoration-brand-ink/45 underline-offset-3 hover:decoration-brand-ink"><Astro.self segments={changeSegments(s.value)} inner /></a>
+      ) : (
+        s.value
+      ),
+    )
+  ) : (
+    <span {...rest} data-slot="rich-text" class={className}><Astro.self segments={list} inner /></span>
+  )
+}

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import type { Snippet } from "svelte";
 
 	let {
@@ -12,6 +12,7 @@
 		media,
 		class: className,
 		children,
+		...rest
 	}: {
 		cols?: 1 | 2 | 3 | 4 | 5 | 6;
 		rows?: 1 | 2 | 3;
@@ -22,6 +23,7 @@
 		media?: Snippet;
 		class?: string;
 		children?: Snippet;
+		[key: string]: unknown;
 	} = $props();
 
 	const lg = { 1: "lg:col-span-1", 2: "lg:col-span-2", 3: "lg:col-span-3", 4: "lg:col-span-4", 5: "lg:col-span-5", 6: "lg:col-span-6" } as const;
@@ -42,6 +44,7 @@
 		tall[rows],
 		className,
 	)}
+	{...rest}
 >
 	{#if media}<div class={cn("relative min-h-0 min-w-0 flex-1", layout === "side" && "lg:order-2")}>{@render media()}</div>{/if}
 	{#if title || body || children}

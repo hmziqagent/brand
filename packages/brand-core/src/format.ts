@@ -1,24 +1,14 @@
+import { formatDate as formatIntl } from "./i18n/format.ts";
 import type { DateInput } from "./vocabulary.ts";
 
 export type { DateInput };
 
 export type MonthStyle = "short" | "long";
 
-const LONG = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-const SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+export interface FormatDateOptions {
+  month?: MonthStyle;
+  locale?: string;
+}
 
 const ISO_DAY = /^(\d{4})-(\d{1,2})-(\d{1,2})$/;
 const ISO_MONTH = /^(\d{4})-(\d{1,2})(?:-X+)?$/i;
@@ -48,11 +38,17 @@ function parts(input: DateInput): Parts | undefined {
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-export function formatDate(input: DateInput, { month = "short" }: { month?: MonthStyle } = {}): string {
+export function formatDate(input: DateInput, { month = "short", locale = "en" }: FormatDateOptions = {}): string {
   const p = parts(input);
   if (!p) return input instanceof Date ? "" : input;
-  const name = (month === "long" ? LONG : SHORT)[p.m - 1];
-  return p.d === undefined ? `${name} ${p.y}` : `${name} ${p.d}, ${p.y}`;
+  const date = new Date(Date.UTC(p.y, p.m - 1, p.d ?? 1));
+  return formatIntl(
+    date,
+    locale,
+    p.d === undefined
+      ? { year: "numeric", month, timeZone: "UTC" }
+      : { year: "numeric", month, day: "numeric", timeZone: "UTC" },
+  );
 }
 
 export function isoDate(input: DateInput): string {

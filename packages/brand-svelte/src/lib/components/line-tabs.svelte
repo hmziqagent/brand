@@ -1,14 +1,15 @@
 <script lang="ts">
+	import type { HTMLAttributes } from "svelte/elements";
 	import { Tabs } from "bits-ui";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import type { Snippet } from "svelte";
 	import type { LineTab } from "@hmziqrs/brand-core/data";
 	import type { LineTabsProps } from "@hmziqrs/brand-core/props";
 
-	let { tabs, value = $bindable(tabs[0]?.value ?? ""), label, class: className }: Omit<LineTabsProps, "tabs"> & { tabs: (LineTab & { content: Snippet })[]; class?: string } = $props();
+	let { tabs, value = $bindable(tabs[0]?.value ?? ""), label, class: className, ...rest }: Omit<HTMLAttributes<HTMLElement>, "class" | "id"> & { id?: string } & Omit<LineTabsProps, "tabs"> & { tabs: (LineTab & { content: Snippet })[]; class?: string } = $props();
 </script>
 
-<Tabs.Root bind:value data-slot="line-tabs" class={cn("flex flex-col gap-6", className)}>
+<Tabs.Root bind:value {...rest} data-slot="line-tabs" class={cn("flex flex-col gap-6", className)}>
 	<Tabs.List aria-label={label} class="flex gap-6 overflow-x-auto border-b">
 		{#each tabs as t (t.value)}
 			<Tabs.Trigger value={t.value} class="-mb-px flex shrink-0 items-center gap-2 border-b-2 border-transparent py-3 text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-[state=active]:border-primary data-[state=active]:text-foreground">

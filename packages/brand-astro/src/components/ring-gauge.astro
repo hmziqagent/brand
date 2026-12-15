@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import type { RingGaugeProps } from "@hmziqrs/brand-core/props";
-import { cn, styleText } from "#brand/utils.ts";
+import { cn, styleText } from "#brand/brand-utils.ts";
 
 interface Props extends RingGaugeProps, Omit<HTMLAttributes<"svg">, "children" | "style" | keyof RingGaugeProps> {
   style?: string | Record<string, string>;

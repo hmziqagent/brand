@@ -3,7 +3,7 @@ import type { MaterialCardProps } from "@hmziqrs/brand-core/props";
 import type { Root } from "#brand/types.ts";
 import { shaderLooks } from "@hmziqrs/brand-core/shaders/catalog";
 import { materialFor } from "@hmziqrs/brand-core/shaders/materials";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import ShaderMaterial from "#brand/components/shader-material.astro";
 import Glass from "#brand/components/glass.astro";
 
@@ -30,16 +30,15 @@ const hasFooter = Astro.slots.has("footer");
 ---
 
 <article
-  data-slot="material-card"
+  {...rest} data-slot="material-card"
   class={cn(
     "group/material relative isolate flex min-h-[26rem] flex-col justify-end overflow-hidden rounded-card p-3 ring-1 ring-foreground/10 transition-[box-shadow] has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring",
     href && "hover:ring-primary/50",
     className,
   )}
-  {...rest}
 >
   <ShaderMaterial preset={material} rendering={rendering} animated={rendering === "live"} sizes={sizes} controls={rendering === "live"} class="absolute inset-0 -z-10" />
-  {named && <Glass variant="clear" as="span" class="pointer-events-none absolute top-3 left-3 rounded-full px-3 py-1 text-xs">{materialName}</Glass>}
+  {named && <Glass variant="clear" as="span" class="pointer-events-none absolute top-3 start-3 rounded-full px-3 py-1 text-xs">{materialName}</Glass>}
   <Glass variant="smoke" class={cn("flex flex-col gap-2 rounded-control p-6", animated && "mb-12")}>
     <h3 class="text-lg font-medium text-balance">
       {href ? <a href={href} class="outline-none group-hover/material:underline group-hover/material:underline-offset-4 after:absolute after:inset-0 after:z-10 after:rounded-[inherit]">{title}</a> : title}

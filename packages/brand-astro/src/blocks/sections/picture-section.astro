@@ -1,23 +1,23 @@
 ---
+import type { HTMLAttributes } from "astro/types";
 import type { PictureSectionProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
-import Container from "#brand/blocks/site/container.astro";
 import PictureGrid from "#brand/components/picture-grid.astro";
+import SectionBlock from "#brand/blocks/site/section-block.astro";
 import SectionHead from "./section-head.astro";
 
-interface Props extends PictureSectionProps {
+interface Props extends PictureSectionProps, Omit<HTMLAttributes<"section">, keyof PictureSectionProps | "class"> {
   class?: string;
 }
 
-const { title, accent, lede, items, href = "#", filter, class: className } = Astro.props;
+const { title, accent, lede, items, href = "#", filter, class: className, ...rest } = Astro.props;
 ---
 
-<section data-slot="picture-section" class={cn("py-24 sm:py-32", className)}>
-  <Container size="wide">
+<SectionBlock {...rest} data-slot="picture-section" class={className}>
+  <Fragment slot="head">
     <SectionHead title={title} accent={accent} lede={lede}>
       {Astro.slots.has("actions") && <slot name="actions" slot="aside" />}
     </SectionHead>
-    <PictureGrid items={items} href={href} filter={filter} class="mt-12 md:mt-16" />
-    <slot />
-  </Container>
-</section>
+  </Fragment>
+  <PictureGrid items={items} href={href} filter={filter} />
+  <slot />
+</SectionBlock>

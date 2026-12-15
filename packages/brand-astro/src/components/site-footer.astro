@@ -3,17 +3,19 @@ import type { HTMLAttributes } from "astro/types";
 import type { SiteFooterProps } from "@hmziqrs/brand-core/props";
 import type { FooterColumn, Newsletter, Social } from "@hmziqrs/brand-core/vocabulary";
 import { focusRing, signatureSize, type as typeRole } from "@hmziqrs/brand-core/recipes";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { SIGNATURE_CLASS } from "@hmziqrs/brand-core/logo";
 import { site as config } from "#brand/site.ts";
+import { brandkit_kit_footer_follow_rss } from "$paraglide/messages/brandkit_kit_footer_follow_rss.js";
 import Container from "#brand/blocks/site/container.astro";
 import Wordmark from "./wordmark.astro";
 import DiagonalHatch from "./diagonal-hatch.astro";
+import FooterShell from "./footer-shell.astro";
+import FooterBrand from "./footer-brand.astro";
 import FooterColumns from "./footer-columns.astro";
-import FooterFamily from "./footer-family.astro";
 import FooterSocials from "./footer-socials.astro";
 import NewsletterForm from "./newsletter-form.astro";
-import { footerCredit, footerLink } from "./footer-ui";
+import { footerLink, linkSegments } from "./footer-ui";
 
 export type Props = SiteFooterProps & Omit<HTMLAttributes<"footer">, "children" | keyof SiteFooterProps>;
 
@@ -38,8 +40,9 @@ const {
   x,
   legal = config.legal,
   more,
-  size: _size,
+  size = "wide",
   "data-slot": dataSlot = "site-footer",
+  labels,
   class: className,
   ...rest
 } = Astro.props;
@@ -48,8 +51,6 @@ const wordmark = wordmarkProp ?? siteAlias ?? config.wordmark;
 const maker = makerProp === false ? undefined : (makerProp ?? config.maker);
 const lede = ledeProp ?? tagline ?? config.tagline;
 const family = familyProp ?? more ?? true;
-const t = config.strings;
-const credit = creditProp === false ? false : config.credit;
 
 const columns: readonly FooterColumn[] =
   columnsProp ??
@@ -76,117 +77,74 @@ const feedRss = config.feeds.rss ? config.link(config.feeds.rss) : undefined;
 const rssInLinks = Boolean(feedRss && (socials.some((s) => s.platform === "rss") || columns.some((c) => c.links.some((l) => l.href === feedRss))));
 const rssDefault = newsletter?.rss ?? (rssInLinks ? undefined : feedRss);
 const rss = rssProp === false ? undefined : (rssProp ?? rssDefault);
+const followSegments = labels?.followRss ? [{ text: labels.followRss, link: true }] : linkSegments(brandkit_kit_footer_follow_rss.parts());
 
 const calm = variant === "calm";
 const full = calm || variant === "columns";
-const filled = async (name: string) => (Astro.slots.has(name) ? (await Astro.slots.render(name)).trim() : "");
-const [stageHtml, introHtml, endHtml, legalHtml, legalAfterHtml] = await Promise.all([filled("stage"), filled("intro"), filled("end"), filled("legal"), filled("legal-after")]);
-const stage = Boolean(stageHtml);
+const stageHtml = Astro.slots.has("stage") ? (await Astro.slots.render("stage")).trim() : "";
+const legalHtml = Astro.slots.has("legal") ? (await Astro.slots.render("legal")).trim() : "";
 const quiet = cn("text-muted-foreground transition-colors hover:text-foreground motion-reduce:transition-none rounded-control", focusRing);
 ---
 
-<footer
+<FooterShell
+  {...rest}
   data-slot={dataSlot}
   data-variant={variant}
-  data-pointer-host={stage || calm ? "" : undefined}
-  class={cn("border-t border-border text-foreground", (stage || calm) && "relative isolate overflow-hidden", className)}
-  {...rest}
+  data-pointer-host={stageHtml || calm ? "" : undefined}
+  family={full && family ? { site: siteAlias } : false}
+  size={size}
+  credit={creditProp}
+  class={className ?? undefined}
 >
-  {stage ? <div class="absolute inset-0 -z-10" set:html={stageHtml} /> : calm && <DiagonalHatch class="-z-10 opacity-35" />}
-  <Container size="wide" class={cn("flex flex-col", full ? "gap-12 pt-16 pb-12" : "gap-6 py-12")}>
+  <Fragment slot="stage">{stageHtml ? <Fragment set:html={stageHtml} /> : calm && <DiagonalHatch class="-z-10 opacity-35" />}</Fragment>
+  <Fragment slot="brand">
+    <FooterBrand site={wordmark} maker={calm ? maker : undefined} href={href} />
+    {full && lede && <p class={cn(typeRole.body, "text-sm text-muted-foreground")}>{lede}</p>}
+    {full && footerForm && <NewsletterForm config={footerForm} variant="inline" uid={`${config.id}-footer-newsletter`} />}
     {
-      full && (
-        <>
-          <div class="grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,2fr)]">
-            <div class="flex max-w-md flex-col gap-6">
-              <a href={href} class={cn("inline-flex items-baseline gap-2 self-start rounded-control text-xl", focusRing)}>
-                <Wordmark name={wordmark} />
-                {calm && maker && <span class="text-[0.8em] text-muted-foreground">{maker}</span>}
-              </a>
-              {lede && <p class={cn(typeRole.body, "text-sm text-muted-foreground")}>{lede}</p>}
-              {footerForm && <NewsletterForm config={footerForm} variant="inline" uid={`${config.id}-footer-newsletter`} />}
-              {
-                footerForm && (note || rss) && (
-                  <p class="text-sm text-muted-foreground">
-                    {note}
-                    {rss && (
-                      <Fragment>
-                        {note ? " " : ""}{t.footer.follow}{" "}
-                        <a href={rss} class={cn(footerLink, "decoration-foreground/40")}>{t.footer.rss}</a>.
-                      </Fragment>
-                    )}
-                  </p>
-                )
-              }
-              {introHtml && <Fragment set:html={introHtml} />}
-            </div>
-            {columns.length > 0 && <FooterColumns columns={columns} />}
-          </div>
-
-          {family && <FooterFamily site={siteAlias} class="border-t border-border pt-8" />}
-
-          {
-            signature && (
-              <div class="@container overflow-hidden border-t border-border pt-12">
-                <Wordmark name={signature} class={SIGNATURE_CLASS} style={{ fontSize: signatureSize(signature) }} />
-              </div>
-            )
-          }
-
-          <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-sm">
-            <span class="text-muted-foreground">{legalHtml ? <Fragment set:html={legalHtml} /> : legal}{legalAfterHtml && <Fragment set:html={legalAfterHtml} />}{credit && <Fragment>{" · "}<a data-slot="site-credit" href={credit.href} class={footerCredit}>{credit.label}</a></Fragment>}</span>
-            <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
-              <FooterSocials socials={socials} />
-              {edit && <a href={edit.href} class={footerLink}>{edit.label}</a>}
-              {endHtml && <Fragment set:html={endHtml} />}
-            </div>
-          </div>
-        </>
+      full && footerForm && (note || rss) && (
+        <p class="text-sm text-muted-foreground">
+          {note}
+          {rss && (
+            <Fragment>
+              {note ? " " : ""}
+              {followSegments.map((part) => <Fragment>{part.link && <a href={rss} class={cn(footerLink, "decoration-foreground/40")}>{part.text}</a>}{!part.link && part.text}</Fragment>)}
+            </Fragment>
+          )}
+        </p>
       )
     }
-    {
-      variant === "simple" && (
-        <>
-          <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-            <a href={href} class={cn("self-start rounded-control text-lg", focusRing)}><Wordmark name={wordmark} /></a>
-            {columns.length > 0 && (
-              <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-                {columns
-                  .flatMap((c) => c.links)
-                  .slice(0, 6)
-                  .map((l) => (
-                    <li>
-                      <a href={l.href} class={quiet}>{l.label}</a>
-                    </li>
-                  ))}
-              </ul>
-            )}
-            <div class="flex items-center gap-3">
-              <FooterSocials socials={socials} />
-              {endHtml && <Fragment set:html={endHtml} />}
-            </div>
-          </div>
-          <p class="text-sm text-muted-foreground">
-            {legalHtml ? <Fragment set:html={legalHtml} /> : legal}{legalAfterHtml && <Fragment set:html={legalAfterHtml} />}{credit && <Fragment>{" · "}<a data-slot="site-credit" href={credit.href} class={footerCredit}>{credit.label}</a></Fragment>}
-            {edit && <Fragment>{" "}<a href={edit.href} class={footerLink}>{edit.label}</a></Fragment>}
-          </p>
-        </>
-      )
-    }
-    {
-      variant === "minimal" && (
-        <div class="flex flex-wrap items-center justify-between gap-4 text-sm text-muted-foreground">
-          <span class="flex items-center gap-3">
-            <a href={href} class={cn("rounded-control text-sm text-foreground", focusRing)}><Wordmark name={wordmark} /></a>
-            {legalHtml ? <Fragment set:html={legalHtml} /> : legal}{legalAfterHtml && <Fragment set:html={legalAfterHtml} />}{credit && <span>{"· "}<a data-slot="site-credit" href={credit.href} class={footerCredit}>{credit.label}</a></span>}
-          </span>
-          <div class="flex items-center gap-3">
-            <FooterSocials socials={socials} />
-            {edit && <a href={edit.href} class={footerLink}>{edit.label}</a>}
-            {endHtml && <Fragment set:html={endHtml} />}
-          </div>
+    {full && Astro.slots.has("intro") && <slot name="intro" />}
+  </Fragment>
+  <Fragment slot="columns">
+    {variant === "simple" && columns.length > 0 && (
+      <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        {columns
+          .flatMap((c) => c.links)
+          .slice(0, 6)
+          .map((l) => (
+            <li>
+              <a href={l.href} class={quiet}>{l.label}</a>
+            </li>
+          ))}
+      </ul>
+    )}
+    {full && columns.length > 0 && <FooterColumns columns={columns} />}
+  </Fragment>
+  <Fragment slot="legal">{legalHtml ? <Fragment set:html={legalHtml} /> : legal}</Fragment>
+  <Fragment slot="legalAfter"><slot name="legalAfter" /><slot name="legal-after" /></Fragment>
+  <Fragment slot="end">
+    <FooterSocials socials={socials} />
+    {edit && <a href={edit.href} class={footerLink}>{edit.label}</a>}
+    <slot name="end" />
+  </Fragment>
+  {
+    full && signature && (
+      <Container size={size}>
+        <div class="@container overflow-hidden border-t border-border pt-12">
+          <Wordmark name={signature} class={SIGNATURE_CLASS} style={{ fontSize: signatureSize(signature) }} />
         </div>
-      )
-    }
-  </Container>
-</footer>
+      </Container>
+    )
+  }
+</FooterShell>

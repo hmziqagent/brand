@@ -1,0 +1,137 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "brandkit_app_bulk_action_bar_clear": "Clear selection",
+  "brandkit_app_bulk_action_bar_label": "Actions for the selected rows",
+  "brandkit_app_bulk_action_bar_select_all": [
+    {
+      "declarations": ["input total", "input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "Select all {total}",
+        "countPlural=other": "Select all {total}"
+      }
+    }
+  ],
+  "brandkit_app_bulk_action_bar_selected": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{count} selected",
+        "countPlural=other": "{count} selected"
+      }
+    }
+  ],
+  "brandkit_app_collection_toolbar_clear_filters": "Clear filters",
+  "brandkit_app_collection_toolbar_clear_search": "Clear search",
+  "brandkit_app_collection_toolbar_search": "Search…",
+  "brandkit_app_collection_toolbar_updating": "Updating results",
+  "brandkit_app_confirm_action_failed": "Something went wrong. Try again.",
+  "brandkit_app_confirm_action_hint": "The confirm button stays off until this matches.",
+  "brandkit_app_confirm_action_type_to_confirm": "Type {#word}{word}{/word} to confirm",
+  "brandkit_app_data_state_loading": "Loading",
+  "brandkit_app_detail_list_not_set": "Not set",
+  "brandkit_app_error_state_denied_description": "Ask a workspace owner to give you access.",
+  "brandkit_app_error_state_denied_title": "You don't have access to this",
+  "brandkit_app_error_state_failed_description": "Something went wrong on our side. Try again in a moment.",
+  "brandkit_app_error_state_failed_title": "We couldn't load this",
+  "brandkit_app_error_state_loaded": "Loaded.",
+  "brandkit_app_error_state_not_found_description": "It may have been deleted, or the link is wrong.",
+  "brandkit_app_error_state_not_found_title": "We couldn't find that",
+  "brandkit_app_error_state_offline_description": "Check your connection. We'll try again when you're back online.",
+  "brandkit_app_error_state_offline_title": "You're offline",
+  "brandkit_app_error_state_retry_failed": "We couldn't load this. Try again.",
+  "brandkit_app_error_state_trying_again": "Trying again…",
+  "brandkit_app_filter_chip_apply": "Apply",
+  "brandkit_app_filter_chip_empty": "Nothing matches.",
+  "brandkit_app_filter_chip_filter": "Filter…",
+  "brandkit_app_filter_chip_filter_by": "Filter by {label}",
+  "brandkit_app_filter_chip_remove": "Remove {label} filter",
+  "brandkit_app_filter_chip_selected": [
+    {
+      "declarations": ["input label", "input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{label}: {count} selected",
+        "countPlural=other": "{label}: {count} selected"
+      }
+    }
+  ],
+  "brandkit_app_filter_chip_summary": "{label}: {value}",
+  "brandkit_app_inline_confirm_question": "Are you sure?",
+  "brandkit_app_inline_confirm_yes": "Yes",
+  "brandkit_app_metric_trend_down": "Down",
+  "brandkit_app_metric_trend_no_change": "No change",
+  "brandkit_app_metric_trend_points": [
+    {
+      "declarations": ["input amount", "input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{amount} point",
+        "countPlural=other": "{amount} points"
+      }
+    }
+  ],
+  "brandkit_app_metric_trend_up": "Up",
+  "brandkit_app_no_results_clear_filters": "Clear filters",
+  "brandkit_app_no_results_clear_search": "Clear search",
+  "brandkit_app_no_results_default_noun": "results",
+  "brandkit_app_no_results_filtered_description": "Try removing a filter.",
+  "brandkit_app_no_results_filtered_title": "No {noun} match these filters",
+  "brandkit_app_no_results_query_title": "Nothing matches “{query}”",
+  "brandkit_app_no_results_search_description": "Check the spelling or search for something else.",
+  "brandkit_app_no_results_search_title": "Nothing matches your search",
+  "brandkit_app_page_header_breadcrumb": "Breadcrumb",
+  "brandkit_app_page_header_tabs": "Tabs",
+  "brandkit_app_page_tabs_label": "Tabs",
+  "brandkit_app_record_sheet_discard": "Discard",
+  "brandkit_app_record_sheet_discard_description": "Your changes will be lost.",
+  "brandkit_app_record_sheet_discard_title": "Discard your changes?",
+  "brandkit_app_record_sheet_keep_editing": "Keep editing",
+  "brandkit_app_select_all_checkbox_label": "Select all rows on this page",
+  "brandkit_app_shell_collapse_menu": "Collapse menu",
+  "brandkit_app_shell_menu_description": "Where in the workspace you can go.",
+  "brandkit_app_shell_open_menu": "Open menu",
+  "brandkit_app_sort_menu_sort": "Sort",
+  "brandkit_app_table_next_page": "Next page",
+  "brandkit_app_table_pages": "Pages",
+  "brandkit_app_table_pagination_empty": "0 of 0",
+  "brandkit_app_table_pagination_range": [
+    {
+      "declarations": ["input from", "input to", "input total", "input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{from}–{to} of {total}",
+        "countPlural=other": "{from}–{to} of {total}"
+      }
+    }
+  ],
+  "brandkit_app_table_per_page": [
+    {
+      "declarations": ["input size", "input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{size} per page",
+        "countPlural=other": "{size} per page"
+      }
+    }
+  ],
+  "brandkit_app_table_previous_page": "Previous page",
+  "brandkit_app_table_rows_per_page": "Rows per page",
+  "brandkit_app_toaster_close": "Close notification",
+  "brandkit_app_toaster_notifications": "Notifications",
+  "brandkit_app_usage_meter_limit_reached": "You've reached your limit.",
+  "brandkit_app_usage_meter_no_limit": "No limit",
+  "brandkit_app_usage_meter_of": [
+    {
+      "declarations": ["input used", "input limit", "input unit", "input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "{used} of {limit} {unit}",
+        "countPlural=other": "{used} of {limit} {unit}"
+      }
+    }
+  ],
+  "brandkit_app_workspace_switcher_create": "Create a workspace",
+  "brandkit_app_workspace_switcher_workspaces": "Workspaces"
+}

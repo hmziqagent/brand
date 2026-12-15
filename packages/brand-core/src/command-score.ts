@@ -1,3 +1,5 @@
+import { foldForSearch } from "./i18n/format.ts";
+
 const SCORE_CONTINUE_MATCH = 1;
 const SCORE_SPACE_WORD_JUMP = 0.9;
 const SCORE_NON_SPACE_WORD_JUMP = 0.8;
@@ -90,4 +92,14 @@ export function computeCommandScore(command: string, search: string, commandKeyw
     memo: {},
   };
   return inner(match, 0, 0);
+}
+
+export function searchScore(fields: readonly string[], search: string, locale?: string): number {
+  const query = foldForSearch(search, locale);
+  if (query === "") return 1;
+  const text = fields
+    .map((field) => foldForSearch(field, locale))
+    .filter(Boolean)
+    .join(" ");
+  return computeCommandScore(text, query);
 }

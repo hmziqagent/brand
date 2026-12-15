@@ -76,6 +76,7 @@ function exempt(rel: string): boolean {
   return (
     rel.includes("/node_modules/") ||
     rel.includes("/dist/") ||
+    /(^|\/)src\/(lib\/)?paraglide\//.test(rel) ||
     rel.startsWith("packages/brand-core/src/presets/") ||
     rel === "packages/brand-core/src/credit.ts" ||
     neutral.includes(rel) ||

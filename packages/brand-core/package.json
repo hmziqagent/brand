@@ -28,6 +28,8 @@
     "glass.css",
     "materials.css",
     "resolve-title.css",
+    "sources.css",
+    "messages",
     "src",
     "dist",
     "README.md",
@@ -65,6 +67,7 @@
     "./glass.css": "./glass.css",
     "./materials.css": "./materials.css",
     "./resolve-title.css": "./resolve-title.css",
+    "./sources.css": "./sources.css",
     "./prose.css": "./prose.css",
     "./site-env.d.ts": "./site-env.d.ts",
     "./vocabulary": {
@@ -107,9 +110,21 @@
       "types": "./dist/format.d.ts",
       "default": "./dist/format.js"
     },
+    "./accent": {
+      "types": "./dist/accent.d.ts",
+      "default": "./dist/accent.js"
+    },
     "./consent": {
       "types": "./dist/consent.d.ts",
       "default": "./dist/consent.js"
+    },
+    "./banner": {
+      "types": "./dist/banner.d.ts",
+      "default": "./dist/banner.js"
+    },
+    "./events": {
+      "types": "./dist/events.d.ts",
+      "default": "./dist/events.js"
     },
     "./theme": {
       "types": "./dist/theme.d.ts",
@@ -453,6 +468,27 @@
       "types": "./dist/donate/wallets.d.ts",
       "default": "./dist/donate/wallets.js"
     },
+    "./i18n/packs": {
+      "types": "./dist/i18n/packs.d.ts",
+      "default": "./dist/i18n/packs.js"
+    },
+    "./i18n/format": {
+      "types": "./dist/i18n/format.d.ts",
+      "default": "./dist/i18n/format.js"
+    },
+    "./i18n/locale": {
+      "types": "./dist/i18n/locale.d.ts",
+      "default": "./dist/i18n/locale.js"
+    },
+    "./i18n/plural": {
+      "types": "./dist/i18n/plural.d.ts",
+      "default": "./dist/i18n/plural.js"
+    },
+    "./i18n/routing": {
+      "types": "./dist/i18n/routing.d.ts",
+      "default": "./dist/i18n/routing.js"
+    },
+    "./messages/*": "./messages/*",
     "./package.json": "./package.json"
   },
   "scripts": {
@@ -466,14 +502,15 @@
   "dependencies": {
     "shiki": "4.4.3",
     "simple-icons": "16.32.0",
-    "unist-util-visit": "^5.1.0",
-    "uqr": "^0.1.3"
+    "unist-util-visit": "^5.1.0"
   },
   "peerDependencies": {
     "three": "^0.184.0",
+    "uqr": "^0.1.3",
     "@solana/spl-token": "^0.4.15",
     "@solana/web3.js": "^1.98.4",
-    "buffer": "^6.0.3"
+    "buffer": "^6.0.3",
+    "@inlang/paraglide-js": "^2.23.0 || ^3.0.0"
   },
   "peerDependenciesMeta": {
     "three": {
@@ -487,9 +524,16 @@
     },
     "buffer": {
       "optional": true
+    },
+    "@inlang/paraglide-js": {
+      "optional": true
+    },
+    "uqr": {
+      "optional": true
     }
   },
   "devDependencies": {
+    "@inlang/paraglide-js": "3.5.1",
     "@types/hast": "^3.0.5",
     "@types/mdast": "^4.0.4",
     "@types/node": "^26.6.5",
@@ -503,6 +547,7 @@
     "remark-rehype": "^11.0.0",
     "tsup": "8.5.1",
     "unified": "^11.0.5",
+    "uqr": "^0.1.3",
     "vitest": "^5.0.3"
   }
 }

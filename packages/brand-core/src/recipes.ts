@@ -1,11 +1,11 @@
 export const type = {
-  display: "text-display font-medium text-balance",
-  title: "text-title font-medium text-balance",
-  headline: "text-headline font-medium text-balance",
+  display: "text-display font-medium text-balance [overflow-wrap:anywhere]",
+  title: "text-title font-medium text-balance [overflow-wrap:anywhere]",
+  headline: "text-headline font-medium text-balance [overflow-wrap:anywhere]",
   section: "text-section font-medium text-balance",
-  band: "text-title font-medium text-balance",
+  band: "text-title font-medium text-balance [overflow-wrap:anywhere]",
   item: "text-lg font-medium",
-  lede: "text-lede text-muted-foreground max-w-prose",
+  lede: "text-lede text-muted-foreground max-w-prose [overflow-wrap:anywhere]",
   body: "text-body",
   small: "text-sm text-muted-foreground",
   label: "text-sm font-medium text-muted-foreground",
@@ -21,6 +21,10 @@ export type TypeSize = (typeof typeSizes)[number];
 export const focusRing = "outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
 
 export const measure = "max-w-[46rem]";
+
+export const container = { narrow: "max-w-[46rem]", default: "max-w-5xl", wide: "max-w-[82rem]" } as const;
+
+export type ContainerSize = keyof typeof container;
 
 export const rail = "lg:grid lg:grid-cols-[12rem_minmax(0,46rem)] lg:gap-x-16";
 

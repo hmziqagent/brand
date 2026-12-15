@@ -21,6 +21,7 @@ import type {
 import type { DonateOption } from "../donate/chains.ts";
 import type { LiveTileKind, LiveTileSnapshot } from "../live.ts";
 import type { LiveBentoPreset, LiveBentoScene } from "../live-carousel.ts";
+import type { ShaderMountLabels } from "../shaders/mount.ts";
 import type { LogoLook } from "../logo.ts";
 import type { MaterialTextLook } from "../material-text.ts";
 import type { LineArtKind } from "../motion/line-art.ts";
@@ -112,10 +113,15 @@ export type DotNameProps = {
   label?: string;
 };
 
+export type DragWindowLabels = {
+  drag: string;
+};
+
 export type DragWindowProps = {
   title: string;
   drag?: boolean;
   bounds?: string;
+  labels?: Partial<DragWindowLabels>;
 };
 
 export type FitWordmarkProps = {
@@ -123,9 +129,14 @@ export type FitWordmarkProps = {
   max?: number;
 };
 
+export type FooterColumnsLabels = {
+  columns: string;
+};
+
 export type FooterColumnsProps = {
   columns: readonly FooterColumn[];
   linkClass?: string;
+  labels?: Partial<FooterColumnsLabels>;
 };
 
 export type GlassProps = {
@@ -158,6 +169,17 @@ export type LineArtProps = {
   held?: boolean;
 };
 
+export type LiveBentoCardLabels = {
+  label: string;
+  roledescription: string;
+  slideRoledescription: string;
+  pause: string;
+  play: string;
+  slidePosition: (index: number, total: number) => string;
+  chooseScene: string;
+  showScene: (title: string) => string;
+};
+
 export type LiveBentoCardProps = {
   preset?: LiveBentoPreset;
   items?: readonly LiveBentoScene[];
@@ -166,6 +188,7 @@ export type LiveBentoCardProps = {
   glass?: boolean;
   interval?: number;
   initial?: number;
+  labels?: Partial<LiveBentoCardLabels>;
 };
 
 export type MarkProps = {
@@ -195,12 +218,17 @@ export type PixelNameProps = {
   reach?: number;
 };
 
+export type ProductWindowLabels = {
+  live: string;
+};
+
 export type ProductWindowProps = {
   preset?: string;
   panel?: boolean;
   chrome?: boolean;
   title?: string;
   live?: boolean;
+  labels?: Partial<ProductWindowLabels>;
 };
 
 export type ResolveTitleProps = {
@@ -213,12 +241,18 @@ export type RingGaugeProps = {
   tone?: "primary" | "warning" | "destructive";
 };
 
+export type SceneLabels = {
+  pause: string;
+  play: string;
+};
+
 export type SceneProps = {
   kind: SceneKind;
   seed?: string;
   settings?: Record<string, unknown>;
   controls?: boolean;
   still?: boolean;
+  labels?: Partial<SceneLabels>;
 };
 
 export type SceneStageProps = {
@@ -284,11 +318,21 @@ export type CodeBlockProps = {
   label?: string;
   copy?: boolean;
   langChip?: boolean;
+  labels?: Partial<CodeBlockLabels>;
+};
+
+export type CodeBlockLabels = {
+  versions: string;
+};
+
+export type CommandBarLabels = {
+  copy: string;
 };
 
 export type CommandBarProps = {
   command: string;
   copy?: boolean;
+  labels?: Partial<CommandBarLabels>;
 };
 
 export type CommandBoxProps = {
@@ -306,6 +350,22 @@ export type LiveNotificationProps = {
   kind?: LiveTileKind;
   autoplay?: boolean;
   group?: string;
+  controls?: unknown;
+  icon?: unknown;
+  onupdate?: (snapshot: LiveTileSnapshot) => void;
+};
+
+export type LiveWidgetLabels = {
+  progress: string;
+  pause: string;
+  play: string;
+  replay: string;
+  trend: string;
+  hoursAgo: (count: number) => string;
+  now: string;
+  complete: string;
+  live: string;
+  syncing: string;
 };
 
 export type LiveWidgetProps = {
@@ -314,6 +374,10 @@ export type LiveWidgetProps = {
   autoplay?: boolean;
   presentation?: "widget" | "activity" | "notification";
   group?: string;
+  labels?: Partial<LiveWidgetLabels>;
+  controls?: unknown;
+  icon?: unknown;
+  onupdate?: (snapshot: LiveTileSnapshot) => void;
 };
 
 export type QuestionProps = {
@@ -323,6 +387,10 @@ export type QuestionProps = {
   question?: string;
 };
 
+export type RingsLabels = {
+  label: string;
+};
+
 export type RingsProps = {
   seed: string;
   label?: string;
@@ -330,18 +398,25 @@ export type RingsProps = {
   paused?: boolean;
   thin?: boolean;
   speed?: number;
+  labels?: Partial<RingsLabels>;
 };
 
 export type SegmentedProps = {
   label: string;
   options: readonly { value: string; label: string }[];
   value: string;
+  onvaluechange?: (value: string) => void;
+};
+
+export type FooterFamilyLabels = {
+  title: string;
 };
 
 export type FooterFamilyProps = {
   site?: string;
   title?: string;
   sites?: readonly FamilyEntry[];
+  labels?: Partial<FooterFamilyLabels>;
 };
 
 export type LiveActivityProps = {
@@ -359,8 +434,23 @@ export type SurfaceTileProps = {
   href?: string;
 };
 
+export type WindowChromeProps = {
+  title: string;
+  dots?: boolean;
+};
+
+export type ListRowProps = {
+  href?: string;
+  as?: "a" | "div" | "span";
+};
+
 export type TerminalWindowProps = {
   title: string;
+};
+
+export type CopyButtonLabels = {
+  copy: string;
+  copied: string;
 };
 
 export type CopyButtonProps = {
@@ -368,6 +458,8 @@ export type CopyButtonProps = {
   label?: string;
   copy?: string;
   copied?: string;
+  labels?: Partial<CopyButtonLabels>;
+  oncopied?: (text: string) => void;
 };
 
 export type PictureCardProps = {
@@ -410,6 +502,12 @@ export type StepCardsProps = {
 export type CatalogCardProps = {
   item: CatalogItem;
   picked?: boolean;
+  onpick?: (id: string) => void;
+};
+
+export type ProjectRowsLabels = {
+  label: string;
+  explore: (name: string) => string;
 };
 
 export type ProjectRowsProps = {
@@ -417,6 +515,12 @@ export type ProjectRowsProps = {
   href?: string;
   explore?: string;
   label?: string;
+  labels?: Partial<ProjectRowsLabels>;
+};
+
+export type ReleaseLoopLabels = {
+  label: string;
+  installers: string;
 };
 
 export type ReleaseLoopProps = {
@@ -425,14 +529,25 @@ export type ReleaseLoopProps = {
   listLabel?: string;
   steps?: ReleaseStep[];
   installers?: ReleaseInstaller[];
+  labels?: Partial<ReleaseLoopLabels>;
+};
+
+export type FooterSocialsLabels = {
+  socials: string;
 };
 
 export type FooterSocialsProps = {
   socials?: readonly Social[];
   links?: readonly { label: string; href: string }[];
+  labels?: Partial<FooterSocialsLabels>;
+};
+
+export type SiteFooterLabels = {
+  followRss: string;
 };
 
 export type SiteFooterProps = {
+  labels?: Partial<SiteFooterLabels>;
   wordmark?: string;
   site?: string;
   lede?: string;
@@ -464,7 +579,7 @@ export type NavBarProps = {
   variant?: "bar" | "floating" | "centered";
   sticky?: boolean;
   toggle?: boolean;
-  announcement?: { text: string; href: string; preset?: string } | null;
+  announcement?: AnnouncementItem | null;
   announcementKey?: string;
   wordmark?: string;
   maker?: string | false;
@@ -474,6 +589,19 @@ export type NavBarProps = {
   rowClass?: string;
   links?: readonly NavItem[];
   currentPath?: string;
+  labels?: Partial<NavBarLabels>;
+};
+
+export type NavBarLabels = {
+  main: string;
+  more: string;
+  menu: string;
+  github: string;
+  closeAnnouncement: string;
+};
+
+export type PictureGridLabels = {
+  all: string;
 };
 
 export type PictureGridProps = {
@@ -481,6 +609,7 @@ export type PictureGridProps = {
   href?: string;
   filter?: string;
   all?: string;
+  labels?: Partial<PictureGridLabels>;
 };
 
 export type NewsletterFormProps = {
@@ -494,6 +623,63 @@ export type NewsletterFormProps = {
   messages?: Partial<Record<NewsletterMessage, string>>;
   note?: boolean;
   retryAfter?: number;
+  labels?: Partial<NewsletterFormLabels>;
+};
+
+export type NewsletterFormLabels = {
+  label: string;
+  placeholder: string;
+  submit: string;
+  invalid: string;
+  captcha: string;
+  sending: string;
+  done: string;
+  busy: string;
+  failed: string;
+  offline: string;
+};
+
+export type AnnouncementItem = { text: string; href: string; preset?: string; id?: string };
+
+export type AnnouncementLabels = {
+  dismiss: string;
+};
+
+export type AnnouncementProps = {
+  announcement: AnnouncementItem;
+  storageKey?: string;
+  labels?: Partial<AnnouncementLabels>;
+};
+
+export type BannerLabels = {
+  dismiss: string;
+};
+
+export type BannerProps = {
+  variant?: "card" | "bar";
+  floating?: boolean;
+  placement?: "end" | "start" | "center";
+  tone?: Tone;
+  title?: string;
+  description?: string;
+  dismissible?: boolean;
+  persist?: string;
+  open?: boolean;
+  labels?: Partial<BannerLabels>;
+  ondismiss?: (key: string | undefined) => void;
+};
+
+export type ConsentBannerLabels = {
+  decline: string;
+  accept: string;
+  choose: string;
+  save: string;
+  back: string;
+  acknowledge: string;
+  policy: string;
+  essential: string;
+  essentialNote: string;
+  essentialLabel: string;
 };
 
 export type ConsentBannerProps = {
@@ -501,10 +687,19 @@ export type ConsentBannerProps = {
   policy?: string;
   title?: string | false;
   lede?: string;
-  labels?: { decline?: string; accept?: string; choose?: string; save?: string; back?: string };
+  labels?: Partial<ConsentBannerLabels>;
   variant?: "card" | "bar";
   floating?: boolean;
+  placement?: "end" | "start" | "center";
   storageKey?: string;
+  mode?: "choice" | "notice";
+  open?: boolean;
+  icon?: false;
+  onsave?: (allowed: string[]) => void;
+};
+
+export type BookLabels = {
+  label: string;
 };
 
 export type BookProps = {
@@ -515,6 +710,11 @@ export type BookProps = {
   rest?: [number, number];
   label?: string;
   turned?: boolean;
+  labels?: Partial<BookLabels>;
+};
+
+export type ShaderMaterialLabels = ShaderMountLabels & {
+  staticPreview: string;
 };
 
 export type ShaderMaterialProps = {
@@ -536,6 +736,7 @@ export type ShaderMaterialProps = {
   transparent?: boolean;
   blend?: "normal" | "multiply" | "screen";
   posters?: readonly string[];
+  labels?: Partial<ShaderMaterialLabels>;
 };
 
 export type BandArcsProps = Record<never, never>;
@@ -546,8 +747,31 @@ export type QuestionsProps = Record<never, never>;
 
 export type RingFieldProps = Record<never, never>;
 
+export type ThemeToggleLabels = {
+  toggle: string;
+  toLight: string;
+  toDark: string;
+};
+
 export type ThemeToggleProps = {
   label?: string;
+  toLight?: string;
+  toDark?: string;
+  labels?: Partial<ThemeToggleLabels>;
+  onchange?: (dark: boolean) => void;
+};
+
+export type ComboboxLabels = {
+  placeholder: string;
+  searchPlaceholder: string;
+  empty: string;
+};
+
+export type ComboboxProps = {
+  placeholder?: string;
+  searchPlaceholder?: string;
+  empty?: string;
+  labels?: Partial<ComboboxLabels>;
 };
 
 export type ThemeInitProps = {
@@ -573,28 +797,138 @@ export type FlowStepsProps = {
   steps: FlowStepData[];
 };
 
+export type FileDropLabels = {
+  label: string;
+  prompt: string;
+  remove: (name: string) => string;
+  uploading: (name: string) => string;
+};
+
 export type FileDropProps = {
   label?: string;
   accept?: string;
   hint?: string;
   multiple?: boolean;
   items?: DropItem[];
+  labels?: Partial<FileDropLabels>;
+  onfiles?: (files: File[]) => void;
+  onremove?: (item: DropItem) => void;
 };
+
+export type CommentListLabels = {
+  reply: string;
+  author: string;
+};
+
+export type CommentListProps = {
+  comments: ThreadComment[];
+  labels?: Partial<CommentListLabels>;
+};
+
+export type CommentComposerLabels = {
+  add: string;
+  replyingTo: (name: string) => string;
+  placeholder: string;
+  markdown: string;
+  post: string;
+  cancel: string;
+};
+
+export type CommentPost = (body: string, replyTo?: ThreadComment) => void;
+
+export type CommentComposerProps = {
+  labels?: Partial<CommentComposerLabels>;
+  onpost?: CommentPost;
+};
+
+export type CommentThreadLabels = {
+  title: string;
+} & CommentListLabels &
+  CommentComposerLabels;
 
 export type CommentThreadProps = {
   comments: ThreadComment[];
+  composer?: boolean;
+  onpost?: CommentPost;
   label?: string;
+  labels?: Partial<CommentThreadLabels>;
+};
+
+export type NotificationListLabels = {
+  title: string;
+  newCount: (count: number) => string;
+  markAllRead: string;
+  unread: string;
 };
 
 export type NotificationListProps = {
   items: NotificationItem[];
   label?: string;
+  readable?: boolean;
+  labels?: Partial<NotificationListLabels>;
+  onread?: (ids: string[]) => void;
 };
 
 export type LineTabsProps = {
   tabs: LineTab[];
   value?: string;
   label: string;
+};
+
+export type DonateWalletLabels = {
+  group: string;
+  testnet: string;
+  sendFromBrowser: (ticker: string, chain: string) => string;
+  enterAmount: (ticker: string) => string;
+  walletHolds: (amount: string, ticker: string, chain: string) => string;
+  rejected: (chain: string) => string;
+  amountLabel: (ticker: string) => string;
+  send: string;
+  sendAll: string;
+  available: (amount: string, ticker: string) => string;
+  from: (account: string) => string;
+  pending: string;
+  waiting: string;
+  connect: (wallet: string) => string;
+  connectAny: string;
+  network: (chain: string) => string;
+  approve: string;
+  confirm: (chain: string) => string;
+  sent: (amount: string, ticker: string, chain: string) => string;
+  bitcoinPending: string;
+  chainPending: (chain: string) => string;
+  viewOn: (host: string) => string;
+  sendAnother: string;
+  walletMissing: (family: string, chain: string, wallets: string) => string;
+  payFromApp: string;
+  openWalletApp: string;
+  cancelled: string;
+  addChain: (chain: string) => string;
+  notAllowed: (chain: string) => string;
+  insufficient: (ticker: string, fee?: string) => string;
+  refused: string;
+};
+
+export type CryptoDonateLabels = Omit<DonateWalletLabels, "group"> & {
+  walletGroup: string;
+  title: string;
+  intro: string;
+  coinPicker: (name: string) => string;
+  pickerPlaceholder: string;
+  pickerSearchLabel: string;
+  pickerEmpty: string;
+  noMatch: (query: string) => string;
+  qrLabel: (ticker: string, chain: string) => string;
+  searchPlaceholder: string;
+  searchLabel: string;
+  coinGroup: string;
+  chainCount: (count: number) => string;
+  chainGroup: string;
+  chainsPrompt: (ticker: string, count: number) => string;
+  addressLabel: (ticker: string, chain: string) => string;
+  copyAddress: string;
+  tokenContract: string;
+  warning: (ticker: string, chain: string) => string;
 };
 
 export type CryptoDonateProps = {
@@ -605,6 +939,18 @@ export type CryptoDonateProps = {
   title?: string;
   intro?: string;
   note?: string;
+  labels?: Partial<CryptoDonateLabels>;
+};
+
+export type CommandPaletteLabels = {
+  title: string;
+  placeholder: string;
+  suggestions: string;
+  nothingMatches: (search: string) => string;
+  open: string;
+  actions: string;
+  searchActions: string;
+  actionsFor: (title: string) => string;
 };
 
 export type CommandPaletteProps = {
@@ -612,6 +958,8 @@ export type CommandPaletteProps = {
   open?: boolean;
   modal?: boolean;
   placeholder?: string;
+  hotkey?: boolean;
+  labels?: Partial<CommandPaletteLabels>;
 };
 
 export type MaterialCardProps = {
@@ -643,6 +991,10 @@ export type RollingNumberProps = {
   locale?: string;
 };
 
+export type PersonCardLabels = {
+  socialOn: (name: string, platform: string) => string;
+};
+
 export type PersonCardProps = {
   name: string;
   role: string;
@@ -650,4 +1002,10 @@ export type PersonCardProps = {
   src?: string;
   links?: PersonLink[];
   variant?: "card" | "row";
+  labels?: Partial<PersonCardLabels>;
+};
+
+export type SidebarLabels = {
+  title: string;
+  description: string;
 };

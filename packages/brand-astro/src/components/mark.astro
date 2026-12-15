@@ -1,6 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { cn, mergeStyle, styleText } from "#brand/utils.ts";
+import { cn, mergeStyle, styleText } from "#brand/brand-utils.ts";
 import { familyMaterial } from "@hmziqrs/brand-core/site";
 import { site } from "#brand/site.ts";
 import { MARK_CLASS, ingotStyle, logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial } from "@hmziqrs/brand-core/logo";
@@ -44,7 +44,7 @@ const plainStyle = mergeStyle({ fontSize: `${size}px`, ...ingot }, style);
     >
       <span class="inline-flex items-baseline text-[0.42em]">
         {symbol}
-        <i class="ml-[0.07em] inline-block size-[0.3em] bg-mark-square"></i>
+        <i class="ms-[0.07em] inline-block size-[0.3em] bg-mark-square"></i>
       </span>
     </span>
   ) : (

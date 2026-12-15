@@ -20,11 +20,25 @@ export function scrollSpy(ids: string[], onChange: (id: string) => void): () => 
   };
 }
 
-export const slug = (text: string) =>
-  text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
+export function slug(text: string, locale?: string): string {
+  const folded = text
+    .toLocaleLowerCase(locale)
+    .normalize("NFD")
+    .replace(/(\p{Script=Latin})\p{M}+/gu, "$1")
+    .normalize("NFC");
+  return folded.replace(/[^\p{L}\p{N}\p{M}]+/gu, "-").replace(/(^-|-$)/g, "");
+}
+
+export function slugs(texts: readonly string[], locale?: string): string[] {
+  const used = new Set<string>();
+  return texts.map((text, i) => {
+    const base = slug(text, locale);
+    let id = base && !used.has(base) ? base : `section-${i + 1}`;
+    for (let n = 2; used.has(id); n++) id = `section-${i + 1}-${n}`;
+    used.add(id);
+    return id;
+  });
+}
 
 export type HeadingInfo = { depth: number; slug: string; text: string };
 

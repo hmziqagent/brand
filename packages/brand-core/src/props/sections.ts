@@ -11,8 +11,9 @@ import type {
 import type { LiveTileKind } from "../live.ts";
 import type { LivePageLink, LivePageVariant } from "../live-pages.ts";
 import type { Tone } from "../tones.ts";
-import type { FooterColumn, Link, Social } from "../vocabulary.ts";
-import type { SiteFooterProps } from "./components.ts";
+import type { FooterColumn, Link, Newsletter, Social } from "../vocabulary.ts";
+import type { FooterFamilyProps, SiteFooterProps } from "./components.ts";
+import type { ContainerSize } from "../recipes.ts";
 
 export type AccentTitleProps = {
   title: string;
@@ -24,13 +25,15 @@ export type BrandHeroProps = {
   title: string;
   accent?: string;
   lede: string;
-  align?: "left" | "center";
+  align?: "start" | "center" | "left";
   panel?: boolean;
   scrim?: boolean;
   titleClass?: string;
 };
 
 export type GlassBandProps = {
+  headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
+  width?: string;
   preset?: string;
   align?: "left" | "right";
   title?: string;
@@ -47,10 +50,25 @@ export type LiveDemoProps = {
 export type ProductHeroProps = {
   title: string;
   accent?: string;
-  lede: string;
+  lede?: string;
   install?: string;
   installLabel?: string;
   layout?: "split" | "centered";
+};
+
+export type LivePagesLabels = {
+  kit: string;
+  livePreviews: string;
+  examplesLabel: string;
+  bentoHeading: string;
+  overviewLede: string;
+  detailLede: string;
+  overviewNote: string;
+  detailNote: string;
+  overviewSummary: string;
+  detailSummary: string;
+  overviewHelp: string;
+  detailHelp: string;
 };
 
 export type LivePagesProps = {
@@ -58,6 +76,7 @@ export type LivePagesProps = {
   autoplay?: boolean;
   links?: readonly LivePageLink[];
   wordmark?: string;
+  labels?: Partial<LivePagesLabels>;
 };
 
 export type SectionHeadProps = {
@@ -72,7 +91,28 @@ export type SectionHeadProps = {
   titleClass?: string;
 };
 
-export type DotFooterProps = {
+export type FooterFrameProps = {
+  family?: boolean;
+  size?: ContainerSize;
+};
+
+export type FooterShellProps = {
+  family?: boolean | FooterFamilyProps;
+  size?: ContainerSize;
+  credit?: boolean;
+};
+
+export type FooterBrandProps = {
+  site: string;
+  maker?: string;
+  href?: string;
+};
+
+export type FooterBottomProps = {
+  credit?: boolean;
+};
+
+export type DotFooterProps = FooterFrameProps & {
   site: string;
   maker?: string;
   href?: string;
@@ -84,7 +124,7 @@ export type DotFooterProps = {
   credit?: boolean;
 };
 
-export type GlyphFooterProps = {
+export type GlyphFooterProps = FooterFrameProps & {
   site: string;
   maker?: string;
   href?: string;
@@ -94,9 +134,14 @@ export type GlyphFooterProps = {
   socials?: readonly (Social | { label: string; href: string })[];
   legal?: string;
   credit?: boolean;
+  labels?: Partial<GlyphFooterLabels>;
 };
 
-export type HatchFooterProps = {
+export type GlyphFooterLabels = {
+  hint: string;
+};
+
+export type HatchFooterProps = FooterFrameProps & {
   site: string;
   maker?: string;
   href?: string;
@@ -108,7 +153,7 @@ export type HatchFooterProps = {
   credit?: boolean;
 };
 
-export type HeatFooterProps = {
+export type HeatFooterProps = FooterFrameProps & {
   site: string;
   maker?: string;
   href?: string;
@@ -122,7 +167,7 @@ export type HeatFooterProps = {
   aside?: string;
 };
 
-export type MaterialFooterProps = {
+export type MaterialFooterProps = FooterFrameProps & {
   site: string;
   maker?: string;
   href?: string;
@@ -136,7 +181,7 @@ export type MaterialFooterProps = {
   preset?: string;
 };
 
-export type VoxelFooterProps = {
+export type VoxelFooterProps = FooterFrameProps & {
   site: string;
   maker?: string;
   href?: string;
@@ -144,6 +189,7 @@ export type VoxelFooterProps = {
   columns: FooterColumn[];
   cta?: { title: string; primary: { label: string; href: string }; secondary?: { label: string; href: string } };
   command?: string;
+  socials?: readonly (Social | { label: string; href: string })[];
   legal?: string;
   credit?: boolean;
 };
@@ -152,8 +198,14 @@ export type CalmFooterProps = Omit<SiteFooterProps, "variant" | "socials"> & {
   socials?: readonly (Social | { label: string; href: string })[];
 };
 
+export type BookStepsLabels = {
+  turn: string;
+  showCover: string;
+};
+
 export type BookStepsProps = {
   data: BookStepsData;
+  labels?: Partial<BookStepsLabels>;
 };
 
 export type StepsSectionProps = {
@@ -170,6 +222,7 @@ export type CatalogSectionProps = {
   lede?: string;
   items: CatalogItem[];
   picked?: string;
+  onpick?: (id: string) => void;
 };
 
 export type SurfaceBentoProps = {
@@ -198,9 +251,14 @@ export type CommitmentCardsProps = {
 export type PersonalHeroProps = {
   name: string;
   treatment?: "plain" | "dot";
-  role: string;
-  line: string;
+  role?: string;
+  line?: string;
   socials?: readonly PersonalSocialLink[];
+  labels?: Partial<PersonalHeroLabels>;
+};
+
+export type PersonalHeroLabels = {
+  socials: string;
 };
 
 export type PictureSectionProps = {
@@ -218,4 +276,12 @@ export type NewsletterBandProps = {
   form?: boolean;
   subscribe?: Link | false;
   rss?: Link | false;
+  newsletter?: Newsletter;
+  labels?: Partial<NewsletterBandLabels>;
+};
+
+export type NewsletterBandLabels = {
+  title: string;
+  subscribe: string;
+  rss: string;
 };

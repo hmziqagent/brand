@@ -31,4 +31,14 @@ describe("faq search", () => {
     expect(faqCount(entries, 3, "")).toBe("3 questions · 2 topics");
     expect(faqCount(entries, 1, "plugins")).toBe("1 of 3 questions");
   });
+
+  it("folds Arabic alef, ya, ta marbuta, tatweel and diacritics", () => {
+    const ar: FaqEntry[] = [
+      { id: "ar1", topic: "عامة", q: "أينَ تُحفَظُ المَلفّات؟", blocks: [["p", "في القُرْصِ المَحَلِّيّ."]] },
+      { id: "ar2", topic: "عامة", q: "إدارة المـكتبة", blocks: [["p", "تحديث تلقائي على يوتيوب."]] },
+    ];
+    expect(faqMatches(ar, "اين تحفظ الملفات").map((e) => e.id)).toEqual(["ar1"]);
+    expect(faqMatches(ar, "اداره المكتبه").map((e) => e.id)).toEqual(["ar2"]);
+    expect(faqMatches(ar, "علي").map((e) => e.id)).toEqual(["ar2"]);
+  });
 });

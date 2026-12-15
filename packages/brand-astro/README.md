@@ -28,7 +28,7 @@ packages/brand-astro/
 │   ├── styles/index.css         the one entry a site imports: fonts, core theme, kit.css, class sources
 │   ├── styles/kit.css           Starwind's stylesheet + the token adapter
 │   ├── site.ts · paths.ts       the site config (served by the integration) and base helpers
-│   └── types.ts · utils.ts      the shared types (`Root`, the vocabulary) and `cn`
+│   └── types.ts · brand-utils.ts  the shared types (`Root`, the vocabulary) and `cn`
 ├── starwind.config.json         which Starwind version each stock component came from
 ├── exports.snapshot.txt         the import surface `bun run check:exports` guards
 └── package.json
@@ -36,7 +36,7 @@ packages/brand-astro/
 
 `package.json` exports `.`, `./integration`, `./package.json` and `./*` (every
 file under `src/`, mirrored). Inside the kit, files import each other as `#brand/<path under src>` with the
-extension (`#brand/utils.ts`, `#brand/blocks/site/container.astro`), through
+extension (`#brand/brand-utils.ts`, `#brand/blocks/site/container.astro`), through
 the package's own `imports` map. Core is imported by its package exports
 (`@hmziqrs/brand-core/<module>`).
 
@@ -291,7 +291,7 @@ is one of these:
   `PageIntro` take `title`, `accent` and `lede` (their old `title` and
   `lede` slots still work for one release; there is no slot above the h1).
   `style` takes a string or an object; objects are kebab-cased by
-  `styleText` (`#brand/utils.ts`), because a style attribute ignores React's
+  `styleText` (`#brand/brand-utils.ts`), because a style attribute ignores React's
   camelCase names.
 - **Interaction follows Starwind's way**: small scripts that find elements by
   `data-slot`, wired once per page through `mountEach` / `onPage` from
@@ -302,7 +302,7 @@ is one of these:
     hides them; the raw code rides along in `data-code` for the copy button.
   - `Segmented` and `TopicChips` set `aria-pressed` in their group and
     bubble a `segmented-change` / `topic-change` CustomEvent with the value
-    (the Astro stand-in for the Svelte kit's `onValueChange` / `onChange` props).
+    (the Astro stand-in for the Svelte kit's `onvaluechange` / `onChange` props).
   - `Scene` mounts through core's `mountScene` in a dynamic import, so
     three.js only downloads when a scene is on the page. **A project using
     Scene installs `three` itself** (core's optional peer; the astro-app

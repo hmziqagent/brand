@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Menubar as MenubarPrimitive } from "bits-ui";
-	import { cn, type WithoutChildrenOrChild } from "$brand/utils.js";
+	import { cn, type WithoutChildrenOrChild } from "$brand/brand-utils.js";
 	import MenubarPortal from "./menubar-portal.svelte";
 	import type { ComponentProps } from "svelte";
 
@@ -27,7 +27,7 @@
 		{side}
 		{sideOffset}
 		class={cn(
-			"bg-popover text-popover-foreground data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 min-w-36 rounded-overlay p-1 shadow-overlay ring-1 duration-100 z-50 origin-(--bits-menubar-content-transform-origin) overflow-hidden outline-none",
+			"bg-popover text-popover-foreground data-open:animate-in data-open:fade-in-0 ring-foreground/10 min-w-36 rounded-overlay p-1 shadow-overlay ring-1 duration-100 z-50 origin-(--bits-menubar-content-transform-origin) overflow-hidden outline-none",
 			className
 		)}
 		{...restProps}

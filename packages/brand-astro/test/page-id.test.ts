@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "bun:test";
-import { pageId } from "../src/utils.ts";
+import { pageId } from "../src/brand-utils.ts";
 import { startRenderer, type RenderOptions, type Renderer } from "./render.ts";
 
 let renderer: Renderer | null = null;

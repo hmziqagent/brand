@@ -1,7 +1,8 @@
 ---
+import { container } from "@hmziqrs/brand-core/recipes";
 import type { PostHeaderProps } from "@hmziqrs/brand-core/props";
 import * as recipes from "@hmziqrs/brand-core/recipes";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { site } from "#brand/site.ts";
 import type { Root } from "#brand/types.ts";
 import Container from "#brand/blocks/site/container.astro";
@@ -10,6 +11,7 @@ import Tag from "#brand/components/tag.astro";
 import ThemedImage from "#brand/components/themed-image.astro";
 import Byline from "./byline.astro";
 import PostMeta from "./post-meta.astro";
+import BackLink from "#brand/blocks/site/back-link.astro";
 
 type Props = Root<"header", PostHeaderProps>;
 
@@ -32,7 +34,7 @@ const {
   layout,
   align = "rail",
   coverMode = "frame",
-  back: _back,
+  back,
   class: className,
   ...rest
 } = Astro.props;
@@ -47,8 +49,9 @@ const picture = Boolean(cover || art);
 const band = coverMode === "band" && picture;
 ---
 
-<header data-slot="post-header" data-width={width} data-align={wide ? align : undefined} data-cover-mode={picture ? coverMode : undefined} class={className} {...rest}>
+<header {...rest} data-slot="post-header" data-width={width} data-align={wide ? align : undefined} data-cover-mode={picture ? coverMode : undefined} class={className}>
   <Container size={wide ? "wide" : "narrow"}>
+    {back && <BackLink href={back.href} label={back.label} class="mb-8" />}
     <div class={cn(rail && recipes.rail)}>
       <div class={cn("flex min-w-0 flex-col", rail && "lg:col-start-2")}>
         <h1 class:list={[recipes.type.headline, "text-foreground", wide && !rail && "max-w-[30ch]"]}>{title}</h1>
@@ -95,7 +98,7 @@ const band = coverMode === "band" && picture;
         </div>
         <div data-post-cover-strip aria-hidden="true" class="absolute inset-0 flex items-end bg-background/40 backdrop-blur-sm backdrop-saturate-150">
           <div class="h-(--cover-keep) w-full">
-            <div class="mx-auto flex h-full w-full max-w-[82rem] items-center px-6">
+            <div class={cn("mx-auto flex h-full w-full items-center px-6", container.wide)}>
               <p data-post-cover-title class="truncate text-sm font-medium text-foreground">{title}</p>
             </div>
           </div>

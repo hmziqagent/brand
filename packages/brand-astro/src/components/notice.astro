@@ -2,7 +2,7 @@
 import type { NoticeProps } from "@hmziqrs/brand-core/props";
 import type { HTMLAttributes } from "astro/types";
 import { CircleCheck, Info, OctagonAlert, TriangleAlert } from "@lucide/astro";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { Alert, AlertTitle } from "#brand/starwind/alert/index.ts";
 import { alertDescription } from "#brand/starwind/alert/variants.ts";
 
@@ -25,11 +25,12 @@ const hasBody = Astro.slots.has("default");
 const hasIcon = Astro.slots.has("icon");
 
 const layout =
-  "group/alert grid gap-1 px-4 py-3 text-left text-sm bg-transparent dark:bg-transparent has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-16 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-3 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-4";
+  "group/alert grid gap-1 px-4 py-3 text-start text-sm break-words bg-transparent dark:bg-transparent has-[>svg]:grid-cols-[auto_minmax(0,1fr)] has-[>svg]:gap-x-3 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-4";
 ---
 
-<Alert role="note" class={cn(layout, t.className, className)} {...rest}>
+<Alert role="note" class={cn(layout, t.className, className)} {...rest} data-slot="notice">
   {hasIcon ? <slot name="icon" /> : <Icon />}
-  <AlertTitle class="mb-0 text-sm leading-none group-has-[>svg]/alert:col-start-2">{title}</AlertTitle>
+  <AlertTitle class="mb-0 text-sm group-has-[>svg]/alert:col-start-2">{title}</AlertTitle>
   {hasBody && <div data-sw-alert-description data-slot="alert-description" class={alertDescription({ class: "text-balance md:text-pretty [&_a]:underline [&_a]:underline-offset-3 [&_a:hover]:text-foreground [&_p:not(:last-child)]:mb-4" })}><slot /></div>}
+  {Astro.slots.has("actions") && <div data-slot="notice-actions" class="mt-2 flex flex-wrap gap-2 group-has-[>svg]/alert:col-start-2"><slot name="actions" /></div>}
 </Alert>

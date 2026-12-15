@@ -1,0 +1,65 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "brandkit_auth_agree_terms": "By creating an account, you agree to our {#terms}terms{/terms} and {#privacy}privacy policy{/privacy}.",
+  "brandkit_auth_already_account": "Already have an account? {#signIn}Sign in{/signIn}",
+  "brandkit_auth_ask_new_link": "Ask for a new link",
+  "brandkit_auth_change_password": "Change password",
+  "brandkit_auth_changing_password": "Changing password…",
+  "brandkit_auth_code": "Code",
+  "brandkit_auth_code_expired": "That code has expired",
+  "brandkit_auth_code_expired_line": "Send a new one and try again.",
+  "brandkit_auth_code_sent": [
+    {
+      "declarations": ["input email", "input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "We sent a {count}-digit code to {email}. Enter it below.",
+        "countPlural=other": "We sent a {count}-digit code to {email}. Enter it below."
+      }
+    }
+  ],
+  "brandkit_auth_continue_with": "Continue with {provider}",
+  "brandkit_auth_create_account": "Create account",
+  "brandkit_auth_creating_account": "Creating your account…",
+  "brandkit_auth_email": "Email",
+  "brandkit_auth_email_placeholder": "you@example.com",
+  "brandkit_auth_email_verified": "Your email is verified",
+  "brandkit_auth_forgot_password": "Forgot your password?",
+  "brandkit_auth_forgot_password_sent": "If there's an account for {email}, we've sent a link to reset the password.",
+  "brandkit_auth_forgot_password_submit": "Send reset link",
+  "brandkit_auth_hide_password": "Hide password",
+  "brandkit_auth_link_expired": "This link has expired",
+  "brandkit_auth_link_expired_line": "Send yourself a new link and try again.",
+  "brandkit_auth_link_invalid": "This link isn't valid",
+  "brandkit_auth_link_invalid_line": "It may have already been used, or cut off when you copied it.",
+  "brandkit_auth_name": "Name",
+  "brandkit_auth_name_placeholder": "Ada Lovelace",
+  "brandkit_auth_new_password": "New password",
+  "brandkit_auth_no_account": "Don't have an account? {#signUp}Create one{/signUp}",
+  "brandkit_auth_or": "or",
+  "brandkit_auth_password": "Password",
+  "brandkit_auth_password_changed": "Your password is changed",
+  "brandkit_auth_password_changed_line": "Use the new one next time you sign in.",
+  "brandkit_auth_password_rules": "Password rules",
+  "brandkit_auth_remembered_password": "Remembered your password? {#signIn}Sign in{/signIn}",
+  "brandkit_auth_send_again_in": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=one": "Send again in {count}s",
+        "countPlural=other": "Send again in {count}s"
+      }
+    }
+  ],
+  "brandkit_auth_send_code_again": "Send the code again",
+  "brandkit_auth_send_link_again": "Send the link again",
+  "brandkit_auth_send_new_code": "Send a new code",
+  "brandkit_auth_sending": "Sending…",
+  "brandkit_auth_show_password": "Show password",
+  "brandkit_auth_sign_in": "Sign in",
+  "brandkit_auth_signing_in": "Signing in…",
+  "brandkit_auth_verify_email": "Verify email",
+  "brandkit_auth_verifying": "Verifying…",
+  "brandkit_auth_welcome": "Welcome aboard."
+}

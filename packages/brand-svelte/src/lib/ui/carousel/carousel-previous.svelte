@@ -1,7 +1,8 @@
 <script lang="ts">
+	import { brandkit_kit_carousel_previous_slide } from "$paraglide/messages/brandkit_kit_carousel_previous_slide.js";
 	import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left';
 	import { Button, type Props } from "$brand/ui/button/index.js";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import { getEmblaContext } from "./context.js";
 	import type { WithoutChildren } from "bits-ui";
 
@@ -10,8 +11,9 @@
 		class: className,
 		variant = "outline",
 		size = "icon-sm",
+		labels,
 		...restProps
-	}: WithoutChildren<Props> = $props();
+	}: WithoutChildren<Props> & { labels?: Partial<{ previousSlide: string }> } = $props();
 
 	const emblaCtx = getEmblaContext("<Carousel.Previous/>");
 </script>
@@ -35,5 +37,5 @@
 	bind:ref
 >
 	<ChevronLeftIcon class="lucide cn-rtl-flip" />
-	<span class="sr-only">Previous slide</span>
+	<span class="sr-only">{labels?.previousSlide ?? brandkit_kit_carousel_previous_slide()}</span>
 </Button>

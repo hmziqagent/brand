@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { brandLocale } from '$brand/i18n.js';
+	const locale = brandLocale();
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import AppPage from '$brand/blocks/app/shell/app-page.svelte';
@@ -34,7 +36,7 @@
 		load.state === 'limit' ? usage.events.limit : usage.events.used,
 	);
 
-	const numbers = new Intl.NumberFormat('en-US');
+	const numbers = new Intl.NumberFormat(locale);
 	const eventsWords = `${numbers.format(usage.events.used)} of ${numbers.format(usage.events.limit)} ${usage.events.unit}`;
 </script>
 
@@ -46,7 +48,7 @@
 	<Segmented
 		label="Date range"
 		value={range}
-		onValueChange={setRange}
+		onvaluechange={setRange}
 		options={ranges.map((value) => ({ value, label: `${value} days` }))}
 	/>
 {/snippet}

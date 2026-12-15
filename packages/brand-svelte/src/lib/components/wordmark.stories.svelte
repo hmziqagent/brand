@@ -49,7 +49,7 @@
 			{/each}
 		</div>
 		<ul class="flex flex-wrap gap-x-6 gap-y-3 text-sm">
-			{#each family as f (f.name)}
+			{#each family as f, i (i)}
 				<li class="inline-flex items-center gap-2 text-muted-foreground">
 					<Mark symbol={f.symbol} />
 					{f.name}
@@ -71,7 +71,7 @@
 
 <Story name="Preset wall" parameters={{ layout: 'fullscreen' }} asChild>
 	<div class="flex flex-col gap-12 p-6 sm:p-12">
-		{#each presets as p (p.name)}
+		{#each presets as p, i (i)}
 			<div class="flex flex-col gap-3">
 				<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
 					<Wordmark name="freeoxide" look={p.look} class="text-title" />

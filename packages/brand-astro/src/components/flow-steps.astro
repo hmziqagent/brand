@@ -1,5 +1,5 @@
 ---
-import { cn, type AstroPiece } from "#brand/utils.ts";
+import { cn, type AstroPiece } from "#brand/brand-utils.ts";
 import type { FlowStepData } from "@hmziqrs/brand-core/data";
 import type { FlowStepsProps } from "@hmziqrs/brand-core/props";
 
@@ -10,17 +10,17 @@ type Props = Omit<FlowStepsProps, "steps"> & {
   class?: string;
 };
 
-const { steps, class: className } = Astro.props;
+const { steps, class: className, ...rest} = Astro.props;
 const offsets = ["lg:mt-0", "lg:mt-24", "lg:mt-6", "lg:mt-32"];
 ---
 
-<div data-slot="flow-steps" class={cn("relative grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-16", className)}>
+<div data-slot="flow-steps" class={cn("relative grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-16", className)} {...rest}>
   <svg data-flow-wires aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 1 1"></svg>
   {
     steps.map((s, i) => {
       const Icon = s.icon;
       return (
-        <div class={cn("relative pl-6 lg:pl-0", offsets[i % offsets.length])}>
+        <div class={cn("relative ps-6 lg:ps-0", offsets[i % offsets.length])}>
           <article
             data-flow-node={i}
             class="relative rounded-overlay bg-background shadow-overlay ring-1 ring-foreground/10 transition-[box-shadow] duration-500 ease-[cubic-bezier(.2,.7,.2,1)] data-hot:ring-primary data-near:ring-primary/45 motion-reduce:transition-none"
@@ -28,7 +28,7 @@ const offsets = ["lg:mt-0", "lg:mt-24", "lg:mt-6", "lg:mt-32"];
             <header class="flex h-11 items-center gap-2 border-b border-foreground/10 px-4">
               {Icon && <Icon class="lucide size-4 text-brand-ink" />}
               <span class="text-sm font-medium text-foreground">{s.name}</span>
-              <span class="ml-auto text-xs text-foreground/80">{s.when}</span>
+              <span class="ms-auto text-xs text-foreground/80">{s.when}</span>
             </header>
             <div class="p-4">
               <slot name={`content-${i + 1}`} />

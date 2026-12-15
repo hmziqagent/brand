@@ -21,6 +21,8 @@
     "@hmziqrs/brand-astro": "workspace:*",
     "@hmziqrs/brand-core": "workspace:*",
     "@hmziqrs/brand-roster": "workspace:*",
+    "@inlang/paraglide-js": "3.5.1",
+    "@inlang/plugin-message-format": "4.6.4",
     "@lucide/astro": "^1.48.0",
     "@tailwindcss/vite": "^4.3.0",
     "astro": "^7.3.5",

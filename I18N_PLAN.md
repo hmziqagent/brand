@@ -109,7 +109,7 @@ Arabic adjectives agree with the noun's gender, so a context-free "On" or "Off" 
 
 ### 3.8 Rich text
 
-Sentences with links inside them (for example "agree to our {terms}") use Paraglide markup. Svelte renders them with `@inlang/paraglide-js-svelte`. Astro has no adapter, so brand renders the message's `.parts()` output itself. Easyquran uses no markup yet, so the spike must prove it.
+Sentences with links inside them (for example "agree to our {terms}") use Paraglide markup. Svelte renders them with `@inlang/paraglide-js-svelte`. Astro has no adapter, so brand renders the message's `.parts()` output itself. Easyquran uses no markup yet, so the spike must prove it. **Decided:** both kits render `.parts()` through one small helper (`segments()` in `@hmziqrs/brand-svelte/i18n/segments`, the same walk in Astro), so the kit needs no adapter package.
 
 ### 3.9 Other runtimes
 
@@ -323,17 +323,19 @@ Generalized from Easyquran's `check-i18n.mjs`, extended where Easyquran has gaps
 - `setBrandSite` no longer carries any text.
 - Registry-copied components must be copied again.
 
+**Decided:** `site.topics.label` and `site.tags.label` stay. They map the project's own taxonomy, not kit text, and a project can call its own messages inside them. Kit pieces that exist only in Svelte (SettingRow, SettingsSection, UsageMeter and the other app blocks, IMPROVEMENT_PLAN Step 6) were migrated in Svelte only.
+
 ## 12. Decisions needed
 
-1. **Arabic wording** where Easyquran disagrees with itself: "Try again" (recommend إعادة المحاولة), "Copied" (recommend تم النسخ), "Open" (recommend فتح), "Search" as a button (البحث or بحث).
-2. **Arabic digits:** Western (123) or Arabic-Indic (١٢٣) for UI numbers. Either way it is pinned with `numberingSystem`, because plain `"ar"` and `"ar-SA"` disagree.
-3. **Launch languages:** en and ar, or Urdu as well.
-4. **Phase 8** now or later.
-5. **Arabic drafts:** start from Easyquran's existing Arabic (section 6.1), then a native review.
-6. **Alias name** for the project's Paraglide output (`$paraglide` or another).
-7. **Key prefix:** `brandkit_` (recommended; `brand_` collides with Easyquran).
-8. **Canonical policy** for brand's head helper: self-canonical per locale (recommended default) or Easyquran's canonical-to-English, which conflicts with its own sitemap alternates.
-9. **Size budget:** whether brand's fixture project enforces a per-route JS budget, given Easyquran added one and removed it.
+1. **Arabic wording** where Easyquran disagrees with itself: "Try again" (recommend إعادة المحاولة), "Copied" (recommend تم النسخ), "Open" (recommend فتح), "Search" as a button (البحث or بحث). **Decided:** as recommended; search is البحث as a label and بحث on a button.
+2. **Arabic digits:** Western (123) or Arabic-Indic (١٢٣) for UI numbers. Either way it is pinned with `numberingSystem`, because plain `"ar"` and `"ar-SA"` disagree. **Decided:** Western digits (`latn`) by default, overridable per locale with `setNumberingSystem`.
+3. **Launch languages:** en and ar, or Urdu as well. **Decided:** en and ar.
+4. **Phase 8** now or later. **Decided:** now.
+5. **Arabic drafts:** start from Easyquran's existing Arabic (section 6.1), then a native review. **Decided:** as recommended; the Arabic packs still need the native review.
+6. **Alias name** for the project's Paraglide output (`$paraglide` or another). **Decided:** `$paraglide`.
+7. **Key prefix:** `brandkit_` (recommended; `brand_` collides with Easyquran). **Decided:** `brandkit_`.
+8. **Canonical policy** for brand's head helper: self-canonical per locale (recommended default) or Easyquran's canonical-to-English, which conflicts with its own sitemap alternates. **Decided:** self-canonical per locale.
+9. **Size budget:** whether brand's fixture project enforces a per-route JS budget, given Easyquran added one and removed it. **Decided:** not enforced.
 
 ## 13. Evidence
 

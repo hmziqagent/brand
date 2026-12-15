@@ -2,13 +2,14 @@ import adapter from "@sveltejs/adapter-auto";
 import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import { sveltekit } from "@sveltejs/kit/vite";
-import { brandLucide } from "@hmziqrs/brand-core/vite";
+import { brandI18n, brandLucide } from "@hmziqrs/brand-core/vite";
 import { defineConfig } from "vite";
 
 export default defineConfig({
   ssr: { noExternal: ["bits-ui", "svelte-sonner", "mode-watcher"] },
   plugins: [
     tailwindcss(),
+    brandI18n({ project: "../../i18n/project.inlang", outdir: "../../i18n/paraglide", sources: false }),
     brandLucide({ packages: ["@lucide/svelte"] }),
     sveltekit({
       compilerOptions: {

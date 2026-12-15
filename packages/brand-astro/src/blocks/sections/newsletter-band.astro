@@ -3,33 +3,45 @@ import * as recipes from "@hmziqrs/brand-core/recipes";
 import { site } from "#brand/site.ts";
 import type { NewsletterBandProps } from "@hmziqrs/brand-core/props";
 import type { Link, Root } from "#brand/types.ts";
-import Section from "#brand/blocks/site/section.astro";
+import { pageId } from "#brand/brand-utils.ts";
+import SectionBlock from "#brand/blocks/site/section-block.astro";
 import ButtonLink from "#brand/blocks/site/button-link.astro";
 import NewsletterForm from "#brand/components/newsletter-form.astro";
+import { brandkit_kit_newsletter_rss } from "$paraglide/messages/brandkit_kit_newsletter_rss.js";
+import { brandkit_kit_newsletter_submit } from "$paraglide/messages/brandkit_kit_newsletter_submit.js";
+import { brandkit_kit_newsletter_title } from "$paraglide/messages/brandkit_kit_newsletter_title.js";
 
 type Props = Root<"section", NewsletterBandProps>;
 
-const newsletter = site.newsletter;
-const rssPath = newsletter?.rss ?? site.feeds.rss;
-const t = site.strings.newsletter;
-
 const {
-  title = t.title,
-  lede = newsletter?.note,
+  title: titleProp,
+  labels,
+  id,
+  lede: ledeProp,
   form = false,
-  subscribe = newsletter?.page ? { label: t.submit, href: site.link(newsletter.page) } : false,
-  rss = rssPath ? { label: t.rss, href: site.link(rssPath) } : false,
+  newsletter: newsletterProp,
+  subscribe: subscribeProp,
+  rss: rssProp,
   class: className,
   ...rest
 } = Astro.props;
 
+const newsletter = newsletterProp ?? site.newsletter;
+const lede = ledeProp ?? newsletter?.note;
+const rssPath = newsletter?.rss ?? site.feeds.rss;
+
+const title = titleProp ?? labels?.title ?? brandkit_kit_newsletter_title();
+const subscribeLabel = labels?.subscribe ?? brandkit_kit_newsletter_submit();
+const rssLabel = labels?.rss ?? brandkit_kit_newsletter_rss();
+const subscribe = subscribeProp ?? (newsletter?.page ? { label: subscribeLabel, href: site.link(newsletter.page) } : form ? { label: subscribeLabel, href: site.link("/newsletter") } : false);
+const rss = rssProp ?? (rssPath ? { label: rssLabel, href: site.link(rssPath) } : false);
 const showForm = form && Boolean(newsletter);
 const actions = Astro.slots.has("actions");
-const headId = "newsletter-band-title";
+const headId = `${id ?? pageId(Astro.locals, "newsletter-band")}-title`;
 const external = (link: Link) => link.external ?? site.isExternal(link.href);
 ---
 
-<Section band="brand" data-slot="newsletter-band" aria-labelledby={headId} class={className} {...rest}>
+<SectionBlock band="brand" {...rest} id={id} data-slot="newsletter-band" aria-labelledby={headId} class={className}>
   <div class="flex max-w-[46rem] flex-col gap-6">
     <h2 id={headId} class={recipes.type.band}>{title}</h2>
     {lede && <p class={recipes.type.lede}>{lede}</p>}
@@ -57,4 +69,4 @@ const external = (link: Link) => link.external ?? site.isExternal(link.href);
       )
     }
   </div>
-</Section>
+</SectionBlock>

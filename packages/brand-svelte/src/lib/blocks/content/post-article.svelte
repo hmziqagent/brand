@@ -1,22 +1,27 @@
 <script lang="ts">
 	import { brandSite } from "$brand/site.js";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import * as recipes from "@hmziqrs/brand-core/recipes";
 	import Section from "$brand/blocks/site/section.svelte";
 	import SummaryBox from "$brand/blocks/site/summary-box.svelte";
 	import BackLink from "$brand/blocks/site/back-link.svelte";
+	import ButtonLink from "$brand/blocks/site/button-link.svelte";
 	import NewsletterBand from "$brand/blocks/sections/newsletter-band.svelte";
 	import CodeBlock from "$brand/components/code-block.svelte";
 	import Marker from "$brand/components/marker.svelte";
 	import Prose from "$brand/blocks/site/prose.svelte";
+	import { brandkit_kit_post_related } from "$paraglide/messages/brandkit_kit_post_related.js";
+	import { brandkit_kit_post_tldr } from "$paraglide/messages/brandkit_kit_post_tldr.js";
 	import Byline from "./byline.svelte";
 	import PostContents from "./post-contents.svelte";
 	import PostHeader from "./post-header.svelte";
 	import PostList from "./post-list.svelte";
 	import PullQuote from "./pull-quote.svelte";
 	import ShareBar from "./share-bar.svelte";
+	import CtaPanel from "./cta-panel.svelte";
 	import type { PostArticleProps } from "@hmziqrs/brand-core/props";
+	import type { HTMLAttributes } from "svelte/elements";
 	import type { Snippet } from "svelte";
 
 	const site = brandSite();
@@ -30,9 +35,12 @@
 		tagHref,
 		header = {},
 		share = true,
+		cta,
 		back,
 		related = [],
-		relatedTitle = site.strings.post.related,
+		relatedContent,
+		relatedTitle: relatedProp,
+		labels,
 		newsletter = Boolean(site.newsletter),
 		tone,
 		intro,
@@ -46,7 +54,8 @@
 		before,
 		after,
 		beforeNewsletter,
-	}: PostArticleProps & {
+		...rest
+	}: Omit<HTMLAttributes<HTMLElement>, "class"> & PostArticleProps & {
 		class?: string;
 		children?: Snippet;
 		rail?: Snippet;
@@ -54,8 +63,11 @@
 		before?: Snippet;
 		after?: Snippet;
 		beforeNewsletter?: Snippet;
+		relatedContent?: Snippet;
 	} = $props();
 
+	const relatedTitle = $derived(relatedProp ?? labels?.related ?? brandkit_kit_post_related());
+	const tldrLabel = $derived(labels?.tldr ?? brandkit_kit_post_tldr());
 	const band = $derived(typeof newsletter === "object" ? newsletter : {});
 	const author = $derived(authorProp === false ? undefined : (authorProp ?? site.author));
 	const tagLink = $derived(tagHref ?? site.tagHref);
@@ -64,9 +76,10 @@
 	const picture = $derived(Boolean(post.cover || post.art));
 	const legacy = $derived(!children && (Boolean(intro) || Boolean(tldr) || sections.length > 0));
 	const para = "text-base text-foreground";
+	const shareProps = $derived(typeof share === "object" ? share : {});
 </script>
 
-<article data-slot="post-article" class={cn(!newsletter && "pb-32", className)}>
+<article {...rest} data-slot="post-article" class={cn(!newsletter && "pb-32", className)}>
 	<div data-post-stage>
 		<PostHeader
 			width={header.width ?? "wide"}
@@ -97,7 +110,7 @@
 				{/if}
 				<div class="min-w-0 lg:col-start-2">
 					{#if items.length > 1 && contents === "inline"}<PostContents {items} class="mb-12 lg:hidden" />{/if}
-					{#if items.length > 1 && contents === "float"}<PostContents {items} variant="float" side="left" progress="[data-slot='post-article']" class="lg:hidden" />{/if}
+					{#if items.length > 1 && contents === "float"}<PostContents {items} variant="float" side="left" progress="[data-slot='post-article'] [data-slot='prose']" class="lg:hidden" />{/if}
 					{@render before?.()}
 					{#if children}
 						<Prose size="post" copy class={recipes.measure}>{@render children?.()}</Prose>
@@ -106,7 +119,7 @@
 						<div class={recipes.measure}>
 							{#if intro}<p class={para}>{intro}</p>{/if}
 							{#if tldr}
-								<SummaryBox label="TL;DR" class="mt-8 text-base text-foreground">{tldr}</SummaryBox>
+								<SummaryBox label={tldrLabel} class="mt-8 text-base text-foreground">{tldr}</SummaryBox>
 							{/if}
 							{#each sections as s (s.id)}
 								<h2 id={s.id} class="mt-16 scroll-mt-[calc(var(--nav-h,0px)+var(--post-pin,0px)+1.5rem)] text-section font-medium text-balance text-foreground">{s.title}</h2>
@@ -115,13 +128,13 @@
 										<p class={cn(para, "mt-6")}>{b.text}</p>
 									{:else if b.kind === "list"}
 										<ul class={cn(para, "mt-6 flex flex-col gap-2")}>
-											{#each b.items as li (li)}<li class="flex gap-3"><Marker class="mt-[0.6em] text-brand-ink" />{li}</li>{/each}
+											{#each b.items as li, lj (lj)}<li class="flex gap-3"><Marker class="mt-[0.6em] text-brand-ink" />{li}</li>{/each}
 										</ul>
 									{:else if b.kind === "code"}
 										<CodeBlock code={b.text} lang={b.lang ?? "bash"} class="mt-6" />
 									{:else}
 										<ul class="mt-6 flex flex-col border-t border-border">
-											{#each b.items as l (l.label)}
+											{#each b.items as l, i (i)}
 												<li class="border-b border-border">
 													<a href={l.href} target="_blank" rel="noopener noreferrer" class={cn("group flex items-start gap-4 py-4", recipes.focusRing)}>
 														<span class="min-w-0 flex-1 text-base">
@@ -141,9 +154,17 @@
 					{/if}
 					{@render after?.()}
 					<div class={recipes.measure}>
-						{#if share}<ShareBar {url} title={post.title} class="mt-16" />{/if}
+						{#if share}<ShareBar {url} title={post.title} class="mt-16" {...shareProps} />{/if}
 						{#if author}<Byline {author} class="mt-12 border-t border-border pt-8" />{/if}
 						{#if back}<BackLink href={back.href} label={back.label} class={author ? "mt-8" : "mt-12"} />{/if}
+						{#if cta}
+							{@const panel = cta}
+							<CtaPanel title={panel.title} line={panel.line} class="mt-16">
+								{#snippet actions()}
+									{#if panel.href && panel.label}<ButtonLink href={panel.href} size="lg">{panel.label}</ButtonLink>{/if}
+								{/snippet}
+							</CtaPanel>
+						{/if}
 					</div>
 				</div>
 				{#if aside}
@@ -155,7 +176,7 @@
 		</Section>
 	</div>
 
-	{#if related.length > 0}
+	{#if relatedContent}{@render relatedContent()}{:else if related.length > 0}
 		<Section width="wide" title={relatedTitle} rule class="mt-24 md:mt-32">
 			<PostList posts={related} variant="pictures" {tone} />
 		</Section>

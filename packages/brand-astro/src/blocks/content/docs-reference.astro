@@ -1,7 +1,5 @@
 ---
 import { PanelLeft, Pencil } from "@lucide/astro";
-import { fill } from "@hmziqrs/brand-core/strings";
-import { site as config } from "#brand/site.ts";
 import Container from "#brand/blocks/site/container.astro";
 import Prose from "#brand/blocks/site/prose.astro";
 import Tag from "#brand/components/tag.astro";
@@ -11,15 +9,26 @@ import DocsPager from "./docs-pager.astro";
 import PostContents from "./post-contents.astro";
 import DocsNav from "./docs-nav.astro";
 import DocsBlocks from "./docs-blocks.astro";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import type { Root } from "#brand/types.ts";
 import { docsHeadings, docsLinker, docsNeighbours } from "@hmziqrs/brand-core/docs-reference";
 import type { DocsReferenceProps } from "@hmziqrs/brand-core/props";
+import { brandkit_kit_docs_pages } from "$paraglide/messages/brandkit_kit_docs_pages.js";
+import { brandkit_kit_docs_menu } from "$paraglide/messages/brandkit_kit_docs_menu.js";
+import { brandkit_kit_docs_edit } from "$paraglide/messages/brandkit_kit_docs_edit.js";
+import { brandkit_kit_docs_github } from "$paraglide/messages/brandkit_kit_docs_github.js";
+import { brandkit_kit_docs_updated } from "$paraglide/messages/brandkit_kit_docs_updated.js";
+import { brandkit_kit_post_contents } from "$paraglide/messages/brandkit_kit_post_contents.js";
 
 type Props = Root<"div", DocsReferenceProps>;
 
-const { site, here = "", prefix = "docs", offset = 0, class: className, ...rest } = Astro.props;
-const t = config.strings;
+const { site, here = "", prefix = "docs", offset = 0, labels, class: className, ...rest } = Astro.props;
+const pagesLabel = labels?.pages ?? brandkit_kit_docs_pages();
+const menuLabel = labels?.menu ?? brandkit_kit_docs_menu();
+const editLabel = labels?.edit ?? brandkit_kit_docs_edit();
+const contentsLabel = labels?.contents ?? brandkit_kit_post_contents();
+const githubLabel = (product: string) => (labels?.github ? labels.github(product) : brandkit_kit_docs_github({ product }));
+const updatedLabel = (date: string) => (labels?.updated ? labels.updated(date) : brandkit_kit_docs_updated({ date }));
 const link = docsLinker(site, here, prefix);
 const pages = site.order.map((key) => site.pages[key]);
 ---
@@ -27,26 +36,26 @@ const pages = site.order.map((key) => site.pages[key]);
 <div data-slot="docs-reference" data-here={here} data-offset={offset} data-start={site.start} style={`--docs-top:${offset + 24}px`} class={className} {...rest}>
   <Container size="wide">
     <div class="grid gap-12 pt-12 pb-24 md:grid-cols-[14rem_minmax(0,1fr)] lg:grid-cols-[14rem_minmax(0,1fr)_12rem]">
-      <nav aria-label={t.docs.pages}>
+      <nav aria-label={pagesLabel}>
         <button
           type="button"
           data-docs-menu-button
           aria-expanded="false"
-          class="mb-4 inline-flex h-9 items-center gap-2 rounded-button border pr-3 pl-3 text-sm text-muted-foreground outline-none transition-colors hover:border-foreground/30 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 md:hidden"
+          class="mb-4 inline-flex h-9 items-center gap-2 rounded-button border pe-3 ps-3 text-sm text-muted-foreground outline-none transition-colors hover:border-foreground/30 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 md:hidden"
         >
           <PanelLeft class="size-3.75" />
-          Pages
+          {menuLabel}
         </button>
-        <div data-docs-side class="flex-col gap-6 max-md:hidden max-md:pb-2 md:sticky md:top-(--docs-top) md:flex md:max-h-[calc(100vh-var(--docs-top)-1rem)] md:overflow-y-auto md:pr-2 md:[scrollbar-width:thin]">
-          <DocsSearch class="ml-0 flex w-full min-w-0 shrink-0" />
-          <DocsNav menu={site.menu} current={site.start} go={(key) => link.go(key)} />
+        <div data-docs-side class="flex-col gap-6 max-md:hidden max-md:pb-2 md:sticky md:top-(--docs-top) md:flex md:max-h-[calc(100vh-var(--docs-top)-1rem)] md:overflow-y-auto md:pe-2 md:[scrollbar-width:thin]">
+          <DocsSearch class="ms-0 flex w-full min-w-0 shrink-0" labels={labels?.search} />
+          <DocsNav menu={site.menu} current={site.start} go={(key) => link.go(key)} labels={labels?.nav} />
         </div>
       </nav>
 
       {
         pages.map((page) => {
           const near = docsNeighbours(site, page.key);
-          const stamp = [page.reviewed, page.updated && `Last updated ${page.updated}`].filter(Boolean).join(" · ");
+          const stamp = [page.reviewed, page.updated && updatedLabel(page.updated)].filter(Boolean).join(" · ");
           return (
             <article data-docs-page-body={page.key} class={cn("max-w-[46rem] min-w-0", page.key !== site.start && "hidden")}>
               <DocsTitle title={page.title} lede={page.desc} seed={site.product} thin />
@@ -61,11 +70,11 @@ const pages = site.order.map((key) => site.pages[key]);
               <div class="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t pt-6 text-sm text-muted-foreground">
                 <a href={page.edit ?? site.github} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 transition-colors hover:text-foreground">
                   <Pencil class="size-4" />
-                  {page.edit ? t.docs.edit : fill(t.docs.github, { product: site.product })}
+                  {page.edit ? editLabel : githubLabel(site.product)}
                 </a>
                 {stamp && <span>{stamp}</span>}
               </div>
-              <DocsPager class="mt-8" prev={near.prev && { title: near.prev.title, href: link.go(near.prev.key) }} next={near.next && { title: near.next.title, href: link.go(near.next.key) }} />
+              <DocsPager class="mt-8" labels={labels?.pager} prev={near.prev && { title: near.prev.title, href: link.go(near.prev.key) }} next={near.next && { title: near.next.title, href: link.go(near.next.key) }} />
             </article>
           );
         })
@@ -76,7 +85,7 @@ const pages = site.order.map((key) => site.pages[key]);
           const toc = docsHeadings(page, prefix).filter((h) => h.level === 2);
           return (
             toc.length > 0 && (
-              <aside data-docs-page-rail={page.key} aria-label={t.post.contents} class={cn("hidden", page.key === site.start ? "lg:block" : "")}>
+              <aside data-docs-page-rail={page.key} aria-label={contentsLabel} class={cn("hidden", page.key === site.start ? "lg:block" : "")}>
                 <div class="sticky top-(--docs-top) max-h-[calc(100vh-var(--docs-top)-1rem)] overflow-y-auto [scrollbar-width:thin]">
                   <PostContents items={toc} variant="rail" />
                 </div>

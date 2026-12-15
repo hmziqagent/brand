@@ -4,7 +4,7 @@
 	import Link from "@lucide/svelte/icons/link";
 	import Mail from "@lucide/svelte/icons/mail";
 	import Rss from "@lucide/svelte/icons/rss";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import BrandIcon from "./brand-icon.svelte";
 	import type { HTMLAttributes } from "svelte/elements";
 

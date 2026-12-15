@@ -2,7 +2,7 @@ import { tv } from "tailwind-variants";
 
 export const sheetBackdrop = tv({
   base: [
-    "fixed inset-0 top-0 left-0 z-50 hidden h-screen w-screen bg-black/50",
+    "fixed inset-0 z-50 hidden h-screen w-screen bg-scrim",
     "data-starting-style:!animate-none data-starting-style:opacity-0",
     "data-[state=open]:animate-in fade-in",
     "data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards fade-out",
@@ -12,36 +12,20 @@ export const sheetBackdrop = tv({
 
 export const sheetContent = tv({
   base: [
-    "bg-background fixed z-50 flex-col gap-4 shadow-lg transition ease-in-out open:flex",
+    "bg-background fixed z-50 flex-col gap-4 shadow-overlay transition ease-in-out open:flex",
     "data-starting-style:!animate-none data-starting-style:opacity-0",
     "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards",
     "data-[state=closed]:duration-300 data-[state=open]:duration-500",
+    "data-[side=right]:slide-out-to-right data-[side=right]:slide-in-from-right data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:left-auto data-[side=right]:h-full data-[side=right]:max-h-[100dvh] data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=right]:sm:max-w-sm",
+    "data-[side=left]:slide-out-to-left data-[side=left]:slide-in-from-left data-[side=left]:inset-y-0 data-[side=left]:right-auto data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:max-h-[100dvh] data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=left]:sm:max-w-sm",
+    "data-[side=top]:slide-out-to-top data-[side=top]:slide-in-from-top data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:bottom-auto data-[side=top]:h-auto data-[side=top]:w-full data-[side=top]:max-w-screen data-[side=top]:border-b",
+    "data-[side=bottom]:slide-out-to-bottom data-[side=bottom]:slide-in-from-bottom data-[side=bottom]:inset-x-0 data-[side=bottom]:top-auto data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:w-full data-[side=bottom]:max-w-screen data-[side=bottom]:border-t",
   ],
-  variants: {
-    side: {
-      right: [
-        "slide-out-to-right slide-in-from-right",
-        "inset-y-0 right-0 left-auto h-full max-h-[100dvh] w-3/4 border-l sm:max-w-sm",
-      ],
-      left: [
-        "slide-out-to-left slide-in-from-left",
-        "inset-y-0 right-auto left-0 h-full max-h-[100dvh] w-3/4 border-r sm:max-w-sm",
-      ],
-      top: ["slide-out-to-top slide-in-from-top", "inset-x-0 top-0 bottom-auto h-auto w-full max-w-screen border-b"],
-      bottom: [
-        "slide-out-to-bottom slide-in-from-bottom",
-        "inset-x-0 top-auto bottom-0 h-auto w-full max-w-screen border-t",
-      ],
-    },
-  },
-  defaultVariants: {
-    side: "right",
-  },
 });
 
 export const sheetCloseButton = tv({
   base: [
-    "absolute top-4 right-4 rounded-xs [&>svg]:opacity-70 hover:[&>svg]:opacity-100",
+    "absolute top-4 end-4 rounded-button [&>svg]:opacity-70 hover:[&>svg]:opacity-100",
     "focus-visible:ring-outline/50 transition-[color,box-shadow] outline-none focus-visible:ring-3",
   ],
 });

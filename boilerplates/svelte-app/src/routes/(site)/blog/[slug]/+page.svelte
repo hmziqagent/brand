@@ -1,13 +1,6 @@
 <script lang="ts">
 	import SiteHead from '$brand/blocks/site/site-head.svelte';
-	import Container from '$brand/blocks/site/container.svelte';
-	import Prose from '$brand/blocks/site/prose.svelte';
-	import PictureCard from '$brand/components/picture-card.svelte';
-	import Byline from '$brand/blocks/content/byline.svelte';
-	import PostContents from '$brand/blocks/content/post-contents.svelte';
-	import PostHeader from '$brand/blocks/content/post-header.svelte';
-	import PostMeta from '$brand/blocks/content/post-meta.svelte';
-	import ShareBar from '$brand/blocks/content/share-bar.svelte';
+	import PostArticle from '$brand/blocks/content/post-article.svelte';
 	import { headingsOf } from '#lib/content.js';
 	import { author, site, topicTone } from '#lib/example.js';
 
@@ -16,51 +9,21 @@
 	const { entry } = $derived(data);
 	const toc = $derived(headingsOf(entry.body));
 	const url = $derived(`${site.url}/blog/${entry.slug}`);
+	const related = $derived(data.related.map((p) => ({ ...p.metadata, href: p.href })));
 </script>
 
-<SiteHead site="blog" title={`${entry.metadata.title} — svelte-app`} description={entry.metadata.summary ?? 'An example post.'} {url} />
+<SiteHead site="blog" title={`${entry.metadata.title} — svelte-app`} description={entry.metadata.summary ?? 'An example post.'} {url} canonical={false} />
 
-<article class="pb-32">
-	<PostHeader
-		layout="wide"
-		title={entry.metadata.title}
-		summary={entry.metadata.summary}
-		date={entry.metadata.date}
-		readingTime={entry.metadata.readingTime}
-		updated={entry.metadata.updated}
-		topic={entry.metadata.topic}
-		tone={topicTone}
-		author={{ name: entry.metadata.author ?? author.name, symbol: author.symbol }}
-		back={{ label: 'All posts', href: '/blog' }}
-		art={entry.metadata.art}
-		class="pt-12 md:pt-16"
-	/>
-
-	<Container size="wide">
-		<div class="mt-12 lg:mt-16 lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-x-16">
-			<aside class="hidden lg:block">
-				{#if toc.length > 0}<PostContents items={toc} variant="rail" class="sticky top-[calc(var(--nav-h,0px)+2rem)]" />{/if}
-			</aside>
-			<div class="max-w-[40rem] min-w-0">
-				<Prose size="post" copy class="text-lg [&_h2]:mt-16 [&_h2]:text-section">
-					{#snippet children()}<entry.Content />{/snippet}
-				</Prose>
-				<ShareBar {url} title={entry.metadata.title} class="mt-16" />
-				<div class="mt-12 border-t border-border pt-8"><Byline name={entry.metadata.author ?? author.name} symbol={author.symbol} links={author.links} /></div>
-			</div>
-		</div>
-	</Container>
-
-	{#if data.related.length}
-		<Container size="wide" class="mt-24 md:mt-32">
-			<h2 class="text-headline font-medium text-foreground">More from the blog</h2>
-			<div class="mt-12 grid gap-x-6 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
-				{#each data.related as p (p.slug)}
-					<PictureCard title={p.metadata.title} dek={p.metadata.summary} art={p.metadata.art} href={p.href} as="h3">
-						{#snippet head()}<PostMeta post={{ ...p.metadata, updated: undefined }} tone={topicTone} />{/snippet}
-					</PictureCard>
-				{/each}
-			</div>
-		</Container>
-	{/if}
-</article>
+<PostArticle
+	post={entry.metadata}
+	{url}
+	{toc}
+	author={{ name: entry.metadata.author ?? author.name, symbol: author.symbol }}
+	back={{ label: 'All posts', href: '/blog' }}
+	tone={topicTone}
+	{related}
+	relatedTitle="More from the blog"
+	newsletter={false}
+>
+	{#snippet children()}<entry.Content />{/snippet}
+</PostArticle>

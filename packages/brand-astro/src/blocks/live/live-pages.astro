@@ -11,24 +11,50 @@ import LiveWidget from "#brand/components/live-widget.astro";
 import LiveActivity from "#brand/components/live-activity.astro";
 import LiveNotification from "#brand/components/live-notification.astro";
 import CodeBlock from "#brand/components/code-block.astro";
+import { brandkit_live_pages_kit } from "$paraglide/messages/brandkit_live_pages_kit.js";
+import { brandkit_live_pages_live_previews } from "$paraglide/messages/brandkit_live_pages_live_previews.js";
+import { brandkit_live_pages_examples_label } from "$paraglide/messages/brandkit_live_pages_examples_label.js";
+import { brandkit_live_pages_bento_heading } from "$paraglide/messages/brandkit_live_pages_bento_heading.js";
+import { brandkit_live_pages_overview_lede } from "$paraglide/messages/brandkit_live_pages_overview_lede.js";
+import { brandkit_live_pages_detail_lede } from "$paraglide/messages/brandkit_live_pages_detail_lede.js";
+import { brandkit_live_pages_overview_note } from "$paraglide/messages/brandkit_live_pages_overview_note.js";
+import { brandkit_live_pages_detail_note } from "$paraglide/messages/brandkit_live_pages_detail_note.js";
+import { brandkit_live_pages_overview_summary } from "$paraglide/messages/brandkit_live_pages_overview_summary.js";
+import { brandkit_live_pages_detail_summary } from "$paraglide/messages/brandkit_live_pages_detail_summary.js";
+import { brandkit_live_pages_overview_help } from "$paraglide/messages/brandkit_live_pages_overview_help.js";
+import { brandkit_live_pages_detail_help } from "$paraglide/messages/brandkit_live_pages_detail_help.js";
 type Props = LivePagesProps;
-const { variant = "overview", autoplay = true, links = livePageLinks, wordmark = site.wordmark } = Astro.props;
+const { variant = "overview", autoplay = true, links = livePageLinks, wordmark = site.wordmark, labels, ...rest} = Astro.props;
 const widgetSample = `<BentoTile cols={2} rows={2}>\n  {#snippet media()}\n    <LiveWidget kind="sync" class="h-full" />\n  {/snippet}\n</BentoTile>`;
   const carouselSample = `<BentoTile cols={4} rows={2}>\n  {#snippet media()}\n    <LiveBentoCard preset="showcase" class="h-full" />\n  {/snippet}\n</BentoTile>`;
 const sample = variant === "overview" ? carouselSample : widgetSample;
+const text = {
+  kit: labels?.kit ?? brandkit_live_pages_kit(),
+  livePreviews: labels?.livePreviews ?? brandkit_live_pages_live_previews(),
+  examplesLabel: labels?.examplesLabel ?? brandkit_live_pages_examples_label(),
+  bentoHeading: labels?.bentoHeading ?? brandkit_live_pages_bento_heading(),
+  overviewLede: labels?.overviewLede ?? brandkit_live_pages_overview_lede(),
+  detailLede: labels?.detailLede ?? brandkit_live_pages_detail_lede(),
+  overviewNote: labels?.overviewNote ?? brandkit_live_pages_overview_note(),
+  detailNote: labels?.detailNote ?? brandkit_live_pages_detail_note(),
+  overviewSummary: labels?.overviewSummary ?? brandkit_live_pages_overview_summary(),
+  detailSummary: labels?.detailSummary ?? brandkit_live_pages_detail_summary(),
+  overviewHelp: labels?.overviewHelp ?? brandkit_live_pages_overview_help(),
+  detailHelp: labels?.detailHelp ?? brandkit_live_pages_detail_help(),
+};
 ---
 
-<div class="min-h-screen bg-background text-foreground antialiased">
-  <header data-slot="nav-bar" data-variant="bar" class="border-b bg-background"><div class="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-4 px-6 py-3"><a href={links[0].href} target={links[0].target} class="shrink-0 rounded-control text-lg outline-none focus-visible:ring-2 focus-visible:ring-ring"><Wordmark name={wordmark} /></a><span class="min-w-0 text-right text-sm text-muted-foreground [overflow-wrap:anywhere]">The component kit</span></div></header>
+<div class="min-h-screen bg-background text-foreground antialiased" data-slot="live-pages" {...rest}>
+  <header data-slot="nav-bar" data-variant="bar" class="border-b bg-background"><Container size="wide" class="flex min-h-16 items-center justify-between gap-4 py-3"><a href={links[0].href} target={links[0].target} class="shrink-0 rounded-control text-lg outline-none focus-visible:ring-2 focus-visible:ring-ring"><Wordmark name={wordmark} /></a><span class="min-w-0 text-end text-sm text-muted-foreground [overflow-wrap:anywhere]">{text.kit}</span></Container></header>
   <main class="flex flex-col gap-8 pt-8 pb-12 md:pt-12">
-    <Container class="max-w-6xl">
-      <div class="flex flex-wrap items-end justify-between gap-6"><div class="flex flex-col gap-3"><h1 class="text-title font-medium">{titles[variant]}</h1><p class="max-w-xl text-sm text-muted-foreground">{variant === "overview" ? "Images fade, words appear, materials begin to move. Each tile plays on its own." : "These tiles update by themselves. Drop them into the Bento you already have."}</p></div><span class="flex items-center gap-2 text-xs text-muted-foreground"><span class="size-2 rounded-full bg-success"></span>Live previews</span></div>
-      <nav class="mt-8 flex flex-wrap gap-1" aria-label="Live component examples">{links.map((link) => (<><a href={link.href} target={link.target} aria-current={variant === link.value ? "page" : undefined} class="rounded-control px-3 py-2 text-sm text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:bg-muted aria-[current=page]:text-foreground">{link.label}</a></>))}</nav>
+    <Container size="wide">
+      <div class="flex flex-wrap items-end justify-between gap-6"><div class="flex flex-col gap-3"><h1 class="text-title font-medium">{titles[variant]}</h1><p class="max-w-xl text-sm text-muted-foreground">{variant === "overview" ? text.overviewLede : text.detailLede}</p></div><span class="flex items-center gap-2 text-xs text-muted-foreground"><span class="size-2 rounded-full bg-success"></span>{text.livePreviews}</span></div>
+      <nav class="mt-8 flex flex-wrap gap-1" aria-label={text.examplesLabel}>{links.map((link) => (<><a href={link.href} target={link.target} aria-current={variant === link.value ? "page" : undefined} class="rounded-control px-3 py-2 text-sm text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:bg-muted aria-[current=page]:text-foreground">{link.label}</a></>))}</nav>
     </Container>
-    <Container class="max-w-6xl">
-      <section aria-labelledby="live-example-title"><h2 id="live-example-title" class="sr-only">Live Bento examples</h2>{variant === "overview" ? <div data-slot="bento" class="grid grid-flow-row-dense auto-rows-[minmax(11rem,auto)] grid-cols-1 gap-3 md:grid-cols-4 lg:grid-cols-6">{carouselTiles.map(tile => <BentoTile cols={tile.cols} rows={2} class={tile.preset === "materials" ? "md:col-span-2 lg:col-span-3" : undefined}><Fragment slot="media"><LiveBentoCard preset={tile.preset} label={tile.label} interval={tile.interval} autoplay={autoplay} class="h-full" /></Fragment></BentoTile>)}</div> : <div data-slot="bento" class="grid grid-flow-row-dense auto-rows-[minmax(11rem,auto)] grid-cols-1 gap-3 md:grid-cols-4 lg:grid-cols-6">{compositions[variant].map((tile) => (<><BentoTile cols={tile.cols} rows={2} class="ring-0"><Fragment slot="media">{(tile.wide) ? <><LiveActivity kind={tile.kind} autoplay={autoplay} group={tile.kind === "build" ? "page-build" : undefined} class="h-full" /></> : <><LiveWidget kind={tile.kind} autoplay={autoplay} group={tile.kind === "build" ? "page-build" : undefined} class="h-full" /></>}</Fragment></BentoTile></>))}</div>}</section>
-      {variant === "overview" ? <p class="mt-6 text-xs text-muted-foreground">Pause any card from its corner. Select a scene from the progress bars.</p> : <div class="mt-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center"><p class="text-xs text-muted-foreground">Simulated data. Pause any tile from its corner.</p><LiveNotification kind="build" snapshot={liveTileSnapshot("build")} group="page-build" class="w-full sm:w-80" /></div>}
+    <Container size="wide">
+      <section aria-labelledby="live-example-title"><h2 id="live-example-title" class="sr-only">{text.bentoHeading}</h2>{variant === "overview" ? <div data-slot="bento" class="grid grid-flow-row-dense auto-rows-[minmax(11rem,auto)] grid-cols-1 gap-3 md:grid-cols-4 lg:grid-cols-6">{carouselTiles.map(tile => <BentoTile cols={tile.cols} rows={2} class={tile.preset === "materials" ? "md:col-span-2 lg:col-span-3" : undefined}><Fragment slot="media"><LiveBentoCard preset={tile.preset} label={tile.label} interval={tile.interval} autoplay={autoplay} class="h-full" /></Fragment></BentoTile>)}</div> : <div data-slot="bento" class="grid grid-flow-row-dense auto-rows-[minmax(11rem,auto)] grid-cols-1 gap-3 md:grid-cols-4 lg:grid-cols-6">{compositions[variant].map((tile) => (<><BentoTile cols={tile.cols} rows={2} class="ring-0"><Fragment slot="media">{(tile.wide) ? <><LiveActivity kind={tile.kind} autoplay={autoplay} group={tile.kind === "build" ? "page-build" : undefined} class="h-full" /></> : <><LiveWidget kind={tile.kind} autoplay={autoplay} group={tile.kind === "build" ? "page-build" : undefined} class="h-full" /></>}</Fragment></BentoTile></>))}</div>}</section>
+      {variant === "overview" ? <p class="mt-6 text-xs text-muted-foreground">{text.overviewNote}</p> : <div class="mt-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center"><p class="text-xs text-muted-foreground">{text.detailNote}</p><LiveNotification kind="build" snapshot={liveTileSnapshot("build")} group="page-build" class="w-full sm:w-80" /></div>}
     </Container>
-    <Container class="max-w-6xl"><details class="border-t pt-6"><summary class="cursor-pointer text-sm text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring">{variant === "overview" ? "Use a live carousel in your Bento" : "Use a live widget in your Bento"}</summary><div class="mt-6 grid gap-6 md:grid-cols-[15rem_minmax(0,1fr)]"><p class="text-sm text-muted-foreground">{variant === "overview" ? "The card fills the media slot. Pass your own scenes to cycle through images, text, and materials." : "The widget fills the media slot. Pass your own snapshot to show data from your product."}</p><CodeBlock code={sample} lang="text" label="Svelte" copy={false} /></div></details></Container>
+    <Container size="wide"><details class="border-t pt-6"><summary class="cursor-pointer text-sm text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring">{variant === "overview" ? text.overviewSummary : text.detailSummary}</summary><div class="mt-6 grid gap-6 md:grid-cols-[15rem_minmax(0,1fr)]"><p class="text-sm text-muted-foreground">{variant === "overview" ? text.overviewHelp : text.detailHelp}</p><CodeBlock code={sample} lang="text" label="Svelte" copy={false} /></div></details></Container>
   </main>
 </div>

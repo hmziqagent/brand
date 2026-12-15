@@ -1,24 +1,26 @@
 <script lang="ts">
-	import { brandStrings } from "$brand/site.js";
+	import type { HTMLAttributes } from "svelte/elements";
+	import { brandkit_kit_post_contents } from "$paraglide/messages/brandkit_kit_post_contents.js";
 	import { type } from "@hmziqrs/brand-core/recipes";
 	import List from "@lucide/svelte/icons/list";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import Toc from "$brand/components/toc.svelte";
+	import RailNav from "$brand/components/rail-nav.svelte";
 	import { scrollSpy } from "@hmziqrs/brand-core/scroll-spy";
 	import type { PostContentsProps } from "@hmziqrs/brand-core/props";
-
-	const t = brandStrings();
 
 	let {
 		items,
 		variant = "inline",
-		label = t.post.contents,
+		label: labelProp,
+		labels,
 		numbered = false,
 		side = "right",
 		progress = "article",
-		class: className,
-	}: PostContentsProps & { class?: string } = $props();
+		class: className, ...rest
+	}: Omit<HTMLAttributes<HTMLElement>, "class"> & PostContentsProps & { class?: string } = $props();
 
+	const label = $derived(labelProp ?? labels?.contents ?? brandkit_kit_post_contents());
 	const toc = $derived([...items]);
 
 	let current = $state<string>();
@@ -102,28 +104,30 @@
 />
 
 {#if variant === "inline"}
-	<nav data-slot="post-contents" data-variant={variant} aria-label={label} class={cn("rounded-card border px-6 py-6 text-sm", className)}>
+	<nav {...rest} data-slot="post-contents" data-variant={variant} aria-label={label} class={cn("rounded-card border px-6 py-6 text-sm", className)}>
 		<p class={cn("mb-3", type.label)}>{label}</p>
 		<Toc items={toc} {current} {numbered} class="sm:grid sm:grid-cols-2 sm:gap-x-6" />
 	</nav>
 {:else if variant === "float"}
 	<nav
 		bind:this={nav}
-		data-slot="post-contents"
+		{...rest} data-slot="post-contents"
 		data-variant={variant}
+		data-side={side}
 		data-away={away ? "" : undefined}
 		aria-label={label}
 		class={cn(
 			"fixed bottom-4 z-40 transition-opacity duration-200 data-away:invisible data-away:opacity-0 motion-reduce:transition-none",
-			side === "left" ? "left-4" : "right-4",
+			"data-[side=left]:left-4 data-[side=right]:right-4",
 			className,
 		)}
 	>
 		<div
 			bind:this={list}
+			data-side={side}
 			class={cn(
 				"absolute bottom-full mb-2 max-h-[min(24rem,60dvh)] w-72 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-overlay border bg-background px-4 py-3 text-sm shadow-overlay",
-				side === "left" ? "left-0" : "right-0",
+				"data-[side=left]:left-0 data-[side=right]:right-0",
 			)}
 			hidden={!open}
 		>
@@ -155,41 +159,27 @@
 		</button>
 	</nav>
 {:else if variant === "rail"}
-	<nav bind:this={nav} data-slot="post-contents" data-variant={variant} aria-label={label} class={cn("text-sm lg:sticky lg:top-[calc(var(--nav-h,0px)+var(--post-pin,0px)+2rem)] lg:self-start", className)}>
+	<nav bind:this={nav} {...rest} data-slot="post-contents" data-variant={variant} aria-label={label} class={cn("text-sm lg:sticky lg:top-[calc(var(--nav-h,0px)+var(--post-pin,0px)+2rem)] lg:self-start", className)}>
 		<p class={cn("mb-3", type.label)}>{label}</p>
-		<ul class="relative flex flex-col">
+		<div class="relative">
 			<span
 				aria-hidden="true"
 				class={cn(
-					"pointer-events-none absolute top-0 left-0 w-px bg-primary transition-[transform,height,opacity] duration-300 ease-out motion-reduce:transition-none",
+					"pointer-events-none absolute top-0 start-0 w-px bg-primary transition-[transform,height,opacity] duration-300 ease-out motion-reduce:transition-none",
 					!marker && "opacity-0",
 				)}
 				style:transform={marker ? `translateY(${marker.top}px)` : undefined}
 				style:height={marker ? `${marker.height}px` : undefined}
 			></span>
-			{#each items as item, i (item.id)}
-				<li>
-					<a
-						href={`#${item.id}`}
-						aria-current={current === item.id ? "location" : undefined}
-						class={cn(
-							"flex items-baseline gap-3 border-l border-border py-2 pl-4 text-foreground/75 transition-colors outline-none hover:text-foreground focus-visible:text-foreground aria-[current=location]:text-foreground motion-reduce:transition-none",
-							item.depth === 3 && "pl-8 text-sm",
-						)}
-					>
-						{#if numbered}<span class="min-w-6 text-xs font-medium tabular-nums text-brand-ink">{String(i + 1).padStart(2, "0")}</span>{/if}
-						<span>{item.label}</span>
-					</a>
-				</li>
-			{/each}
-		</ul>
+			<RailNav items={toc} {current} {numbered} />
+		</div>
 	</nav>
 {:else}
 	<nav
-		data-slot="post-contents"
+		{...rest} data-slot="post-contents"
 		data-variant={variant}
 		aria-label={label}
-		class={cn("sticky top-[calc(var(--nav-h,0px)+var(--post-pin,0px)+1rem)] hidden self-start text-sm xl:block", variant === "left" ? "border-l pl-6" : "border-r pr-6", className)}
+		class={cn("sticky top-[calc(var(--nav-h,0px)+var(--post-pin,0px)+1rem)] hidden self-start text-sm xl:block", variant === "left" ? "border-s ps-6" : "border-e pe-6", className)}
 	>
 		<p class={cn("mb-2", type.label)}>{label}</p>
 		<Toc items={toc} {current} {numbered} />

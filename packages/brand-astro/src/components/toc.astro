@@ -1,7 +1,6 @@
 ---
 import type { TocProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
-import Marker from "./marker.astro";
+import RailNav from "./rail-nav.astro";
 
 export type TocItem = { id: string; label: string };
 
@@ -9,29 +8,7 @@ interface Props extends TocProps {
   class?: string;
 }
 
-const { items, current, numbered = false, class: className } = Astro.props;
+const { items, current, numbered = false, class: className, ...rest} = Astro.props;
 ---
 
-<ul data-slot="toc" class={cn("flex flex-col gap-1", className)}>
-  {
-    items.map((item, i) => (
-      <li>
-        <a
-          href={`#${item.id}`}
-          aria-current={item.id === current ? "location" : undefined}
-          class={cn(
-            "flex items-center gap-2 rounded-control py-1 no-underline transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
-            "text-muted-foreground aria-[current=location]:text-foreground aria-[current=location]:[&>[data-slot=marker]]:text-brand-ink",
-          )}
-        >
-          {numbered ? (
-            <span class="min-w-7 text-xs font-medium tabular-nums text-brand-ink">{String(i + 1).padStart(2, "0")}</span>
-          ) : (
-            <Marker class="text-border" />
-          )}
-          {item.label}
-        </a>
-      </li>
-    ))
-  }
-</ul>
+<RailNav items={items} current={current} numbered={numbered} data-slot="toc" class={className} {...rest}/>

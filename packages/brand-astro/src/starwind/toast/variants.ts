@@ -2,13 +2,13 @@ import { tv } from "tailwind-variants";
 
 export const toastAction = tv({
   base: [
-    "border-input bg-background hover:bg-accent hover:text-accent-foreground focus-visible:ring-outline/50 mt-2 inline-flex h-8 w-fit items-center justify-center rounded-md border px-3 text-xs font-medium transition-colors outline-none focus-visible:ring-2",
+    "border-input bg-background hover:bg-accent hover:text-accent-foreground focus-visible:ring-outline/50 mt-2 inline-flex h-8 w-fit items-center justify-center rounded-button border px-3 text-xs font-medium transition-colors outline-none focus-visible:ring-2",
     "disabled:pointer-events-none disabled:opacity-50",
   ],
 });
 
 export const toastClose = tv({
-  base: "text-muted-foreground hover:text-foreground absolute top-2 right-2 rounded-md p-1 opacity-70 transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:outline-none",
+  base: "text-muted-foreground hover:text-foreground absolute top-2 end-2 rounded-button p-1 opacity-70 transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:outline-none",
 });
 
 export const toastContent = tv({
@@ -20,7 +20,7 @@ export const toastDescription = tv({
 });
 
 export const toastItem = tv({
-  base: "bg-popover text-popover-foreground pointer-events-auto absolute inset-x-0 bottom-0 flex w-full origin-bottom flex-col gap-1 overflow-hidden rounded-lg border bg-clip-padding p-4 pr-12 shadow-lg transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-limited:pointer-events-none data-limited:opacity-0",
+  base: "bg-popover text-popover-foreground pointer-events-auto absolute inset-x-0 bottom-0 flex w-full origin-bottom flex-col gap-1 overflow-hidden rounded-overlay border bg-clip-padding p-4 pe-12 shadow-overlay transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-limited:pointer-events-none data-limited:opacity-0",
   variants: {
     variant: {
       default: "border-border",

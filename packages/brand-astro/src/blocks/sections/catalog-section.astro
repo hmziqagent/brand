@@ -1,36 +1,54 @@
 ---
+import { splitAccent } from "@hmziqrs/brand-core/accent";
+import type { HTMLAttributes } from "astro/types";
 import "@fontsource/doto/600.css";
 import type { CatalogSectionProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
-import Container from "#brand/blocks/site/container.astro";
+import { cn, pageId } from "#brand/brand-utils.ts";
+import SectionBlock from "#brand/blocks/site/section-block.astro";
 import CatalogCard from "#brand/components/catalog-card.astro";
 import Tag from "#brand/components/tag.astro";
 
-interface Props extends CatalogSectionProps {
+interface Props extends CatalogSectionProps, Omit<HTMLAttributes<"section">, keyof CatalogSectionProps | "class"> {
   class?: string;
 }
 
-const { title, accent, tags = [], lede, items, picked, class: className } = Astro.props;
-const at = accent ? title.indexOf(accent) : -1;
-const parts = !accent || at < 0 ? { lead: title, hit: "", tail: "" } : { lead: title.slice(0, at), hit: accent, tail: title.slice(at + accent.length) };
+const { title, accent, tags = [], lede, items, picked, onpick, id, class: className, ...rest } = Astro.props;
+const parts = splitAccent(title, accent);
+const headId = `${id ?? pageId(Astro.locals, "catalog")}-title`;
 ---
 
-<section data-slot="catalog-section" class={cn("overflow-x-clip py-24 sm:py-32", className)}>
-  <Container size="wide">
-    <h2 class="font-sans text-display font-medium text-balance text-foreground">{parts.lead}{parts.hit && <em class="[font-family:Doto,ui-monospace,monospace] text-[1.02em] font-semibold text-(--brand-display) not-italic">{parts.hit}</em>}{parts.tail}</h2>
-    {
-      (tags.length > 0 || lede) && (
-        <div class="mt-8 flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-          <div class="flex flex-wrap gap-2">
-            {tags.map((t) => <Tag tone={t.tone}>{t.label}</Tag>)}
+<SectionBlock {...rest} id={id} data-slot="catalog-section" aria-labelledby={headId} class={cn("overflow-x-clip", className)}>
+  <Fragment slot="head">
+    <div class="flex flex-col gap-8">
+      <h2 id={headId} class="font-sans text-display font-medium text-balance text-foreground">{parts.lead}{parts.hit && <em class="[font-family:Doto,Noto_Sans_Arabic_Variable,ui-monospace,monospace] text-[1.02em] font-semibold text-(--brand-display) not-italic">{parts.hit}</em>}{parts.tail}</h2>
+      {
+        (tags.length || lede) && (
+          <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+            <div class="flex flex-wrap gap-2">
+              {tags.map((t) => <Tag tone={t.tone}>{t.label}</Tag>)}
+            </div>
+            {lede && <p class="max-w-[30rem] text-lg text-foreground">{lede}</p>}
           </div>
-          {lede && <p class="max-w-[30rem] text-lg text-foreground">{lede}</p>}
-        </div>
-      )
-    }
-    <div data-catalog class="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      {items.map((item) => <CatalogCard item={item} picked={picked === item.id} />)}
+        )
+      }
     </div>
-    <slot />
-  </Container>
-</section>
+  </Fragment>
+  <div data-catalog class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    {items.map((item) => <CatalogCard item={item} picked={picked === item.id} />)}
+  </div>
+  <slot />
+</SectionBlock>
+
+<script>
+  import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
+  import { mountEach } from "@hmziqrs/brand-core/page";
+
+  mountEach<HTMLElement>("[data-slot='catalog-section']", (root) => {
+    const forward = (event: Event) => {
+      const detail = (event as CustomEvent<{ id: string }>).detail;
+      root.dispatchEvent(new CustomEvent("catalog-pick", { bubbles: true, detail: { id: detail.id } }));
+    };
+    root.addEventListener(BRAND_EVENTS.CatalogCard.event, forward);
+    return () => root.removeEventListener(BRAND_EVENTS.CatalogCard.event, forward);
+  });
+</script>

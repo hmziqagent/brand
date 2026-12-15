@@ -1,0 +1,101 @@
+---
+import type { CommentComposerProps } from "@hmziqrs/brand-core/props";
+import { cn, pageId } from "#brand/brand-utils.ts";
+import type { Root } from "#brand/types.ts";
+import { Button } from "#brand/starwind/button/index.ts";
+import { Textarea } from "#brand/starwind/textarea/index.ts";
+import { brandkit_comments_thread_add } from "$paraglide/messages/brandkit_comments_thread_add.js";
+import { brandkit_comments_thread_markdown } from "$paraglide/messages/brandkit_comments_thread_markdown.js";
+import { brandkit_comments_thread_placeholder } from "$paraglide/messages/brandkit_comments_thread_placeholder.js";
+import { brandkit_comments_thread_post } from "$paraglide/messages/brandkit_comments_thread_post.js";
+import { brandkit_comments_thread_replying_to } from "$paraglide/messages/brandkit_comments_thread_replying_to.js";
+import { brandkit_common_cancel } from "$paraglide/messages/brandkit_common_cancel.js";
+
+type Props = Root<"form", Omit<CommentComposerProps, "onpost">>;
+
+const { labels, class: className, ...rest } = Astro.props;
+
+const uid = pageId(Astro.locals, "comment-composer");
+const t = {
+  add: labels?.add ?? brandkit_comments_thread_add(),
+  replyingTo: labels?.replyingTo ?? ((name: string) => brandkit_comments_thread_replying_to({ name })),
+  placeholder: labels?.placeholder ?? brandkit_comments_thread_placeholder(),
+  markdown: labels?.markdown ?? brandkit_comments_thread_markdown(),
+  post: labels?.post ?? brandkit_comments_thread_post(),
+  cancel: labels?.cancel ?? brandkit_common_cancel(),
+};
+---
+
+<form {...rest} data-slot="comment-composer" class={cn("flex flex-col gap-3 rounded-card p-4 ring-1 ring-foreground/10", className)}>
+  <label for={`${uid}-box`} class="text-sm font-medium" data-label-add={t.add} data-label-replying-to={t.replyingTo("{name}")}>{t.add}</label>
+  <Textarea id={`${uid}-box`} rows={3} placeholder={t.placeholder} class="flex field-sizing-content min-h-16 border-input bg-transparent px-3 py-2 text-base shadow-raised transition-[color,box-shadow] md:text-sm placeholder:text-muted-foreground dark:bg-input/30 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 rounded-control outline-none disabled:cursor-not-allowed disabled:opacity-50" />
+  <div class="flex items-center justify-between gap-3">
+    <span class="text-xs text-muted-foreground">{t.markdown}</span>
+    <Button type="submit" size="sm" disabled>{t.post}</Button>
+  </div>
+  <template data-comment-cancel>
+    <button type="button" class="ms-1 text-sm font-normal text-muted-foreground underline-offset-4 hover:underline">{t.cancel}</button>
+  </template>
+</form>
+
+<script>
+  import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
+  import { mountEach } from "@hmziqrs/brand-core/page";
+
+  mountEach<HTMLElement>("[data-slot='comment-composer']", (root) => {
+    const form = root as HTMLFormElement;
+    const label = form.querySelector<HTMLLabelElement>("label");
+    const box = form.querySelector<HTMLTextAreaElement>("textarea");
+    const post = form.querySelector<HTMLButtonElement>("button[type='submit']");
+    const cancel = form.querySelector<HTMLTemplateElement>("template[data-comment-cancel]");
+    if (!label || !box || !post || !cancel) return;
+
+    const scope = (el: Element) => el.closest("[data-slot='comment-thread']");
+    let replyTo: unknown;
+    const sync = () => {
+      post.disabled = !box.value.trim();
+    };
+    const setReply = (target?: unknown, name = "") => {
+      replyTo = target;
+      if (!target) {
+        label.replaceChildren(label.dataset.labelAdd ?? "");
+        return;
+      }
+      const cancelButton = cancel.content.firstElementChild;
+      if (!cancelButton) return;
+      const button = cancelButton.cloneNode(true);
+      const text = (label.dataset.labelReplyingTo ?? "").replace("{name}", () => name);
+      label.replaceChildren(`${text} `, button);
+    };
+    const onReply = (event: Event) => {
+      if (scope(event.target as Element) !== scope(form)) return;
+      const target = (event as CustomEvent<{ comment: { name: string } }>).detail.comment;
+      setReply(target, target.name);
+      box.focus();
+    };
+    const onLabelClick = (event: Event) => {
+      if ((event.target as HTMLElement | null)?.closest("button")) setReply();
+    };
+    const onSubmit = (event: SubmitEvent) => {
+      event.preventDefault();
+      const body = box.value.trim();
+      if (!body) return;
+      form.dispatchEvent(new CustomEvent(BRAND_EVENTS.CommentThread.event, { bubbles: true, detail: { body, replyTo } }));
+      box.value = "";
+      setReply();
+      sync();
+    };
+
+    document.addEventListener(BRAND_EVENTS.CommentList.event, onReply);
+    label.addEventListener("click", onLabelClick);
+    form.addEventListener("submit", onSubmit);
+    box.addEventListener("input", sync);
+    sync();
+    return () => {
+      document.removeEventListener(BRAND_EVENTS.CommentList.event, onReply);
+      label.removeEventListener("click", onLabelClick);
+      form.removeEventListener("submit", onSubmit);
+      box.removeEventListener("input", sync);
+    };
+  });
+</script>

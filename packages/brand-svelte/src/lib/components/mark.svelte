@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn, styleText } from "$brand/utils.js";
+	import { cn, styleText } from "$brand/brand-utils.js";
 	import { familyMaterial } from "@hmziqrs/brand-core/site";
 	import { brandSite } from "$brand/site.js";
 	import { MARK_CLASS, ingotStyle, logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial } from "@hmziqrs/brand-core/logo";
@@ -46,7 +46,7 @@
 		)}
 		{...rest}
 	>
-		<span class="inline-flex items-baseline text-[0.42em]">{symbol}<i class="ml-[0.07em] inline-block size-[0.3em] bg-mark-square" ></i></span>
+		<span class="inline-flex items-baseline text-[0.42em]">{symbol}<i class="ms-[0.07em] inline-block size-[0.3em] bg-mark-square" ></i></span>
 	</span>
 {:else}
 	<span

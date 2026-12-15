@@ -281,7 +281,7 @@
 <Story name="WithImage" asChild>
 	<div class="flex w-full max-w-md flex-col gap-6">
 		<ItemGroup class="gap-4">
-			{#each music as song (song.title)}
+			{#each music as song, i (i)}
 				<Item variant="outline">
 					{#snippet child({ props })}
 						<a href="/" {...props}>
@@ -349,7 +349,7 @@
 <Story name="WithHeader" asChild>
 	<div class="flex w-full max-w-xl flex-col gap-6">
 		<ItemGroup class="grid grid-cols-3 gap-4">
-			{#each models as model (model.name)}
+			{#each models as model, i (i)}
 				<Item variant="outline">
 					<ItemHeader>
 						<img

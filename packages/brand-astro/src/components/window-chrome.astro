@@ -1,0 +1,18 @@
+---
+import type { WindowChromeProps } from "@hmziqrs/brand-core/props";
+import type { Root } from "#brand/types.ts";
+import { cn } from "#brand/brand-utils.ts";
+
+type Props = Root<"div", WindowChromeProps>;
+
+const { title, dots = true, class: className, ...rest } = Astro.props;
+---
+
+<div data-slot="window-chrome" class={cn("relative flex h-11 min-w-0 items-center gap-3 border-b border-foreground/10 px-4 text-sm text-foreground/70 select-none", className)} {...rest}>
+  {dots && (
+    <span aria-hidden="true" data-slot="window-chrome-dots" class="flex shrink-0 gap-2"><i class="size-3 rounded-full bg-red"></i><i class="size-3 rounded-full bg-yellow-fill"></i><i class="size-3 rounded-full bg-green"></i></span>
+  )}
+  <span data-slot="window-chrome-icon" class="flex shrink-0 items-center text-muted-foreground empty:hidden [&>svg]:size-4 [&>svg]:shrink-0"><slot name="icon" /></span>
+  <span data-slot="window-chrome-title" class="min-w-0 flex-1 truncate text-center"><slot name="title">{title}</slot></span>
+  <span data-slot="window-chrome-actions" class="flex shrink-0 items-center gap-2 empty:hidden"><slot name="actions" /></span>
+</div>

@@ -1,6 +1,9 @@
 <script lang="ts">
+	import { brandkit_kit_sidebar_title } from "$paraglide/messages/brandkit_kit_sidebar_title.js";
+	import { brandkit_kit_sidebar_mobile_description } from "$paraglide/messages/brandkit_kit_sidebar_mobile_description.js";
+	import type { SidebarLabels } from "@hmziqrs/brand-core/props";
 	import * as Sheet from "$brand/ui/sheet/index.js";
-	import { cn, type WithElementRef } from "$brand/utils.js";
+	import { cn, type WithElementRef } from "$brand/brand-utils.js";
 	import { SIDEBAR_WIDTH_MOBILE } from "./constants.js";
 	import { useSidebar } from "./context.svelte.js";
 	import type { HTMLAttributes } from "svelte/elements";
@@ -12,11 +15,13 @@
 		collapsible = "offcanvas",
 		class: className,
 		children,
+		labels,
 		...restProps
 	}: WithElementRef<HTMLAttributes<HTMLDivElement>> & {
 		side?: "left" | "right";
 		variant?: "sidebar" | "floating" | "inset";
 		collapsible?: "offcanvas" | "icon" | "none";
+		labels?: Partial<SidebarLabels>;
 	} = $props();
 
 	const sidebar = useSidebar();
@@ -48,8 +53,8 @@
 			{side}
 		>
 			<Sheet.Header class="sr-only">
-				<Sheet.Title>Sidebar</Sheet.Title>
-				<Sheet.Description>Displays the mobile sidebar.</Sheet.Description>
+				<Sheet.Title>{labels?.title ?? brandkit_kit_sidebar_title()}</Sheet.Title>
+				<Sheet.Description>{labels?.description ?? brandkit_kit_sidebar_mobile_description()}</Sheet.Description>
 			</Sheet.Header>
 			<div class="flex h-full w-full flex-col">
 				{@render children?.()}
@@ -92,7 +97,7 @@
 			<div
 				data-sidebar="sidebar"
 				data-slot="sidebar-inner"
-				class="bg-sidebar group-data-[variant=floating]:ring-sidebar-border group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:shadow-sm group-data-[variant=floating]:ring-1 flex size-full flex-col"
+				class="bg-sidebar group-data-[variant=floating]:ring-sidebar-border group-data-[variant=floating]:rounded-card group-data-[variant=floating]:shadow-raised group-data-[variant=floating]:ring-1 flex size-full flex-col"
 			>
 				{@render children?.()}
 			</div>

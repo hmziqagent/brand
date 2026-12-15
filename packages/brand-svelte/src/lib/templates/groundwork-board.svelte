@@ -4,7 +4,7 @@
 	import type { Tone } from "@hmziqrs/brand-core/tones";
 	import { Avatar, AvatarFallback } from "$brand/ui/avatar/index.js";
 	import { Progress, ProgressLabel, ProgressValue } from "$brand/ui/progress/index.js";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 
 	type Column = "todo" | "doing" | "done";
 	type Team = "Design" | "Web" | "Marketing";
@@ -43,7 +43,7 @@
 	<div class="flex flex-col gap-3 border-b px-4 py-4">
 		<Progress value={(done / tasks.length) * 100} class="gap-2">
 			<ProgressLabel class="text-sm font-medium">Launch week</ProgressLabel>
-			<ProgressValue class="ml-auto text-xs text-muted-foreground">{done} of {tasks.length} done</ProgressValue>
+			<ProgressValue class="ms-auto text-xs text-muted-foreground">{done} of {tasks.length} done</ProgressValue>
 		</Progress>
 	</div>
 	<div class="grid grid-cols-[repeat(3,minmax(10.5rem,1fr))] divide-x overflow-x-auto">

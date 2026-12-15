@@ -1,0 +1,122 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { X } from "@lucide/astro";
+import { BANNER_EVENT } from "@hmziqrs/brand-core/banner";
+import { container } from "@hmziqrs/brand-core/recipes";
+import type { BannerProps } from "@hmziqrs/brand-core/props";
+import { brandkit_common_close } from "$paraglide/messages/brandkit_common_close.js";
+import { cn, pageId } from "#brand/brand-utils.ts";
+import { Button } from "#brand/starwind/button/index.ts";
+import IconTile from "./icon-tile.astro";
+
+type Props = BannerProps & Omit<HTMLAttributes<"section">, keyof BannerProps | "children"> & { "data-slot"?: string };
+
+const {
+  variant = "card",
+  floating = false,
+  placement = "end",
+  tone,
+  title,
+  description,
+  dismissible = false,
+  persist,
+  open = true,
+  labels,
+  "data-slot": slot = "banner",
+  class: className,
+  ...rest
+} = Astro.props;
+
+const uid = pageId(Astro.locals, "banner");
+const card = variant === "card";
+const hasIcon = Astro.slots.has("icon");
+const hasHeading = Astro.slots.has("title");
+const hasBody = Astro.slots.has("default");
+const named = hasHeading || Boolean(title);
+const described = hasBody || Boolean(description);
+const places = {
+  end: "sm:end-6",
+  start: "sm:start-6",
+  center: "sm:inset-x-0 sm:mx-auto",
+} as const;
+---
+
+<section
+  data-slot={slot}
+  data-banner=""
+  data-variant={variant}
+  data-persist={persist}
+  data-event={BANNER_EVENT}
+  data-open={open ? undefined : "false"}
+  aria-labelledby={named ? `${uid}-title` : described ? `${uid}-description` : undefined}
+  hidden={!open || Boolean(persist)}
+  class={cn(
+    "bg-background text-foreground motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300",
+    card ? "relative w-full max-w-sm rounded-overlay p-6 shadow-overlay ring-1 ring-foreground/10" : "w-full border-t px-6 py-4",
+    floating && "z-50",
+    floating && (card ? cn("fixed inset-x-4 bottom-4 w-auto sm:inset-x-auto sm:bottom-6 sm:w-full", places[placement]) : "fixed inset-x-0 bottom-0"),
+    className,
+  )}
+  {...rest}
+>
+  <div data-slot="banner-inner" class={cn("flex flex-col gap-4", !card && cn("mx-auto md:flex-row md:flex-wrap md:items-center", container.wide))}>
+    <div class={cn("flex min-w-0 flex-1 items-start gap-3", card && dismissible && "pe-8")}>
+      {hasIcon && <IconTile tone={tone} data-slot="banner-icon"><slot name="icon" /></IconTile>}
+      <div data-slot="banner-content" class="flex min-w-0 flex-1 flex-col gap-1 [overflow-wrap:anywhere]">
+        {
+          hasHeading ? (
+            <h2 id={`${uid}-title`} data-slot="banner-title" class="text-sm font-medium"><slot name="title" /></h2>
+          ) : (
+            title && <h2 id={`${uid}-title`} data-slot="banner-title" class="text-sm font-medium">{title}</h2>
+          )
+        }
+        {
+          hasBody ? (
+            <div id={`${uid}-description`} data-slot="banner-description" class="text-sm text-muted-foreground"><slot /></div>
+          ) : (
+            description && <p id={`${uid}-description`} data-slot="banner-description" class="text-sm text-muted-foreground">{description}</p>
+          )
+        }
+      </div>
+    </div>
+    {Astro.slots.has("panel") && <div data-slot="banner-panel" class={cn(!card && "md:basis-full", "[&:has(>[hidden]:only-child)]:hidden")}><slot name="panel" /></div>}
+    {Astro.slots.has("actions") && <div data-slot="banner-actions" class="flex flex-wrap gap-2 md:shrink-0"><slot name="actions" /></div>}
+    {
+      dismissible && (
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          data-slot="banner-dismiss"
+          data-banner-dismiss=""
+          aria-label={labels?.dismiss ?? brandkit_common_close()}
+          class={cn("shrink-0 text-muted-foreground hover:text-foreground", card ? "absolute end-3 top-3" : "self-end md:self-center")}
+        >
+          <X class="lucide" aria-hidden="true" />
+        </Button>
+      )
+    }
+  </div>
+</section>
+
+<script>
+  import { dismissBanner, onDismissed, readDismissed } from "@hmziqrs/brand-core/banner";
+  import { mountEach } from "@hmziqrs/brand-core/page";
+
+  mountEach<HTMLElement>("[data-banner]", (root) => {
+    const key = root.dataset.persist || undefined;
+    if (key && root.dataset.open !== "false") root.hidden = readDismissed(key);
+    const dismiss = () => {
+      root.hidden = true;
+      dismissBanner(root, key);
+    };
+    const onClick = (event: MouseEvent) => {
+      if ((event.target as Element | null)?.closest("[data-banner-dismiss]")) dismiss();
+    };
+    root.addEventListener("click", onClick);
+    const stop = key ? onDismissed(key, () => (root.hidden = true)) : () => {};
+    return () => {
+      root.removeEventListener("click", onClick);
+      stop();
+    };
+  });
+</script>

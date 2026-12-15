@@ -1,22 +1,31 @@
 ---
-import { ArrowDown, ArrowRight, ArrowUpRight, Mail, MailCheck } from "@lucide/astro";
+import { ArrowDown, ArrowRight, ArrowUpRight, Info, Mail, MailCheck } from "@lucide/astro";
 import { siApple, siGithub, siLinux, siX } from "simple-icons";
 import Container from "#brand/blocks/site/container.astro";
+import HeroShell from "#brand/blocks/site/hero-shell.astro";
 import PageIntro from "#brand/blocks/site/page-intro.astro";
 import SiteLayout from "#brand/blocks/site/site-layout.astro";
 import Section from "#brand/blocks/site/section.astro";
+import SectionBlock from "#brand/blocks/site/section-block.astro";
 import SitePage from "#brand/blocks/site/site-page.astro";
 import BackLink from "#brand/blocks/site/back-link.astro";
 import ThemedImage from "#brand/components/themed-image.astro";
 import ThemeToggle from "#brand/components/theme-toggle.astro";
 import SocialIcon from "#brand/components/social-icon.astro";
 import NewsletterForm from "#brand/components/newsletter-form.astro";
+import Announcement from "#brand/components/announcement.astro";
+import Banner from "#brand/components/banner.astro";
+import LocaleSwitcher from "#brand/components/locale-switcher.astro";
+import LocalizedHead from "#brand/components/localized-head.astro";
 import ConsentBanner from "#brand/components/consent-banner.astro";
 import Turnstile from "#brand/components/turnstile.astro";
 import NewsletterBand from "#brand/blocks/sections/newsletter-band.astro";
 import BigNumbers from "#brand/blocks/site/big-numbers.astro";
 import Bullets from "#brand/blocks/site/bullets.astro";
 import ButtonLink from "#brand/blocks/site/button-link.astro";
+import FaqSection from "#brand/blocks/site/faq-section.astro";
+import PricingPage from "#brand/blocks/site/pricing-page.astro";
+import { productPricing } from "../../components/kit/pricing-data";
 import CheckList from "#brand/blocks/site/check-list.astro";
 import EmptyNote from "#brand/blocks/site/empty-note.astro";
 import Hero from "#brand/blocks/site/hero.astro";
@@ -143,7 +152,7 @@ const personalSocials = [
 
 <SiteLayout rhythm="page" nav={{ maker: "the kit" }} head={{ title: "Site blocks · the kit", description: "Every site block and content piece the Astro kit ships.", canonical: "https://example.com/kit/site" }}>
 
-  <Container>
+  <Container size="wide">
     <PageIntro class="max-w-2xl" title="Site blocks" lede="The hero and its parts, the summary and link blocks, then the content pieces that dress long-form text. Example content throughout." />
   </Container>
 
@@ -211,10 +220,44 @@ const personalSocials = [
       <p class="text-sm text-muted-foreground">Cloudflare's widget in the form's <code>captcha</code> slot, here with the always-pass test key. It follows the site theme and resets after each send.</p>
     </section>
 
+    <section id="piece-announcement" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">Announcement</h2>
+      <Announcement announcement={{ text: "Version 2 is out: offline packs and a faster search", href: "/kit/site", id: "kit-gallery-v2" }} storageKey="kit-announce" />
+      <p class="text-sm text-muted-foreground">The NavBar strip on its own. With an <code>id</code> a dismissal is remembered per announcement in every locale; without one it lasts for the page view.</p>
+    </section>
+
+    <section id="piece-banner" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">Banner</h2>
+      <Banner title="Analytics are always on" dismissible class="max-w-md">
+        <Info slot="icon" class="lucide" aria-hidden="true" />
+        We count page reads to keep the app fast. Nothing is sold or shared.
+        <Fragment slot="actions">
+          <ButtonLink href="/kit/site" size="sm" data-banner-dismiss>Got it</ButtonLink>
+        </Fragment>
+      </Banner>
+      <Banner variant="bar" title="New: offline packs" description="Download a page once and read it anywhere." dismissible />
+      <p class="text-sm text-muted-foreground">The surface ConsentBanner and the nav announcement are built on: card or bar, inline or floating, with icon, title, body, panel and actions slots. Any element with <code>data-banner-dismiss</code> closes it, and <code>persist</code> remembers the dismissal.</p>
+    </section>
+
+    <section id="piece-locale-switcher" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">LocaleSwitcher</h2>
+      <div class="flex justify-end">
+        <LocaleSwitcher path="/kit/site" />
+      </div>
+      <p class="text-sm text-muted-foreground">A disclosure of endonym links. Each link keeps the current path in its own locale, and the current locale is marked with <code>aria-current</code>.</p>
+    </section>
+
+    <section id="piece-localized-head" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">LocalizedHead</h2>
+      <LocalizedHead slot="head" path="/kit/site" canonical={false} />
+      <p class="text-sm text-muted-foreground">The canonical (self, per locale) and hreflang alternates, with x-default on the base locale. The same alternates feed <code>localizedSitemap</code>.</p>
+    </section>
+
     <section id="piece-consent-banner" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">ConsentBanner</h2>
       <ConsentBanner floating={false} storageKey="kit-consent-demo" policy="/privacy" kinds={[{ id: "analytics", label: "Analytics", body: "Counts visits so we can see which pages help." }, { id: "media", label: "Embeds", body: "Loads videos and posts from other sites." }]} class="max-w-md" />
       <ConsentBanner floating={false} storageKey="kit-consent-demo-plain" title={false} lede="This site counts visits to see which pages help." labels={{ decline: "Decline", accept: "Accept" }} class="max-w-md" />
+      <ConsentBanner floating={false} mode="notice" storageKey="kit-consent-demo-notice" policy="/privacy" class="max-w-md" />
       <p class="text-sm text-muted-foreground">In the flow here; on a site it floats in a corner until the visitor chooses, and shows only when nothing is stored. The second one has no title and its own button words (<code>title=&#123;false&#125;</code>, <code>labels</code>).</p>
     </section>
 
@@ -227,6 +270,15 @@ const personalSocials = [
       </div>
     </section>
 
+    <section id="piece-hero-shell" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">HeroShell</h2>
+      <div class="rounded-card border py-8">
+        <HeroShell class="py-12" scrim="reading">
+          <Fragment slot="heading"><h1 class="text-title font-semibold">Example headline, finished before it ships.</h1></Fragment>
+          <Fragment slot="lede"><p class="text-lede text-muted-foreground">One sentence on what this is and who it is for.</p></Fragment>
+        </HeroShell>
+      </div>
+    </section>
     <section id="piece-hero" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">Hero</h2>
       <div class="rounded-card border py-8">
@@ -384,6 +436,16 @@ const personalSocials = [
       <p class="max-w-[46rem] text-muted-foreground">The body. Example copy.</p>
       <OutlineCard slot="aside"><p class="text-sm text-muted-foreground">The aside: channels, a form, a picture.</p></OutlineCard>
     </SitePage>
+  </section>
+
+  <section id="piece-section-block" class="flex flex-col gap-4 border-t pt-8">
+    <Container size="wide"><h2 class="text-lg font-medium">SectionBlock</h2></Container>
+    <SectionBlock title="Four chores your app stops doing by hand." lede="Every tile runs the real state machine." band="gray">
+      <div class="grid gap-4 sm:grid-cols-2">
+        <p class="rounded-card p-6 ring-1 ring-foreground/10">Refetch on focus</p>
+        <p class="rounded-card p-6 ring-1 ring-foreground/10">Approve from the inbox</p>
+      </div>
+    </SectionBlock>
   </section>
 
   <section id="piece-newsletter-band" class="flex flex-col gap-4 border-t pt-8">
@@ -720,5 +782,14 @@ const personalSocials = [
       picked="ds"
     />
     <Container size="wide"><p class="text-sm text-muted-foreground">A mega title with a dot word, Tags beside the lede, then eight cards; click one to pick it.</p></Container>
+  </section>
+
+  <section id="piece-faq-section" class="flex flex-col gap-4 border-t pt-8">
+    <Container size="wide"><h2 class="text-lg font-medium">FaqSection per-item slot</h2></Container>
+    <FaqSection faq={productPricing.faq}>{(item: { q: string; a: string }) => <p class="text-sm text-foreground/85" data-demo="answer">{item.a}</p>}</FaqSection>
+  </section>
+  <section id="piece-pricing-page" class="flex flex-col gap-4 border-t pt-8">
+    <Container size="wide"><h2 class="text-lg font-medium">PricingPage per-tier slot</h2></Container>
+    <PricingPage {...productPricing} class="[--pricing-top:0px]">{(tier: (typeof productPricing.tiers)[number]) => <ButtonLink href={tier.href ?? "#"} size="lg" variant="outline" class="mt-6 w-full" data-demo="action">{tier.cta}</ButtonLink>}</PricingPage>
   </section>
 </SiteLayout>

@@ -1,9 +1,9 @@
 ---
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import type { Root } from "#brand/types.ts";
+import { container as widths } from "@hmziqrs/brand-core/recipes";
 import type { ContainerProps } from "@hmziqrs/brand-core/props";
 
-const widths = { narrow: "max-w-[46rem]", default: "max-w-5xl", wide: "max-w-[82rem]" } as const;
 
 type Props = Root<"div", ContainerProps>;
 

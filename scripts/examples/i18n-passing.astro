@@ -1,0 +1,10 @@
+---
+import { brandkit_common_copy } from "$paraglide/messages/brandkit_common_copy.js";
+import { brandkit_common_close } from "$paraglide/messages/brandkit_common_close.js";
+import { getLocale, localizeHref } from "$paraglide/runtime.js";
+const total = new Intl.NumberFormat(getLocale()).format(3);
+---
+
+<button aria-label={brandkit_common_close()} class="pe-2 border-s">{brandkit_common_copy()}</button>
+<a href={localizeHref("/docs")}>GitHub</a>
+<span>{total}</span>

@@ -18,7 +18,7 @@
 	<Segmented
 		label="Package manager"
 		value={manager}
-		onValueChange={(v) => (manager = v)}
+		onvaluechange={(v) => (manager = v)}
 		options={[
 			{ value: 'yarn', label: 'yarn' },
 			{ value: 'npm', label: 'npm' },
@@ -32,7 +32,7 @@
 		<Segmented
 			label="Billing"
 			value={billing}
-			onValueChange={(v) => (billing = v as 'monthly' | 'yearly')}
+			onvaluechange={(v) => (billing = v as 'monthly' | 'yearly')}
 			options={[
 				{ value: 'monthly', label: 'Monthly' },
 				{ value: 'yearly', label: 'Yearly, 2 months free' },

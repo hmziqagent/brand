@@ -1,15 +1,15 @@
 ---
 import type { VoxelFieldProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 
 interface Props extends VoxelFieldProps {
   class?: string;
 }
 
-const { size = 22, reach = 115, lift = 58, quiet = false, class: className } = Astro.props;
+const { size = 22, reach = 115, lift = 58, quiet = false, class: className, ...rest} = Astro.props;
 ---
 
-<div data-slot="voxel-field" data-options={JSON.stringify({ size, reach, lift, quiet })} aria-hidden="true" class={cn("absolute inset-0", className)}>
+<div data-slot="voxel-field" data-options={JSON.stringify({ size, reach, lift, quiet })} aria-hidden="true" class={cn("absolute inset-0", className)} {...rest}>
   <canvas class="absolute inset-0 h-full w-full"></canvas>
 </div>
 

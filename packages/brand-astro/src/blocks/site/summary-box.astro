@@ -1,19 +1,21 @@
 ---
 import * as recipes from "@hmziqrs/brand-core/recipes";
 import type { SummaryBoxProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import type { Root } from "#brand/types.ts";
+import { brandkit_kit_summary_box_label } from "$paraglide/messages/brandkit_kit_summary_box_label.js";
 import Marker from "#brand/components/marker.astro";
 
 type Props = Root<"div", SummaryBoxProps>;
 
-const { label = "The short version", class: className, ...rest } = Astro.props;
+const { label, labels, class: className, ...rest } = Astro.props;
+const text = label ?? labels?.label ?? brandkit_kit_summary_box_label();
 ---
 
-<div data-slot="summary-box" class={cn("rounded-card border border-primary/45 px-6 py-6", className)} {...rest}>
+<div {...rest} data-slot="summary-box" class={cn("rounded-card border border-primary/45 px-6 py-6", className)}>
   <p class={cn("mb-2 flex items-center gap-2", recipes.type.label)}>
     <Marker />
-    {label}
+    {text}
   </p>
   <div class="text-body">
     <slot />

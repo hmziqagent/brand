@@ -20,7 +20,7 @@
 
 <Story name="Post" asChild>
 	<div class="mx-auto grid max-w-[82rem] gap-x-6 gap-y-12 px-6 py-12 sm:grid-cols-2 lg:grid-cols-3">
-		{#each blogPosts.slice(2, 5) as p (p.title)}
+		{#each blogPosts.slice(2, 5) as p, i (i)}
 			<PictureCard title={p.title} dek={p.summary} art={p.art} as="h3">
 				{#snippet head()}<PostMeta post={{ ...p, updated: undefined }} tone={blogTone} />{/snippet}
 			</PictureCard>
@@ -38,7 +38,7 @@
 
 <Story name="Pair" asChild>
 	<div class="mx-auto grid max-w-[82rem] gap-x-8 gap-y-16 px-6 py-12 md:grid-cols-2">
-		{#each blogPosts.slice(0, 2) as p (p.title)}
+		{#each blogPosts.slice(0, 2) as p, i (i)}
 			<PictureCard title={p.title} dek={p.summary} art={p.art} as="h3" size="lg">
 				{#snippet head()}<PostMeta post={p} tone={blogTone} />{/snippet}
 			</PictureCard>
@@ -48,7 +48,7 @@
 
 <Story name="Without a drawing" asChild>
 	<div class="mx-auto grid max-w-[82rem] gap-x-6 gap-y-6 px-6 py-12 sm:grid-cols-2 lg:grid-cols-3">
-		{#each productPosts.slice(1, 4) as p (p.title)}
+		{#each productPosts.slice(1, 4) as p, i (i)}
 			<PictureCard title={p.title} dek={p.summary} as="h3">
 				{#snippet head()}<PostMeta post={p} tone={blogTone} />{/snippet}
 			</PictureCard>

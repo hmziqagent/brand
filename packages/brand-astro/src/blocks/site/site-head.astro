@@ -6,12 +6,16 @@ import type { SiteHeadProps } from "@hmziqrs/brand-core/props";
 import paletteCss from "@hmziqrs/brand-core/palette.css?raw";
 import systemCss from "@hmziqrs/brand-core/system.css?raw";
 import { icons as servedIcons, site } from "#brand/site.ts";
+import { getLocale } from "$paraglide/runtime.js";
 import ThemeInit from "#brand/components/theme-init.astro";
 
 export type { SiteHeadImage };
 
 export type Props = SiteHeadProps;
 
+const brandLocals = Astro.locals as { locale?: string; originalPathname?: string };
+const pageLocale = brandLocals.locale ?? getLocale();
+const ogLocale = pageLocale === "en" ? site.locale : pageLocale;
 const {
   title = site.name,
   image,
@@ -23,7 +27,7 @@ const {
   site: siteAlias,
   url,
   canonical,
-  pathname = Astro.url.pathname,
+  pathname = brandLocals.originalPathname ?? Astro.url.pathname,
   base = import.meta.env.BASE_URL,
   ...page
 } = Astro.props;
@@ -51,7 +55,7 @@ const result = headTags(
   {
     name: roster?.name ?? site.name,
     description: site.description,
-    locale: site.locale,
+    locale: ogLocale,
     twitter: xHandle || creator ? { site: xHandle, creator } : undefined,
     og: site.og,
     feeds: feedList(site.feeds),

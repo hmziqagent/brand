@@ -12,6 +12,6 @@
 	}: ButtonLinkProps & Omit<ButtonProps, keyof ButtonLinkProps> = $props();
 </script>
 
-<Button {href} {variant} {size} class={className} {...rest}>
+<Button {href} {variant} {size} class={className} {...rest} data-slot="button-link">
 	{@render children?.()}
 </Button>

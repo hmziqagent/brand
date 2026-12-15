@@ -2,12 +2,20 @@
 import SidebarPrimitive from "@starwind-ui/astro/sidebar";
 import { PanelLeft } from "@lucide/astro";
 import type { ComponentProps } from "astro/types";
+import { brandkit_kit_sidebar_toggle } from "$paraglide/messages/brandkit_kit_sidebar_toggle.js";
 import { Button } from "../button";
 import { sidebarTrigger } from "./variants";
 
-type Props = ComponentProps<typeof Button>;
+type SidebarTriggerLabels = {
+  toggle: string;
+};
 
-const { size = "icon-sm", variant = "ghost", class: className, ...rest } = Astro.props;
+type Props = ComponentProps<typeof Button> & {
+  labels?: Partial<SidebarTriggerLabels>;
+};
+
+const { size = "icon-sm", variant = "ghost", class: className, labels, ...rest } = Astro.props;
+const toggleLabel = labels?.toggle ?? brandkit_kit_sidebar_toggle();
 ---
 
 <SidebarPrimitive.Trigger asChild={true}>
@@ -16,7 +24,7 @@ const { size = "icon-sm", variant = "ghost", class: className, ...rest } = Astro
     size={size}
     class={sidebarTrigger({ class: className })}
     data-sidebar="trigger"
-    aria-label="Toggle Sidebar"
+    aria-label={toggleLabel}
     {...rest}
     data-slot="sidebar-trigger"
   >
@@ -24,6 +32,6 @@ const { size = "icon-sm", variant = "ghost", class: className, ...rest } = Astro
       <PanelLeft aria-hidden="true" />
     </slot>
 
-    <span class="sr-only">Toggle Sidebar</span>
+    <span class="sr-only">{toggleLabel}</span>
   </Button>
 </SidebarPrimitive.Trigger>

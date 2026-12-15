@@ -1,7 +1,7 @@
 <script lang="ts">
 	import * as Sidebar from "$brand/ui/sidebar/index.js";
 	import { useSidebar } from "$brand/ui/sidebar/index.js";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import { isActive } from "@hmziqrs/brand-core/app/nav";
 	import type { NavGroup, NavItem } from "./types.js";
 
@@ -34,13 +34,13 @@
 	const row = "text-muted-foreground hover:bg-muted hover:text-foreground data-active:bg-muted data-active:text-foreground";
 </script>
 
-{#each nav as group (group.label ?? group.items[0]?.href)}
+{#each nav as group, gi (gi)}
 	<Sidebar.Group>
 		{#if group.label}
 			<Sidebar.GroupLabel>{group.label}</Sidebar.GroupLabel>
 		{/if}
 		<Sidebar.Menu>
-			{#each group.items as item (item.href)}
+			{#each group.items as item, i (i)}
 				<Sidebar.MenuItem>
 					{@const active = selfActive(item)}
 					{@const Icon = item.icon}
@@ -64,7 +64,7 @@
 					{/if}
 					{#if open(item)}
 						<Sidebar.MenuSub>
-							{#each item.items ?? [] as sub (sub.href)}
+							{#each item.items ?? [] as sub, i (i)}
 								{@const subActive = isActive(sub.href, currentPath, sub.exact)}
 								<Sidebar.MenuSubItem>
 									<Sidebar.MenuSubButton

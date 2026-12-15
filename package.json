@@ -53,7 +53,7 @@
     "fmt": "oxfmt",
     "check:fmt": "oxfmt --check",
     "lint": "bun scripts/ensure-built.ts && bun run --cwd packages/brand-astro astro sync >/dev/null && bun run --cwd apps/site astro sync >/dev/null && bun run --cwd boilerplates/astro-app astro sync >/dev/null && bun run --cwd packages/brand-svelte svelte-kit sync >/dev/null && bun run --cwd boilerplates/svelte-app svelte-kit sync >/dev/null && oxlint --type-aware --deny-warnings --report-unused-disable-directives-severity=error && bun scripts/lint-brand.ts",
-    "check": "bun run check:fmt && bun run lint && bun run typecheck && bun run test && bun run check:kit && bun run check:contrast && bun run check:assets && bun run check:parity && bun run check:registries && bun run check:markup && bun run check:packed && bun run check:shader-posters",
+    "check": "bun run check:fmt && bun run lint && bun run check:i18n && bun run typecheck && bun run test && bun run check:kit && bun run check:contrast && bun run check:assets && bun run check:parity && bun run check:registries && bun run check:markup && bun run check:packed && bun run check:shader-posters",
     "check:kit": "bun run --parallel 'check:kit:*'",
     "check:kit:svelte": "bun run --filter @hmziqrs/brand-svelte check",
     "check:kit:app": "bun run --filter svelte-app check",
@@ -67,9 +67,13 @@
     "registry:build": "bun scripts/generator/build-registries.ts",
     "compare": "bun scripts/compare.ts",
     "release": "bun scripts/release.ts",
-    "release:dry": "bun scripts/release.ts --dry-run"
+    "release:dry": "bun scripts/release.ts --dry-run",
+    "check:i18n-fixture": "bun scripts/check-i18n-fixture.ts",
+    "check:i18n": "bun packages/brand-check/bin/brand.ts i18n --project i18n/project.inlang --outdir i18n/paraglide --term search --strict"
   },
   "devDependencies": {
+    "@inlang/paraglide-js": "3.5.1",
+    "@inlang/plugin-message-format": "4.6.4",
     "@resvg/resvg-js": "2.6.2",
     "@types/bun": "^1.4.4",
     "@types/node": "^26.6.5",

@@ -1,4 +1,7 @@
 ---
+import { getLocale, getTextDirection } from "$paraglide/runtime.js";
+const htmlLang = getLocale();
+const htmlDir = getTextDirection(htmlLang);
 import roster from "../../../../../../packages/brand-roster/pieces.json";
 import fixtures from "../../../../../../packages/brand-roster/markup-fixtures.json";
 import { markupFunction } from "../../../../../../packages/brand-roster/markup-functions.ts";
@@ -23,7 +26,7 @@ const { default: body, ...named } = fixture?.slots ?? {};
 const wrap = fixture?.wrap;
 ---
 
-<html lang="en">
+<html lang={htmlLang} dir={htmlDir}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

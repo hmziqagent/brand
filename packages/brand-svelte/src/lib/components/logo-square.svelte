@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { styleText } from "$brand/utils.js";
+	import { styleText } from "$brand/brand-utils.js";
 	import type { LogoColor, LogoLook } from "@hmziqrs/brand-core/logo";
 	import { squareStyle } from "./logo-style.js";
 

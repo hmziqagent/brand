@@ -218,7 +218,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-    padding-left: 0;
+    padding-inline-start: 0;
   }
 
   [data-slot="prose"]
@@ -256,7 +256,7 @@
       )
     ) {
     position: relative;
-    padding-left: 1.25rem;
+    padding-inline-start: 1.25rem;
   }
 
   [data-slot="prose"]
@@ -278,7 +278,7 @@
     content: "";
     position: absolute;
     top: 0.62em;
-    left: 0;
+    inset-inline-start: 0;
     width: 0.5rem;
     height: 0.5rem;
     border: 1.75px solid var(--primary);
@@ -301,7 +301,7 @@
       )
     ) {
     list-style: decimal;
-    padding-left: 1.25rem;
+    padding-inline-start: 1.25rem;
   }
 
   [data-slot="prose"]
@@ -320,7 +320,7 @@
         [data-slot]:not([data-slot^="table"], [data-slot^="alert"])
       )
     ) {
-    padding-left: 0.25rem;
+    padding-inline-start: 0.25rem;
   }
 
   [data-slot="prose"]
@@ -495,7 +495,7 @@
       )
     ) {
     position: relative;
-    padding-left: 1.25rem;
+    padding-inline-start: 1.25rem;
     font-size: var(--prose-size);
     line-height: 1.5;
     font-weight: var(--font-weight-medium);
@@ -521,7 +521,7 @@
     content: "";
     position: absolute;
     top: 0.45em;
-    left: 0;
+    inset-inline-start: 0;
     width: 0.5rem;
     height: 0.5rem;
     border: 1.75px solid var(--primary);
@@ -627,7 +627,7 @@
     ) {
     width: 100%;
     border-collapse: collapse;
-    text-align: left;
+    text-align: start;
     font-size: var(--text-sm);
   }
 

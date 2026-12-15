@@ -6,7 +6,7 @@ export const combobox = tv({
 
 export const comboboxClear = tv({
   base: [
-    "text-muted-foreground hover:text-foreground inline-flex shrink-0 items-center justify-center rounded-sm transition-colors outline-none",
+    "text-muted-foreground hover:text-foreground inline-flex shrink-0 items-center justify-center rounded-control transition-colors outline-none",
     "focus-visible:ring-outline/50 focus-visible:ring-2",
     "disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50",
     "[&>svg]:size-4 [&>svg]:shrink-0",
@@ -16,10 +16,8 @@ export const comboboxClear = tv({
 export const comboboxContent = tv({
   base: [
     "bg-popover text-popover-foreground z-50 min-w-[8rem] overflow-hidden rounded-overlay border shadow-overlay",
-    "data-[state=open]:animate-in fade-in zoom-in-95 outline-none",
-    "data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards fade-out zoom-out-95",
-    "data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2",
-    "data-[side=right]:slide-in-from-left-2 data-[side=left]:slide-in-from-right-2",
+    "data-[state=open]:animate-in fade-in outline-none",
+    "data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards fade-out",
     "origin-(--transform-origin) pointer-events-auto fixed isolate w-(--anchor-width) will-change-transform",
   ],
   variants: {
@@ -48,7 +46,7 @@ export const comboboxGroupLabel = tv({
 
 export const comboboxInput = tv({
   base: [
-    "placeholder:text-muted-foreground text-foreground flex h-full min-w-0 flex-1 appearance-none rounded-none border-0 bg-transparent py-1 pr-1 pl-3 shadow-none outline-none ring-0",
+    "placeholder:text-muted-foreground text-foreground flex h-full min-w-0 flex-1 appearance-none rounded-none border-0 bg-transparent py-1 pe-1 ps-3 shadow-none outline-none ring-0",
     "focus-visible:ring-0 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50",
     "data-error-visible:text-error data-error-visible:ring-0",
   ],
@@ -58,7 +56,7 @@ export const comboboxInputGroup = tv({
   base: [
     "w-auto transition-[color,box-shadow] focus-within:border-outline focus-within:ring-outline/50 focus-within:transition-none focus-within:ring-3",
     "has-[[data-slot=combobox-input][data-error-visible]]:border-error has-[[data-slot=combobox-input][data-error-visible]]:ring-error/40",
-    "[&>[data-align=inline-end]:has(>div>button)]:-mr-1",
+    "[&>[data-align=inline-end]:has(>div>button)]:-me-1",
   ],
   variants: {
     size: {
@@ -74,13 +72,13 @@ export const comboboxInputGroup = tv({
 
 export const comboboxItem = tv({
   base: [
-    "data-highlighted:bg-accent data-highlighted:text-accent-foreground focus:bg-accent focus:text-accent-foreground relative flex w-full cursor-default items-center gap-2 rounded-sm py-2 pr-8 pl-2 outline-none select-none",
+    "data-highlighted:bg-accent data-highlighted:text-accent-foreground focus:bg-accent focus:text-accent-foreground relative flex w-full cursor-default items-center gap-2 rounded-control py-2 pe-8 ps-2 outline-none select-none",
     "data-disabled:pointer-events-none data-disabled:opacity-50",
     "group/combobox-item [&>svg]:size-4 [&>svg]:shrink-0",
   ],
   variants: {
     inset: {
-      true: "pl-8",
+      true: "ps-8",
     },
     disabled: {
       true: "pointer-events-none opacity-50",
@@ -94,7 +92,7 @@ export const comboboxItem = tv({
 
 export const comboboxItemIndicator = tv({
   base: [
-    "pointer-events-none absolute right-2 flex size-4 items-center justify-center opacity-0 transition-opacity",
+    "pointer-events-none absolute end-2 flex size-4 items-center justify-center opacity-0 transition-opacity",
     "data-[state=checked]:opacity-100 data-visible:opacity-100 data-hidden:opacity-0",
     "[&>svg]:size-4 [&>svg]:shrink-0",
   ],

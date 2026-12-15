@@ -1,25 +1,25 @@
 ---
+import type { HTMLAttributes } from "astro/types";
 import type { StepsSectionProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
-import Container from "#brand/blocks/site/container.astro";
 import StepCards from "#brand/components/step-cards.astro";
+import SectionBlock from "#brand/blocks/site/section-block.astro";
 import SectionHead from "./section-head.astro";
 
-interface Props extends StepsSectionProps {
+interface Props extends StepsSectionProps, Omit<HTMLAttributes<"section">, keyof StepsSectionProps | "class"> {
   class?: string;
 }
 
-const { title, accent, lede, steps, class: className } = Astro.props;
+const { title, accent, lede, steps, class: className, ...rest } = Astro.props;
 ---
 
-<section data-slot="steps-section" class={cn("py-24 sm:py-32", className)}>
-  <Container size="wide">
+<SectionBlock {...rest} data-slot="steps-section" class={className}>
+  <Fragment slot="head">
     <SectionHead title={title} accent={accent} lede={lede}>
       {Astro.slots.has("actions") && <slot name="actions" slot="aside" />}
     </SectionHead>
-    <StepCards steps={steps} class="mt-12 md:mt-16">
-      {steps.map((_, i) => <slot name={`demo-${i + 1}`} slot={`demo-${i + 1}`} />)}
-    </StepCards>
-    <slot />
-  </Container>
-</section>
+  </Fragment>
+  <StepCards steps={steps}>
+    {steps.map((_, i) => <slot name={`demo-${i + 1}`} slot={`demo-${i + 1}`} />)}
+  </StepCards>
+  <slot />
+</SectionBlock>

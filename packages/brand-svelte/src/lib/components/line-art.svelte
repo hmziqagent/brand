@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
 	import { followLineArt, lineArt, lineArtStroke } from "@hmziqrs/brand-core/motion/line-art";
 	import type { LineArtProps } from "@hmziqrs/brand-core/props";
@@ -9,6 +9,7 @@
 		fit = false,
 		held = false,
 		class: className,
+		...rest
 	}: LineArtProps & { class?: string } = $props();
 
 	let svg: SVGSVGElement | undefined = $state();
@@ -35,7 +36,7 @@
 	});
 </script>
 
-<svg bind:this={svg} data-slot="line-art" data-kind={kind} viewBox="0 0 320 200" class={cn("absolute inset-0 h-full w-full", className)} aria-hidden="true" fill="none" {...stroke}>
+<svg bind:this={svg} data-slot="line-art" data-kind={kind} viewBox="0 0 320 200" class={cn("absolute inset-0 h-full w-full", className)} aria-hidden="true" fill="none" {...stroke} {...rest}>
 	{#each shapes as s, i (i)}
 		<svelte:element this={s.tag} xmlns="http://www.w3.org/2000/svg" {...s.attrs} class={s.class} style={s.style} />
 	{/each}

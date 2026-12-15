@@ -1,6 +1,8 @@
 <script lang="ts">
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import { monotonePath, niceTicks } from "@hmziqrs/brand-core/charts";
+	import { formatNumber } from "@hmziqrs/brand-core/i18n/format";
+	import { brandLocale } from "$brand/i18n.js";
 
 	type Point = { label: string; value: number; previous?: number };
 
@@ -8,7 +10,7 @@
 		points,
 		label,
 		height = 160,
-		format = (n: number) => n.toLocaleString("en-US"),
+		format = (n: number) => formatNumber(n, brandLocale()),
 		axis = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1)}k` : `${n}`),
 		names = ["This period", "Previous"],
 		class: className,
@@ -89,7 +91,7 @@
 		onkeydown={key}
 	>
 		<svg {width} {height} aria-hidden="true" class="overflow-visible">
-			{#each ticks as t (t)}
+			{#each ticks as t, ti (ti)}
 				<line x1={axisW} x2={axisW + plotW} y1={yAt(t)} y2={yAt(t)} stroke="var(--border)" />
 				<text x={axisW - 8} y={yAt(t)} text-anchor="end" dominant-baseline="central" font-size="11" fill="var(--muted-foreground)">{axis(t)}</text>
 			{/each}

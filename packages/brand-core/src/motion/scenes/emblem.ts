@@ -1,25 +1,6 @@
-import {
-  AmbientLight,
-  BufferGeometry,
-  MeshStandardMaterial,
-  ConeGeometry,
-  CylinderGeometry,
-  DirectionalLight,
-  ExtrudeGeometry,
-  Float32BufferAttribute,
-  Group,
-  HemisphereLight,
-  LatheGeometry,
-  Mesh,
-  PlaneGeometry,
-  ShadowMaterial,
-  Shape,
-  SphereGeometry,
-  TorusGeometry,
-  Vector2,
-  type Material,
-} from "three";
-import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import * as THREE from "three";
+import * as THREE_RoundedBoxGeometry from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import type { Material } from "three";
 import { lit, type SceneBuilder } from "./stage.ts";
 
 export const emblemShapes = ["claude", "globe", "star", "hourglass"] as const;
@@ -31,10 +12,10 @@ const easeInOut = (p: number) => (p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 /
 const clamp = (p: number) => Math.min(1, Math.max(0, p));
 
 function cream(roughness: number) {
-  return new MeshStandardMaterial({ color: 0xf6efe4, roughness, metalness: 0 });
+  return new THREE.MeshStandardMaterial({ color: 0xf6efe4, roughness, metalness: 0 });
 }
 
-function shadow(mesh: Mesh) {
+function shadow(mesh: THREE.Mesh) {
   mesh.castShadow = true;
   mesh.receiveShadow = true;
   return mesh;
@@ -43,14 +24,14 @@ function shadow(mesh: Mesh) {
 const RAYS = [1, 0.78, 0.92, 0.7, 0.96, 0.82, 1, 0.74, 0.9, 0.8, 0.95, 0.72];
 
 function ray(length: number) {
-  const shape = new Shape();
+  const shape = new THREE.Shape();
   const tip = 0.05;
   shape.moveTo(-0.018, 0);
   shape.lineTo(-tip, length - tip);
   shape.absarc(0, length - tip, tip, Math.PI, 0, true);
   shape.lineTo(0.018, 0);
   shape.closePath();
-  return new ExtrudeGeometry(shape, {
+  return new THREE.ExtrudeGeometry(shape, {
     depth: 0.06,
     bevelEnabled: true,
     bevelThickness: 0.025,
@@ -61,11 +42,15 @@ function ray(length: number) {
 }
 
 function claude() {
-  const group = new Group();
-  group.add(shadow(new Mesh(new RoundedBoxGeometry(1.9, 1.9, 0.42, 6, 0.36), lit("accent", 1, 0.4))));
+  const group = new THREE.Group();
+  group.add(
+    shadow(
+      new THREE.Mesh(new THREE_RoundedBoxGeometry.RoundedBoxGeometry(1.9, 1.9, 0.42, 6, 0.36), lit("accent", 1, 0.4)),
+    ),
+  );
   const glyph = cream(0.45);
   RAYS.forEach((length, i) => {
-    const mesh = shadow(new Mesh(ray(length * 0.74), glyph));
+    const mesh = shadow(new THREE.Mesh(ray(length * 0.74), glyph));
     mesh.rotation.z = (i / RAYS.length) * Math.PI * 2 + (i % 2 ? 0.06 : -0.04);
     mesh.position.z = 0.2;
     group.add(mesh);
@@ -88,17 +73,17 @@ function facetedStar(outer: number, inner: number, depth: number, points = 5) {
     const b = ring[(i + 1) % ring.length] ?? [0, 0, 0];
     positions.push(...front, ...a, ...b, ...back, ...b, ...a);
   }
-  const geometry = new BufferGeometry();
-  geometry.setAttribute("position", new Float32BufferAttribute(positions, 3));
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
   geometry.computeVertexNormals();
   return geometry;
 }
 
 function star() {
-  const group = new Group();
+  const group = new THREE.Group();
   const gem = lit("accent", 1, 0.35);
   gem.flatShading = true;
-  group.add(shadow(new Mesh(facetedStar(1, 0.44, 0.34), gem)));
+  group.add(shadow(new THREE.Mesh(facetedStar(1, 0.44, 0.34), gem)));
   group.userData.sparkles = scatter(group, [
     { x: 0.95, y: 0.74, z: 0.2, s: 0.3 },
     { x: -1, y: 0.42, z: -0.1, s: 0.2 },
@@ -107,11 +92,11 @@ function star() {
   return group;
 }
 
-function scatter(group: Group, spots: { x: number; y: number; z: number; s: number }[]) {
+function scatter(group: THREE.Group, spots: { x: number; y: number; z: number; s: number }[]) {
   const glint = cream(0.3);
   glint.flatShading = true;
   return spots.map(({ x, y, z, s }, i) => {
-    const mesh = new Mesh(facetedStar(s, s * 0.28, s * 0.3, 4), glint);
+    const mesh = new THREE.Mesh(facetedStar(s, s * 0.28, s * 0.3, 4), glint);
     mesh.position.set(x, y, z);
     mesh.userData.phase = i * 1.3;
     group.add(mesh);
@@ -119,24 +104,24 @@ function scatter(group: Group, spots: { x: number; y: number; z: number; s: numb
   });
 }
 
-function glowing(material: MeshStandardMaterial, strength: number) {
-  return (mesh: Mesh) => {
+function glowing(material: THREE.MeshStandardMaterial, strength: number) {
+  return (mesh: THREE.Mesh) => {
     mesh.onBeforeRender = () => material.emissive.copy(material.color).multiplyScalar(strength);
     return mesh;
   };
 }
 
 function browser(card: Material, bar: Material, text: Material) {
-  const group = new Group();
-  group.add(shadow(new Mesh(new RoundedBoxGeometry(0.66, 0.46, 0.06, 3, 0.05), card)));
-  const top = new Mesh(new RoundedBoxGeometry(0.58, 0.08, 0.02, 2, 0.01), bar);
+  const group = new THREE.Group();
+  group.add(shadow(new THREE.Mesh(new THREE_RoundedBoxGeometry.RoundedBoxGeometry(0.66, 0.46, 0.06, 3, 0.05), card)));
+  const top = new THREE.Mesh(new THREE_RoundedBoxGeometry.RoundedBoxGeometry(0.58, 0.08, 0.02, 2, 0.01), bar);
   top.position.set(0, 0.15, 0.035);
   group.add(top);
   for (const [width, y] of [
     [0.4, 0.02],
     [0.28, -0.08],
   ] as const) {
-    const line = new Mesh(new RoundedBoxGeometry(width, 0.035, 0.015, 2, 0.008), text);
+    const line = new THREE.Mesh(new THREE_RoundedBoxGeometry.RoundedBoxGeometry(width, 0.035, 0.015, 2, 0.008), text);
     line.position.set(-0.22 + width / 2, y, 0.035);
     group.add(line);
   }
@@ -144,18 +129,18 @@ function browser(card: Material, bar: Material, text: Material) {
 }
 
 function globe() {
-  const group = new Group();
-  group.add(shadow(new Mesh(new SphereGeometry(0.74, 64, 48), lit("ink", 0.12, 0.55))));
+  const group = new THREE.Group();
+  group.add(shadow(new THREE.Mesh(new THREE.SphereGeometry(0.74, 64, 48), lit("ink", 0.12, 0.55))));
   const band = lit("ink", 0.32, 0.5);
   for (const lat of [-0.56, -0.3, 0, 0.3, 0.56]) {
     const r = Math.sqrt(0.74 ** 2 - lat ** 2) + 0.004;
-    const ring = new Mesh(new TorusGeometry(r, 0.012, 8, 96), band);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.012, 8, 96), band);
     ring.rotation.x = Math.PI / 2;
     ring.position.y = lat;
     group.add(ring);
   }
   for (let i = 0; i < 6; i++) {
-    const ring = new Mesh(new TorusGeometry(0.744, 0.012, 8, 96), band);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.744, 0.012, 8, 96), band);
     ring.rotation.y = (i / 6) * Math.PI;
     group.add(ring);
   }
@@ -169,21 +154,21 @@ function globe() {
     [5.5, 0.55],
   ];
   for (const [lon = 0, lat = 0] of cities) {
-    const dot = new Mesh(new SphereGeometry(0.045, 16, 12), accent);
+    const dot = new THREE.Mesh(new THREE.SphereGeometry(0.045, 16, 12), accent);
     dot.position.set(Math.cos(lat) * Math.cos(lon) * 0.75, Math.sin(lat) * 0.75, Math.cos(lat) * Math.sin(lon) * 0.75);
     group.add(dot);
   }
-  const orbit = new Group();
+  const orbit = new THREE.Group();
   orbit.rotation.set(0.32, 0, 0.18);
-  const path = new Mesh(new TorusGeometry(1.12, 0.008, 8, 128), lit("ink", 0.3, 0.6));
+  const path = new THREE.Mesh(new THREE.TorusGeometry(1.12, 0.008, 8, 128), lit("ink", 0.3, 0.6));
   path.rotation.x = Math.PI / 2;
   orbit.add(path);
-  const spin = new Group();
+  const spin = new THREE.Group();
   orbit.add(spin);
   const card = cream(0.5);
   for (let i = 0; i < 3; i++) {
     const a = (i / 3) * Math.PI * 2;
-    const holder = new Group();
+    const holder = new THREE.Group();
     holder.position.set(Math.cos(a) * 1.12, 0, Math.sin(a) * 1.12);
     const site = browser(card, accent, lit("ink", 0.35, 0.6));
     holder.add(site);
@@ -199,53 +184,53 @@ const BULB = 0.62;
 const NECK = 0.06;
 
 function hourglass() {
-  const group = new Group();
-  const glass = new Group();
+  const group = new THREE.Group();
+  const glass = new THREE.Group();
   group.add(glass);
   const stone = lit("ink", 0.14, 0.7);
   const frame = lit("ink", 0.45, 0.6);
-  const profile: Vector2[] = [];
+  const profile: THREE.Vector2[] = [];
   for (let i = 0; i <= 24; i++) {
     const y = -BULB + (i / 24) * BULB * 2;
     const u = Math.abs(y) / BULB;
-    profile.push(new Vector2(NECK + 0.42 * Math.sin(Math.min(1, u * 1.08) * Math.PI * 0.5) ** 1.4, y));
+    profile.push(new THREE.Vector2(NECK + 0.42 * Math.sin(Math.min(1, u * 1.08) * Math.PI * 0.5) ** 1.4, y));
   }
   stone.transparent = true;
   stone.opacity = 0.55;
-  const body = new Mesh(new LatheGeometry(profile, 48), stone);
+  const body = new THREE.Mesh(new THREE.LatheGeometry(profile, 48), stone);
   glass.add(body);
   const sandMaterial = lit("accent", 1, 0.45);
   const glow = glowing(sandMaterial, 0.45);
   for (const y of [-1, 1]) {
-    const cap = shadow(new Mesh(new CylinderGeometry(0.6, 0.6, 0.14, 48), frame));
+    const cap = shadow(new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 0.14, 48), frame));
     cap.position.y = y * (BULB + 0.07);
     glass.add(cap);
-    const trim = glow(new Mesh(new TorusGeometry(0.6, 0.022, 10, 64), sandMaterial));
+    const trim = glow(new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.022, 10, 64), sandMaterial));
     trim.rotation.x = Math.PI / 2;
     trim.position.y = y * (BULB + 0.07);
     glass.add(trim);
   }
   for (let i = 0; i < 3; i++) {
     const a = (i / 3) * Math.PI * 2;
-    const post = shadow(new Mesh(new CylinderGeometry(0.035, 0.035, BULB * 2, 12), frame));
+    const post = shadow(new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, BULB * 2, 12), frame));
     post.position.set(Math.cos(a) * 0.5, 0, Math.sin(a) * 0.5);
     glass.add(post);
   }
   const height = BULB * 0.72;
-  const cone = new ConeGeometry(0.36, height, 40);
+  const cone = new THREE.ConeGeometry(0.36, height, 40);
   const make = (dir: 1 | -1) => {
-    const mesh = glow(new Mesh(cone, sandMaterial));
+    const mesh = glow(new THREE.Mesh(cone, sandMaterial));
     mesh.castShadow = true;
     if (dir === 1) mesh.rotation.z = Math.PI;
     glass.add(mesh);
     return { mesh, dir };
   };
   const piles = [make(-1), make(1)];
-  const stream = glow(new Mesh(new CylinderGeometry(0.014, 0.014, BULB * 1.1, 8), sandMaterial));
+  const stream = glow(new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, BULB * 1.1, 8), sandMaterial));
   glass.add(stream);
-  const grain = new SphereGeometry(0.026, 10, 8);
+  const grain = new THREE.SphereGeometry(0.026, 10, 8);
   const grains = Array.from({ length: GRAINS }, (_, i) => {
-    const mesh = glow(new Mesh(grain, sandMaterial));
+    const mesh = glow(new THREE.Mesh(grain, sandMaterial));
     mesh.userData.drift = ((i * 7) % 5) / 5 - 0.4;
     glass.add(mesh);
     return mesh;
@@ -259,11 +244,17 @@ function hourglass() {
   return group;
 }
 
-type Hourglass = { glass: Group; piles: { mesh: Mesh; dir: 1 | -1 }[]; stream: Mesh; grains: Mesh[]; height: number };
+type Hourglass = {
+  glass: THREE.Group;
+  piles: { mesh: THREE.Mesh; dir: 1 | -1 }[];
+  stream: THREE.Mesh;
+  grains: THREE.Mesh[];
+  height: number;
+};
 
 const GRAINS = 7;
 
-function fall(grains: Mesh[], time: number, down: number, running: boolean) {
+function fall(grains: THREE.Mesh[], time: number, down: number, running: boolean) {
   grains.forEach((mesh, i) => {
     const p = (time * 1.4 + i / grains.length) % 1;
     mesh.visible = running;
@@ -272,7 +263,7 @@ function fall(grains: Mesh[], time: number, down: number, running: boolean) {
   });
 }
 
-function setPile({ mesh, dir }: { mesh: Mesh; dir: 1 | -1 }, height: number, fill: number, fromBase: boolean) {
+function setPile({ mesh, dir }: { mesh: THREE.Mesh; dir: 1 | -1 }, height: number, fill: number, fromBase: boolean) {
   const s = Math.max(0.001, fill);
   mesh.scale.setScalar(s);
   const base = dir * (BULB - 0.02);
@@ -285,15 +276,15 @@ function setPile({ mesh, dir }: { mesh: Mesh; dir: 1 | -1 }, height: number, fil
 const FLOW = 3.2;
 const TURN = 0.8;
 
-function orbitSites(spin: Group, object: Group, time: number) {
+function orbitSites(spin: THREE.Group, object: THREE.Group, time: number) {
   spin.rotation.y = -time * 0.5 - 0.6;
   for (const holder of spin.children) {
-    const site = holder.userData.site as Group | undefined;
+    const site = holder.userData.site as THREE.Group | undefined;
     if (site) site.rotation.y = -spin.rotation.y - object.rotation.y;
   }
 }
 
-function twinkle(sparkles: Mesh[], time: number, moving: boolean) {
+function twinkle(sparkles: THREE.Mesh[], time: number, moving: boolean) {
   for (const sparkle of sparkles) {
     const phase = sparkle.userData.phase as number;
     sparkle.scale.setScalar(moving ? 0.55 + 0.45 * Math.abs(Math.sin(time * 1.6 + phase)) : 1);
@@ -321,7 +312,7 @@ function pour(sand: Hourglass, time: number, moving: boolean) {
 
 export const emblem: SceneBuilder = ({ scene, host, settings, moving }) => {
   const shape = emblemShapes.includes(settings?.shape as EmblemShape) ? (settings?.shape as EmblemShape) : "star";
-  const pointer = new Vector2();
+  const pointer = new THREE.Vector2();
   const tilt = { x: 0, y: 0 };
   let inside = false;
   const move = (event: PointerEvent) => {
@@ -341,11 +332,11 @@ export const emblem: SceneBuilder = ({ scene, host, settings, moving }) => {
   window.addEventListener("pointermove", move, { passive: true });
   document.addEventListener("pointerleave", away);
 
-  const root = new Group();
+  const root = new THREE.Group();
   root.rotation.set(0.22, 0, 0);
   scene.add(root);
-  scene.add(new HemisphereLight(0xffffff, 0x808080, 1.1), new AmbientLight(0xffffff, 0.35));
-  const sun = new DirectionalLight(0xffffff, 2.2);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x808080, 1.1), new THREE.AmbientLight(0xffffff, 0.35));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.2);
   sun.position.set(-1.6, 8, 3);
   sun.castShadow = true;
   sun.shadow.mapSize.set(512, 512);
@@ -354,7 +345,7 @@ export const emblem: SceneBuilder = ({ scene, host, settings, moving }) => {
   Object.assign(sun.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 0.5, far: 20 });
   root.add(sun, sun.target);
 
-  const floor = new Mesh(new PlaneGeometry(8, 8), new ShadowMaterial({ opacity: 0.22 }));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.ShadowMaterial({ opacity: 0.22 }));
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = FLOOR;
   floor.receiveShadow = true;
@@ -362,8 +353,8 @@ export const emblem: SceneBuilder = ({ scene, host, settings, moving }) => {
 
   const object =
     shape === "claude" ? claude() : shape === "globe" ? globe() : shape === "hourglass" ? hourglass() : star();
-  const spin = object.userData.spin as Group | undefined;
-  const sparkles = object.userData.sparkles as Mesh[] | undefined;
+  const spin = object.userData.spin as THREE.Group | undefined;
+  const sparkles = object.userData.sparkles as THREE.Mesh[] | undefined;
   const sand = object.userData.hourglass as Hourglass | undefined;
   root.add(object);
 

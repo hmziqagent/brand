@@ -1,6 +1,6 @@
-import { Group, Mesh, Shape, ShapeGeometry } from "three";
-import { Line2 } from "three/examples/jsm/lines/Line2.js";
-import { LineGeometry } from "three/examples/jsm/lines/LineGeometry.js";
+import * as THREE from "three";
+import * as THREE_Line2 from "three/examples/jsm/lines/Line2.js";
+import * as THREE_LineGeometry from "three/examples/jsm/lines/LineGeometry.js";
 import { flat, line, type SceneBuilder } from "./stage.ts";
 
 const WIDTH = 4.2;
@@ -10,7 +10,7 @@ const COUNT = 7;
 const GAP = 0.46;
 
 function card() {
-  const shape = new Shape();
+  const shape = new THREE.Shape();
   const [x, y] = [-WIDTH / 2, -DEPTH / 2];
   shape.moveTo(x + CORNER, y);
   shape.lineTo(x + WIDTH - CORNER, y);
@@ -25,7 +25,7 @@ function card() {
 }
 
 export const layers: SceneBuilder = ({ scene, random }) => {
-  const stack = new Group();
+  const stack = new THREE.Group();
   scene.add(stack);
 
   const shape = card();
@@ -39,10 +39,13 @@ export const layers: SceneBuilder = ({ scene, random }) => {
   const strong = line("accent", 2.5);
 
   const cards = Array.from({ length: COUNT }, (_, i) => {
-    const plate = new Group();
-    const geometry = new LineGeometry();
+    const plate = new THREE.Group();
+    const geometry = new THREE_LineGeometry.LineGeometry();
     geometry.setPositions(outline);
-    plate.add(new Mesh(new ShapeGeometry(shape, 8), fill), new Line2(geometry, i === accent ? strong : edge));
+    plate.add(
+      new THREE.Mesh(new THREE.ShapeGeometry(shape, 8), fill),
+      new THREE_Line2.Line2(geometry, i === accent ? strong : edge),
+    );
     plate.rotation.x = -Math.PI / 2;
     const y = (i - (COUNT - 1) / 2) * GAP;
     plate.position.y = y;

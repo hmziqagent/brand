@@ -1,7 +1,11 @@
 ---
+import type { HTMLAttributes } from "astro/types";
 import { ArrowUpRight } from "@lucide/astro";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import Container from "./container.astro";
+import HeroShell from "./hero-shell.astro";
+import { splitAccent } from "@hmziqrs/brand-core/accent";
+import { brandkit_kit_post_author_on } from "$paraglide/messages/brandkit_kit_post_author_on.js";
 import ButtonLink from "./button-link.astro";
 import SectionHead from "#brand/blocks/sections/section-head.astro";
 import CommitmentCards from "#brand/blocks/sections/commitment-cards.astro";
@@ -13,28 +17,30 @@ import ExperienceRail from "#brand/components/experience-rail.astro";
 import type { AboutEssayProps } from "@hmziqrs/brand-core/props";
 import type { AboutEssayData } from "./company-types";
 
-interface Props extends AboutEssayProps {
+interface Props extends AboutEssayProps, Omit<HTMLAttributes<"div">, keyof AboutEssayProps | "class"> {
   data: AboutEssayData;
   class?: string;
 }
 
-const { data, href = "#", class: className } = Astro.props;
-const lead = data.title.slice(0, data.title.indexOf(data.accent));
+const { data, href = "#", workHref, labels, class: className, ...rest } = Astro.props;
+const parts = splitAccent(data.title, data.accent);
 const b = data.believe;
 const w = data.who;
 const initials = data.person.name.split(" ").map((p) => p[0]).join("").slice(0, 2);
 ---
 
-<div data-slot="about-essay" class={cn("pb-24 md:pb-32", className)}>
-  <section data-pointer-host class="relative isolate overflow-hidden border-b border-border">
-    <MaterialGrid />
-    <Container size="wide" class="relative py-24 md:py-32 lg:py-32">
-      <h1 class="max-w-[11ch] text-title font-semibold text-foreground [text-shadow:0_2px_40px_var(--background),0_0_14px_var(--background)]">{lead}<span class="text-brand-display">{data.accent}</span></h1>
-      <Glass class="mt-12 max-w-[40rem] rounded-card p-6 sm:p-8">
+<div {...rest} data-slot="about-essay" class={cn("pb-24 md:pb-32", className)}>
+  <HeroShell class="border-b border-border py-24 md:py-32" scrim={false}>
+    <Fragment slot="stage"><MaterialGrid /></Fragment>
+    <Fragment slot="heading">
+      <h1 class="max-w-[11ch] text-title font-semibold text-foreground [text-shadow:0_2px_40px_var(--background),0_0_14px_var(--background)]">{parts.lead}{parts.hit && <span class="text-brand-display">{parts.hit}</span>}{parts.tail}</h1>
+    </Fragment>
+    <Fragment slot="lede">
+      <Glass class="mt-6 max-w-[40rem] rounded-card p-6 sm:p-8">
         <p class="text-lg text-pretty text-foreground">{data.lede}</p>
       </Glass>
-    </Container>
-  </section>
+    </Fragment>
+  </HeroShell>
 
   <Container size="wide" class="mt-24 grid gap-12 md:mt-32 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
     <SectionHead title={b.title} layout="stack" titleClass="max-w-[13ch]" class="lg:sticky lg:top-[calc(var(--company-top,0px)+2rem)] lg:self-start" />
@@ -52,7 +58,7 @@ const initials = data.person.name.split(" ").map((p) => p[0]).join("").slice(0, 
     <section data-slot="stack-cards">
       <SectionHead title={data.stack.title} lede={data.stack.aside} />
       <div class="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-        {data.stack.items.map((d) => <PictureCard href={href} art={d.art} tag={`${d.n} / ${d.name}`} title={d.title} summary={d.dek} meta={d.tools.join(" · ")} as="h3" />)}
+        {data.stack.items.map((d) => <PictureCard href={d.href ?? href} art={d.art} tag={`${d.n} / ${d.name}`} title={d.title} summary={d.dek} meta={d.tools.join(" · ")} as="h3" />)}
       </div>
       <p class="mt-12 max-w-[46rem] text-lg text-foreground/85">{data.stack.foot}</p>
     </section>
@@ -65,7 +71,7 @@ const initials = data.person.name.split(" ").map((p) => p[0]).join("").slice(0, 
         <div class="flex min-w-0 flex-col gap-6">
           <p class="text-lg text-foreground">{w.body}</p>
           <div class="flex flex-wrap gap-3">
-            <ButtonLink href={href} variant="outline" class="max-w-full max-sm:h-auto max-sm:min-h-9 max-sm:py-2 max-sm:whitespace-normal">{w.links.work}</ButtonLink>
+            <ButtonLink href={workHref ?? href} variant="outline" class="max-w-full max-sm:h-auto max-sm:min-h-9 max-sm:py-2 max-sm:whitespace-normal">{w.links.work}</ButtonLink>
             <ButtonLink href={data.person.cv} variant="outline" class="max-w-full max-sm:h-auto max-sm:min-h-9 max-sm:py-2 max-sm:whitespace-normal" target="_blank" rel="noreferrer">{w.links.cv}<ArrowUpRight data-icon="inline-end" /></ButtonLink>
           </div>
         </div>
@@ -81,14 +87,14 @@ const initials = data.person.name.split(" ").map((p) => p[0]).join("").slice(0, 
           <div class="mt-auto flex gap-1">
             {
               (data.person.links ?? []).map((l) => (
-                <a href={l.href} aria-label={`${data.person.name} on ${l.label}`} class="grid size-8 place-items-center rounded-control text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
+                <a href={l.href} aria-label={labels?.authorOn?.(data.person.name, l.label) ?? brandkit_kit_post_author_on({ name: data.person.name, platform: l.label })} class="grid size-8 place-items-center rounded-control text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
                   <BrandIcon icon={l.icon} class="size-4" />
                 </a>
               ))
             }
           </div>
         </article>
-        <ExperienceRail roles={w.roles} class="min-w-0 lg:pl-6" />
+        <ExperienceRail roles={w.roles} class="min-w-0 lg:ps-6" />
       </div>
     </section>
   </Container>

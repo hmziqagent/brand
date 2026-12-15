@@ -31,6 +31,7 @@ export const switchToggle = tv({
   base: [
     "bg-foreground inline-block transform rounded-full transition-transform",
     "group-aria-checked:translate-x-(--translation) group-aria-[checked=false]:translate-x-[calc(var(--padding)-var(--border-offset))]",
+    "rtl:group-aria-checked:-translate-x-(--translation) rtl:group-aria-[checked=false]:-translate-x-[calc(var(--padding)-var(--border-offset))]",
   ],
   variants: {
     size: {
@@ -45,7 +46,7 @@ export const switchToggle = tv({
 });
 
 export const switchLabel = tv({
-  base: "text-foreground ml-2 font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
+  base: "text-foreground ms-2 font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
   variants: {
     size: {
       sm: "text-sm",

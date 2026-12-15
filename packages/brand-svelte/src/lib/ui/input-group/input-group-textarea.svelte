@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Textarea } from "$brand/ui/textarea/index.js";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import type { ComponentProps } from "svelte";
 
 	let {

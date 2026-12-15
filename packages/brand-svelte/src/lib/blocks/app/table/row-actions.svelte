@@ -2,7 +2,7 @@
 	import Ellipsis from "@lucide/svelte/icons/ellipsis";
 	import * as DropdownMenu from "$brand/ui/dropdown-menu/index.js";
 	import { Button } from "$brand/ui/button/index.js";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import type { Icon } from "$brand/blocks/app/shell/types.js";
 	import type { RowActionItem } from "@hmziqrs/brand-core/data";
 	import type { RowActionsProps } from "@hmziqrs/brand-core/props";
@@ -47,7 +47,7 @@
 			{/snippet}
 		</DropdownMenu.Trigger>
 		<DropdownMenu.Content align="end" class="w-44">
-			{#each plain as item (item.label)}
+			{#each plain as item, i (i)}
 				{#if item.href}
 					<DropdownMenu.Item disabled={item.disabled}>
 						{#snippet child({ props })}
@@ -70,7 +70,7 @@
 			{/each}
 			{#if destructive.length}
 				<DropdownMenu.Separator />
-				{#each destructive as item (item.label)}
+				{#each destructive as item, i (i)}
 					{#if item.href}
 						<DropdownMenu.Item variant="destructive" disabled={item.disabled}>
 							{#snippet child({ props })}

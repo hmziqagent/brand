@@ -1,18 +1,19 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { cn, styleText } from "#brand/utils.ts";
+import { cn, styleText } from "#brand/brand-utils.ts";
 import { softTone } from "@hmziqrs/brand-core/tones";
 import type { IconTileProps } from "@hmziqrs/brand-core/props";
 
 type Props = IconTileProps & Omit<HTMLAttributes<"div">, "style" | "children" | keyof IconTileProps> & {
   style?: string | Record<string, string>;
+  "data-slot"?: string;
 };
 
-const { tone, class: className, style, ...rest } = Astro.props;
+const { tone, class: className, style, "data-slot": slot = "icon-tile", ...rest } = Astro.props;
 ---
 
 <div
-  data-slot="icon-tile"
+  data-slot={slot}
   aria-hidden="true"
   class={cn("flex size-9 shrink-0 items-center justify-center rounded-control [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-5", tone ? softTone[tone] : "border text-brand-ink", className)}
   style={styleText(style)}

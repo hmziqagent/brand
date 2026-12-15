@@ -3,16 +3,22 @@
 	import type { DragWindowProps } from "@hmziqrs/brand-core/props";
 	import Move from "@lucide/svelte/icons/move";
 	import { dragClamp, dragRoom } from "@hmziqrs/brand-core/changelog";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import Glass from "./glass.svelte";
+	import WindowChrome from "./window-chrome.svelte";
+	import { brandkit_kit_drag_window_drag } from "$paraglide/messages/brandkit_kit_drag_window_drag.js";
 
 	let {
 		title,
 		drag = true,
 		bounds = "[data-window-bounds]",
+		labels,
 		class: className,
 		children,
+		...rest
 	}: DragWindowProps & { class?: string; children: Snippet } = $props();
+
+	const dragLabel = $derived(labels?.drag ?? brandkit_kit_drag_window_drag());
 
 	let box: HTMLElement | undefined = $state();
 	let x = $state(0);
@@ -38,24 +44,26 @@
 	}
 </script>
 
-<figure bind:this={box} data-slot="drag-window" class={cn("relative m-0", held && "z-30", className)} style:translate={x || y ? `${x}px ${y}px` : undefined}>
+{#snippet dragHint()}
+	<span class="inline-flex items-center gap-2 text-xs"><Move class="lucide size-4" /><span class="hidden sm:inline">{dragLabel}</span></span>
+{/snippet}
+
+<figure bind:this={box} data-slot="drag-window" class={cn("relative m-0", held && "z-30", className)} style:translate={x || y ? `${x}px ${y}px` : undefined} {...rest}>
 	<Glass
 		variant="frost"
 		class="overflow-hidden rounded-overlay border border-background/25 shadow-overlay transition-shadow duration-200 motion-reduce:transition-none dark:border-foreground/25"
 	>
-		<div
+		<WindowChrome
+			{title}
 			role="presentation"
 			onpointerdown={down}
 			onpointermove={move}
 			onpointerup={() => (held = false)}
 			onpointercancel={() => (held = false)}
 			ondblclick={() => ((x = 0), (y = 0))}
-			class={cn("relative flex h-11 items-center border-b border-foreground/10 px-4 select-none", drag && "cursor-grab touch-none active:cursor-grabbing")}
-		>
-			<span aria-hidden="true" class="flex gap-2"><i class="size-3 rounded-full bg-red"></i><i class="size-3 rounded-full bg-yellow-fill"></i><i class="size-3 rounded-full bg-green"></i></span>
-			<span class="absolute inset-x-20 truncate text-center font-mono text-sm text-foreground/75 sm:inset-x-24">{title}</span>
-			{#if drag}<span class="ml-auto inline-flex items-center gap-2 font-mono text-xs text-foreground/70"><Move class="lucide size-4" /><span class="hidden sm:inline">drag</span></span>{/if}
-		</div>
+			class={cn("font-mono", drag && "cursor-grab touch-none active:cursor-grabbing")}
+			actions={drag ? dragHint : undefined}
+		/>
 		{@render children()}
 	</Glass>
 </figure>

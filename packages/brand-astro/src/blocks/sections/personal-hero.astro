@@ -1,44 +1,54 @@
 ---
 import { type } from "@hmziqrs/brand-core/recipes";
+import type { HTMLAttributes } from "astro/types";
 import type { PersonalHeroProps } from "@hmziqrs/brand-core/props";
+import { brandkit_kit_footer_socials } from "$paraglide/messages/brandkit_kit_footer_socials.js";
 import type { PersonalSocialLink } from "@hmziqrs/brand-core/data";
-import { cn, type AstroPiece } from "#brand/utils.ts";
+import { cn, type AstroPiece } from "#brand/brand-utils.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 import BrandIcon from "#brand/components/brand-icon.astro";
 import DotName from "#brand/components/dot-name.astro";
+import HeroShell from "#brand/blocks/site/hero-shell.astro";
 
 export type PersonalSocial = PersonalSocialLink & { icon: AstroPiece | { path: string } };
 
-interface Props extends PersonalHeroProps {
+type Props = Omit<PersonalHeroProps, "socials"> & Omit<HTMLAttributes<"section">, keyof PersonalHeroProps | "children" | "socials"> & {
   socials?: PersonalSocial[];
   class?: string;
-}
+};
 
-const { name, treatment = "dot", role, line, socials = [], class: className } = Astro.props;
+const { name, treatment = "dot", role, line, socials = [], labels, class: className, ...rest } = Astro.props;
+const socialsLabel = labels?.socials ?? brandkit_kit_footer_socials();
 ---
 
-<section data-slot="personal-hero" data-pointer-host class={cn("relative isolate flex min-h-[min(84svh,760px)] flex-col items-center justify-center overflow-hidden px-4 py-24 text-center sm:px-8", className)}>
-  {Astro.slots.has("stage") && <div class="absolute inset-0 -z-10"><slot name="stage" /></div>}
-  <h1 class="w-full">
-    {treatment === "dot" ? <DotName word={name} label={name} class="mx-auto w-[min(100%,560px)]" /> : <span class="text-display font-semibold">{name}</span>}
-  </h1>
-  <p class={cn(type.lede, "mt-8")}>{role}</p>
-  <p class="mt-6 max-w-[30ch] text-xl text-foreground">{line}</p>
-  {Astro.slots.has("actions") && <div class="mt-8 flex flex-wrap justify-center gap-3"><slot name="actions" /></div>}
-  {
-    socials.length > 0 && (
-      <ul class="mt-8 flex items-center gap-1" aria-label="Elsewhere">
-        {socials.map((s) => {
-          const Icon = s.icon as AstroPiece;
-          return (
-            <li>
-              <Button href={s.href} variant="ghost" size="icon" aria-label={s.label} title={s.label} class="text-foreground/80 hover:text-foreground">
-                {"path" in s.icon ? <BrandIcon icon={s.icon} /> : <Icon class="lucide" />}
-              </Button>
-            </li>
-          );
-        })}
-      </ul>
-    )
-  }
-</section>
+<HeroShell data-slot="personal-hero" {...rest} align="center" scrim={false} class={cn("flex min-h-[min(84svh,760px)] flex-col items-center justify-center px-4 py-24 sm:px-8", className)}>
+  <Fragment slot="stage"><slot name="stage" /></Fragment>
+  <Fragment slot="heading">
+    <h1 class="w-full">
+      {treatment === "dot" ? <DotName word={name} label={name} class="mx-auto w-[min(100%,560px)]" /> : <span class="text-display font-semibold">{name}</span>}
+    </h1>
+  </Fragment>
+  <Fragment slot="lede">
+    {role && <p class={type.lede}>{role}</p>}
+    {line && <p class="max-w-[30ch] text-xl text-foreground">{line}</p>}
+  </Fragment>
+  <Fragment slot="actions">{Astro.slots.has("actions") && <div class="flex flex-wrap justify-center gap-3"><slot name="actions" /></div>}</Fragment>
+  <Fragment slot="note">
+    {
+      socials.length > 0 && (
+        <ul class="flex items-center gap-1" aria-label={socialsLabel}>
+          {socials.map((s) => {
+            const Icon = s.icon as AstroPiece;
+            return (
+              <li>
+                <Button href={s.href} variant="ghost" size="icon" aria-label={s.label} title={s.label} class="text-foreground/80 hover:text-foreground">
+                  {"path" in s.icon ? <BrandIcon icon={s.icon} /> : <Icon class="lucide" />}
+                </Button>
+              </li>
+            );
+          })}
+        </ul>
+      )
+    }
+  </Fragment>
+</HeroShell>

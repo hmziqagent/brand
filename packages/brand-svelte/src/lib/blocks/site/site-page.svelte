@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import type { SitePageProps } from "@hmziqrs/brand-core/props";
 	import Section from "./section.svelte";
 	import PageIntro from "./page-intro.svelte";

@@ -1,4 +1,5 @@
 import { formatDate } from "./format.ts";
+import { foldForSearch, matchesSearch } from "./i18n/format.ts";
 import type { Tone } from "./tones.ts";
 
 export type ChangeItem = string | { text: string; sub: readonly string[] };
@@ -48,7 +49,7 @@ export const KIND_TONE: Record<string, Tone> = {
   Features: "brand",
 };
 
-export const dateLabel = (iso: string): string => formatDate(iso);
+export const dateLabel = (iso: string, locale?: string): string => formatDate(iso, { locale });
 
 export const dateTime = (iso: string): string => iso.replace(/-X+$/, "");
 
@@ -74,16 +75,17 @@ export function kindsOf(releases: readonly ChangeRelease[]): string[] {
   return [...KIND_ORDER.filter((k) => seen.has(k)), ...[...seen].filter((k) => !KIND_ORDER.includes(k))];
 }
 
-export const itemMatches = (item: ChangeItem, query: string): boolean =>
-  !query || itemWords(item).toLowerCase().includes(query);
+export const itemMatches = (item: ChangeItem, query: string): boolean => matchesSearch(itemWords(item), query);
+
+export const ALL_KINDS = "all";
 
 export function narrowReleases<R extends ChangeRelease>(releases: readonly R[], kind: string, query: string): R[] {
-  const q = query.trim().toLowerCase();
+  const q = foldForSearch(query);
   return releases
     .map((r) => ({
       ...r,
       groups: r.groups
-        .filter(([k]) => kind === "All" || k === kind)
+        .filter(([k]) => kind === ALL_KINDS || k === kind)
         .map(([k, items]): ChangeGroup => [k, items.filter((i) => itemMatches(i, q))])
         .filter(([, items]) => items.length),
     }))

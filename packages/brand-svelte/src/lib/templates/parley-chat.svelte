@@ -3,7 +3,7 @@
 	import FileText from "@lucide/svelte/icons/file-text";
 	import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
 	import UserRound from "@lucide/svelte/icons/user-round";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import Mark from "$brand/components/mark.svelte";
 	import Marker from "$brand/components/marker.svelte";
 	import { Bubble, BubbleContent } from "$brand/ui/bubble/index.js";
@@ -78,7 +78,7 @@
 </script>
 
 <div class={cn("flex h-[34rem] min-w-0 flex-col overflow-hidden rounded-card border bg-background", className)}>
-	<div class="flex h-15 shrink-0 items-center gap-3 border-b pr-2 pl-4">
+	<div class="flex h-15 shrink-0 items-center gap-3 border-b pe-2 ps-4">
 		<Mark symbol="Td" size={30} />
 		<span class="flex flex-col">
 			<span class="text-sm font-medium">Tidewater Supply</span>
@@ -87,7 +87,7 @@
 				Replies in seconds
 			</span>
 		</span>
-		<Button variant="ghost" size="icon-sm" aria-label="Start over" title="Start over" onclick={reset} class="ml-auto text-muted-foreground">
+		<Button variant="ghost" size="icon-sm" aria-label="Start over" title="Start over" onclick={reset} class="ms-auto text-muted-foreground">
 			<RotateCcw class="lucide" />
 		</Button>
 	</div>
@@ -137,7 +137,7 @@
 			<InputGroup class="h-10 shadow-none dark:bg-transparent">
 				<InputGroupInput aria-label="Your question" placeholder="Or type your own question" bind:value={draft} />
 				<InputGroupAddon align="inline-end">
-					<InputGroupButton type="submit" size="icon-sm" variant="default" class="-mr-2" aria-label="Send" disabled={!draft.trim() || writing}>
+					<InputGroupButton type="submit" size="icon-sm" variant="default" class="-me-2" aria-label="Send" disabled={!draft.trim() || writing}>
 						<ArrowUp class="lucide" />
 					</InputGroupButton>
 				</InputGroupAddon>

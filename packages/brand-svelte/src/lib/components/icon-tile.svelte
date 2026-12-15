@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn, styleText } from "$brand/utils.js";
+	import { cn, styleText } from "$brand/brand-utils.js";
 	import { softTone } from "@hmziqrs/brand-core/tones";
 	import type { IconTileProps } from "@hmziqrs/brand-core/props";
 

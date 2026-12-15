@@ -4,10 +4,21 @@ import type { NewsletterMessage } from "@hmziqrs/brand-core/data";
 import type { NewsletterFormProps } from "@hmziqrs/brand-core/props";
 import type { Newsletter } from "@hmziqrs/brand-core/vocabulary";
 import { type as typeRole } from "@hmziqrs/brand-core/recipes";
-import { cn, pageId } from "#brand/utils.ts";
+import { cn, pageId } from "#brand/brand-utils.ts";
 import { site } from "#brand/site.ts";
 import { Input } from "#brand/starwind/input/index.ts";
 import { Button } from "#brand/starwind/button/index.ts";
+import { getLocale } from "$paraglide/runtime.js";
+import { brandkit_kit_newsletter_label } from "$paraglide/messages/brandkit_kit_newsletter_label.js";
+import { brandkit_kit_newsletter_placeholder } from "$paraglide/messages/brandkit_kit_newsletter_placeholder.js";
+import { brandkit_kit_newsletter_submit } from "$paraglide/messages/brandkit_kit_newsletter_submit.js";
+import { brandkit_kit_newsletter_invalid } from "$paraglide/messages/brandkit_kit_newsletter_invalid.js";
+import { brandkit_kit_newsletter_captcha } from "$paraglide/messages/brandkit_kit_newsletter_captcha.js";
+import { brandkit_kit_newsletter_sending } from "$paraglide/messages/brandkit_kit_newsletter_sending.js";
+import { brandkit_kit_newsletter_done } from "$paraglide/messages/brandkit_kit_newsletter_done.js";
+import { brandkit_kit_newsletter_busy } from "$paraglide/messages/brandkit_kit_newsletter_busy.js";
+import { brandkit_kit_newsletter_failed } from "$paraglide/messages/brandkit_kit_newsletter_failed.js";
+import { brandkit_kit_newsletter_offline } from "$paraglide/messages/brandkit_kit_newsletter_offline.js";
 
 export type { NewsletterMessage };
 
@@ -18,14 +29,15 @@ const RETRY_AFTER = 600;
 const {
   variant = "inline",
   config: configProp,
-  label = site.strings.newsletter.label,
-  submit = site.strings.newsletter.submit,
+  label: labelProp,
+  submit: submitProp,
   value,
   prefill = false,
   uid = pageId(Astro.locals, "newsletter"),
   messages: messagesProp,
   note: showNote = true,
   retryAfter,
+  labels,
   class: className,
   ...rest
 } = Astro.props;
@@ -36,16 +48,18 @@ const method = config?.method ?? (config?.mode === "form" ? "get" : "post");
 const mode = config?.mode ?? (method === "get" ? "form" : "json");
 const field = config?.rename?.email && mode === "form" ? config.rename.email : "email";
 
-const t = site.strings.newsletter;
+const label = labelProp ?? labels?.label ?? brandkit_kit_newsletter_label();
+const submit = submitProp ?? labels?.submit ?? brandkit_kit_newsletter_submit();
+const placeholder = labels?.placeholder ?? brandkit_kit_newsletter_placeholder();
+const locale = getLocale();
 const messages: Record<NewsletterMessage, string> = {
-  invalid: t.invalid,
-  captcha: t.captcha,
-  sending: t.sending,
-  done: t.done,
-  busy: t.busy,
-  failed: t.failed,
-  offline: t.offline,
-  ...messagesProp,
+  invalid: messagesProp?.invalid ?? labels?.invalid ?? brandkit_kit_newsletter_invalid(),
+  captcha: messagesProp?.captcha ?? labels?.captcha ?? brandkit_kit_newsletter_captcha(),
+  sending: messagesProp?.sending ?? labels?.sending ?? brandkit_kit_newsletter_sending(),
+  done: messagesProp?.done ?? labels?.done ?? brandkit_kit_newsletter_done(),
+  busy: messagesProp?.busy ?? labels?.busy ?? brandkit_kit_newsletter_busy({ time: "{time}" }),
+  failed: messagesProp?.failed ?? labels?.failed ?? brandkit_kit_newsletter_failed(),
+  offline: messagesProp?.offline ?? labels?.offline ?? brandkit_kit_newsletter_offline(),
 };
 
 const inline = variant === "inline";
@@ -62,6 +76,7 @@ const retry = Math.max(1, Math.round(retryAfter ?? config?.retryAfter ?? RETRY_A
   data-rename={mode === "json" && config?.rename ? JSON.stringify(config.rename) : undefined}
   data-messages={JSON.stringify(messages)}
   data-retry={retry}
+  data-locale={locale}
   action={config?.action}
   method={method}
   id={`${uid}-form`}
@@ -72,13 +87,13 @@ const retry = Math.max(1, Math.round(retryAfter ?? config?.retryAfter ?? RETRY_A
     inline ? (
       <div class="flex gap-2">
         <label for={`${uid}-email`} class="sr-only">{label}</label>
-        <Input id={`${uid}-email`} name={field} type="email" required size="sm" value={value} placeholder={t.placeholder} autocomplete="email" class="min-w-0 flex-1 text-base md:text-sm" />
+        <Input id={`${uid}-email`} name={field} type="email" required size="sm" value={value} placeholder={placeholder} autocomplete="email" class="min-w-0 flex-1 text-base md:text-sm" />
         <Button type="submit" variant="outline" data-newsletter-submit>{submit}</Button>
       </div>
     ) : (
       <div class="flex flex-col gap-2">
         <label for={`${uid}-email`} class="text-sm font-medium text-foreground">{label}</label>
-        <Input id={`${uid}-email`} name={field} type="email" required size="sm" value={value} placeholder={t.placeholder} autocomplete="email" class="h-10 text-base md:text-sm" />
+        <Input id={`${uid}-email`} name={field} type="email" required size="sm" value={value} placeholder={placeholder} autocomplete="email" class="h-10 text-base md:text-sm" />
       </div>
     )
   }
@@ -90,6 +105,7 @@ const retry = Math.max(1, Math.round(retryAfter ?? config?.retryAfter ?? RETRY_A
 
 <script>
   import { mountEach } from "@hmziqrs/brand-core/page";
+  import { formatDuration } from "@hmziqrs/brand-core/i18n/format";
 
   type Messages = Record<"invalid" | "captcha" | "sending" | "done" | "busy" | "failed" | "offline", string>;
   type Tone = "info" | "success" | "error";
@@ -97,10 +113,11 @@ const retry = Math.max(1, Math.round(retryAfter ?? config?.retryAfter ?? RETRY_A
 
   const tones: Record<Tone, string> = { info: "text-muted-foreground", success: "text-success", error: "text-destructive" };
 
-  const wait = (seconds: number) => {
-    if (seconds < 60) return `${seconds} s`;
+  const wait = (seconds: number, locale: string) => {
+    if (seconds < 60) return formatDuration(seconds, locale, "second");
     const minutes = Math.ceil(seconds / 60);
-    return minutes < 60 ? `${minutes} min` : `${Math.ceil(minutes / 60)} h`;
+    if (minutes < 60) return formatDuration(minutes * 60, locale, "minute");
+    return formatDuration(Math.ceil(minutes / 60) * 3600, locale, "hour");
   };
 
   const readJson = async (response: Response): Promise<{ error?: unknown; message?: unknown; retryAfter?: unknown }> => {
@@ -210,6 +227,7 @@ const retry = Math.max(1, Math.round(retryAfter ?? config?.retryAfter ?? RETRY_A
     const messages = JSON.parse(form.dataset.messages ?? "{}") as Messages;
     const rename = JSON.parse(form.dataset.rename ?? "{}") as Record<string, string>;
     const json = form.dataset.mode === "json";
+    const locale = form.dataset.locale ?? "en";
     const retryKey = `newsletter:retry:${form.action}`;
     const fallbackRetry = Number(form.dataset.retry) || 600;
     let timer = 0;
@@ -251,7 +269,7 @@ const retry = Math.max(1, Math.round(retryAfter ?? config?.retryAfter ?? RETRY_A
           return;
         }
         lock(true);
-        show(messages.busy.replace("{time}", wait(left)), "error");
+        show(messages.busy.replace("{time}", wait(left, locale)), "error");
         timer = window.setTimeout(tick, 1000);
       };
       tick();

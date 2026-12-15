@@ -1,6 +1,6 @@
 import { button as buttonClass } from "#brand/starwind/button/variants.ts";
 import { input as inputClass } from "#brand/starwind/input/variants.ts";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import {
   searchOptions,
   type DonateChain,
@@ -11,7 +11,9 @@ import {
   coinOf,
   familyName,
   groupAddress,
+  loadQrEncoder,
   namedChainId,
+  noQr,
   payLink,
   qrLabel,
   qrPath,
@@ -19,6 +21,8 @@ import {
   sendSteps,
   shortAddress,
   startState,
+  walletParts,
+  type SendStepWords,
 } from "@hmziqrs/brand-core/donate/state";
 import {
   discoverWallets,
@@ -29,9 +33,13 @@ import {
   walletError,
   type DonateWallet,
   type SendStep,
+  type WalletErrorWords,
 } from "@hmziqrs/brand-core/donate/wallets";
 import { arcs, hash, rng } from "@hmziqrs/brand-core/motion/rings";
 import { mountEach } from "@hmziqrs/brand-core/page";
+import { formatList, formatNumber } from "@hmziqrs/brand-core/i18n/format";
+import { pickPlural } from "@hmziqrs/brand-core/i18n/plural";
+import { fill } from "@hmziqrs/brand-core/strings";
 
 function need<T extends Element = Element>(scope: ParentNode, selector: string): T {
   const found = scope.querySelector<T>(selector);
@@ -83,6 +91,8 @@ const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matche
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
 const easeIn = (t: number) => t * t * t;
 const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
+const lang = () => document.documentElement.lang || "en";
+const formatAmount = (value: string) => formatNumber(Number(value), lang(), { maximumFractionDigits: 6 });
 
 const textFrames = new WeakMap<HTMLElement, number>();
 const textLast = new WeakMap<HTMLElement, string>();
@@ -139,8 +149,11 @@ function setText(host: HTMLElement, to: string) {
   textFrames.set(host, requestAnimationFrame(tick));
 }
 
-function drawQr(el: HTMLElement, value: string) {
-  const qr = qrPath(value);
+const qrEncoder = loadQrEncoder();
+
+async function drawQr(el: HTMLElement, value: string) {
+  const encoder = await qrEncoder;
+  const qr = encoder ? qrPath(value, encoder) : noQr;
   const hole = Math.round(qr.size * 0.26);
   const next = { size: qr.size, data: qr.data, hole };
   const from = qrShown.get(el);
@@ -352,6 +365,30 @@ class DonateCard {
     this.renderWallet();
   }
 
+  private say(key: string, values: Record<string, string | number> = {}) {
+    return fill(this.root.dataset[key] ?? "", values);
+  }
+
+  private stepWords(): SendStepWords {
+    return {
+      connect: (name) => (name ? this.say("labelStepConnect", { wallet: name }) : this.say("labelStepConnectAny")),
+      network: (chain) => this.say("labelStepNetwork", { chain }),
+      approve: this.say("labelStepApprove"),
+      chain: (chain) => this.say("labelStepChain", { chain }),
+    };
+  }
+
+  private walletWords(): WalletErrorWords {
+    return {
+      cancelled: this.say("labelWalletCancelled"),
+      addChain: (chain) => this.say("labelWalletAddChain", { chain }),
+      notAllowed: (chain) => this.say("labelWalletNotAllowed", { chain }),
+      insufficient: (ticker, fee) =>
+        fee ? this.say("labelInsufficientFee", { ticker, native: fee }) : this.say("labelInsufficient", { ticker }),
+      refused: this.say("labelWalletRefused"),
+    };
+  }
+
   private explorer(route: DonateRoute, hashValue: string) {
     const url = txUrl(route.chain, hashValue);
     if (!url) return undefined;
@@ -365,7 +402,7 @@ class DonateCard {
         "data-variant": "outline",
         class: buttonClass({ variant: "outline", size: "sm" }),
       },
-      `View on ${new URL(url).host}`,
+      this.say("labelViewOn", { host: new URL(url).host }),
       this.icon("arrow"),
     );
   }
@@ -374,36 +411,36 @@ class DonateCard {
     const family = route.chain.family;
     const link = payLink(route);
     const text = family
-      ? h(
-          "p",
-          { class: "text-sm text-foreground/85" },
-          "No ",
-          familyName[family],
-          ` wallet that reaches ${route.chain.name} in this browser. Send from `,
-          ...famousWallets[family].flatMap((f, i, all) => [
-            i ? (i === all.length - 1 ? " or " : ", ") : "",
-            h(
-              "a",
-              {
-                href: f.url,
-                target: "_blank",
-                rel: "noreferrer",
-                class: "text-brand-ink underline underline-offset-3",
-              },
-              f.name,
+      ? walletParts(
+          this.say("labelWalletMissing", {
+            family: familyName[family],
+            chain: route.chain.name,
+            wallets: formatList(
+              famousWallets[family].map((f) => f.name),
+              lang(),
+              "disjunction",
             ),
-          ]),
-          ", or scan the code with a phone wallet.",
+          }),
+          famousWallets[family],
+        ).map((part) =>
+          part.link
+            ? h(
+                "a",
+                {
+                  href: part.link.url,
+                  target: "_blank",
+                  rel: "noreferrer",
+                  class: "text-brand-ink underline underline-offset-3",
+                },
+                part.link.name,
+              )
+            : part.text,
         )
-      : h(
-          "p",
-          { class: "text-sm text-foreground/85" },
-          "Pay from a wallet app on this device, or scan the code with your phone.",
-        );
+      : [this.say("labelPayFromApp")];
     return h(
       "div",
       { "data-slot": "donate-wallet", class: cn("flex flex-col gap-3", className) },
-      text,
+      h("p", { class: "text-sm text-foreground/85" }, ...text),
       link &&
         h(
           "a",
@@ -414,7 +451,7 @@ class DonateCard {
             class: cn(buttonClass({ variant: "outline", size: "sm" }), "self-start"),
           },
           this.icon("wallet"),
-          "Open in wallet app",
+          this.say("labelOpenWalletApp"),
         ),
     );
   }
@@ -424,7 +461,7 @@ class DonateCard {
     return [
       h(
         "div",
-        { role: "radiogroup", "aria-label": "Wallet", class: "flex flex-wrap gap-2" },
+        { role: "radiogroup", "aria-label": this.say("labelWalletGroup"), class: "flex flex-wrap gap-2" },
         ...list.map((x) =>
           h(
             "button",
@@ -454,7 +491,7 @@ class DonateCard {
 
   private progressBlock(route: DonateRoute, w: DonateWallet): Node {
     const busy = this.status as Extract<Status, { kind: "busy" }>;
-    const steps = sendSteps(route.chain.family, w, route.chain.name);
+    const steps = sendSteps(route.chain.family, w, route.chain.name, this.stepWords());
     const at = steps.findIndex((s) => s.id === busy.step);
     return h(
       "div",
@@ -477,8 +514,8 @@ class DonateCard {
             i === at &&
               h(
                 "span",
-                { class: "ml-auto font-mono text-xs text-brand-ink" },
-                s.id === "chain" ? "pending" : "waiting",
+                { class: "ms-auto font-mono text-xs text-brand-ink" },
+                s.id === "chain" ? this.say("labelPending") : this.say("labelWaiting"),
               ),
           ),
         ),
@@ -495,15 +532,15 @@ class DonateCard {
         "p",
         { class: "flex items-center gap-3 text-sm font-medium" },
         this.marker(true, "text-success"),
-        `Sent ${sent.amount} ${coin.ticker} on ${route.chain.name}. Thank you!`,
+        this.say("labelSent", { amount: formatAmount(sent.amount), ticker: coin.ticker, chain: route.chain.name }),
       ),
       sent.confirmed === undefined &&
         h(
           "p",
           { class: "text-sm text-foreground/75" },
           route.chain.family === "bitcoin"
-            ? "Bitcoin takes about 10 minutes to include it."
-            : `${route.chain.name} hasn't included it yet; the explorer shows when it does.`,
+            ? this.say("labelBitcoinPending")
+            : this.say("labelChainPending", { chain: route.chain.name }),
         ),
       h("p", { class: "truncate font-mono text-xs text-muted-foreground" }, sent.hash),
       h(
@@ -520,7 +557,7 @@ class DonateCard {
               this.renderWallet();
             },
           },
-          "Send another",
+          this.say("labelSendAnother"),
         ),
       ),
     );
@@ -528,13 +565,13 @@ class DonateCard {
 
   private amountBlock(coin: DonateOption, route: DonateRoute): Node[] {
     const field = h("input", {
-      class: inputClass({ class: "pr-16 font-mono shadow-none dark:bg-transparent" }),
+      class: inputClass({ class: "pe-16 font-mono shadow-none dark:bg-transparent" }),
       "data-slot": "input",
       type: "text",
       inputmode: "decimal",
       autocomplete: "off",
       placeholder: "10",
-      "aria-label": `Amount in ${coin.ticker}`,
+      "aria-label": this.say("labelAmount", { ticker: coin.ticker }),
       "aria-invalid": this.status.kind === "error" ? "true" : undefined,
       oninput: (e: Event) => (this.amount = (e.target as HTMLInputElement).value),
     });
@@ -557,25 +594,28 @@ class DonateCard {
             "span",
             {
               class:
-                "pointer-events-none absolute inset-y-0 right-3 grid place-items-center font-mono text-xs text-muted-foreground",
+                "pointer-events-none absolute inset-y-0 end-3 grid place-items-center font-mono text-xs text-muted-foreground",
             },
             ticker,
           ),
         ),
-        this.btn("primary", "md", { type: "submit" }, this.icon("wallet"), "Send"),
+        this.btn("primary", "md", { type: "submit" }, this.icon("wallet"), this.say("labelSend")),
       ),
     ];
     if (!this.holder) return children;
     const held =
       this.holder.balance !== undefined
-        ? `${fromUnits(this.holder.balance, route.decimals)} ${coin.ticker} available`
+        ? this.say("labelAvailable", {
+            amount: formatAmount(fromUnits(this.holder.balance, route.decimals)),
+            ticker: coin.ticker,
+          })
         : undefined;
     const balance = this.holder.balance;
     children.push(
       h(
         "p",
         { class: "flex min-w-0 items-center gap-2 font-mono text-xs text-muted-foreground" },
-        h("span", { class: "truncate" }, `From ${shortAddress(this.holder.account)}`),
+        h("span", { class: "truncate" }, this.say("labelFrom", { account: shortAddress(this.holder.account) })),
         held && h("span", { "aria-hidden": "true" }, "·"),
         held &&
           (route.token
@@ -585,7 +625,7 @@ class DonateCard {
                   type: "button",
                   class:
                     "shrink-0 underline-offset-3 transition-colors outline-none hover:text-foreground hover:underline focus-visible:text-foreground focus-visible:underline motion-reduce:transition-none",
-                  title: "Send all of it",
+                  title: this.say("labelSendAll"),
                   onclick: () => {
                     this.amount = fromUnits(balance ?? 0n, route.decimals, route.decimals);
                     field.value = this.amount;
@@ -611,7 +651,7 @@ class DonateCard {
       h(
         "p",
         { class: "text-sm text-foreground/85" },
-        `Or send ${coin.ticker} on ${route.chain.name} from your browser wallet`,
+        this.say("labelSendFromBrowser", { ticker: coin.ticker, chain: route.chain.name }),
       ),
     ];
     if (route.chain.testnet)
@@ -620,7 +660,7 @@ class DonateCard {
           "p",
           { class: "flex items-center gap-2 font-mono text-xs text-brand-ink" },
           this.marker(false, "text-brand-ink"),
-          "Test network · these coins are worth nothing",
+          this.say("labelTestnet"),
         ),
       );
     children.push(...this.walletChoices(w, list, busy));
@@ -666,13 +706,17 @@ class DonateCard {
     if (!w) return;
     const units = toUnits(this.amount, route.decimals);
     if (!units) {
-      this.status = { kind: "error", text: `Enter an amount in ${coin.ticker}.` };
+      this.status = { kind: "error", text: this.say("labelEnterAmount", { ticker: coin.ticker }) };
       return this.renderWallet();
     }
     if (this.holder?.balance !== undefined && units > this.holder.balance) {
       this.status = {
         kind: "error",
-        text: `This wallet holds ${fromUnits(this.holder.balance, route.decimals)} ${coin.ticker} on ${route.chain.name}.`,
+        text: this.say("labelWalletHolds", {
+          amount: formatAmount(fromUnits(this.holder.balance, route.decimals)),
+          ticker: coin.ticker,
+          chain: route.chain.name,
+        }),
       };
       return this.renderWallet();
     }
@@ -691,14 +735,14 @@ class DonateCard {
         if (r !== this.current().route) return;
         this.status =
           confirmed === false
-            ? { kind: "error", text: `${r.chain.name} rejected the payment. Only the network fee was spent.` }
+            ? { kind: "error", text: this.say("labelRejected", { chain: r.chain.name }) }
             : { kind: "sent", hash: hashValue, amount: this.amount, confirmed };
       }
       this.renderWallet();
       void this.readHolder(w, r);
     } catch (err) {
       if (r !== this.current().route) return;
-      this.status = { kind: "error", text: walletError(err, coin.ticker, r.chain) };
+      this.status = { kind: "error", text: walletError(err, coin.ticker, r.chain, this.walletWords()) };
       this.renderWallet();
       void this.readHolder(w, r);
     }
@@ -725,7 +769,9 @@ class DonateCard {
     if (!anchor) return;
     if (coin.routes.length <= 1) return existing?.remove();
     const block = needChild(anchor.content).cloneNode(true) as HTMLElement;
-    need(block, "p").textContent = `${coin.ticker} is on ${coin.routes.length} chains. Pick the one your wallet uses.`;
+    need(block, "p").textContent = fill(pickPlural(this.root.dataset.labelChainsPrompt, coin.routes.length, lang()), {
+      ticker: coin.ticker,
+    });
     const group = need(block, '[role="group"]');
     const tpl = need<HTMLTemplateElement>(group, "template");
     for (const r of coin.routes) {
@@ -761,7 +807,7 @@ class DonateCard {
     const { coin } = this.current();
     trigger.setAttribute("aria-expanded", String(this.state.picker));
     trigger.dataset.state = this.state.picker ? "open" : "closed";
-    trigger.setAttribute("aria-label", `Coin: ${coin.name}`);
+    trigger.setAttribute("aria-label", this.say("labelCoinPicker", { name: coin.name }));
     need(trigger, "[data-donate-coin-name]").textContent = coin.name;
     need(trigger, "[data-donate-coin-ticker]").textContent = coin.ticker;
     need(trigger, "path").setAttribute("d", coin.icon.path);
@@ -883,22 +929,29 @@ class DonateCard {
     }
     const qr = this.view.querySelector<HTMLElement>('[data-slot="donate-qr"]');
     if (qr) {
-      qr.setAttribute("aria-label", qrLabel(coin, route));
+      qr.setAttribute(
+        "aria-label",
+        qrLabel(coin, route, { label: (ticker, chain) => this.say("labelQr", { ticker, chain }) }),
+      );
       need(qr, "[data-donate-center] path").setAttribute("d", coin.icon.path);
       if (qr.dataset.uri !== route.uri) {
         qr.dataset.uri = route.uri;
-        drawQr(qr, route.uri);
+        void drawQr(qr, route.uri);
       }
     }
     const addr = this.view.querySelector<HTMLElement>('[data-slot="donate-address"]');
     if (addr) {
-      need(addr, '[data-donate-set="address-label"]').textContent =
-        `Your ${coin.ticker} address on ${route.chain.name}`;
+      need(addr, '[data-donate-set="address-label"]').textContent = this.say("labelAddress", {
+        ticker: coin.ticker,
+        chain: route.chain.name,
+      });
       setText(need<HTMLElement>(addr, '[data-donate-value="address"]'), groupAddress(route.address));
       need(addr, '[data-donate-set="token-line"]').classList.toggle("invisible", !route.token);
       setText(need<HTMLElement>(addr, '[data-donate-value="token"]'), route.token ? shortAddress(route.token) : "—");
-      need(addr, '[data-donate-set="warning"]').textContent =
-        `Send ${coin.ticker} on ${route.chain.name} only. Sent on another chain, it may be lost.`;
+      need(addr, '[data-donate-set="warning"]').textContent = this.say("labelWarning", {
+        ticker: coin.ticker,
+        chain: route.chain.name,
+      });
       need<HTMLElement>(addr, '[data-slot="copy-button"]').dataset.copyText = route.address;
     }
     this.chainsBlock(coin, route);

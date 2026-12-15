@@ -1,31 +1,47 @@
 ---
 import { TriangleAlert } from "@lucide/astro";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import CopyButton from "#brand/components/copy-button.astro";
 import DonateText from "#brand/components/donate/donate-text.astro";
 import type { DonateOption, DonateRoute } from "@hmziqrs/brand-core/donate/chains";
 import { groupAddress, shortAddress } from "@hmziqrs/brand-core/donate/state";
+import { brandkit_donate_address_label } from "$paraglide/messages/brandkit_donate_address_label.js";
+import { brandkit_donate_copy_address } from "$paraglide/messages/brandkit_donate_copy_address.js";
+import { brandkit_donate_token_contract } from "$paraglide/messages/brandkit_donate_token_contract.js";
+import { brandkit_donate_warning } from "$paraglide/messages/brandkit_donate_warning.js";
 
 interface Props {
   coin: DonateOption;
   route: DonateRoute;
   class?: string;
+  labels?: Partial<{
+    addressLabel: (ticker: string, chain: string) => string;
+    copyAddress: string;
+    tokenContract: string;
+    warning: (ticker: string, chain: string) => string;
+  }>;
 }
 
-const { coin, route, class: className } = Astro.props;
+const { coin, route, class: className, labels } = Astro.props;
+const t = {
+  addressLabel: (ticker: string, chain: string) => labels?.addressLabel?.(ticker, chain) ?? brandkit_donate_address_label({ ticker, chain }),
+  copyAddress: labels?.copyAddress ?? brandkit_donate_copy_address(),
+  tokenContract: labels?.tokenContract ?? brandkit_donate_token_contract(),
+  warning: (ticker: string, chain: string) => labels?.warning?.(ticker, chain) ?? brandkit_donate_warning({ ticker, chain }),
+};
 ---
 
 <div data-slot="donate-address" class={cn("flex min-w-0 flex-col gap-4", className)}>
   <div class="flex flex-col gap-2">
-    <p class="text-sm text-muted-foreground" data-donate-set="address-label">Your {coin.ticker} address on {route.chain.name}</p>
+    <p class="text-sm text-muted-foreground" data-donate-set="address-label">{t.addressLabel(coin.ticker, route.chain.name)}</p>
     <DonateText text={groupAddress(route.address)} class="font-mono text-sm break-all" data-donate-value="address" />
     <p class={cn("text-sm text-muted-foreground", !route.token && "invisible")} data-donate-set="token-line">
-      Token contract <DonateText text={route.token ? shortAddress(route.token) : "—"} class="font-mono text-foreground" data-donate-value="token" />
+      {t.tokenContract} <DonateText text={route.token ? shortAddress(route.token) : "—"} class="font-mono text-foreground" data-donate-value="token" />
     </p>
   </div>
-  <CopyButton text={route.address} label="Copy address" class="w-full" />
+  <CopyButton text={route.address} label={t.copyAddress} class="w-full" />
   <p class="flex gap-2 text-sm text-muted-foreground">
     <TriangleAlert class="lucide mt-px size-4 shrink-0 text-warning in-[.band-brand]:text-current in-[.band-orange]:text-current" />
-    <span data-donate-set="warning">Send {coin.ticker} on {route.chain.name} only. Sent on another chain, it may be lost.</span>
+    <span data-donate-set="warning">{t.warning(coin.ticker, route.chain.name)}</span>
   </p>
 </div>

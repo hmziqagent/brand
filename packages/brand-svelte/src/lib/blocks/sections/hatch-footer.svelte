@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { cn } from "$brand/utils.js";
+	import type { Snippet } from "svelte";
+	import type { HTMLAttributes } from "svelte/elements";
 	import { brandSite } from "$brand/site.js";
-	import { footerCredit } from "$brand/components/footer-ui.js";
 	import { Button } from "$brand/ui/button/index.js";
 	import Container from "$brand/blocks/site/container.svelte";
-	import Wordmark from "$brand/components/wordmark.svelte";
 	import DotName from "$brand/components/dot-name.svelte";
 	import DiagonalHatch from "$brand/components/diagonal-hatch.svelte";
+	import FooterShell from "$brand/components/footer-shell.svelte";
+	import FooterBrand from "$brand/components/footer-brand.svelte";
 	import FooterColumns from "$brand/components/footer-columns.svelte";
-	import FooterFamily from "$brand/components/footer-family.svelte";
 	import FooterSocials from "$brand/components/footer-socials.svelte";
 	import { socialLabel } from "@hmziqrs/brand-core/social";
 	import type { HatchFooterProps } from "@hmziqrs/brand-core/props";
@@ -18,44 +18,42 @@
 		maker,
 		href = brandSite().link("/"),
 		tagline,
-		columns,
+		columns: columnList,
 		contact,
 		socials = [],
-		legal = brandSite().legal,
+		legal: legalText = brandSite().legal,
 		credit,
+		family = true,
+		size = "wide",
+		legalAfter: legalAfterSnippet,
+		end: endSnippet,
 		class: className,
-	}: HatchFooterProps & { class?: string } = $props();
-	const kitCredit = $derived(credit === false ? false : brandSite().credit);
+		...rest
+	}: HatchFooterProps &
+		Omit<HTMLAttributes<HTMLElement>, keyof HatchFooterProps | "class" | "children"> & {
+			class?: string;
+			legalAfter?: Snippet;
+			end?: Snippet;
+		} = $props();
 	const socialLinks = $derived(socials.map((s) => ("platform" in s ? { label: s.label ?? socialLabel(s.platform), href: s.href } : s)));
 </script>
 
-<footer data-slot="hatch-footer" class={cn("relative border-t border-border bg-background text-foreground", className)}>
-	<Container size="wide" class="pt-16">
-		<div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-			<div class="flex flex-col gap-6">
-				<a {href} class="inline-flex items-baseline gap-2 self-start rounded-control text-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-					<Wordmark name={site} />
-					{#if maker}<span class="text-base text-foreground/80">{maker}</span>{/if}
-				</a>
-				<p class="max-w-[36ch] text-base">{tagline}</p>
-				{#if contact}<Button href={contact.href} variant="outline" class="self-start">{contact.label}</Button>{/if}
-			</div>
-			<FooterColumns {columns} />
-		</div>
-		<FooterFamily {site} class="mt-16 border-t border-border pt-8" />
-	</Container>
+{#snippet footerEnd()}
+	{#if socialLinks.length}<FooterSocials links={socialLinks} />{/if}{@render endSnippet?.()}
+{/snippet}
 
+<FooterShell data-slot="hatch-footer" class={className} family={family ? { site } : false} {size} {credit} legalAfter={legalAfterSnippet} end={socialLinks.length || endSnippet ? footerEnd : undefined} {...rest}>
+	{#snippet brand()}
+		<FooterBrand {site} {maker} {href} />
+		<p class="max-w-[36ch] text-base">{tagline}</p>
+		{#if contact}<Button href={contact.href} variant="outline" class="self-start">{contact.label}</Button>{/if}
+	{/snippet}
+	{#snippet columns()}<FooterColumns columns={columnList} />{/snippet}
+	{#snippet legal()}{legalText}{/snippet}
 	<div data-pointer-host class="relative isolate mt-16 overflow-hidden border-t border-border">
 		<DiagonalHatch variant="frame" class="-z-10 opacity-60" />
-		<Container size="wide" class="py-12 sm:py-16">
+		<Container {size} class="py-12 sm:py-16">
 			<DotName word={site} class="mx-auto w-[min(100%,820px)]" />
 		</Container>
 	</div>
-
-	<Container size="wide" class="pb-12">
-		<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-border pt-6 text-sm">
-			<span class="text-muted-foreground">{legal}{#if kitCredit}{" · "}<a data-slot="site-credit" href={kitCredit.href} class={footerCredit}>{kitCredit.label}</a>{/if}</span>
-			{#if socialLinks.length}<FooterSocials links={socialLinks} />{/if}
-		</div>
-	</Container>
-</footer>
+</FooterShell>

@@ -179,7 +179,7 @@ describe("validation", () => {
     rejects(
       "enable",
       { scopes: [{ paths: ["src"], enable: ["colors"] }] },
-      "scopes[0].enable only accepts opt-in rules (comments)",
+      "scopes[0].enable only accepts opt-in rules (comments, literal-text, rtl, intl, messages, locale-links)",
     ));
   test("exempt keys must be rules or star", () =>
     rejects(
@@ -279,6 +279,8 @@ describe("scope resolution", () => {
       "scale-names",
       "classes",
       "suppressions",
+      "kit-shadow",
+      "sources",
       "above-h1",
       "footer-form",
       "duplicate-lede",

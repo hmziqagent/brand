@@ -81,7 +81,7 @@
 
 <Story name="Showcase" asChild>
 	<div class="mx-auto flex max-w-[82rem] flex-col gap-8 p-6 md:p-12">
-		<Segmented label="Coin scene" options={layouts} value={layout} onValueChange={(v) => (layout = v)} />
+		<Segmented label="Coin scene" options={layouts} value={layout} onvaluechange={(v) => (layout = v)} />
 		<div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_24rem]">
 			<Scene kind="coins" seed="donate" settings={{ icons, pick, layout }} class="aspect-[4/3] w-full" />
 			<CryptoDonate {options} variant="compact" class="justify-self-center" onPick={(c) => (pick = options.findIndex((o) => o.id === c))} />

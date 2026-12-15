@@ -108,7 +108,7 @@ export interface Site {
   topicHref?: (topic: string) => string;
   tagLabel(tag: string): string;
   tagHref?: (tag: string) => string;
-  date(input: DateInput): string;
+  date(input: DateInput, locale?: string): string;
   handle(platform: SocialPlatform): string | undefined;
 }
 
@@ -273,7 +273,7 @@ export function defineSite(siteInput: SiteInput): Site {
     topicHref: topicHref(topics, link),
     tagLabel: (tag) => tags.label?.(tag) ?? tag,
     tagHref: tagHref(tags, link),
-    date: (value) => formatDate(value, { month: monthStyle }),
+    date: (value, locale) => formatDate(value, { month: monthStyle, locale }),
     handle: (platform) => socialHandle(socials, platform),
   };
 }

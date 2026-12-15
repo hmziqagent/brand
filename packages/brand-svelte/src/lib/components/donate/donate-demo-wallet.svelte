@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { untrack } from "svelte";
 	import { type } from "@hmziqrs/brand-core/recipes";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import { Button } from "$brand/ui/button/index.js";
 	import type { DonateOption } from "../crypto-chains.js";
 	import { shortAddress } from "../crypto-donate.svelte.js";
@@ -126,14 +126,14 @@
 
 {#if pending}
 	{@const a = pending.ask}
-	<div role="dialog" aria-modal="false" aria-labelledby="demo-wallet-title" class={cn("fixed top-4 right-4 z-50 flex w-[min(22rem,calc(100vw-2rem))] flex-col gap-6 rounded-overlay bg-background p-6 shadow-overlay ring-1 ring-foreground/10", className)}>
+	<div role="dialog" aria-modal="false" aria-labelledby="demo-wallet-title" class={cn("fixed top-4 end-4 z-50 flex w-[min(22rem,calc(100vw-2rem))] flex-col gap-6 rounded-overlay bg-background p-6 shadow-overlay ring-1 ring-foreground/10", className)}>
 		<div class="flex items-center gap-3">
 			<img src={icon} alt="" class="size-7 rounded-control" />
 			<div class="flex min-w-0 flex-col">
 				<span class="text-sm font-medium">{pending.wallet}</span>
 				<span class="truncate font-mono text-xs text-muted-foreground">{location.host}</span>
 			</div>
-			<span class="ml-auto rounded-pill bg-secondary px-2 py-1 font-mono text-xs text-secondary-foreground">{shortAddress(account)}</span>
+			<span class="ms-auto rounded-pill bg-secondary px-2 py-1 font-mono text-xs text-secondary-foreground">{shortAddress(account)}</span>
 		</div>
 		{#if a.kind === "connect"}
 			<div>
@@ -154,11 +154,11 @@
 			</div>
 			<dl class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 border-t pt-4 text-sm">
 				<dt class="text-muted-foreground">To</dt>
-				<dd class="truncate text-right font-mono text-xs">{shortAddress(a.to)}</dd>
+				<dd class="truncate text-end font-mono text-xs">{shortAddress(a.to)}</dd>
 				<dt class="text-muted-foreground">Network</dt>
-				<dd class="text-right">{chainName(a.chain)}</dd>
+				<dd class="text-end">{chainName(a.chain)}</dd>
 				<dt class="text-muted-foreground">Network fee</dt>
-				<dd class="text-right font-mono text-xs">≈ 0.00004 {nativeTicker(a.chain)}</dd>
+				<dd class="text-end font-mono text-xs">≈ 0.00004 {nativeTicker(a.chain)}</dd>
 			</dl>
 		{/if}
 		<div class="grid grid-cols-2 gap-2">

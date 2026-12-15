@@ -1,0 +1,46 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "brandkit_live_bento_card_choose_scene": "اختر مشهدًا",
+  "brandkit_live_bento_card_label": "عرض مباشر",
+  "brandkit_live_bento_card_pause": "إيقاف العرض مؤقتًا",
+  "brandkit_live_bento_card_play": "تشغيل العرض",
+  "brandkit_live_bento_card_roledescription": "عارض الشرائح",
+  "brandkit_live_bento_card_show_scene": "عرض {title}",
+  "brandkit_live_bento_card_slide_position": "{index} من {total}",
+  "brandkit_live_bento_card_slide_roledescription": "شريحة",
+  "brandkit_live_pages_bento_heading": "أمثلة شبكة بينتو المباشرة",
+  "brandkit_live_pages_detail_help": "تملأ الأداة مكان الوسائط. مرّر لقطتك الخاصة لعرض بيانات منتجك.",
+  "brandkit_live_pages_detail_lede": "تتحدّث هذه البطاقات من تلقاء نفسها. أضفها إلى شبكة بينتو الموجودة لديك.",
+  "brandkit_live_pages_detail_note": "بيانات محاكاة. أوقف أي بطاقة من زاويتها.",
+  "brandkit_live_pages_detail_summary": "استخدم أداة مباشرة في شبكة بينتو",
+  "brandkit_live_pages_examples_label": "أمثلة المكونات المباشرة",
+  "brandkit_live_pages_kit": "مجموعة المكونات",
+  "brandkit_live_pages_live_previews": "معاينات مباشرة",
+  "brandkit_live_pages_overview_help": "تملأ البطاقة مكان الوسائط. مرّر مشاهدك الخاصة للتنقل بين الصور والنصوص والمواد.",
+  "brandkit_live_pages_overview_lede": "تتلاشى الصور وتظهر الكلمات وتبدأ المواد بالحركة. تعمل كل بطاقة على حدة.",
+  "brandkit_live_pages_overview_note": "أوقف أي بطاقة من زاويتها. اختر مشهدًا من أشرطة التقدّم.",
+  "brandkit_live_pages_overview_summary": "استخدم عرضًا دوّارًا مباشرًا في شبكة بينتو",
+  "brandkit_live_widget_complete": "مكتمل",
+  "brandkit_live_widget_hours_ago": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=zero": "قبل {count} ساعة",
+        "countPlural=one": "قبل ساعة",
+        "countPlural=two": "قبل ساعتين",
+        "countPlural=few": "قبل {count} ساعات",
+        "countPlural=many": "قبل {count} ساعة",
+        "countPlural=other": "قبل {count} ساعة"
+      }
+    }
+  ],
+  "brandkit_live_widget_live": "مباشر",
+  "brandkit_live_widget_now": "الآن",
+  "brandkit_live_widget_pause": "إيقاف المعاينة مؤقتًا",
+  "brandkit_live_widget_play": "تشغيل المعاينة",
+  "brandkit_live_widget_progress": "تقدّم المهمة",
+  "brandkit_live_widget_replay": "إعادة تشغيل المعاينة",
+  "brandkit_live_widget_syncing": "جارٍ المزامنة",
+  "brandkit_live_widget_trend": "مثال على اتجاه التنزيلات"
+}

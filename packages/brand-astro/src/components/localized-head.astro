@@ -1,0 +1,26 @@
+---
+import { getLocale, baseLocale as projectBaseLocale, locales as projectLocales } from "$paraglide/runtime.js";
+import { localizedAlternates } from "@hmziqrs/brand-core/i18n/routing";
+import type { LocalizedHeadProps } from "@hmziqrs/brand-core/props";
+import { site } from "#brand/site.ts";
+
+const {
+  path,
+  url = site.url,
+  locale = getLocale(),
+  locales = projectLocales,
+  baseLocale = projectBaseLocale,
+  basePath = site.basePath,
+  canonical = true,
+} = Astro.props as LocalizedHeadProps;
+
+const alternates = localizedAlternates(path, locales, { url, locale, baseLocale, basePath });
+---
+
+{canonical && <link rel="canonical" href={alternates.canonical} />}
+{
+  alternates.alternates.map((alternate) => (
+    <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
+  ))
+}
+<link rel="alternate" hreflang="x-default" href={alternates.xDefault} />

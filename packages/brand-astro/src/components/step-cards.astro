@@ -1,6 +1,6 @@
 ---
 import type { StepCardsProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 
 export type { StepCard } from "@hmziqrs/brand-core/data";
 
@@ -8,10 +8,10 @@ interface Props extends StepCardsProps {
   class?: string;
 }
 
-const { steps, class: className } = Astro.props;
+const { steps, class: className, ...rest} = Astro.props;
 ---
 
-<div data-slot="step-cards" class={cn("grid gap-3 md:grid-cols-3", className)}>
+<div data-slot="step-cards" class={cn("grid gap-3 md:grid-cols-3", className)} {...rest}>
   {
     steps.map((s, i) => (
       <article class="flex min-h-[26rem] min-w-0 flex-col overflow-hidden rounded-card ring-1 ring-foreground/10 md:min-h-[32rem]">

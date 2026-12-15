@@ -1,11 +1,16 @@
 ---
 import * as recipes from "@hmziqrs/brand-core/recipes";
 import { canShare, shareHref, shareOrder, socialIcon, socialLabel, socialPlatforms } from "@hmziqrs/brand-core/social";
-import { cn } from "#brand/utils.ts";
-import { fill } from "@hmziqrs/brand-core/strings";
+import { cn } from "#brand/brand-utils.ts";
 import type { ShareBarProps } from "@hmziqrs/brand-core/props";
 import { site } from "#brand/site.ts";
 import type { Root } from "#brand/types.ts";
+import { brandkit_kit_share_label } from "$paraglide/messages/brandkit_kit_share_label.js";
+import { brandkit_kit_share_more } from "$paraglide/messages/brandkit_kit_share_more.js";
+import { brandkit_kit_share_copy } from "$paraglide/messages/brandkit_kit_share_copy.js";
+import { brandkit_kit_share_on } from "$paraglide/messages/brandkit_kit_share_on.js";
+import { brandkit_kit_share_sentence } from "$paraglide/messages/brandkit_kit_share_sentence.js";
+import { getLocale } from "$paraglide/runtime.js";
 import LinkBar from "#brand/blocks/site/link-bar.astro";
 import CopyButton from "#brand/components/copy-button.astro";
 import SocialIcon from "#brand/components/social-icon.astro";
@@ -18,22 +23,32 @@ const {
   variant = "bar",
   networks: platforms = shareOrder,
   via = site.handle("x"),
-  label = site.strings.share.label,
-  more = site.strings.share.more,
+  label: labelProp,
+  more: moreProp,
+  labels,
   hover = "text",
   class: className,
   ...rest
 } = Astro.props;
 
-const t = site.strings.share;
+const locale = getLocale();
+const label = labelProp ?? labels?.label ?? brandkit_kit_share_label();
+const more = moreProp ?? labels?.more ?? brandkit_kit_share_more();
+const copyLabel = labels?.copy ?? brandkit_kit_share_copy();
+const sentenceLabel = labels?.sentence ?? brandkit_kit_share_sentence();
+const onLabel = labels?.on ?? ((name: string) => brandkit_kit_share_on({ name }));
 const networks = platforms.filter(canShare).map((platform) => ({
   platform,
   name: socialLabel(platform),
-  on: fill(t.on, { name: socialLabel(platform) }),
+  on: onLabel(socialLabel(platform)),
   written: socialIcon(platform).kind === "name",
   href: shareHref(platform, { url, title, via }),
   tone: socialPlatforms[platform].tone,
 }));
+let index = 0;
+const sentence = new Intl.ListFormat(locale, { type: "disjunction", style: "long" })
+  .formatToParts(networks.map((n) => n.name))
+  .map((part) => (part.type === "element" ? { network: networks[index++], text: "" } : { network: undefined, text: part.value }));
 
 const hoverClasses: Record<string, string> = {
   text: "hover:text-foreground",
@@ -53,11 +68,11 @@ const round = (written: boolean) =>
 
 {
   variant === "bar" ? (
-    <div data-slot="share-bar" data-variant={variant} class={cn("flex flex-col gap-4 border-t pt-6", className)} {...rest}>
+    <div {...rest} data-slot="share-bar" data-variant={variant} class={cn("flex flex-col gap-4 border-t pt-6", className)}>
       <p class={recipes.type.label}>{label}</p>
       <LinkBar url={url} />
       <div class="flex flex-wrap items-center gap-2">
-        <span class={cn("mr-2", recipes.type.small)}>{more}</span>
+        <span class={cn("me-2", recipes.type.small)}>{more}</span>
         {networks.map((n) => (
           <a href={n.href} target="_blank" rel="noopener noreferrer" aria-label={n.on} title={n.on} class={cn(round(n.written), hoverClass(n.tone))}>
             <SocialIcon platform={n.platform} class={n.written ? "text-sm" : undefined} />
@@ -66,8 +81,8 @@ const round = (written: boolean) =>
       </div>
     </div>
   ) : variant === "tiles" ? (
-    <div data-slot="share-bar" data-variant={variant} aria-label={label} class={cn("flex flex-wrap items-center gap-2", className)} {...rest}>
-      <CopyButton text={url} label={t.copy} />
+    <div {...rest} data-slot="share-bar" data-variant={variant} aria-label={label} class={cn("flex flex-wrap items-center gap-2", className)}>
+      <CopyButton text={url} label={copyLabel} />
       {networks.map((n) => (
         <a
           href={n.href}
@@ -85,7 +100,7 @@ const round = (written: boolean) =>
       ))}
     </div>
   ) : variant === "rings" ? (
-    <div data-slot="share-bar" data-variant={variant} aria-label={label} class={cn("flex flex-wrap items-center gap-2", className)} {...rest}>
+    <div {...rest} data-slot="share-bar" data-variant={variant} aria-label={label} class={cn("flex flex-wrap items-center gap-2", className)}>
       {networks.map((n) => (
         <a href={n.href} target="_blank" rel="noopener noreferrer" aria-label={n.on} title={n.on} class={cn(round(n.written), hoverClass(n.tone))}>
           <SocialIcon platform={n.platform} class={n.written ? "text-sm" : undefined} />
@@ -93,16 +108,17 @@ const round = (written: boolean) =>
       ))}
     </div>
   ) : (
-    <p data-slot="share-bar" data-variant={variant} class={cn("text-sm", className)} {...rest}>
-      {t.sentence}{" "}
-      {networks.map((n, i) => (
-        <>
-          {i > 0 && (i === networks.length - 1 ? `, ${t.or} ` : ", ")}
-          <a href={n.href} target="_blank" rel="noopener noreferrer" class={cn("rounded-control font-medium text-brand-ink underline underline-offset-3 transition-colors motion-reduce:transition-none", recipes.focusRing, hoverClass(n.tone))}>
-            {n.name}
+    <p {...rest} data-slot="share-bar" data-variant={variant} class={cn("text-sm", className)}>
+      {sentenceLabel}{" "}
+      {sentence.map((part) =>
+        part.network ? (
+          <a href={part.network.href} target="_blank" rel="noopener noreferrer" class={cn("rounded-control font-medium text-brand-ink underline underline-offset-3 transition-colors motion-reduce:transition-none", recipes.focusRing, hoverClass(part.network.tone))}>
+            {part.network.name}
           </a>
-        </>
-      ))}
+        ) : (
+          part.text
+        ),
+      )}
       .
     </p>
   )

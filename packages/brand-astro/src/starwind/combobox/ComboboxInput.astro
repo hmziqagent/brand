@@ -3,12 +3,20 @@ import ComboboxPrimitive from "@starwind-ui/astro/combobox";
 import { ChevronDown, X } from "@lucide/astro";
 import type { HTMLAttributes } from "astro/types";
 import type { VariantProps } from "tailwind-variants";
+import { brandkit_kit_combobox_clear_selection } from "$paraglide/messages/brandkit_kit_combobox_clear_selection.js";
+import { brandkit_kit_combobox_toggle_suggestions } from "$paraglide/messages/brandkit_kit_combobox_toggle_suggestions.js";
 import { InputGroup, InputGroupAddon, InputGroupButton } from "../input-group";
 import { comboboxInput, comboboxInputGroup } from "./variants";
+
+type ComboboxInputLabels = {
+  clear: string;
+  toggle: string;
+};
 
 type Props = Omit<HTMLAttributes<"input">, "size"> & VariantProps<typeof comboboxInputGroup> & {
   showClear?: boolean;
   showTrigger?: boolean;
+  labels?: Partial<ComboboxInputLabels>;
 };
 
 const {
@@ -17,8 +25,11 @@ const {
   size = "md",
   showClear = false,
   showTrigger = true,
+  labels,
   ...rest
 } = Astro.props;
+const clearLabel = labels?.clear ?? brandkit_kit_combobox_clear_selection();
+const toggleLabel = labels?.toggle ?? brandkit_kit_combobox_toggle_suggestions();
 ---
 
 <InputGroup
@@ -39,7 +50,7 @@ const {
         <ComboboxPrimitive.Trigger
           asChild={true}
           disabled={disabled}
-          aria-label="Toggle suggestions"
+          aria-label={toggleLabel}
           data-slot="combobox-trigger"
         >
           <InputGroupButton
@@ -60,7 +71,7 @@ const {
         <ComboboxPrimitive.Clear
           asChild={true}
           disabled={disabled}
-          aria-label="Clear selection"
+          aria-label={clearLabel}
           data-slot="combobox-clear"
         >
           <InputGroupButton

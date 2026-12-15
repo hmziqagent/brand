@@ -1,26 +1,13 @@
 ---
-import { ArrowLeft } from "@lucide/astro";
-import * as recipes from "@hmziqrs/brand-core/recipes";
-import { cn } from "#brand/utils.ts";
-import { site } from "#brand/site.ts";
+import { brandkit_common_back } from "$paraglide/messages/brandkit_common_back.js";
 import type { BackLinkProps } from "@hmziqrs/brand-core/props";
 import type { Root } from "#brand/types.ts";
+import PagerLink from "#brand/components/pager-link.astro";
 
 type Props = Root<"a", BackLinkProps>;
 
-const { href, label = site.strings.back, class: className, ...rest } = Astro.props;
+const { href, label, labels, class: className, ...rest } = Astro.props;
+const text = label ?? labels?.back ?? brandkit_common_back();
 ---
 
-<a
-  data-slot="back-link"
-  href={href}
-  class={cn(
-    "inline-flex w-fit items-center gap-2 rounded-control text-sm font-medium text-muted-foreground transition-colors hover:text-foreground motion-reduce:transition-none",
-    recipes.focusRing,
-    className,
-  )}
-  {...rest}
->
-  <ArrowLeft class="size-4" aria-hidden="true" />
-  {label}
-</a>
+<PagerLink href={href} kind="prev" label={text} data-slot="back-link" class={className} {...rest} />

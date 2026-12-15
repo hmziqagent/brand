@@ -1,35 +1,39 @@
 ---
 import type { PersonCardProps } from "@hmziqrs/brand-core/props";
 import type { Root } from "#brand/types.ts";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { Avatar, AvatarFallback, AvatarImage } from "#brand/starwind/avatar/index.ts";
-import BrandIcon from "#brand/components/brand-icon.astro";
+import BrandIcon from "./brand-icon.astro";
+import ListRow from "./list-row.astro";
+import { brandkit_kit_person_card_on } from "$paraglide/messages/brandkit_kit_person_card_on.js";
+import { isolate } from "@hmziqrs/brand-core/i18n/format";
 
 type Props = Root<"div", PersonCardProps>;
 
-const { name, role, bio, src, links = [], variant = "card", class: className, ...rest } = Astro.props;
+const { name, role, bio, src, links = [], variant = "card", labels, class: className, ...rest } = Astro.props;
 
 const initials = name
   .split(" ")
   .map((w) => w[0])
   .join("")
   .slice(0, 2);
+const socialOn = labels?.socialOn ?? ((n: string, platform: string) => brandkit_kit_person_card_on({ name: isolate(n), platform }));
 ---
 
 {
   variant === "card" ? (
-    <article data-slot="person-card" class={cn("flex flex-col gap-4 rounded-card p-6 ring-1 ring-foreground/10", className)} {...rest}>
+    <article {...rest} data-slot="person-card" class={cn("flex flex-col gap-4 rounded-card p-6 ring-1 ring-foreground/10", className)}>
       <Avatar size="lg" class="size-14">
         {src && <AvatarImage src={src} alt={name} />}
         <AvatarFallback class="bg-transparent font-medium ring-1 ring-foreground/15">{initials}</AvatarFallback>
       </Avatar>
-      <div class="flex flex-col gap-1"><h3 class="font-medium">{name}</h3><p class="text-sm text-muted-foreground">{role}</p></div>
+      <div class="flex flex-col gap-1"><h3 class="font-medium"><bdi>{name}</bdi></h3><p class="text-sm text-muted-foreground">{role}</p></div>
       {bio && <p class="text-sm text-muted-foreground">{bio}</p>}
       <div class="mt-auto">
         {links.length > 0 && (
           <div class="flex gap-1">
             {links.map((l) => (
-              <a href={l.href} aria-label={`${name} on ${l.label}`} class="grid size-8 place-items-center rounded-control text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
+              <a href={l.href} aria-label={socialOn(name, l.label)} class="grid size-8 place-items-center rounded-control text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
                 <BrandIcon icon={l.icon} class="size-4" />
               </a>
             ))}
@@ -38,21 +42,24 @@ const initials = name
       </div>
     </article>
   ) : (
-    <div data-slot="person-card" class={cn("flex items-center gap-3", className)} {...rest}>
-      <Avatar size="sm">
+    <ListRow {...rest} data-slot="person-card" class={className}>
+      <Avatar slot="leading" size="sm">
         {src && <AvatarImage src={src} alt={name} />}
         <AvatarFallback class="bg-transparent font-medium ring-1 ring-foreground/15">{initials}</AvatarFallback>
       </Avatar>
-      <div class="flex min-w-0 flex-1 flex-col"><span class="truncate text-sm font-medium">{name}</span><span class="truncate text-sm text-muted-foreground">{role}</span></div>
-      {links.length > 0 && (
-        <div class="flex gap-1">
-          {links.map((l) => (
-            <a href={l.href} aria-label={`${name} on ${l.label}`} class="grid size-8 place-items-center rounded-control text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
-              <BrandIcon icon={l.icon} class="size-4" />
-            </a>
-          ))}
-        </div>
-      )}
-    </div>
+      <span slot="title" class="truncate text-sm font-medium"><bdi>{name}</bdi></span>
+      <span slot="meta" class="truncate text-sm text-muted-foreground">{role}</span>
+      <Fragment slot="actions">
+        {links.length > 0 && (
+          <div class="flex gap-1">
+            {links.map((l) => (
+              <a href={l.href} aria-label={socialOn(name, l.label)} class="grid size-8 place-items-center rounded-control text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
+                <BrandIcon icon={l.icon} class="size-4" />
+              </a>
+            ))}
+          </div>
+        )}
+      </Fragment>
+    </ListRow>
   )
 }

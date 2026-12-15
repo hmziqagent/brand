@@ -6,6 +6,119 @@ The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the v
 
 ## [Unreleased]
 
+### Added
+
+- Translations: every brand component renders its text from Paraglide message packs shipped in `@hmziqrs/brand-core/messages/<pack>/{locale}.json` (packs `common`, `kit`, `app`, `auth`, `comments`, `notifications`, `command`, `questionnaire`, `donate`, `live`, `cv`, `pricing`), in English and Arabic. Keys are `brandkit_<pack>_<name>`; a project overrides any of them in `messages/brand/{locale}.json`. The Arabic packs still need a native review.
+- A `labels` prop on every component with text, to override its words per instance (`SidebarLabels`, `ComboboxLabels`, `ConsentLabels` and the other label types are exported).
+- `brandI18n()` in `@hmziqrs/brand-core/vite`: wires the Paraglide Vite plugin with `outputStructure: "message-modules"`, the `$paraglide` alias, a check of `project.inlang/settings.json` (pack order, plugin version) and `brandSources()` (pass `sources: false` to opt out). The Astro integration calls it by default (`i18n: "auto"`, or `false` to opt out).
+- `brandSources()` in `@hmziqrs/brand-core/vite`: writes `brand-sources.css` with an `@source` per kit file the app imports, and warns about kit files its CSS does not cover.
+- `@hmziqrs/brand-core/i18n/packs`, `/i18n/locale` (`textDirection`, `endonym`, `matchLocale`), `/i18n/format` (`formatNumber`, `formatDate`, `formatRelativeTime`, `formatBytes`, `formatList`, `compareText`, `foldForSearch` with Arabic folding, `isolate`, and Western digits pinned for Arabic by default through `setNumberingSystem`), `/i18n/plural` (`pluralTemplates`, `pickPlural` for client scripts) and `/i18n/routing` (`localizedPath`, `localizedUrl`, `localizedAlternates` with hreflang, x-default and a self-canonical per locale, `localizedSitemap`, `suggestLocale`, `localeFromPath`, `stripLocale`).
+- App setup for localized sites. Svelte: `createI18nHandle` (sets `<html lang dir>` through `%lang%`/`%dir%`), `createLocalizedReroute`, `localizeHref`, `localizedLink` (href plus `data-sveltekit-reload` across locales), `createLocaleSuggest`, `LocaleSuggest`, `brandDirection`, `brandLocale()` and `setBrandLocale()`. Astro: `createI18nMiddleware` (`@hmziqrs/brand-astro/i18n/middleware`). Both kits: `LocaleSwitcher` and `LocalizedHead`. The Svelte and Astro starters serve `/ar`.
+- `hmziq-brand i18n` in `@hmziqrs/brand-check` (and `checkI18n()`): checks a project's catalog against the brand packs (pathPattern order, plugin v4, base-locale completeness, missing translations, placeholder and plural parity per variant, overrides of removed keys, `brandkit_*` keys outside `messages/brand/`, region locales brand does not ship, untranslated text, one translation per short term, Arabic punctuation, stale compiled output by content hash). It never writes a file.
+- Source rules in `@hmziqrs/brand-check`: `literal-text`, `rtl` (physical direction classes), `intl` (`en-US` and locale-less `Intl`/`toLocale*`), `messages` (barrel and client-script message imports, module-scope calls), `locale-links` (hand-built locale prefixes), `kit-shadow` (local copies of kit primitives) and `sources` (kit files not covered by `@source`). The kit runs the i18n rules on itself in `bun run lint`.
+- Storybook locale toolbar (English LTR, Arabic RTL) in the Svelte kit.
+- New primitives in both kits: `Banner` (card or bar, floating or inline, icon/title/body/panel/actions, optional dismiss, fade-only motion, `persist` across reloads and tabs, any `data-banner-dismiss` element closes it; core helpers in `@hmziqrs/brand-core/banner`), `Announcement` (the NavBar strip on its own, remembered per `id`), `SectionBlock`, `HeroShell`, `FooterShell` with `FooterBrand` and `FooterBottom`, `RailNav`, `Timeline`, `ListRow`, `WindowChrome`, `CommentList`, `CommentComposer`, `ChannelCard`, `CtaPanel`, `PagerLink` and `NumberedHeading`.
+- Svelte app primitives: `FieldRow`, `SettingsBlock`, `SettingsFooter`, `FormFooter`, `InlineConfirm`, `SegmentedMeter`, `PageTabs`, `IconButton` (required label), `Toaster` with `notify.success/error/info/promise`, `AuthField` and `AuthDivider`.
+- `ConsentBanner` `mode="notice"` (one acknowledge button that stores every kind as allowed), `icon` and `actions` slots/snippets, `placement`, and reopening with `openConsent(key)` from `@hmziqrs/brand-core/consent`.
+- Props and slots: `Notice` actions; `CommentThread` `composer` (false renders a read-only thread); `FileDrop` icon; `CommandPalette` and `DocsSearch` `hotkey` (`false` turns off Cmd/Ctrl+K); `NavBar` (Svelte) start, end and menu snippets; `PricingTier.href` and a per-tier action (Svelte snippet; Astro function as the default slot of `PricingCard`, `PricingCompare` and `PricingPage`); Astro `FaqSection` answer as a function default slot, matching the Svelte `answer` snippet; `PricingPage` actions and after, with optional compare and faq; `AboutPage` lede, note, actions, back, after and `cta`; `PostArticle` `cta`, `relatedContent` and ShareBar props on `share`; `AboutEssay` `workHref`, `labels.authorOn` and linked stack items; `ProductHero` heading and lede overrides; `GlassBand` `headingLevel` and `width`; `PageIntro` actions (Svelte); `NewsletterBand` `newsletter`; Svelte `SiteLayout` `footerContent` and `headContent`; `TopicChips` `itemText`; Astro `Combobox` `options`, `placeholder`, `searchPlaceholder` and `empty`; `family`, `size`, `legalAfter` and `end` on the art footers and `SiteFooter`; `labels` on `SiteFooter` (followRss), `ReleaseLoop`, `MetricTrend` and `PersonCard` (socialOn); `readable` on `NotificationList`; `name` on `SortMenu` and `CollectionToolbar`; `scope` on `BulkActionBar`; `breakpoint` on `RecordSheet`; `wide` width on `AppPage`; `EmptyState` `art="none"`; `ConfirmAction` `returnFocus`; `RecordSheet` `successMessage`; app callbacks `NoResults onClear`, `FilterChip onApply/onRemove`, `SortMenu onSort`, `TablePagination onPage/onPageSize`, `SortableHead onSort`.
+- Svelte `Alert` variants `primary`, `secondary`, `info`, `success`, `warning` and `error`, matching Astro; Svelte `Button` variants `foreground`, `info`, `success` and `warning`; Astro `Button` variant `destructive`.
+- `recipes.container` (`narrow`, `default`, `wide`) in `@hmziqrs/brand-core/recipes`, used by Container, AppPage, NavBar, PostHeader, CryptoDonate and the live pages.
+- `bg-scrim` for overlays; a palette may set `--scrim` (default 50% black).
+- `setBrandCn()` in both kits configures the brand text, radius and shadow roles for `cn`.
+- `splitAccent(title, accent)` in `@hmziqrs/brand-core/accent`, `searchScore(fields, query, locale)` in `@hmziqrs/brand-core/command-score` and `BRAND_EVENTS` in `@hmziqrs/brand-core/events` (which Astro DOM event pairs with which Svelte callback; Astro `CopyButton` dispatches `brand:copied`, `ConsentBanner` `brand:consent-save`, `CatalogSection` `catalog-pick`).
+- `@hmziqrs/brand-svelte` exports `./ui/*`, `./styles/sources.css`, `./styles/variants.css`, `LiveBentoCard`, `MaterialText`, `ConsentKind` and `ConsentLabels`; `@hmziqrs/brand-core/sources.css` covers core class modules.
+- `system.css` mirrors directional icons under `dir="rtl"` (lucide arrows, chevrons, panels, undo/redo, reply, log-in/out, and the `cn-rtl-flip` class); opt out with `data-mirror="false"`. Arabic text is never letter-spaced.
+- Noto Sans Arabic (`@fontsource-variable/noto-sans-arabic`, Arabic subset only) in both kits: the Astro kit's `fonts.css` loads it, the Svelte starter imports it, and the sans, mono and Doto stacks fall back to it for Arabic glyphs.
+- ContactPage, AboutPage, FaqDocument and Toaster in the roster, with stories, gallery anchors and markup fixtures.
+- Svelte `Button` accepts `primary` and `error` as aliases of `default` and `destructive`, as the Astro kit does; `IconButton` is exported from the Svelte barrel.
+- `CommentList` renders each comment through a custom item (Svelte `item` snippet, Astro default-slot function); `CommentThread` `composer` accepts a snippet (Svelte) or a `composer` slot (Astro); `CommentPost` type in the core props.
+- `AppShell` `width` (`default`, `narrow`, `wide`) so the top layout matches `AppPage`.
+- Svelte `SiteFooter` `legal` accepts a snippet, and Svelte `SiteLayout` forwards a `legal` snippet, matching Astro's `legal` slot.
+- The shared props types declare every callback (`ConsentBannerProps.onsave`, `ThemeToggleProps.onchange`, `NotificationListProps.onread`, `FileDropProps.onfiles`/`onremove`, `CatalogCardProps.onpick`, `SegmentedProps.onvaluechange`, `CopyButtonProps.oncopied`, `CommentThreadProps.onpost`), `BRAND_EVENTS` pairs each with its Astro DOM event and detail, and the Astro `ThemeToggle` dispatches `theme-toggle` with `{ dark }`.
+- `hmziq-brand init` adds an `i18n` scope when the project has `project.inlang/settings.json` (`messages`, `locale-links` and `intl` as errors, `rtl` and `literal-text` as warnings), and `hmziq-brand i18n` accepts the brand fonts and each locale's endonym as untranslated-safe.
+
+### Changed
+
+- **Breaking:** brand components need Paraglide JS (`@inlang/paraglide-js` 2.23 or later, or 3.x) and an inlang project that lists the brand packs.
+  - Migrate: add `project.inlang/settings.json` with the brand pack paths first, then `./messages/brand/{locale}.json`, then the project's own files; add `brandI18n()` to `vite.config.ts` (Svelte; the Astro integration does it) and the `$paraglide/*` path to `tsconfig.json`. The starters show the full setup, and `hmziq-brand i18n` checks it.
+- **Breaking:** `site.strings`, `KitStrings` and `brandStrings()` no longer change any text: components read brand messages and `labels` instead. They are still accepted until 0.4.
+  - Migrate: move each override from `site.strings` to the matching `brandkit_*` key in `messages/brand/{locale}.json` (or a `labels` prop on the instance), then remove `strings` from `defineSite()`.
+- **Breaking:** registry components import messages, ui items are `registry:ui`, the utils file is `brand-utils.ts` (`$brand/brand-utils`, `#brand/brand-utils.ts`) so it no longer collides with shadcn's `lib/utils.ts`, and the sidebar's `is-mobile` hook is its own item.
+  - Migrate: copy registry components again, or rename `src/lib/utils.ts` to `brand-utils.ts` and update its imports.
+- **Breaking:** `@solana/web3.js`, `@solana/spl-token`, `buffer`, `uqr`, `three`, `vaul-svelte`, `paneforge` and `embla-carousel-svelte` are optional peers of `@hmziqrs/brand-svelte` (`uqr` and `three` of `@hmziqrs/brand-core` too). The barrel builds without them: `Scene` shows its fallback until `three` is installed. `shiki` stays a dependency because `CodeBlock` highlights during SSR; `svelte-sonner` and `mode-watcher` stay because `Toaster` is in the barrel.
+  - Migrate: `bun add @solana/web3.js @solana/spl-token buffer uqr` for CryptoDonate, `three` for scenes, `vaul-svelte` for `ui/drawer`, `paneforge` for `ui/resizable`, `embla-carousel-svelte` for `ui/carousel`. `qrPath(data)` is `qrPath(data, await loadQrEncoder())`.
+- **Breaking:** Astro `Button` and `ButtonLink` `variant="default"` is the orange primary look, matching Svelte.
+  - Migrate: pass `variant="foreground"` for the old default look. `primary` and `error` still work as aliases of `default` and `destructive`.
+- **Breaking:** `slug()` keeps Unicode letters and digits, so Arabic headings get Arabic anchors; it folds only Latin accents. Legal section ids fall back to `section-N` for empty or duplicate slugs.
+  - Migrate: pass explicit ids where you link to a non-ASCII heading anchor.
+- **Breaking:** `ReleaseDesk`, `ReleaseTimelinePage` and `ReleaseFilters` take the sentinel `kind="all"` (`ALL_KINDS` from `@hmziqrs/brand-core/changelog`) instead of the translated label, and `narrowReleases` takes `ALL_KINDS` instead of `"All"`.
+  - Migrate: pass `kind="all"` (or `ALL_KINDS`) instead of `kind="All"`.
+- **Breaking:** `renderEmailShell` requires `strings: { reason(siteName), unsubscribe }`, and `emailShellStrings` is gone.
+  - Migrate: pass translated strings from your messages.
+- **Breaking:** `mountShaderMaterial(root, options)` (`@hmziqrs/brand-core/shaders/mount`) requires `labels`.
+  - Migrate: pass `ShaderMountLabels`, or render `ShaderMaterial`, which passes its messages.
+- **Breaking:** `ErrorState` no longer reloads the page when the browser comes back online.
+  - Migrate: pass `reloadOnline`, or handle `onRetry`/`retry`.
+- **Breaking:** `FaqDocument` answers start closed; `open` takes a boolean or entry ids.
+  - Migrate: pass `open` (all) or `open={[firstId]}` to keep answers open.
+- **Breaking:** `NotificationList` shows "Mark all as read" only with `readable` (Svelte also with `onread`), and rows without `href` are no longer links to `#`.
+  - Migrate: pass `readable`.
+- **Breaking:** auth inputs get generated ids instead of the fixed `email` and `password` ids.
+  - Migrate: select them by `name` or `data-slot`, not `#email`/`#password`.
+- **Breaking:** hero roots are `<section>` elements built on `HeroShell`, and `BrandHero`/`ProductHero` set `data-align="start"` where they set `"left"` (the `align="left"` prop still works).
+  - Migrate: update CSS that targets `[data-align="left"]`.
+- **Breaking:** `Alert` has `role="alert"` only for `destructive` and `error`, and `role="status"` otherwise, in both kits.
+  - Migrate: query alerts by `data-slot="alert"` or by role `status` for the calm variants.
+- Date, number, list, plural and relative-time formatting takes the page locale everywhere (`MetricTrend`, `TrendChart`, `Calendar`, `RollingNumber`, `LiveNumber`, `UsageMeter`, newsletter wait times and more). `formatDate` and `relativeDate` take a `locale` option (English stays the default); `relativeDate` says "Now" instead of "Just now"; file sizes use `formatBytes`; `faqCount` takes its words as a parameter; `walletError`, `qrLabel` and `sendSteps` take optional word objects. Calendar day labels no longer add English ordinals.
+- RTL: about 460 physical classes across both kits are logical (`ms`/`me`, `ps`/`pe`, `start`/`end`, `border-s`/`e`, `rounded-s`/`e`, `text-start`/`end`) or keyed on `data-side`; masks, scrims and directed gradients flip; arrow keys follow reading direction in LineTabs, Questionnaire and the carousel (Embla gets `direction: "rtl"`); code, commands and URLs render LTR; names and versions are isolated with `<bdi>`. The sheet and sidebar `side` prop is unchanged.
+- Floating overlays (dialog, alert-dialog, popover, dropdown-menu, select, tooltip, hover-card, context-menu, menubar, navigation-menu, combobox) fade only; sheets and drawers keep their edge slide. The `motion` rule enforces it.
+- The kit's own shadcn-svelte `ui` and Astro Starwind components pass the colour and scale-name rules: radii and shadows use role tokens and overlays use `bg-scrim`. Items inside `p-1` containers use `rounded-control-inner`, and colour-mix hovers are `/80` of the theme colour.
+- Composites are built on the new primitives: `ConsentBanner` on `Banner` (its props, `data-slot` and stored choices are unchanged); the NavBar announcement on `Announcement` (stored dismissals from earlier versions reset once); sections on `SectionBlock`; heroes on `HeroShell`; art footers and `SiteFooter` on `FooterShell`; Toc, PostContents, DocsNav, FaqPage topics and LegalDocument contents on `RailNav`; ReleaseTimeline and ExperienceRail on `Timeline`; Terminal, Product and Drag windows on `WindowChrome`; CommandPalette, FileDrop, CatalogCard and PersonCard rows on `ListRow`; `CommentThread` on `CommentList` and `CommentComposer`; ContactPage and ContactChannels on `ChannelCard`; FaqPage, AboutPage and PostArticle closing cards on `CtaPanel`; NotFoundPage links on `PagerLink`; legal, FAQ and list numbers on `NumberedHeading` (still zero-padded, now locale-formatted); `UsageMeter` on `SegmentedMeter`; `AppPageHeader` tabs on `PageTabs`; `SettingRow`, `AuthField` and `ConfirmAction` on `FieldRow`; `EmptyState` on `ui/empty`.
+- **Breaking:** Svelte `NavBar` collapses to the phone menu below `lg` (was `md`), matching Astro, and honours `size` (`"default"` or `"wide"`) in both kits.
+  - Migrate: nothing to do; check 768 to 1023px layouts.
+- CommandPalette items with `href` are links in both kits and Enter follows them; CommandPalette and DocsSearch fuzzy-match over Arabic- and Latin-folded text.
+- `ThemeToggle` names its action by state when `toLight`/`toDark` (or the matching labels) are given; the Astro toggle keeps `aria-label` and `aria-pressed` in sync.
+- `RichText` and `RichBlocks` open only external links in a new tab.
+- `DocsSearch` has no outer margin and shows below `md`; LegalDocument shows its updated date with a note and its contents below `lg`; `LegalDocument` `id` and FaqPage closing-card links are optional.
+- `SurfaceBento` renders every surface and places tiles by count; `CatalogSection` and `NewsletterBand` headings get per-instance ids.
+- Every shared piece spreads extra attributes onto its root and sets a `data-slot` in both kits (Spinner, IconButton, UsageMeter, LiveActivity, LiveNotification, LivePages, Toc, ButtonLink, CopyButton, InlineCode and others gained them); composites carry inner `data-slot`s. `check:parity` enforces it, with an exemption list for head-only and provider pieces.
+- `brand contrast` reads `palette.css`, `system.css` and `kit.css` from the same `@hmziqrs/brand-core` it measures with.
+- `hmziq-brand check` skips a folder whose own `.gitignore` ignores everything (such as Paraglide's output) when the project is not a git repository.
+- Static projects from `new-project` keep the i18n handle and prerender every locale (Svelte prerender entries; Astro i18n fallback routing with `fallbackType: "rewrite"`).
+
+### Deprecated
+
+- `site.strings`, `KitStrings` and `brandStrings()`: no component reads them any more. Put text overrides in `messages/brand/{locale}.json`. They are removed in 0.4.
+- `onCopied` on CopyButton, CommandBar and CommandBox (use `oncopied`), and `onValueChange` on Segmented (use `onvaluechange`). The old names work until 0.4.
+- Astro `Sidebar` `labels.mobileDescription` (use `labels.description`).
+
+### Removed
+
+- Unused message `brandkit_common_delete`.
+
+### Fixed
+
+- `SettingRow` keeps long descriptions readable: actions align to the end, button labels wrap, the status row has a gap, and the retry button shows only with `onRetry`.
+- Long words and URLs no longer overflow Hero, SectionHead, StatusPanel, DotFooter, PostCard, DocsTitle, DocsPager, CatalogCard, StatCard, CommandPalette, DetailList, AppPageHeader, NotificationList, TerminalWindow, Notice, ConsentBanner and FieldRow at 320px; Segmented scrolls instead of spilling out of its border; the type recipes wrap anywhere.
+- Svelte `{#each}` blocks are keyed by identity, not display text.
+- Accent titles keep the text after the accent, and a missing accent no longer truncates the title.
+- The Astro release list rebuilds "Show all N changes" and "Open N older releases" with the right plural after a filter.
+- The Switch thumb moves the right way under `dir="rtl"`; calendar arrows no longer flip twice; select item padding and check position are logical; tooltips stay closed on touch-only devices.
+- Floating Banner and ConsentBanner with `placement="end"` sit on the end side from `sm` up.
+- Toast close buttons and the password eye button have accessible names, and password text no longer runs under the eye button.
+- ConfirmAction emphasises the typed word again, and FileDrop its prompt.
+- `PostHeader` renders `back`; Svelte `SiteLayout` passes `path` to `SiteHead` (canonical and og:url per page); Astro `SiteLayout` sets `<html lang dir>` from the request locale; Astro `SiteFooter` accepts `slot="legal"` and `slot="legal-after"` and keeps its legal text when the slot is empty.
+- `ErrorState` compact renders its description; `NoResults` shows the clear button only with `clearHref` or `onClear`; `FilterChip` Apply is `type="button"`.
+- Apps that import the `@hmziqrs/brand-svelte` barrel build without `three` installed.
+- Registry ui items install into the ui alias, not `ui/ui/`.
+- Astro static builds no longer warn about `Astro.request.headers` from the i18n middleware.
+- `brandSources` writes an empty file when the app imports no kit file, and `tokens.json` font stacks collapse CSS whitespace.
+- Svelte `SiteHead` no longer points the canonical and `og:url` of every page at `/` when no `pathname`, `url` or `canonical` is given.
+- `SurfaceBento` places any number of surfaces, with or without the card, with no empty cell; `NewsletterBand` shows subscribe and RSS actions when `form` is set without `site.newsletter`; `FooterBottom` legal text, `StatTile` values and labels, and `Notice` wrap long words.
+- A `LegalSection` whose title slugs to nothing gets `section-<n>` instead of a shared `l-` id; the `AppShell` top layout header shares the content's edge on wide screens.
+- `Tag`, `KindTag`, `Kbd` and `Badge` isolate their text (`unicode-bidi: isolate`), `FileDrop` isolates file names inside its sentences, and `Slider` puts value 0 at the inline start under `dir="rtl"` in both kits.
+- `CopyButton` `oncopied` receives the copied text.
+
 ## [0.2.7] - 2026-12-14
 
 ### Added

@@ -2,50 +2,83 @@
 import type { DropItem } from "@hmziqrs/brand-core/data";
 import type { FileDropProps } from "@hmziqrs/brand-core/props";
 import { CloudUpload, FileText, X } from "@lucide/astro";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import type { Root } from "#brand/types.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 import { Progress } from "#brand/starwind/progress/index.ts";
+import ListRow from "./list-row.astro";
+import { getLocale } from "$paraglide/runtime.js";
+import type { MessagePart } from "$paraglide/runtime.js";
+import { formatBytes, formatPercent, isolate } from "@hmziqrs/brand-core/i18n/format";
+import { brandkit_kit_file_drop_label } from "$paraglide/messages/brandkit_kit_file_drop_label.js";
+import { brandkit_kit_file_drop_prompt } from "$paraglide/messages/brandkit_kit_file_drop_prompt.js";
+import { brandkit_kit_file_drop_remove } from "$paraglide/messages/brandkit_kit_file_drop_remove.js";
+import { brandkit_kit_file_drop_uploading } from "$paraglide/messages/brandkit_kit_file_drop_uploading.js";
 
 type Props = Root<"div", FileDropProps>;
 
-const { label = "Upload files", accept, hint, multiple = true, items = [], class: className, ...rest } = Astro.props;
+const { label, accept, hint, multiple = true, items = [], labels, onfiles: _onfiles, onremove: _onremove, class: className, ...rest } = Astro.props;
 
-const size = (bytes: number) => (bytes >= 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`);
+const locale = getLocale();
+const t = {
+  label: label ?? labels?.label ?? brandkit_kit_file_drop_label(),
+  remove: labels?.remove ?? ((name: string) => brandkit_kit_file_drop_remove({ name: isolate(name) })),
+  uploading: labels?.uploading ?? ((name: string) => brandkit_kit_file_drop_uploading({ name: isolate(name) })),
+};
+
+type PromptPart = { text: string; mark?: string };
+const promptClass: Record<string, string> = {
+  or: "text-muted-foreground",
+  choose: "font-medium text-brand-ink underline-offset-4",
+};
+function promptParts(parts: MessagePart[]): PromptPart[] {
+  const out: PromptPart[] = [];
+  let mark: string | undefined;
+  for (const part of parts) {
+    if (part.type === "markup-start") mark = part.name;
+    else if (part.type === "markup-end") mark = undefined;
+    else if (part.type === "text") out.push({ text: part.value, mark });
+  }
+  return out;
+}
+const promptText: PromptPart[] = labels?.prompt ? [{ text: labels.prompt }] : promptParts(brandkit_kit_file_drop_prompt.parts());
+
 const status = (item: DropItem) =>
-  item.error ? "" : item.progress !== undefined && item.progress < 1 ? `${Math.round(item.progress * 100)}%` : size(item.size);
+  item.error ? "" : item.progress !== undefined && item.progress < 1 ? formatPercent(item.progress, locale) : formatBytes(item.size, locale);
 ---
 
-<div data-slot="file-drop" class={cn("flex flex-col gap-3", className)} {...rest}>
+<div {...rest} data-slot="file-drop" class={cn("flex flex-col gap-3", className)}>
   <label
     data-file-zone
     class="flex cursor-pointer flex-col items-center gap-3 rounded-card border border-dashed px-6 py-12 text-center transition-colors hover:border-foreground/30 has-focus-visible:ring-3 has-focus-visible:ring-ring/50 data-over:border-primary data-over:bg-primary/5"
   >
-    <span class="grid size-10 place-items-center rounded-control border text-brand-ink"><CloudUpload class="lucide size-5" /></span>
-    <span class="text-sm"><span class="font-medium">Drop files here</span> <span class="text-muted-foreground">or</span> <span class="font-medium text-brand-ink underline-offset-4">choose them</span></span>
+    <span class="grid size-10 place-items-center rounded-control border text-brand-ink"><slot name="icon"><CloudUpload class="lucide size-5" /></slot></span>
+    <span class="text-sm">{promptText.map((part) => (<span class={part.mark ? promptClass[part.mark] : "font-medium"}>{part.text}</span>))}</span>
     {hint && <span class="text-sm text-muted-foreground">{hint}</span>}
-    <input data-file-input type="file" accept={accept} multiple={multiple} aria-label={label} class="sr-only" />
+    <input data-file-input type="file" accept={accept} multiple={multiple} aria-label={t.label} class="sr-only" />
   </label>
   {
     items.length > 0 && (
       <ul class="flex flex-col divide-y rounded-card ring-1 ring-foreground/10">
         {items.map((item) => (
-          <li class="flex items-center gap-3 px-4 py-3" data-file-item={JSON.stringify(item)}>
-            <FileText class="lucide size-4 shrink-0 text-muted-foreground" />
-            <div class="flex min-w-0 flex-1 flex-col gap-2">
-              <div class="flex items-baseline justify-between gap-3 text-sm">
-                <span class="truncate">{item.name}</span>
+          <li data-file-item={JSON.stringify(item)}>
+            <ListRow class="px-4 py-3">
+              <FileText slot="leading" class="lucide size-4 shrink-0 text-muted-foreground" />
+              <span slot="title" class="truncate">{item.name}</span>
+              <Fragment slot="meta">
+                {item.error ? (
+                  <p class="text-xs text-destructive">{item.error}</p>
+                ) : item.progress !== undefined && item.progress < 1 ? (
+                  <Progress value={item.progress * 100} class="h-1" aria-label={t.uploading(item.name)} />
+                ) : null}
+              </Fragment>
+              <Fragment slot="actions">
                 <span class="shrink-0 text-xs text-muted-foreground tabular-nums">{status(item)}</span>
-              </div>
-              {item.error ? (
-                <p class="text-xs text-destructive">{item.error}</p>
-              ) : item.progress !== undefined && item.progress < 1 ? (
-                <Progress value={item.progress * 100} class="h-1" aria-label={`Uploading ${item.name}`} />
-              ) : null}
-            </div>
-            <Button variant="ghost" size="icon-sm" aria-label={`Remove ${item.name}`} data-file-remove>
-              <X class="lucide" />
-            </Button>
+                <Button variant="ghost" size="icon-sm" aria-label={t.remove(item.name)} data-file-remove>
+                  <X class="lucide" />
+                </Button>
+              </Fragment>
+            </ListRow>
           </li>
         ))}
       </ul>
@@ -55,6 +88,7 @@ const status = (item: DropItem) =>
 
 <script>
   import { mountEach } from "@hmziqrs/brand-core/page";
+  import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
 
   mountEach<HTMLElement>("[data-slot='file-drop']", (root) => {
     const zone = root.querySelector<HTMLLabelElement>("[data-file-zone]");
@@ -62,7 +96,7 @@ const status = (item: DropItem) =>
     if (!zone || !input) return;
 
     const take = (list: FileList | null | undefined) => {
-      if (list?.length) root.dispatchEvent(new CustomEvent("file-drop", { bubbles: true, detail: { files: [...list] } }));
+      if (list?.length) root.dispatchEvent(new CustomEvent(BRAND_EVENTS.FileDrop.event, { bubbles: true, detail: { files: [...list] } }));
     };
     const onDragOver = (event: DragEvent) => {
       event.preventDefault();
@@ -78,7 +112,7 @@ const status = (item: DropItem) =>
     const onClick = (event: Event) => {
       const row = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-file-item]");
       if (!row || !(event.target as HTMLElement).closest("[data-file-remove]")) return;
-      root.dispatchEvent(new CustomEvent("file-remove", { bubbles: true, detail: { item: JSON.parse(row.dataset.fileItem ?? "null") } }));
+      root.dispatchEvent(new CustomEvent(BRAND_EVENTS.FileDropRemove.event, { bubbles: true, detail: { item: JSON.parse(row.dataset.fileItem ?? "null") } }));
     };
 
     zone.addEventListener("dragover", onDragOver);

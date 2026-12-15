@@ -1,6 +1,6 @@
 ---
 import type { TerminalBodyProps } from "@hmziqrs/brand-core/props";
-import { cn, styleText } from "#brand/utils.ts";
+import { cn, styleText } from "#brand/brand-utils.ts";
 
 interface Props extends TerminalBodyProps {
   class?: string;
@@ -9,6 +9,6 @@ interface Props extends TerminalBodyProps {
 const { class: className, style, ...rest } = Astro.props;
 ---
 
-<div class={cn("min-h-50 overflow-x-auto px-6 py-6 font-mono text-code", className)} style={styleText(style)} {...rest}>
+<div class={cn("min-h-50 overflow-x-auto px-6 py-6 font-mono text-code", className)} style={styleText(style)} {...rest} data-slot="terminal-body">
   <slot />
 </div>

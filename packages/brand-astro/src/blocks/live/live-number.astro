@@ -1,6 +1,8 @@
 ---
 import "@hmziqrs/brand-core/live.css";
+import { formatNumber } from "@hmziqrs/brand-core/i18n/format";
+import { getLocale } from "$paraglide/runtime.js";
 interface Props { value: number }
-const text = new Intl.NumberFormat("en-US").format(Astro.props.value);
+const text = formatNumber(Astro.props.value, getLocale());
 ---
 <span data-slot="rolling-number" class="inline-flex tabular-nums"><span class="sr-only">{text}</span>{[...text].map((character) => character >= "0" && character <= "9" ? <span aria-hidden="true" class="digit"><span class="strip" style={`--n: ${character}`}>{[..."0123456789"].map((digit) => <span>{digit}</span>)}</span></span> : <span aria-hidden="true">{character}</span>)}</span>

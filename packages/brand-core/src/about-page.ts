@@ -1,6 +1,26 @@
 import type { RichBlock } from "./rich-blocks.ts";
 
-export type AboutIcon = "book" | "bookmark" | "compass" | "file" | "layers" | "pen" | "rows";
+export type AboutIcon =
+  | "book"
+  | "bookmark"
+  | "compass"
+  | "file"
+  | "layers"
+  | "pen"
+  | "rows"
+  | "heart"
+  | "star"
+  | "shield"
+  | "globe"
+  | "mail"
+  | "users"
+  | "zap"
+  | "sparkles"
+  | "lightbulb"
+  | "rocket"
+  | "target"
+  | "briefcase"
+  | "code";
 
 export type AboutLink = {
   label: string;
@@ -36,6 +56,7 @@ export type AboutPageData = {
   principlesHeading?: string;
   principles?: readonly AboutPrinciple[];
   closing?: readonly RichBlock[];
+  cta?: { title: string; line?: string; href?: string; label?: string };
 };
 
 export const aboutPageClasses = {

@@ -2,10 +2,14 @@
 import { ArrowUpRight } from "@lucide/astro";
 import type { PostArticleProps } from "@hmziqrs/brand-core/props";
 import * as recipes from "@hmziqrs/brand-core/recipes";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { site } from "#brand/site.ts";
 import type { Root } from "#brand/types.ts";
+import { brandkit_kit_post_related } from "$paraglide/messages/brandkit_kit_post_related.js";
+import { brandkit_kit_post_tldr } from "$paraglide/messages/brandkit_kit_post_tldr.js";
 import BackLink from "#brand/blocks/site/back-link.astro";
+import ButtonLink from "#brand/blocks/site/button-link.astro";
+import CtaPanel from "./cta-panel.astro";
 import Prose from "#brand/blocks/site/prose.astro";
 import Section from "#brand/blocks/site/section.astro";
 import SummaryBox from "#brand/blocks/site/summary-box.astro";
@@ -30,9 +34,11 @@ const {
   tagHref,
   header = {},
   share = true,
+  cta,
   back,
   related = [],
-  relatedTitle = site.strings.post.related,
+  relatedTitle,
+  labels,
   newsletter = Boolean(site.newsletter),
   tone,
   intro,
@@ -44,6 +50,8 @@ const {
 } = Astro.props;
 
 const band = typeof newsletter === "object" ? newsletter : {};
+const relatedLabel = relatedTitle ?? labels?.related ?? brandkit_kit_post_related();
+const tldrLabel = labels?.tldr ?? brandkit_kit_post_tldr();
 const body = Astro.slots.has("default");
 const legacy = !body && (Boolean(intro) || Boolean(tldr) || sections.length > 0);
 const toc = tocProp ?? sections.map((s) => ({ id: s.id, label: s.title }));
@@ -52,13 +60,14 @@ const tagLink = tagHref ?? site.tagHref;
 const tags = post.tags?.map((t) => ({ label: site.tagLabel(t), href: tagLink?.(t) }));
 const picture = Boolean(post.cover || post.art);
 const para = "text-base text-foreground";
+const shareProps = typeof share === "object" ? share : {};
 const relatedSlot = Astro.slots.has("related");
 const rail = Astro.slots.has("rail");
 const leftRail = toc.length > 0 || rail;
 const rightRail = Astro.slots.has("aside");
 ---
 
-<article data-slot="post-article" class={cn(!newsletter && "pb-32", className)} {...rest}>
+<article {...rest} data-slot="post-article" class={cn(!newsletter && "pb-32", className)}>
   <div data-post-stage>
     <PostHeader
       width={header.width ?? "wide"}
@@ -105,7 +114,7 @@ const rightRail = Astro.slots.has("aside");
               <div class={recipes.measure}>
                 {intro && <p class={para}>{intro}</p>}
                 {tldr && (
-                  <SummaryBox label="TL;DR" class="mt-8 text-base text-foreground">
+                  <SummaryBox label={tldrLabel} class="mt-8 text-base text-foreground">
                     {tldr}
                   </SummaryBox>
                 )}
@@ -158,9 +167,16 @@ const rightRail = Astro.slots.has("aside");
           }
           <slot name="after" />
           <div class={recipes.measure}>
-            {share && <ShareBar url={url} title={post.title} class="mt-16" />}
+            {share && <ShareBar url={url} title={post.title} class="mt-16" {...shareProps} />}
             {author && <Byline author={author} class="mt-12 border-t border-border pt-8" />}
             {back && <BackLink href={back.href} label={back.label} class={cn(author ? "mt-8" : "mt-12")} />}
+            {
+              cta && (
+                <CtaPanel title={cta.title} line={cta.line} class="mt-16">
+                  <Fragment slot="actions">{cta.href && cta.label && <ButtonLink href={cta.href} size="lg">{cta.label}</ButtonLink>}</Fragment>
+                </CtaPanel>
+              )
+            }
           </div>
         </div>
         {
@@ -179,7 +195,7 @@ const rightRail = Astro.slots.has("aside");
       <slot name="related" />
     ) : (
       related.length > 0 && (
-        <Section width="wide" title={relatedTitle} rule class="mt-24 md:mt-32">
+        <Section width="wide" title={relatedLabel} rule class="mt-24 md:mt-32">
           <PostList posts={related} variant="pictures" tone={tone} />
         </Section>
       )

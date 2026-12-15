@@ -1,8 +1,10 @@
 <script lang="ts">
-	import { cn } from "$brand/utils.js";
+	import type { HTMLAttributes } from "svelte/elements";
+	import { cn } from "$brand/brand-utils.js";
 	import { slug } from "@hmziqrs/brand-core/scroll-spy";
 	import { type } from "@hmziqrs/brand-core/recipes";
 	import type { LegalSectionProps } from "@hmziqrs/brand-core/props";
+	import NumberedHeading from "$brand/components/numbered-heading.svelte";
 
 	let {
 		n,
@@ -10,15 +12,16 @@
 		prefix = "l",
 		headingId,
 		class: className,
-		children,
-	}: LegalSectionProps & { class?: string; children: import("svelte").Snippet } = $props();
+		children, ...rest
+	}: Omit<HTMLAttributes<HTMLElement>, "class"> & LegalSectionProps & { class?: string; children: import("svelte").Snippet } = $props();
 
-	const id = $derived(headingId ?? (prefix ? `${prefix}-${slug(title)}` : slug(title)));
+	const base = $derived(slug(title));
+	const id = $derived(headingId ?? (base ? (prefix ? `${prefix}-${base}` : base) : `section-${n}`));
 </script>
 
-<section data-slot="legal-section" aria-labelledby={id} class={cn("flex flex-col gap-4 border-t pt-6", className)}>
+<section {...rest} data-slot="legal-section" aria-labelledby={id} class={cn("flex flex-col gap-4 border-t pt-6", className)}>
 	<h2 id={id} class="mt-1! flex scroll-mt-[calc(var(--nav-h,0px)+2rem)] items-baseline gap-2 text-xl md:text-section! font-medium">
-		<span class={cn("inline-block min-w-8", type.number)}>{String(n).padStart(2, "0")}</span>
+		<NumberedHeading number={n} class={type.number} />
 		<span>{title}</span>
 	</h2>
 	{@render children()}

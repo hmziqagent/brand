@@ -9,7 +9,7 @@ type Props = Root<"span", KindTagProps>;
 const { kind, count, tone, ...rest } = Astro.props;
 ---
 
-<Tag tone={tone ?? KIND_TONE[kind]} data-kind={kind} {...rest}>
+<Tag {...rest} data-slot="kind-tag" tone={tone ?? KIND_TONE[kind]} data-kind={kind}>
   {kind}
   {count !== undefined && ` ${count}`}
 </Tag>

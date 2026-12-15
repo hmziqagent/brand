@@ -2,26 +2,44 @@
 import Glass from "#brand/components/glass.astro";
 import { Pause, Play } from "@lucide/astro";
 import Button from "#brand/starwind/button/Button.astro";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { liveBentoPresets } from "@hmziqrs/brand-core/live-carousel-scenes";
 import { shaderPosters } from "@hmziqrs/brand-core/shaders/posters";
 import { carouselIndex } from "@hmziqrs/brand-core/live-carousel";
 import type { LiveBentoCardProps } from "@hmziqrs/brand-core/props";
 import "@hmziqrs/brand-core/live-carousel.css";
+import { brandkit_live_bento_card_label } from "$paraglide/messages/brandkit_live_bento_card_label.js";
+import { brandkit_live_bento_card_pause } from "$paraglide/messages/brandkit_live_bento_card_pause.js";
+import { brandkit_live_bento_card_play } from "$paraglide/messages/brandkit_live_bento_card_play.js";
+import { brandkit_live_bento_card_slide_position } from "$paraglide/messages/brandkit_live_bento_card_slide_position.js";
+import { brandkit_live_bento_card_choose_scene } from "$paraglide/messages/brandkit_live_bento_card_choose_scene.js";
+import { brandkit_live_bento_card_show_scene } from "$paraglide/messages/brandkit_live_bento_card_show_scene.js";
+import { brandkit_live_bento_card_roledescription } from "$paraglide/messages/brandkit_live_bento_card_roledescription.js";
+import { brandkit_live_bento_card_slide_roledescription } from "$paraglide/messages/brandkit_live_bento_card_slide_roledescription.js";
 interface Props extends LiveBentoCardProps { class?: string }
-const { preset = "showcase", items, label = "Live Bento", autoplay = true, glass = true, interval = 6500, initial = 0, class: className } = Astro.props;
+const { preset = "showcase", items, label, labels, autoplay = true, glass = true, interval = 6500, initial = 0, class: className, ...rest} = Astro.props;
+const text = {
+  label: label ?? labels?.label ?? brandkit_live_bento_card_label(),
+  roledescription: labels?.roledescription ?? brandkit_live_bento_card_roledescription(),
+  slideRoledescription: labels?.slideRoledescription ?? brandkit_live_bento_card_slide_roledescription(),
+  pause: labels?.pause ?? brandkit_live_bento_card_pause(),
+  play: labels?.play ?? brandkit_live_bento_card_play(),
+  slidePosition: labels?.slidePosition ?? ((index: number, total: number) => brandkit_live_bento_card_slide_position({ index, total })),
+  chooseScene: labels?.chooseScene ?? brandkit_live_bento_card_choose_scene(),
+  showScene: labels?.showScene ?? ((title: string) => brandkit_live_bento_card_show_scene({ title })),
+};
 const scenes = items ?? liveBentoPresets[preset];
 const index = carouselIndex(initial, scenes.length);
 ---
-<section data-slot="live-bento-card" data-preset={preset} data-glass-enabled={glass} data-autoplay={autoplay} data-interval={interval} data-playback="waiting" data-index={index} data-instant="false" aria-roledescription="carousel" aria-label={label} class={cn(className)}>
-  {scenes.length > 0 && <div class="live-carousel-top"><Glass variant="frost" class="rounded-full"><Button variant="ghost" size="icon-sm" data-carousel-toggle class="size-11 rounded-full text-foreground" aria-label="Pause carousel"><Pause data-carousel-icon="pause" class="lucide size-4" /><Play data-carousel-icon="play" class="lucide hidden size-4" /></Button></Glass></div>}
+<section data-slot="live-bento-card" data-preset={preset} data-glass-enabled={glass} data-autoplay={autoplay} data-interval={interval} data-playback="waiting" data-index={index} data-instant="false" aria-roledescription={text.roledescription} aria-label={text.label} class={cn(className)} {...rest}>
+  {scenes.length > 0 && <div class="live-carousel-top"><Glass variant="frost" class="rounded-full"><Button variant="ghost" size="icon-sm" data-carousel-toggle class="size-11 rounded-full text-foreground" aria-label={text.pause} data-label-pause={text.pause} data-label-play={text.play}><Pause data-carousel-icon="pause" class="lucide size-4" /><Play data-carousel-icon="play" class="lucide hidden size-4" /></Button></Glass></div>}
   <div class="live-carousel-stage">{scenes.map((scene, i) => (
-    <div class="live-carousel-scene" data-type={scene.type} data-surface={glass && scene.type !== "text" ? "glass" : "plain"} data-current={i === index} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${scenes.length}`} aria-hidden={i !== index}>
+    <div class="live-carousel-scene" data-type={scene.type} data-surface={glass && scene.type !== "text" ? "glass" : "plain"} data-current={i === index} role="group" aria-roledescription={text.slideRoledescription} aria-label={text.slidePosition(i + 1, scenes.length)} aria-hidden={i !== index}>
       {scene.type === "image" && scene.src ? <div class="live-carousel-image"><img class="live-carousel-backdrop" src={scene.src} alt="" aria-hidden="true" width="1100" height="720" decoding="async" /><img src={scene.src} alt={scene.alt ?? ""} width="1100" height="720" decoding="async" /></div> : scene.type === "material" && <div class="live-carousel-material-stage" aria-hidden="true"><div class="live-carousel-material" data-shape={scene.shape ?? "ring"}><img src={(shaderPosters[scene.material ?? "copper-sweep"] ?? shaderPosters["copper-sweep"]).src} alt="" width="960" height="960" decoding="async" /></div></div>}
       {glass && scene.type !== "text" ? <Glass variant="frost" class="live-carousel-copy live-carousel-glass"><h3>{scene.title}</h3><p>{scene.body}</p>{scene.detail && <div class="live-carousel-detail">{scene.detail}</div>}</Glass> : <div class="live-carousel-copy">{scene.material && scene.type === "text" ? <h3 class="live-carousel-lettering" style={`--live-lettering-image: url(${JSON.stringify((shaderPosters[scene.material] ?? shaderPosters["copper-sweep"]).src)})`}><span class="live-carousel-lettering-label">{scene.title}</span><span class="live-carousel-lettering-shine" aria-hidden="true">{scene.title}</span></h3> : <h3>{scene.title}</h3>}<p>{scene.body}</p>{scene.detail && <div class="live-carousel-detail">{scene.detail}</div>}</div>}
     </div>
   ))}</div>
-  <div class="live-carousel-footer"><span class="live-carousel-label">{label}</span><div class="live-carousel-pages" role="group" aria-label="Choose a scene">{scenes.map((scene, i) => (<button type="button" data-carousel-page={i} class="live-carousel-page focus-visible:outline-2 focus-visible:outline-ring" aria-label={`Show ${scene.title.replaceAll("\n", " ")}`} aria-current={i === index ? "true" : undefined} data-visited={i < index}><span class="live-carousel-track" aria-hidden="true"><span class="live-carousel-fill"></span></span></button>))}</div></div>
+  <div class="live-carousel-footer"><span class="live-carousel-label">{text.label}</span><div class="live-carousel-pages" role="group" aria-label={text.chooseScene}>{scenes.map((scene, i) => (<button type="button" data-carousel-page={i} class="live-carousel-page focus-visible:outline-2 focus-visible:outline-ring" aria-label={text.showScene(scene.title.replaceAll("\n", " "))} aria-current={i === index ? "true" : undefined} data-visited={i < index}><span class="live-carousel-track" aria-hidden="true"><span class="live-carousel-fill"></span></span></button>))}</div></div>
 </section>
 <script>
   import { startLiveCarousel } from "@hmziqrs/brand-core/live-carousel";
@@ -38,7 +56,7 @@ const index = carouselIndex(initial, scenes.length);
     }, state => {
       root.dataset.playback = state;
       const running = state === "running" || state === "waiting";
-      toggle?.setAttribute("aria-label", running ? "Pause carousel" : "Play carousel");
+      toggle?.setAttribute("aria-label", (running ? toggle.dataset.labelPause : toggle.dataset.labelPlay) ?? "");
       root.querySelectorAll<SVGElement>("[data-carousel-icon]").forEach(icon => icon.classList.toggle("hidden", icon.dataset.carouselIcon !== (running ? "pause" : "play")));
     }, { count: scenes.length, interval: Number(root.dataset.interval), autoplay: root.dataset.autoplay === "true", initial: Number(root.dataset.index) });
     const play = () => { root.dataset.instant = "false"; controller.toggle(); };

@@ -4,7 +4,7 @@
 	import Monitor from "@lucide/svelte/icons/monitor";
 	import Smartphone from "@lucide/svelte/icons/smartphone";
 	import SquareTerminal from "@lucide/svelte/icons/square-terminal";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 
 	let { i }: { i: number } = $props();
 </script>

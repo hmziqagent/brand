@@ -4,8 +4,9 @@
 	import type { Social } from "@hmziqrs/brand-core/vocabulary";
 	import { platformOf, socialIcon, socialLabel } from "@hmziqrs/brand-core/social";
 	import { focusRing } from "@hmziqrs/brand-core/recipes";
-	import { cn } from "$brand/utils.js";
-	import { brandSite, brandStrings } from "$brand/site.js";
+	import { cn } from "$brand/brand-utils.js";
+	import { brandSite } from "$brand/site.js";
+	import { brandkit_kit_footer_socials } from "$paraglide/messages/brandkit_kit_footer_socials.js";
 	import SocialIcon from "./social-icon.svelte";
 
 	type Props = Omit<HTMLAttributes<HTMLUListElement>, keyof FooterSocialsProps | "children" | "class"> &
@@ -13,7 +14,9 @@
 			class?: string;
 		};
 
-	let { socials, links, class: className, ...rest }: Props = $props();
+	let { socials, links, labels, class: className, ...rest }: Props = $props();
+
+	const socialsLabel = $derived(labels?.socials ?? brandkit_kit_footer_socials());
 
 	const config = brandSite();
 	const list: readonly Social[] = $derived(
@@ -25,7 +28,7 @@
 </script>
 
 {#if shown.length > 0}
-	<ul data-slot="footer-socials" aria-label={brandStrings().footer.socials} class={cn("-mx-2 flex flex-wrap items-center gap-1", className)} {...rest}>
+	<ul data-slot="footer-socials" aria-label={socialsLabel} class={cn("-mx-2 flex flex-wrap items-center gap-1", className)} {...rest}>
 		{#each shown as s, i (`${s.platform}:${s.href}:${i}`)}
 			{@const label = s.label ?? socialLabel(s.platform)}
 			{@const named = socialIcon(s.platform).kind === "name"}

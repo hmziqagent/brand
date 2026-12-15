@@ -6,13 +6,13 @@ export const dropdown = tv({
 
 export const dropdownCheckboxItem = tv({
   base: [
-    "data-highlighted:bg-accent data-highlighted:text-accent-foreground focus:bg-accent focus:text-accent-foreground hover:bg-accent hover:text-accent-foreground relative flex cursor-default items-center gap-2 rounded-sm py-2 pr-8 pl-2 transition-colors outline-none select-none",
+    "data-highlighted:bg-accent data-highlighted:text-accent-foreground focus:bg-accent focus:text-accent-foreground hover:bg-accent hover:text-accent-foreground relative flex cursor-default items-center gap-2 rounded-control-inner py-2 pe-8 ps-2 transition-colors outline-none select-none",
     "data-disabled:pointer-events-none data-disabled:opacity-50",
     "group/dropdown-item [&>svg]:size-4 [&>svg]:shrink-0",
   ],
   variants: {
     inset: {
-      true: "pl-8",
+      true: "ps-8",
     },
     disabled: {
       true: "pointer-events-none opacity-50",
@@ -26,7 +26,7 @@ export const dropdownCheckboxItem = tv({
 
 export const dropdownCheckboxItemIndicator = tv({
   base: [
-    "pointer-events-none absolute right-2 flex size-4 items-center justify-center opacity-0 transition-opacity",
+    "pointer-events-none absolute end-2 flex size-4 items-center justify-center opacity-0 transition-opacity",
     "data-[state=checked]:opacity-100 data-visible:opacity-100 data-hidden:opacity-0",
     "[&>svg]:size-4 [&>svg]:shrink-0",
   ],
@@ -35,23 +35,21 @@ export const dropdownCheckboxItemIndicator = tv({
 export const dropdownContent = tv({
   base: [
     "bg-popover text-popover-foreground z-50 min-w-[9rem] overflow-x-hidden overflow-y-auto rounded-overlay border p-1 shadow-overlay",
-    "data-[state=open]:animate-in fade-in zoom-in-95 outline-none",
-    "data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards fade-out zoom-out-95",
-    "data-[side=bottom]:slide-in-from-top-2 data-[side=bottom]:slide-out-to-top-2 data-[side=top]:slide-in-from-bottom-2 data-[side=top]:slide-out-to-bottom-2",
-    "data-[side=right]:slide-in-from-left-2 data-[side=right]:slide-out-to-left-2 data-[side=left]:slide-in-from-right-2 data-[side=left]:slide-out-to-right-2",
+    "data-[state=open]:animate-in fade-in outline-none",
+    "data-[state=closed]:animate-out data-[state=closed]:fill-mode-forwards fade-out",
     "origin-(--transform-origin) pointer-events-auto fixed isolate will-change-transform",
   ],
 });
 
 export const dropdownItem = tv({
   base: [
-    "data-highlighted:bg-accent data-highlighted:text-accent-foreground focus:bg-accent focus:text-accent-foreground hover:bg-accent hover:text-accent-foreground relative flex cursor-default items-center gap-2 rounded-sm px-2 py-2 transition-colors outline-none select-none",
+    "data-highlighted:bg-accent data-highlighted:text-accent-foreground focus:bg-accent focus:text-accent-foreground hover:bg-accent hover:text-accent-foreground relative flex cursor-default items-center gap-2 rounded-control-inner px-2 py-2 transition-colors outline-none select-none",
     "data-disabled:pointer-events-none data-disabled:opacity-50",
     "group/dropdown-item [&>svg]:size-4 [&>svg]:shrink-0",
   ],
   variants: {
     inset: {
-      true: "pl-8",
+      true: "ps-8",
     },
     disabled: {
       true: "pointer-events-none opacity-50",
@@ -67,7 +65,7 @@ export const dropdownLabel = tv({
   base: ["text-muted-foreground px-2 py-2 text-sm font-medium"],
   variants: {
     inset: {
-      true: "pl-8",
+      true: "ps-8",
     },
   },
   defaultVariants: {
@@ -81,13 +79,13 @@ export const dropdownRadioGroup = tv({
 
 export const dropdownRadioItem = tv({
   base: [
-    "data-highlighted:bg-accent data-highlighted:text-accent-foreground focus:bg-accent focus:text-accent-foreground hover:bg-accent hover:text-accent-foreground relative flex cursor-default items-center gap-2 rounded-sm py-2 pr-8 pl-2 transition-colors outline-none select-none",
+    "data-highlighted:bg-accent data-highlighted:text-accent-foreground focus:bg-accent focus:text-accent-foreground hover:bg-accent hover:text-accent-foreground relative flex cursor-default items-center gap-2 rounded-control-inner py-2 pe-8 ps-2 transition-colors outline-none select-none",
     "data-disabled:pointer-events-none data-disabled:opacity-50",
     "group/dropdown-item [&>svg]:size-4 [&>svg]:shrink-0",
   ],
   variants: {
     inset: {
-      true: "pl-8",
+      true: "ps-8",
     },
     disabled: {
       true: "pointer-events-none opacity-50",
@@ -101,7 +99,7 @@ export const dropdownRadioItem = tv({
 
 export const dropdownRadioItemIndicator = tv({
   base: [
-    "pointer-events-none absolute right-2 flex size-4 items-center justify-center opacity-0 transition-opacity",
+    "pointer-events-none absolute end-2 flex size-4 items-center justify-center opacity-0 transition-opacity",
     "data-[state=checked]:opacity-100 data-visible:opacity-100 data-hidden:opacity-0",
     "[&>svg]:size-4 [&>svg]:shrink-0",
   ],
@@ -113,7 +111,7 @@ export const dropdownSeparator = tv({
 
 export const dropdownShortcut = tv({
   base: [
-    "group-data-highlighted/dropdown-item:text-accent-foreground group-focus/dropdown-item:text-accent-foreground group-hover/dropdown-item:text-accent-foreground text-muted-foreground ml-auto text-sm transition-colors",
+    "group-data-highlighted/dropdown-item:text-accent-foreground group-focus/dropdown-item:text-accent-foreground group-hover/dropdown-item:text-accent-foreground text-muted-foreground ms-auto text-sm transition-colors",
   ],
 });
 

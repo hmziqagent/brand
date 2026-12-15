@@ -24,7 +24,7 @@
 	import BrandIcon from "$brand/components/brand-icon.svelte";
 	import CodeBlock from "$brand/components/code-block.svelte";
 	import IconTile from "$brand/components/icon-tile.svelte";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import { Button } from "$brand/ui/button/index.js";
 	import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "$brand/ui/tooltip/index.js";
 	import DocsPage from "./docs-page.svelte";
@@ -120,7 +120,7 @@ const inUse = `<TooltipProvider>
 </TooltipProvider>
 
 <div class="flex flex-wrap items-center gap-6 text-sm text-muted-foreground">
-	{#each socials as s (s.name)}
+	{#each socials as s, i (i)}
 		<a href="/" class="flex items-center gap-2 hover:text-foreground">
 			<BrandIcon icon={s.icon} />
 			{s.name}
@@ -216,13 +216,13 @@ const inUse = `<TooltipProvider>
 	<p>Use the same icon for the same meaning on every site.</p>
 	<div data-panel class="p-0!">
 		<table>
-			<thead><tr><th class="pl-6">When it means</th><th>Icon</th><th class="pr-6">Lucide name</th></tr></thead>
+			<thead><tr><th class="ps-6">When it means</th><th>Icon</th><th class="pe-6">Lucide name</th></tr></thead>
 			<tbody>
 				{#each glossary as [meaning, Icon, name] (meaning)}
 					<tr>
-						<td class="pl-6">{meaning}</td>
+						<td class="ps-6">{meaning}</td>
 						<td><Icon class="lucide size-4" /></td>
-						<td class="pr-6 font-mono text-xs text-muted-foreground">{name}</td>
+						<td class="pe-6 font-mono text-xs text-muted-foreground">{name}</td>
 					</tr>
 				{/each}
 			</tbody>
@@ -277,7 +277,7 @@ const inUse = `<TooltipProvider>
 			</div>
 		</TooltipProvider>
 		<div class="flex flex-wrap items-center gap-6 text-sm text-muted-foreground">
-			{#each socials as s (s.name)}
+			{#each socials as s, i (i)}
 				<a href="/" class="flex items-center gap-2 hover:text-foreground">
 					<BrandIcon icon={s.icon} />
 					{s.name}

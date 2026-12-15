@@ -7,13 +7,13 @@ import { el } from "./hast.ts";
 const rowClass =
   "border-b transition-colors has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted hover:bg-transparent";
 const headCellRest =
-  "align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 h-auto py-3 font-medium text-foreground px-3";
-const nameCellClass = "p-2 [&:has([role=checkbox])]:pr-0 py-3 align-top px-3 whitespace-nowrap text-foreground";
+  "align-middle whitespace-nowrap [&:has([role=checkbox])]:pe-0 h-auto py-3 font-medium text-foreground px-3";
+const nameCellClass = "p-2 [&:has([role=checkbox])]:pe-0 py-3 align-top px-3 whitespace-nowrap text-foreground";
 const factCellClass =
-  "p-2 [&:has([role=checkbox])]:pr-0 py-3 align-top px-3 min-w-36 whitespace-normal text-muted-foreground";
+  "p-2 [&:has([role=checkbox])]:pe-0 py-3 align-top px-3 min-w-36 whitespace-normal text-muted-foreground";
 const containerClass = `relative w-full overflow-x-auto ${focusRing}`;
 
-const alignClass = { center: "text-center", right: "text-right" } as const;
+const alignClass = { center: "text-center", right: "text-end" } as const;
 type Align = keyof typeof alignClass;
 
 const isAlign = (value: string): value is Align => Object.hasOwn(alignClass, value);
@@ -28,7 +28,7 @@ function cellAlign(properties: Properties): Align | undefined {
 }
 
 function cellClass(tagName: string, column: number, align: Align | undefined): string {
-  if (tagName === "th") return `${align ? alignClass[align] : "text-left"} ${headCellRest}`;
+  if (tagName === "th") return `${align ? alignClass[align] : "text-start"} ${headCellRest}`;
   const base = column === 0 ? nameCellClass : factCellClass;
   return align ? `${base} ${alignClass[align]}` : base;
 }

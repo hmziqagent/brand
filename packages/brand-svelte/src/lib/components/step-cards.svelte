@@ -5,17 +5,18 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import type { StepCardsProps } from "@hmziqrs/brand-core/props";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 
 	let {
 		steps,
 		demo,
 		class: className,
+		...rest
 	}: StepCardsProps & { demo?: Snippet<[number]>; class?: string } = $props();
 </script>
 
-<div data-slot="step-cards" class={cn("grid gap-3 md:grid-cols-3", className)}>
-	{#each steps as s, i (s.word)}
+<div data-slot="step-cards" class={cn("grid gap-3 md:grid-cols-3", className)} {...rest}>
+	{#each steps as s, i (i)}
 		<article class="flex min-h-[26rem] min-w-0 flex-col overflow-hidden rounded-card ring-1 ring-foreground/10 md:min-h-[32rem]">
 			<h3 class="px-6 pt-6 text-section font-medium">
 				<span class="text-muted-foreground">{s.n ?? String(i + 1).padStart(2, "0")}</span> <span class="text-foreground">{s.word}</span>

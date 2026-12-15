@@ -2,9 +2,11 @@
 import { Menu, X } from "@lucide/astro";
 import { siGithub } from "simple-icons";
 import type { Link, NavCta } from "@hmziqrs/brand-core/vocabulary";
-import { focusRing } from "@hmziqrs/brand-core/recipes";
-import { cn } from "#brand/utils.ts";
-import { site } from "#brand/site.ts";
+import type { NavBarLabels } from "@hmziqrs/brand-core/props";
+import { container, focusRing } from "@hmziqrs/brand-core/recipes";
+import { cn } from "#brand/brand-utils.ts";
+import { brandkit_common_menu } from "$paraglide/messages/brandkit_common_menu.js";
+import { brandkit_kit_nav_github } from "$paraglide/messages/brandkit_kit_nav_github.js";
 import { button } from "#brand/starwind/button/variants.ts";
 import ButtonLink from "#brand/blocks/site/button-link.astro";
 import BrandIcon from "./brand-icon.astro";
@@ -18,10 +20,13 @@ interface Props {
   github?: string;
   toggle?: boolean;
   pill?: boolean;
+  size?: "default" | "wide";
+  labels?: Partial<NavBarLabels>;
 }
 
-const { links, cta, secondary, github, toggle = true, pill = false } = Astro.props;
-const t = site.strings;
+const { links, cta, secondary, github, toggle = true, pill = false, size = "wide", labels } = Astro.props;
+const menuLabel = labels?.menu ?? brandkit_common_menu();
+const githubLabel = labels?.github ?? brandkit_kit_nav_github();
 const on = cta?.on ?? "both";
 const ctaDesktop = cta && on !== "phone" ? cta : undefined;
 const ctaPhone = cta && on !== "desktop" ? cta : undefined;
@@ -29,13 +34,13 @@ const hasMenu = Astro.slots.has("menu");
 const row = cn("rounded-control px-2 py-2 text-sm text-muted-foreground transition-colors hover:bg-foreground/8 hover:text-foreground aria-[current=page]:text-foreground motion-reduce:transition-none", focusRing);
 ---
 
-<div class="ml-auto flex items-center gap-2 lg:ml-0">
+<div class="ms-auto flex items-center gap-2 lg:ms-0">
   <slot name="end" />
   {
     github && (
       <ButtonLink href={github} variant="outline" size="sm" class={cn("hidden sm:inline-flex", pill && "rounded-full")}>
         <BrandIcon icon={siGithub} class="size-4" />
-        {t.nav.github}
+        {githubLabel}
       </ButtonLink>
     )
   }
@@ -43,7 +48,7 @@ const row = cn("rounded-control px-2 py-2 text-sm text-muted-foreground transiti
   {ctaDesktop && <ButtonLink href={ctaDesktop.href} size="sm" class={cn("hidden sm:inline-flex", pill && "rounded-full")}>{ctaDesktop.label}</ButtonLink>}
   {toggle && <ThemeToggle />}
   <details data-nav-bar-phone class="group lg:hidden">
-    <summary aria-label={t.nav.menu} class={button({ variant: "ghost", size: "icon", class: "cursor-pointer list-none [&::-webkit-details-marker]:hidden" })}>
+    <summary aria-label={menuLabel} class={button({ variant: "ghost", size: "icon", class: "cursor-pointer list-none [&::-webkit-details-marker]:hidden" })}>
       <Menu class="lucide size-5 group-open:hidden" aria-hidden="true" />
       <X class="lucide hidden size-5 group-open:block" aria-hidden="true" />
     </summary>
@@ -54,8 +59,8 @@ const row = cn("rounded-control px-2 py-2 text-sm text-muted-foreground transiti
         pill ? "mt-2 max-h-[calc(100dvh-6.5rem)] rounded-card border" : "max-h-[calc(100dvh-3.5rem)] border-b",
       )}
     >
-      <div class={cn("mx-auto w-full", pill ? "px-6" : "max-w-[82rem] px-6")}>
-        <nav aria-label={t.nav.menu} class="-mx-2 flex flex-col gap-6 py-6">
+      <div class={cn("mx-auto w-full px-6", !pill && container[size])}>
+        <nav aria-label={menuLabel} class="-mx-2 flex flex-col gap-6 py-6">
           {
             links.map((link) =>
               link.children?.length ? (
@@ -79,7 +84,7 @@ const row = cn("rounded-control px-2 py-2 text-sm text-muted-foreground transiti
             github && (
               <a href={github} data-nav-bar-link class={cn(row, "flex items-center gap-2")}>
                 <BrandIcon icon={siGithub} class="size-4" />
-                {t.nav.github}
+                {githubLabel}
               </a>
             )
           }

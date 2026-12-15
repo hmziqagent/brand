@@ -41,7 +41,7 @@
 			{ name: 'gpui-query', color: 'var(--blue)', kind: 'Library' },
 			{ name: 'tunnel', color: 'var(--teal)', kind: 'Command-line tool' },
 			{ name: 'gpui-starter', color: 'var(--purple)', kind: 'Desktop app' },
-		] as p (p.name)}
+		] as p, i (i)}
 			<Card.Root class="relative h-44 justify-end gap-2 bg-transparent px-6 shadow-none">
 				<CornerRings seed={p.name} color={p.color} />
 				<h3 class="relative text-lg font-medium">{p.name}</h3>

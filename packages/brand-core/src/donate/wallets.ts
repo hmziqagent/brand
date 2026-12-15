@@ -58,16 +58,37 @@ export function txUrl(chain: DonateChain, hash: string): string | undefined {
   return chain.explorer.includes("{tx}") ? chain.explorer.replace("{tx}", hash) : `${chain.explorer}${hash}`;
 }
 
-export function walletError(e: unknown, ticker: string, chain: DonateChain): string {
+export type WalletErrorWords = {
+  cancelled: string;
+  addChain: (chain: string) => string;
+  notAllowed: (chain: string) => string;
+  insufficient: (ticker: string, fee?: string) => string;
+  refused: string;
+};
+
+export const walletErrorWords: WalletErrorWords = {
+  cancelled: "Cancelled in the wallet.",
+  addChain: (chain) => `Add ${chain} to your wallet first.`,
+  notAllowed: (chain) => `The wallet hasn't let this site use ${chain} yet. Press Send again and approve the prompt.`,
+  insufficient: (ticker, fee) =>
+    fee ? `Not enough ${ticker}, or ${fee} for the fee, in this wallet.` : `Not enough ${ticker} in this wallet.`,
+  refused: "The wallet refused.",
+};
+
+export function walletError(
+  e: unknown,
+  ticker: string,
+  chain: DonateChain,
+  words: WalletErrorWords = walletErrorWords,
+): string {
   const err = (e ?? {}) as { code?: number; message?: string };
   const text = typeof e === "string" ? e : (err.message ?? "");
-  if (err.code === 4001 || /reject|denied|declined|cancel/i.test(text)) return "Cancelled in the wallet.";
-  if (err.code === 4902) return `Add ${chain.name} to your wallet first.`;
-  if (err.code === 4100)
-    return `The wallet hasn't let this site use ${chain.name} yet. Press Send again and approve the prompt.`;
+  if (err.code === 4001 || /reject|denied|declined|cancel/i.test(text)) return words.cancelled;
+  if (err.code === 4902) return words.addChain(chain.name);
+  if (err.code === 4100) return words.notAllowed(chain.name);
   if (/insufficient|not enough|exceeds balance|balance is not sufficient/i.test(text))
-    return `Not enough ${ticker}${chain.native && chain.native !== ticker ? `, or ${chain.native} for the fee,` : ""} in this wallet.`;
-  return text || "The wallet refused.";
+    return words.insufficient(ticker, chain.native && chain.native !== ticker ? chain.native : undefined);
+  return text || words.refused;
 }
 
 const safeNumber = (units: bigint): number => {

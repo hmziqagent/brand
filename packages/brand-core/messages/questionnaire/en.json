@@ -1,0 +1,5 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "brandkit_questionnaire_progress": "Question {current} of {total}",
+  "brandkit_questionnaire_progress_label": "Questionnaire progress"
+}

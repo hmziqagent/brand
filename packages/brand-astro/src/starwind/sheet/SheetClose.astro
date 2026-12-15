@@ -1,14 +1,21 @@
 ---
 import SheetPrimitive from "@starwind-ui/astro/drawer";
 import type { HTMLAttributes } from "astro/types";
+import { brandkit_common_close } from "$paraglide/messages/brandkit_common_close.js";
+
+type SheetCloseLabels = {
+  close: string;
+};
 
 type Props = HTMLAttributes<"button"> & {
   asChild?: boolean;
+  labels?: Partial<SheetCloseLabels>;
 };
 
-const { asChild = false, class: className, ...rest } = Astro.props;
+const { asChild = false, class: className, labels, ...rest } = Astro.props;
 
 const closeClassName = className;
+const closeLabel = labels?.close ?? brandkit_common_close();
 ---
 
 {
@@ -24,7 +31,7 @@ const closeClassName = className;
     </div>
   ) : (
     <SheetPrimitive.Close class={closeClassName} {...rest} data-slot="sheet-close">
-      <slot>Close</slot>
+      <slot>{closeLabel}</slot>
     </SheetPrimitive.Close>
   )
 }

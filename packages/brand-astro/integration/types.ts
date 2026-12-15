@@ -13,6 +13,14 @@ export interface BrandOptions {
   icons?: boolean;
   check?: false | "warn" | "error";
   extensions?: readonly BrandExtension[];
+  i18n?: false | "auto" | BrandI18nSetting;
+}
+
+export interface BrandI18nSetting {
+  project?: string;
+  outdir?: string;
+  alias?: string;
+  strategy?: readonly string[];
 }
 
 export interface ResolvedBrandOptions {
@@ -27,6 +35,7 @@ export interface ResolvedBrandOptions {
   icons: boolean;
   check: false | "warn" | "error";
   extensions: readonly BrandExtension[];
+  i18n: false | "auto" | BrandI18nSetting;
 }
 
 export interface BrandSetupContext {

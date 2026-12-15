@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import { tokenize } from "$brand/components/code-tokenize.js";
 	import CodeTokens from "$brand/components/code-tokens.svelte";
 	import Check from "@lucide/svelte/icons/check";

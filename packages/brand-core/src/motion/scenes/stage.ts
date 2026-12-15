@@ -1,31 +1,18 @@
-import {
-  Color,
-  FogExp2,
-  MeshBasicMaterial,
-  MeshStandardMaterial,
-  PCFSoftShadowMap,
-  PerspectiveCamera,
-  Scene,
-  SRGBColorSpace,
-  WebGLRenderer,
-  type InterleavedBufferAttribute,
-  type Material,
-  type Mesh,
-  type Object3D,
-} from "three";
-import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
+import * as THREE from "three";
+import * as THREE_LineMaterial from "three/examples/jsm/lines/LineMaterial.js";
+import type { InterleavedBufferAttribute, Material, Mesh, Object3D } from "three";
 import type { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js";
 import { hash, rng } from "../rings.ts";
 
 export type Role = "ink" | "muted" | "accent" | "paper";
-export type Palette = Record<Role, Color>;
+export type Palette = Record<Role, THREE.Color>;
 
 export const FAINT = 0.22;
 
 export type Stage = {
-  scene: Scene;
+  scene: THREE.Scene;
   host: HTMLElement;
-  camera: PerspectiveCamera;
+  camera: THREE.PerspectiveCamera;
   seed: string;
   random: () => number;
   settings?: Record<string, unknown>;
@@ -58,19 +45,19 @@ export type SceneOptions = {
 };
 
 export function line(role: Role, width: number, strength = 1) {
-  const material = new LineMaterial({ linewidth: width, fog: true });
+  const material = new THREE_LineMaterial.LineMaterial({ linewidth: width, fog: true });
   Object.assign(material.userData, { role, strength });
   return material;
 }
 
 export function flat(role: Role, strength = 1) {
-  const material = new MeshBasicMaterial();
+  const material = new THREE.MeshBasicMaterial();
   Object.assign(material.userData, { role, strength });
   return material;
 }
 
 export function lit(role: Role, strength = 1, roughness = 0.6) {
-  const material = new MeshStandardMaterial({ roughness, metalness: 0 });
+  const material = new THREE.MeshStandardMaterial({ roughness, metalness: 0 });
   Object.assign(material.userData, { role, strength });
   return material;
 }
@@ -114,19 +101,19 @@ function toRgba(value: string): [number, number, number, number] | null {
   return [r, g, b, a];
 }
 
-function setColor(color: Color, value: string) {
+function setColor(color: THREE.Color, value: string) {
   const rgba = toRgba(value);
-  if (rgba) color.setRGB(rgba[0] / 255, rgba[1] / 255, rgba[2] / 255, SRGBColorSpace);
+  if (rgba) color.setRGB(rgba[0] / 255, rgba[1] / 255, rgba[2] / 255, THREE.SRGBColorSpace);
 }
 
 const from = { r: 0, g: 0, b: 0 };
 const to = { r: 0, g: 0, b: 0 };
 
-function mix(out: Color, paper: Color, color: Color, strength: number) {
-  paper.getRGB(from, SRGBColorSpace);
-  color.getRGB(to, SRGBColorSpace);
+function mix(out: THREE.Color, paper: THREE.Color, color: THREE.Color, strength: number) {
+  paper.getRGB(from, THREE.SRGBColorSpace);
+  color.getRGB(to, THREE.SRGBColorSpace);
   const at = (a: number, b: number) => a + (b - a) * strength;
-  out.setRGB(at(from.r, to.r), at(from.g, to.g), at(from.b, to.b), SRGBColorSpace);
+  out.setRGB(at(from.r, to.r), at(from.g, to.g), at(from.b, to.b), THREE.SRGBColorSpace);
 }
 
 function paperOf(el: HTMLElement) {
@@ -156,23 +143,23 @@ function materialsOf(object: Object3D) {
   return found;
 }
 
-function paintStage(host: HTMLElement, palette: Palette, scene: Scene) {
+function paintStage(host: HTMLElement, palette: Palette, scene: THREE.Scene) {
   readPalette(host, palette);
-  if (scene.fog instanceof FogExp2) scene.fog.color.copy(palette.paper);
+  if (scene.fog instanceof THREE.FogExp2) scene.fog.color.copy(palette.paper);
   for (const m of materialsOf(scene)) {
     const { role, strength = 1 } = m.userData as { role?: Role; strength?: number };
-    if (role && "color" in m) mix(m.color as Color, palette.paper, palette[role], strength);
+    if (role && "color" in m) mix(m.color as THREE.Color, palette.paper, palette[role], strength);
   }
 }
 
 function fitStage(
-  renderer: WebGLRenderer,
-  camera: PerspectiveCamera,
+  renderer: THREE.WebGLRenderer,
+  camera: THREE.PerspectiveCamera,
   host: HTMLElement,
   { size, shadows, fov }: Built,
 ) {
   camera.fov = fov ?? 35;
-  renderer.shadowMap.type = PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.shadowMap.enabled = Boolean(shadows);
   const width = Math.max(1, host.clientWidth);
   const height = Math.max(1, host.clientHeight);
@@ -184,18 +171,18 @@ function fitStage(
   camera.updateProjectionMatrix();
 }
 
-function freeStage(scene: Scene, built: ReturnType<SceneBuilder>) {
+function freeStage(scene: THREE.Scene, built: ReturnType<SceneBuilder>) {
   scene.traverse((o) => (o as Mesh).geometry?.dispose());
   for (const m of materialsOf(scene)) m.dispose();
   built.dispose?.();
 }
 
-function createStageRenderer(host: HTMLElement): WebGLRenderer | null {
+function createStageRenderer(host: HTMLElement): THREE.WebGLRenderer | null {
   try {
-    const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setClearColor(0, 0);
-    renderer.outputColorSpace = SRGBColorSpace;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
     const canvas = renderer.domElement;
     canvas.style.cssText = "display:block;width:100%;height:100%";
     canvas.setAttribute("aria-hidden", "true");
@@ -204,6 +191,10 @@ function createStageRenderer(host: HTMLElement): WebGLRenderer | null {
   } catch {
     return null;
   }
+}
+
+function freshPalette(): Palette {
+  return { ink: new THREE.Color(), muted: new THREE.Color(), accent: new THREE.Color(), paper: new THREE.Color() };
 }
 
 export function mountStage(
@@ -215,11 +206,11 @@ export function mountStage(
   if (!renderer) return null;
   const canvas = renderer.domElement;
 
-  let scene = new Scene();
+  let scene = new THREE.Scene();
   const moving = !(still ?? window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  const camera = new PerspectiveCamera(35, 1, 0.1, 400);
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 400);
   let built = build({ scene, host, camera, seed, random: rng(hash(seed)), settings, moving });
-  const palette: Palette = { ink: new Color(), muted: new Color(), accent: new Color(), paper: new Color() };
+  const palette = freshPalette();
 
   const paint = () => paintStage(host, palette, scene);
   const fit = () => fitStage(renderer, camera, host, built);
@@ -285,7 +276,7 @@ export function mountStage(
       }
       if (moving) canvas.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, easing: "ease-out" });
       free();
-      scene = new Scene();
+      scene = new THREE.Scene();
       built = build({ scene, host, camera, seed, random: rng(hash(seed)), settings: next, moving });
       paint();
       fit();

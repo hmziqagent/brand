@@ -1,7 +1,8 @@
 ---
-import { cn } from "#brand/utils.ts";
 import type { SurfaceBentoProps } from "@hmziqrs/brand-core/props";
-import Container from "#brand/blocks/site/container.astro";
+import type { Root } from "#brand/types.ts";
+import { cn } from "#brand/brand-utils.ts";
+import SectionBlock from "#brand/blocks/site/section-block.astro";
 import AppMock from "#brand/components/app-mock.astro";
 import CornerRings from "#brand/components/corner-rings.astro";
 import SurfaceTile from "#brand/components/surface-tile.astro";
@@ -9,57 +10,74 @@ import SectionHead from "./section-head.astro";
 
 export type { Surface } from "@hmziqrs/brand-core/data";
 
-type Props = SurfaceBentoProps & {
+type Props = Root<"section", SurfaceBentoProps & {
   class?: string;
-};
+}>;
 
-const { title, accent, lede, size = "lg", surfaces, card, href = "#", class: className } = Astro.props;
-const place = [
-  "sm:row-span-2 lg:col-start-1 lg:row-span-2 lg:row-start-1",
-  "sm:col-span-1 lg:col-span-2 lg:col-start-2 lg:row-start-1",
-  "lg:col-start-2 lg:row-start-2",
-  "lg:col-start-3 lg:row-start-2",
-];
+const { title, accent, lede, size = "lg", surfaces, card, href = "#", class: className, ...rest } = Astro.props;
+
+const plans = {
+  plain: [
+    [],
+    ["lg:col-span-4 lg:col-start-1 lg:row-span-2 lg:row-start-1"],
+    ["lg:col-span-1 lg:col-start-1 lg:row-span-2 lg:row-start-1", "lg:col-span-3 lg:col-start-2 lg:row-span-2 lg:row-start-1"],
+    ["lg:col-span-1 lg:col-start-1 lg:row-span-2 lg:row-start-1", "lg:col-span-3 lg:col-start-2 lg:row-span-1 lg:row-start-1", "lg:col-span-3 lg:col-start-2 lg:row-span-1 lg:row-start-2"],
+    ["lg:col-span-1 lg:col-start-1 lg:row-span-2 lg:row-start-1", "lg:col-span-3 lg:col-start-2 lg:row-span-1 lg:row-start-1", "lg:col-span-1 lg:col-start-2 lg:row-span-1 lg:row-start-2", "lg:col-span-2 lg:col-start-3 lg:row-span-1 lg:row-start-2"],
+    ["lg:col-span-1 lg:col-start-1 lg:row-span-2 lg:row-start-1", "lg:col-span-3 lg:col-start-2 lg:row-span-1 lg:row-start-1", "lg:col-span-1 lg:col-start-2 lg:row-span-1 lg:row-start-2", "lg:col-span-1 lg:col-start-3 lg:row-span-1 lg:row-start-2", "lg:col-span-1 lg:col-start-4 lg:row-span-1 lg:row-start-2"],
+  ],
+  card: [
+    [],
+    ["lg:col-span-3 lg:col-start-1 lg:row-span-2 lg:row-start-1"],
+    ["lg:col-span-1 lg:col-start-1 lg:row-span-2 lg:row-start-1", "lg:col-span-2 lg:col-start-2 lg:row-span-2 lg:row-start-1"],
+    ["lg:col-span-1 lg:col-start-1 lg:row-span-2 lg:row-start-1", "lg:col-span-2 lg:col-start-2 lg:row-span-1 lg:row-start-1", "lg:col-span-2 lg:col-start-2 lg:row-span-1 lg:row-start-2"],
+    ["lg:col-span-1 lg:col-start-1 lg:row-span-2 lg:row-start-1", "lg:col-span-2 lg:col-start-2 lg:row-span-1 lg:row-start-1", "lg:col-span-1 lg:col-start-2 lg:row-span-1 lg:row-start-2", "lg:col-span-1 lg:col-start-3 lg:row-span-1 lg:row-start-2"],
+    ["lg:col-span-1 lg:col-start-1 lg:row-span-2 lg:row-start-1", "lg:col-span-1 lg:col-start-2 lg:row-span-1 lg:row-start-1", "lg:col-span-1 lg:col-start-3 lg:row-span-1 lg:row-start-1", "lg:col-span-1 lg:col-start-2 lg:row-span-1 lg:row-start-2", "lg:col-span-1 lg:col-start-3 lg:row-span-1 lg:row-start-2"],
+  ],
+};
+const smPlace = (i: number, t: number) => {
+  if (t === 1) return "sm:col-span-2";
+  if (i === 0) return "sm:row-span-2";
+  if (i <= 2) return t === 2 ? "sm:row-span-2" : "";
+  return i === t - 1 && (t - 3) % 2 === 1 ? "sm:col-span-2" : "";
+};
+const surfacePlace = (i: number, n: number) => {
+  const plan = (card ? plans.card : plans.plain)[Math.min(n, 5)];
+  return cn(plan[i] ?? "lg:col-span-4 lg:col-start-1", smPlace(i, n + (card ? 1 : 0)));
+};
+const cardPlace = (n: number) =>
+  cn(n === 0 ? "lg:col-span-4 lg:col-start-1 lg:row-span-2 lg:row-start-1" : "lg:col-span-1 lg:col-start-4 lg:row-span-2 lg:row-start-1", smPlace(n, n + 1));
 const fit = { phone: "mx-auto max-w-[220px] bg-background", desktop: "mx-auto max-w-[440px] bg-background", web: "mx-auto max-w-[300px] bg-background", terminal: "mx-auto max-w-[300px]" };
-const tiles = surfaces.slice(0, 4).map((s, i) => ({ s, i }));
 ---
 
-<section data-slot="surface-bento" class={cn("py-24 sm:py-32", className)}>
-  <Container size="wide">
+<SectionBlock {...rest} data-slot="surface-bento" class={className}>
+  <Fragment slot="head">
     <SectionHead title={title} accent={accent} lede={lede} size={size} />
-    <div class={cn("grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[repeat(2,minmax(19rem,auto))]", size === "md" ? "mt-12" : "mt-12 md:mt-16")}>
-      {
-        tiles.slice(0, 2).map(({ s, i }) => (
-          <SurfaceTile href={s.href ?? href} preset={s.preset} title={s.title} body={s.body} tag={s.tag} class={place[i]}>
-            <AppMock kind={s.mock.kind} title={s.mock.title} class={fit[s.mock.kind]} />
-          </SurfaceTile>
-        ))
-      }
-      {
-        card && (
-          <article class="band-brand relative isolate flex min-h-72 flex-col justify-between gap-8 overflow-hidden rounded-card p-6 sm:p-8 lg:col-start-4 lg:row-span-2 lg:row-start-1">
-            <CornerRings seed={card.seed ?? card.title} color="var(--on-brand)" class="pointer-events-none -z-10 w-3/4 opacity-60 [&_circle]:[stroke-width:0.5]" />
-            {card.status && (
-              <p class="flex items-center gap-2 text-sm font-medium">
-                <span class="size-2 rounded-full bg-current motion-safe:animate-pulse"></span>
-                {card.status}
-              </p>
-            )}
-            <div class="flex flex-col gap-6">
-              <p class="text-section font-medium">{card.title}</p>
-              {card.body && <p class="text-lg">{card.body}</p>}
-              {Astro.slots.has("card-actions") && <div class="flex flex-wrap gap-3"><slot name="card-actions" /></div>}
-            </div>
-          </article>
-        )
-      }
-      {
-        tiles.slice(2, 4).map(({ s, i }) => (
-          <SurfaceTile href={s.href ?? href} preset={s.preset} title={s.title} body={s.body} tag={s.tag} class={place[i]}>
-            <AppMock kind={s.mock.kind} title={s.mock.title} class={fit[s.mock.kind]} />
-          </SurfaceTile>
-        ))
-      }
-    </div>
-  </Container>
-</section>
+  </Fragment>
+  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[repeat(2,minmax(19rem,auto))]">
+    {
+      surfaces.map((s, i) => (
+        <SurfaceTile href={s.href ?? href} preset={s.preset} title={s.title} body={s.body} tag={s.tag} class={surfacePlace(i, surfaces.length)}>
+          <AppMock kind={s.mock.kind} title={s.mock.title} class={fit[s.mock.kind]} />
+        </SurfaceTile>
+      ))
+    }
+    {
+      card && (
+        <article class={cn("band-brand relative isolate flex min-h-72 flex-col justify-between gap-8 overflow-hidden rounded-card p-6 sm:p-8", cardPlace(surfaces.length))}>
+          <CornerRings seed={card.seed ?? card.title} color="var(--on-brand)" class="pointer-events-none -z-10 w-3/4 opacity-60 [&_circle]:[stroke-width:0.5]" />
+          {card.status && (
+            <p class="flex items-center gap-2 text-sm font-medium">
+              <span class="size-2 rounded-full bg-current motion-safe:animate-pulse"></span>
+              {card.status}
+            </p>
+          )}
+          <div class="flex flex-col gap-6">
+            <p class="text-section font-medium">{card.title}</p>
+            {card.body && <p class="text-lg">{card.body}</p>}
+            {Astro.slots.has("card-actions") && <div class="flex flex-wrap gap-3"><slot name="card-actions" /></div>}
+          </div>
+        </article>
+      )
+    }
+  </div>
+</SectionBlock>

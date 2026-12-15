@@ -1,0 +1,5 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "brandkit_questionnaire_progress": "السؤال {current} من {total}",
+  "brandkit_questionnaire_progress_label": "تقدّم الاستبيان"
+}

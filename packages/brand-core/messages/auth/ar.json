@@ -1,0 +1,73 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "brandkit_auth_agree_terms": "بإنشاء حساب، فإنك توافق على {#terms}الشروط{/terms} و{#privacy}سياسة الخصوصية{/privacy}.",
+  "brandkit_auth_already_account": "لديك حساب بالفعل؟ {#signIn}تسجيل الدخول{/signIn}",
+  "brandkit_auth_ask_new_link": "اطلب رابطًا جديدًا",
+  "brandkit_auth_change_password": "تغيير كلمة المرور",
+  "brandkit_auth_changing_password": "جارٍ تغيير كلمة المرور…",
+  "brandkit_auth_code": "الرمز",
+  "brandkit_auth_code_expired": "انتهت صلاحية هذا الرمز",
+  "brandkit_auth_code_expired_line": "أرسل رمزًا جديدًا وحاول مرة أخرى.",
+  "brandkit_auth_code_sent": [
+    {
+      "declarations": ["input email", "input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=zero": "أرسلنا رمزًا من {count} رقمًا إلى {email}. أدخله أدناه.",
+        "countPlural=one": "أرسلنا رمزًا من رقم واحد إلى {email}. أدخله أدناه.",
+        "countPlural=two": "أرسلنا رمزًا من رقمين إلى {email}. أدخله أدناه.",
+        "countPlural=few": "أرسلنا رمزًا من {count} أرقام إلى {email}. أدخله أدناه.",
+        "countPlural=many": "أرسلنا رمزًا من {count} رقمًا إلى {email}. أدخله أدناه.",
+        "countPlural=other": "أرسلنا رمزًا من {count} رقمًا إلى {email}. أدخله أدناه."
+      }
+    }
+  ],
+  "brandkit_auth_continue_with": "المتابعة باستخدام {provider}",
+  "brandkit_auth_create_account": "إنشاء حساب",
+  "brandkit_auth_creating_account": "جارٍ إنشاء حسابك…",
+  "brandkit_auth_email": "البريد الإلكتروني",
+  "brandkit_auth_email_placeholder": "you@example.com",
+  "brandkit_auth_email_verified": "تم التحقق من بريدك الإلكتروني",
+  "brandkit_auth_forgot_password": "نسيت كلمة المرور؟",
+  "brandkit_auth_forgot_password_sent": "إذا كان هناك حساب مرتبطًا بـ {email}، فقد أرسلنا رابطًا لإعادة تعيين كلمة المرور.",
+  "brandkit_auth_forgot_password_submit": "إرسال رابط إعادة التعيين",
+  "brandkit_auth_hide_password": "إخفاء كلمة المرور",
+  "brandkit_auth_link_expired": "انتهت صلاحية هذا الرابط",
+  "brandkit_auth_link_expired_line": "أرسل إلى نفسك رابطًا جديدًا وحاول مرة أخرى.",
+  "brandkit_auth_link_invalid": "هذا الرابط غير صالح",
+  "brandkit_auth_link_invalid_line": "ربما استُخدم من قبل، أو انقطع أثناء نسخه.",
+  "brandkit_auth_name": "الاسم",
+  "brandkit_auth_name_placeholder": "Ada Lovelace",
+  "brandkit_auth_new_password": "كلمة المرور الجديدة",
+  "brandkit_auth_no_account": "ليس لديك حساب؟ {#signUp}أنشئ حسابًا{/signUp}",
+  "brandkit_auth_or": "أو",
+  "brandkit_auth_password": "كلمة المرور",
+  "brandkit_auth_password_changed": "تم تغيير كلمة المرور",
+  "brandkit_auth_password_changed_line": "استخدمها في المرة القادمة التي تسجّل فيها الدخول.",
+  "brandkit_auth_password_rules": "شروط كلمة المرور",
+  "brandkit_auth_remembered_password": "تذكرت كلمة المرور؟ {#signIn}تسجيل الدخول{/signIn}",
+  "brandkit_auth_send_again_in": [
+    {
+      "declarations": ["input count", "local countPlural = count: plural"],
+      "selectors": ["countPlural"],
+      "match": {
+        "countPlural=zero": "أعد الإرسال بعد {count} ثانية",
+        "countPlural=one": "أعد الإرسال بعد ثانية واحدة",
+        "countPlural=two": "أعد الإرسال بعد ثانيتين",
+        "countPlural=few": "أعد الإرسال بعد {count} ثوانٍ",
+        "countPlural=many": "أعد الإرسال بعد {count} ثانية",
+        "countPlural=other": "أعد الإرسال بعد {count} ثانية"
+      }
+    }
+  ],
+  "brandkit_auth_send_code_again": "أرسل الرمز مرة أخرى",
+  "brandkit_auth_send_link_again": "أرسل الرابط مرة أخرى",
+  "brandkit_auth_send_new_code": "أرسل رمزًا جديدًا",
+  "brandkit_auth_sending": "جارٍ الإرسال…",
+  "brandkit_auth_show_password": "إظهار كلمة المرور",
+  "brandkit_auth_sign_in": "تسجيل الدخول",
+  "brandkit_auth_signing_in": "جارٍ تسجيل الدخول…",
+  "brandkit_auth_verify_email": "التحقق من البريد الإلكتروني",
+  "brandkit_auth_verifying": "جارٍ التحقق…",
+  "brandkit_auth_welcome": "أهلًا بك معنا."
+}

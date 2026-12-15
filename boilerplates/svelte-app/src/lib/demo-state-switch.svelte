@@ -17,7 +17,7 @@
 <Segmented
 	label="Demo state"
 	{value}
-	onValueChange={change}
+	onvaluechange={change}
 	class="max-md:flex-nowrap"
 	options={demoStates.map((state) => ({ value: state, label: state }))}
 />

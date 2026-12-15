@@ -1,11 +1,11 @@
 ---
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import ShellParts from "./shell-parts.astro";
 import type { TerminalLineProps } from "@hmziqrs/brand-core/props";
 
 type Props = TerminalLineProps;
 
-const { line, wrap = false } = Astro.props;
+const { line, wrap = false, ...rest} = Astro.props;
 
 const cls = wrap ? "whitespace-pre-wrap" : "whitespace-pre";
 const [kind, a, b] = line;
@@ -13,22 +13,22 @@ const [kind, a, b] = line;
 
 {
   kind === "cmd" ? (
-    <div class={cls}>
+    <div class={cls} data-slot="terminal-line" {...rest}>
       <span class="text-brand-ink select-none">$ </span>
       <ShellParts command={a} />
     </div>
   ) : kind === "note" ? (
-    <div class={cn(cls, "text-muted-foreground")}># {a}</div>
+    <div class={cn(cls, "text-muted-foreground")} data-slot="terminal-line" {...rest}># {a}</div>
   ) : kind === "ok" ? (
-    <div class={cls}>
+    <div class={cls} data-slot="terminal-line" {...rest}>
       <span class="text-(--code-token-string)">✓</span> {a}
     </div>
   ) : kind === "kv" ? (
-    <div class={cls}>
+    <div class={cls} data-slot="terminal-line" {...rest}>
       <span class="text-muted-foreground">{a}:</span> {b}
     </div>
   ) : (
-    <div class={cls}>
+    <div class={cls} data-slot="terminal-line" {...rest}>
       <span class="text-brand-ink">▸</span> {a}
       {b ? (
         <>

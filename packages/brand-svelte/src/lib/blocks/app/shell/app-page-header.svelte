@@ -1,8 +1,10 @@
 <script lang="ts">
+	import { brandkit_app_page_header_tabs } from "$paraglide/messages/brandkit_app_page_header_tabs.js";
+	import { brandkit_app_page_header_breadcrumb } from "$paraglide/messages/brandkit_app_page_header_breadcrumb.js";
 	import ArrowLeft from "@lucide/svelte/icons/arrow-left";
 	import ChevronRight from "@lucide/svelte/icons/chevron-right";
-	import Tag from "$brand/components/tag.svelte";
-	import { cn } from "$brand/utils.js";
+	import PageTabs from "./page-tabs.svelte";
+	import { cn } from "$brand/brand-utils.js";
 	import { isActive } from "@hmziqrs/brand-core/app/nav";
 	import type { AppPageHeaderProps } from "@hmziqrs/brand-core/props";
 	import type { Snippet } from "svelte";
@@ -16,7 +18,8 @@
 		actions,
 		tabs,
 		currentPath,
-		tabsLabel = "Tabs",
+		tabsLabel,
+		labels,
 		class: className,
 		...rest
 	}: Omit<AppPageHeaderProps, "title" | "description"> & {
@@ -25,6 +28,10 @@
 		actions?: Snippet;
 		class?: string;
 	} & Omit<HTMLAttributes<HTMLElement>, keyof AppPageHeaderProps | "title" | "description" | "class"> = $props();
+	const text = $derived({
+		tabs: labels?.tabs ?? brandkit_app_page_header_tabs(),
+		breadcrumb: labels?.breadcrumb ?? brandkit_app_page_header_breadcrumb(),
+	});
 </script>
 
 <header data-slot="app-page-header" class={cn("flex flex-col gap-4", className)} {...rest}>
@@ -38,9 +45,9 @@
 		</a>
 	{/if}
 	{#if breadcrumbs && breadcrumbs.length > 0}
-		<nav aria-label="Breadcrumb" class={back ? "hidden md:block" : undefined}>
+		<nav aria-label={text.breadcrumb} class={back ? "hidden md:block" : undefined}>
 			<ol class="text-muted-foreground flex flex-wrap items-center gap-2 text-sm sm:gap-3">
-				{#each breadcrumbs as crumb, at (crumb.label)}
+				{#each breadcrumbs as crumb, at (at)}
 					{@const last = at === breadcrumbs.length - 1}
 					<li data-slot="breadcrumb-item" class="inline-flex items-center gap-2">
 						{#if crumb.href && !last}
@@ -69,7 +76,7 @@
 
 	<div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
 		<div class="min-w-0">
-			<h1 class="text-xl font-medium">
+			<h1 class="text-xl font-medium [overflow-wrap:anywhere]">
 				{#if typeof title === "string"}{title}{:else}{@render title()}{/if}
 			</h1>
 			{#if description}
@@ -86,29 +93,10 @@
 	</div>
 
 	{#if tabs?.length}
-		<nav aria-label={tabsLabel} class="overflow-x-auto">
-			<ul class="flex items-stretch gap-1 border-b">
-				{#each tabs as tab (tab.href)}
-					{@const active = currentPath ? isActive(tab.href, currentPath) : false}
-					<li class="shrink-0">
-						<a
-							href={tab.href}
-							aria-current={active ? "page" : undefined}
-							class={cn(
-								"-mb-px flex items-center gap-2 border-b-2 px-3 pt-2 pb-3 text-sm whitespace-nowrap outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50",
-								active
-									? "border-primary text-foreground"
-									: "border-transparent text-muted-foreground hover:text-foreground",
-							)}
-						>
-							{tab.label}
-							{#if tab.count !== undefined}
-								<Tag>{tab.count}</Tag>
-							{/if}
-						</a>
-					</li>
-				{/each}
-			</ul>
-		</nav>
+		<PageTabs
+			tabs={tabs.map((tab) => ({ ...tab, active: currentPath ? isActive(tab.href, currentPath) : false }))}
+			label={tabsLabel}
+			labels={{ tabs: text.tabs }}
+		/>
 	{/if}
 </header>

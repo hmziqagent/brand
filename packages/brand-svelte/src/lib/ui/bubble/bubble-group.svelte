@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
-	import { cn, type WithElementRef, type WithoutChildren } from "$brand/utils.js";
+	import { cn, type WithElementRef, type WithoutChildren } from "$brand/brand-utils.js";
 	import type { HTMLAttributes } from "svelte/elements";
 
 	let {

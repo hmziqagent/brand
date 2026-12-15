@@ -1,16 +1,21 @@
 ---
 import { Search } from "@lucide/astro";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { Input } from "#brand/starwind/input/index.ts";
+import { brandkit_donate_search_label } from "$paraglide/messages/brandkit_donate_search_label.js";
+import { brandkit_donate_search_placeholder } from "$paraglide/messages/brandkit_donate_search_placeholder.js";
 
 interface Props {
   class?: string;
+  labels?: Partial<{ placeholder: string; label: string }>;
 }
 
-const { class: className } = Astro.props;
+const { class: className, labels } = Astro.props;
+const placeholder = labels?.placeholder ?? brandkit_donate_search_placeholder();
+const label = labels?.label ?? brandkit_donate_search_label();
 ---
 
 <div data-slot="donate-search" class={cn("relative", className)}>
-  <Search class="lucide pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-  <Input type="search" placeholder="Search coins or chains: USDT, Tron, Base…" aria-label="Search coins or chains" class="h-10 pl-8 shadow-none dark:bg-transparent" />
+  <Search class="lucide pointer-events-none absolute top-1/2 start-3 size-4 -translate-y-1/2 text-muted-foreground" />
+  <Input type="search" placeholder={placeholder} aria-label={label} class="h-10 ps-8 shadow-none dark:bg-transparent" />
 </div>

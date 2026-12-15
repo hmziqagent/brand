@@ -1,15 +1,16 @@
 <script lang="ts">
-	import { cn } from "$brand/utils.js";
+	import type { Snippet } from "svelte";
+	import type { HTMLAttributes } from "svelte/elements";
+	import { cn } from "$brand/brand-utils.js";
 	import { brandSite } from "$brand/site.js";
-	import { footerCredit } from "$brand/components/footer-ui.js";
 	import Container from "$brand/blocks/site/container.svelte";
 	import Tag from "$brand/components/tag.svelte";
-	import Wordmark from "$brand/components/wordmark.svelte";
 	import CommandBox from "$brand/components/command-box.svelte";
 	import HeatField from "$brand/components/heat-field.svelte";
 	import FitWordmark from "$brand/components/fit-wordmark.svelte";
+	import FooterShell from "$brand/components/footer-shell.svelte";
+	import FooterBrand from "$brand/components/footer-brand.svelte";
 	import FooterColumns from "$brand/components/footer-columns.svelte";
-	import FooterFamily from "$brand/components/footer-family.svelte";
 	import FooterSocials from "$brand/components/footer-socials.svelte";
 	import { socialLabel } from "@hmziqrs/brand-core/social";
 	import type { HeatFooterProps } from "@hmziqrs/brand-core/props";
@@ -19,46 +20,51 @@
 		maker,
 		href = brandSite().link("/"),
 		tagline,
-		columns,
+		columns: columnList,
 		command,
 		status,
 		socials = [],
-		legal = brandSite().legal,
+		legal: legalText = brandSite().legal,
 		credit,
+		family = true,
+		size = "wide",
 		aside,
+		legalAfter: legalAfterSnippet,
+		end: endSnippet,
 		class: className,
-	}: HeatFooterProps & { class?: string } = $props();
-	const kitCredit = $derived(credit === false ? false : brandSite().credit);
+		...rest
+	}: HeatFooterProps &
+		Omit<HTMLAttributes<HTMLElement>, keyof HeatFooterProps | "class" | "children"> & {
+			class?: string;
+			legalAfter?: Snippet;
+			end?: Snippet;
+		} = $props();
 	const socialLinks = $derived(socials.map((s) => ("platform" in s ? { label: s.label ?? socialLabel(s.platform), href: s.href } : s)));
 </script>
 
-<footer data-slot="heat-footer" class={cn("relative overflow-hidden border-t border-border bg-background text-foreground", className)}>
-	<Container size="wide" class="pt-16">
-		<div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-			<div class="flex flex-col gap-6">
-				<a {href} class="inline-flex items-baseline gap-2 self-start rounded-control text-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-					<Wordmark name={site} />
-					{#if maker}<span class="text-base text-foreground/80">{maker}</span>{/if}
-				</a>
-				<p class="max-w-[34ch] text-base">{tagline}</p>
-				{#if command}<CommandBox {command} class="w-full max-w-sm bg-background" />{/if}
-				{#if status}<Tag tone="green" marker href={status.href} class="self-start">{status.label}</Tag>{/if}
-			</div>
-			<FooterColumns {columns} />
-		</div>
-		<FooterFamily {site} class="mt-16 border-t border-border pt-8" />
-	</Container>
+{#snippet footerLegalAfter()}
+	{#if aside}{" · "}{aside}{/if}{@render legalAfterSnippet?.()}
+{/snippet}
 
+{#snippet footerEnd()}
+	{#if socialLinks.length}<FooterSocials links={socialLinks} />{/if}{@render endSnippet?.()}
+{/snippet}
+
+<FooterShell data-slot="heat-footer" class={cn("overflow-hidden", className)} family={family ? { site } : false} {size} {credit} legalAfter={aside || legalAfterSnippet ? footerLegalAfter : undefined} end={socialLinks.length || endSnippet ? footerEnd : undefined} {...rest}>
+	{#snippet brand()}
+		<FooterBrand {site} {maker} {href} />
+		<p class="max-w-[34ch] text-base">{tagline}</p>
+		{#if command}<CommandBox {command} class="w-full max-w-sm bg-background" />{/if}
+		{#if status}<Tag tone="green" marker href={status.href} class="self-start">{status.label}</Tag>{/if}
+	{/snippet}
+	{#snippet columns()}<FooterColumns columns={columnList} />{/snippet}
+	{#snippet legal()}{legalText}{/snippet}
 	<div class="relative mt-6">
 		<div class="relative h-[clamp(150px,21vw,300px)]">
 			<HeatField class="[mask-image:linear-gradient(to_bottom,black_58%,transparent)]" />
 		</div>
-		<Container size="wide" class="relative -mt-[clamp(52px,9.6vw,136px)]">
+		<Container {size} class="relative -mt-[clamp(52px,9.6vw,136px)]">
 			<FitWordmark name={site} max={250} />
 		</Container>
-		<Container size="wide" class="relative flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pt-8 pb-12 text-sm">
-			<span class="text-muted-foreground">{legal}{#if aside}{` · ${aside}`}{/if}{#if kitCredit}{" · "}<a data-slot="site-credit" href={kitCredit.href} class={footerCredit}>{kitCredit.label}</a>{/if}</span>
-			{#if socialLinks.length}<FooterSocials links={socialLinks} />{/if}
-		</Container>
 	</div>
-</footer>
+</FooterShell>

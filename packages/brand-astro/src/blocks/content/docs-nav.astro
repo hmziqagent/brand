@@ -1,45 +1,45 @@
 ---
-import { ArrowUpRight } from "@lucide/astro";
-import { cn } from "#brand/utils.ts";
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "#brand/brand-utils.ts";
+import RailNav from "#brand/components/rail-nav.astro";
 import type { DocsNavProps } from "@hmziqrs/brand-core/props";
+import { brandkit_kit_docs_nav } from "$paraglide/messages/brandkit_kit_docs_nav.js";
+import { brandkit_kit_docs_no_match } from "$paraglide/messages/brandkit_kit_docs_no_match.js";
 
-interface Props extends DocsNavProps {
+interface Props extends DocsNavProps, Omit<HTMLAttributes<"div">, keyof DocsNavProps | "class"> {
   class?: string;
 }
 
-const { menu, current, go, query = "", class: className } = Astro.props;
+const { menu, current, go, query = "", labels, class: className, ...rest } = Astro.props;
+const label = labels?.label ?? brandkit_kit_docs_nav();
+const noMatch = labels?.noMatch ?? ((q: string) => brandkit_kit_docs_no_match({ query: q }));
 const q = query.trim().toLowerCase();
 const groups = menu.map((g) => ({ ...g, pages: g.pages.filter((p) => !q || p.title.toLowerCase().includes(q)) })).filter((g) => g.pages.length > 0);
 ---
 
-<nav data-slot="docs-menu" aria-label="Docs" class={cn("flex flex-col gap-6 text-sm", className)}>
+<nav {...rest} data-slot="docs-menu" aria-label={label} class={cn("flex flex-col gap-6 text-sm", className)}>
   {
     groups.map((g) => (
       <div data-docs-group class="flex flex-col gap-2">
         {g.group && <h2 class="text-xs font-medium text-muted-foreground">{g.group}</h2>}
-        <ul class="flex flex-col border-l">
-          {g.pages.map((p) => (
-            <li data-docs-page data-title={p.title.toLowerCase()}>
-              {p.key ? (
-                <a
-                  href={go(p.key)}
-                  data-docs-key={p.key}
-                  aria-current={p.key === current ? "page" : undefined}
-                  class="-ml-px flex border-l border-transparent py-2 pl-4 text-muted-foreground no-underline transition-colors hover:text-foreground aria-[current=page]:border-primary aria-[current=page]:text-foreground motion-reduce:transition-none"
-                >
-                  {p.title}
-                </a>
-              ) : (
-                <a href={p.href} target="_blank" rel="noreferrer" class="-ml-px flex items-center gap-1 border-l border-transparent py-2 pl-4 text-muted-foreground no-underline transition-colors hover:text-foreground motion-reduce:transition-none">
-                  {p.title}
-                  <ArrowUpRight class="size-4 opacity-70" />
-                </a>
-              )}
-            </li>
-          ))}
-        </ul>
+        <RailNav
+          items={g.pages.map((p) => ({
+            id: p.key ?? p.href ?? "",
+            label: p.title,
+            href: p.key ? go(p.key) : p.href,
+            external: !p.key,
+            itemAttrs: { "data-docs-page": "" },
+            linkAttrs: p.key ? { "data-docs-key": p.key } : undefined,
+          }))}
+          current={current}
+          kind="page"
+        >
+          <Fragment slot="after">
+            <slot name="inside" />
+          </Fragment>
+        </RailNav>
       </div>
     ))
   }
-  {groups.length === 0 && <p class="text-sm text-muted-foreground">No page matches “{query}”.</p>}
+  {groups.length === 0 && <p class="text-sm text-muted-foreground">{noMatch(query)}</p>}
 </nav>

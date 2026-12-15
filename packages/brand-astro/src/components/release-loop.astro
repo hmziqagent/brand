@@ -4,7 +4,9 @@ import { siApple, siLinux } from "simple-icons";
 import { bumpPatch, fillVersion, installerStatuses, installerView, loopHeight, loopPath, loopPoint, loopStage, loopStart, loopStops, loopWidth } from "@hmziqrs/brand-core/motion/release-loop";
 import { type } from "@hmziqrs/brand-core/recipes";
 import type { ReleaseLoopProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
+import { brandkit_kit_release_loop_installers } from "$paraglide/messages/brandkit_kit_release_loop_installers.js";
+import { brandkit_kit_release_loop_label } from "$paraglide/messages/brandkit_kit_release_loop_label.js";
 import BrandIcon from "./brand-icon.astro";
 
 import type { ReleaseInstaller, ReleaseStep } from "@hmziqrs/brand-core/data";
@@ -30,7 +32,9 @@ interface Props extends ReleaseLoopProps {
   class?: string;
 }
 
-const { version = "0.3.1", steps = releaseSteps, installers = releaseInstallers, label = "Release", listLabel = "Installers for this release", class: className } = Astro.props;
+const { version = "0.3.1", steps = releaseSteps, installers = releaseInstallers, label: labelProp, listLabel: listLabelProp, labels, class: className, ...rest} = Astro.props;
+const label = labelProp ?? labels?.label ?? brandkit_kit_release_loop_label();
+const listLabel = listLabelProp ?? labels?.installers ?? brandkit_kit_release_loop_installers();
 
 const siWindows = { path: "M0 3.449 9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801" };
 const icon = (os: string) => (os === "mac" ? siApple : os === "linux" ? siLinux : siWindows);
@@ -43,16 +47,16 @@ const logs = steps.map((s) => fillVersion(s.log, version, previous));
 const statuses = [...new Set(installers.flatMap((r) => installerStatuses(r.sign)))];
 const place = [
   "-translate-y-[calc(100%+16px)]",
-  "-translate-y-1/2 translate-x-[calc(-100%-20px)] text-right",
+  "-translate-y-1/2 translate-x-[calc(-100%-20px)] text-end",
   "translate-y-[16px]",
-  "translate-x-[20px] -translate-y-1/2 text-left",
+  "translate-x-[20px] -translate-y-1/2 text-start",
 ];
 const data = JSON.stringify({ version, logs: steps.map((s) => s.log), signs: installers.map((r) => r.sign) });
 ---
 
-<div data-slot="release-loop" data-loop={data} class={cn("grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-center lg:gap-12", className)}>
+<div data-slot="release-loop" data-loop={data} class={cn("grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-center lg:gap-12", className)} {...rest}>
   <div class="min-w-0 sm:py-16">
-    <div data-loop-box role="presentation" class="relative mx-auto hidden w-full max-w-[1000px] cursor-crosshair touch-pan-y sm:block" style={`aspect-ratio: ${loopWidth} / ${loopHeight};`}>
+    <div data-loop-box role="presentation" dir="ltr" class="relative mx-auto hidden w-full max-w-[1000px] cursor-crosshair touch-pan-y sm:block" style={`aspect-ratio: ${loopWidth} / ${loopHeight};`}>
       <svg viewBox={`0 0 ${loopWidth} ${loopHeight}`} class="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
         <path d={loopPath} fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="3 6" />
         <path data-loop-dash d={loopPath} fill="none" stroke="var(--primary)" stroke-width="2" pathLength="1" stroke-dasharray="0.08 0.92" stroke-dashoffset={0.08 - loopStart} stroke-linecap="round" />
@@ -112,9 +116,9 @@ const data = JSON.stringify({ version, logs: steps.map((s) => s.log), signs: ins
               <span class="truncate font-mono text-xs text-muted-foreground group-data-bar/row:invisible">{r.target}</span>
             </span>
           </span>
-          <span class="flex shrink-0 flex-col items-end gap-1 text-right">
+          <span class="flex shrink-0 flex-col items-end gap-1 text-end">
             <span class="grid text-xs text-muted-foreground *:col-start-1 *:row-start-1 group-data-[state=published]/row:text-foreground group-data-[state=signed]/row:text-foreground">
-              {statuses.map((s) => <span aria-hidden="true" class="invisible pl-6">{s}</span>)}
+              {statuses.map((s) => <span aria-hidden="true" class="invisible ps-6">{s}</span>)}
               <span class="flex items-center justify-end gap-2">
                 <span class="grid size-4 place-items-center *:col-start-1 *:row-start-1">
                   <i class="invisible size-2 rounded-full bg-green group-data-[state=published]/row:visible"></i>

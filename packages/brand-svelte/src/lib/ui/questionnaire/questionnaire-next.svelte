@@ -1,7 +1,8 @@
 <script lang="ts">
+	import { brandkit_common_next } from "$paraglide/messages/brandkit_common_next.js";
 	import { type Snippet } from "svelte";
 	import { buttonVariants, type ButtonSize, type ButtonVariant } from "$brand/ui/button/index.js";
-	import { cn, type WithElementRef } from "$brand/utils.js";
+	import { cn, type WithElementRef } from "$brand/brand-utils.js";
 	import type { HTMLButtonAttributes } from "svelte/elements";
 	import { useQuestionnaireController } from "./context.svelte.js";
 
@@ -9,6 +10,7 @@
 		ref = $bindable(null),
 		class: className,
 		children,
+		labels,
 		disabled = false,
 		onclick,
 		size = "default",
@@ -20,6 +22,7 @@
 		size?: ButtonSize;
 		variant?: ButtonVariant;
 		children?: Snippet;
+		labels?: Partial<{ next: string }>;
 	} = $props();
 
 	const root = useQuestionnaireController("Questionnaire.Next");
@@ -58,6 +61,6 @@
 	{#if children}
 		{@render children()}
 	{:else}
-		Next
+		{labels?.next ?? brandkit_common_next()}
 	{/if}
 </button>

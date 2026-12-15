@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import type { GlassProps } from "@hmziqrs/brand-core/props";
 	import type { Snippet } from "svelte";
 	import "@hmziqrs/brand-core/glass.css";

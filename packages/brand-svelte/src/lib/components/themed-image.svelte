@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { HTMLImgAttributes } from "svelte/elements";
 	import type { ThemedImageProps } from "@hmziqrs/brand-core/props";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import { brandSite } from "$brand/site.js";
 
 	type Props = ThemedImageProps & Omit<HTMLImgAttributes, keyof ThemedImageProps | "src" | "alt" | "class"> & { class?: string };

@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { brandLocale } from '$brand/i18n.js';
+	const locale = brandLocale();
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import ConfirmAction from '$brand/blocks/app/actions/confirm-action.svelte';
@@ -33,7 +35,7 @@
 
 	const member = $derived(found);
 
-	const fullDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+	const fullDate = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' });
 	const ROLES: MemberRole[] = ['Owner', 'Admin', 'Member', 'Viewer'];
 
 	let editOpen = $state(false);

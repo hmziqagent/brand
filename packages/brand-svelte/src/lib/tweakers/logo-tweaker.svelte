@@ -158,7 +158,7 @@
 	import { Button } from "$brand/ui/button/index.js";
 	import { Input } from "$brand/ui/input/index.js";
 	import { Label } from "$brand/ui/label/index.js";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import { loadSaved, mergeSaved, onSaved, save, within } from "./saved.js";
 	import ExportBox, { ColorSetting, Group, Setting, Toggle, TweakerPage } from "./tweaker-parts.svelte";
 
@@ -173,7 +173,7 @@
 	let backdrop = $state<Backdrop>("page");
 	let paused = $state(false);
 	let allMaterials = $state(untrack(() => look.material !== "none" && !(brandMaterials as readonly string[]).includes(look.material)));
-	const swatch = "min-w-0 overflow-hidden rounded-control border text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-primary aria-pressed:ring-1 aria-pressed:ring-primary";
+	const swatch = "min-w-0 overflow-hidden rounded-control border text-start outline-none focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-primary aria-pressed:ring-1 aria-pressed:ring-primary";
 	let round = $state(0);
 
 	$effect(() => save(STORE, look));
@@ -273,7 +273,7 @@
 					{ value: "signature", label: "Signature" },
 				]}
 				value={show}
-				onValueChange={(v) => (show = v as Show)}
+				onvaluechange={(v) => (show = v as Show)}
 			/>
 			<Segmented
 				label="Mode"
@@ -282,7 +282,7 @@
 					{ value: "light", label: "Light" },
 				]}
 				value={mode}
-				onValueChange={(v) => (mode = v as "dark" | "light")}
+				onvaluechange={(v) => (mode = v as "dark" | "light")}
 			/>
 			<Segmented
 				label="Sits on"
@@ -292,7 +292,7 @@
 					{ value: "brand", label: "Brand band" },
 				]}
 				value={backdrop}
-				onValueChange={(v) => (backdrop = v as Backdrop)}
+				onvaluechange={(v) => (backdrop = v as Backdrop)}
 			/>
 			{#if moving}
 				<Button variant="outline" size="sm" onclick={() => (paused = !paused)}>
@@ -312,7 +312,7 @@
 					{@render wordmarkView()}
 					{@render markView()}
 					<div class="flex flex-wrap gap-x-6 gap-y-3 text-sm">
-						{#each family as f (f.name)}
+						{#each family as f, i (i)}
 							<span class="inline-flex items-center gap-2 text-muted-foreground">
 								{@render markPart(20, f.symbol)}
 								{f.name}
@@ -336,7 +336,7 @@
 {/snippet}
 
 {#snippet nameGroup()}
-	<Segmented label="Site" options={family.map((f) => ({ value: f.name, label: f.name }))} value={site} onValueChange={pickSite} />
+	<Segmented label="Site" options={family.map((f) => ({ value: f.name, label: f.name }))} value={site} onvaluechange={pickSite} />
 	<div class="grid grid-cols-[1fr_6rem] gap-3">
 		<div class="flex flex-col gap-2">
 			<Label for="logo-name">Name</Label>
@@ -372,7 +372,7 @@
 			{ value: "mono", label: "JetBrains Mono" },
 		]}
 		value={look.font}
-		onValueChange={(font) => set({ font: font as LogoLook["font"] })}
+		onvaluechange={(font) => set({ font: font as LogoLook["font"] })}
 	/>
 	{@render Setting(slider("weight", "Weight", (v) => `${v}`))}
 	{@render Setting(slider("tracking", "Letter spacing", em))}
@@ -381,7 +381,7 @@
 {/snippet}
 
 {#snippet squareGroup()}
-	<Segmented label="Shape" options={shapes} value={look.shape} onValueChange={(shape) => set({ shape: shape as SquareShape })} />
+	<Segmented label="Shape" options={shapes} value={look.shape} onvaluechange={(shape) => set({ shape: shape as SquareShape })} />
 	{#if look.shape !== "none"}
 		{@render Setting(slider("size", "Size", em))}
 		{@render Setting(slider("gap", "Room before it", em))}
@@ -430,7 +430,7 @@
 		</Button>
 	</div>
 	{#if look.material !== "none"}
-		<Segmented label="Wears it" options={materialParts} value={look.materialOn} onValueChange={(materialOn) => set({ materialOn: materialOn as MaterialPart })} />
+		<Segmented label="Wears it" options={materialParts} value={look.materialOn} onvaluechange={(materialOn) => set({ materialOn: materialOn as MaterialPart })} />
 		{@render Setting(slider("materialFill", "Shows on the face", (v) => (v === 0 ? "Border only" : percent(v))))}
 		{@render Setting(slider("materialEdge", "Border", (v) => (v === 0 ? "None" : em(v))))}
 		{@render Setting(slider("materialZoom", "Zoom", (v) => `${Number(v.toFixed(2))}×`))}
@@ -440,7 +440,7 @@
 {/snippet}
 
 {#snippet squareMovesGroup()}
-	<Segmented label="How the square moves" options={squareMoves} value={look.squareMove} onValueChange={(squareMove) => set({ squareMove: squareMove as SquareMove })} />
+	<Segmented label="How the square moves" options={squareMoves} value={look.squareMove} onvaluechange={(squareMove) => set({ squareMove: squareMove as SquareMove })} />
 	{#if look.squareMove !== "still"}
 		{@render Setting(slider("squareSeconds", "One move takes", seconds))}
 		{@render Setting(slider("squareRest", "Rests between moves", seconds))}
@@ -451,7 +451,7 @@
 {/snippet}
 
 {#snippet textMovesGroup()}
-	<Segmented label="How the letters move" options={textMoves} value={look.textMove} onValueChange={(textMove) => set({ textMove: textMove as TextMove })} />
+	<Segmented label="How the letters move" options={textMoves} value={look.textMove} onvaluechange={(textMove) => set({ textMove: textMove as TextMove })} />
 	{#if look.textMove !== "still"}
 		{@render Setting(slider("textSeconds", "One pass takes", seconds))}
 		{@render Setting(slider("textRest", "Rests between passes", seconds))}
@@ -465,7 +465,7 @@
 {/snippet}
 
 {#snippet surfaceMovesGroup()}
-	<Segmented label="How the tile moves" options={surfaceMoves} value={look.surfaceMove} onValueChange={(surfaceMove) => set({ surfaceMove: surfaceMove as SurfaceMove })} />
+	<Segmented label="How the tile moves" options={surfaceMoves} value={look.surfaceMove} onvaluechange={(surfaceMove) => set({ surfaceMove: surfaceMove as SurfaceMove })} />
 	{#if look.surfaceMove !== "still"}
 		{@render Setting(slider("surfaceSeconds", "One pass takes", seconds))}
 		{@render Setting(slider("surfaceRest", "Rests between passes", seconds))}
@@ -494,13 +494,13 @@
 			</Button>
 		</div>
 		<div class="flex flex-wrap gap-2">
-			{#each presets as p (p.name)}
+			{#each presets as p, i (i)}
 				<Button variant="outline" size="sm" title={p.note} onclick={() => (look = { ...logoDefaults, ...p.look })}>{p.name}</Button>
 			{/each}
 		</div>
 		<h3 class="text-sm text-muted-foreground">Materials</h3>
 		<div class="flex flex-wrap gap-2">
-			{#each materialPresets as p (p.name)}
+			{#each materialPresets as p, i (i)}
 				<Button variant="outline" size="sm" title={p.note} onclick={() => (look = { ...logoDefaults, ...p.look })}>{p.name}</Button>
 			{/each}
 		</div>

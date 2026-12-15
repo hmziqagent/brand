@@ -46,3 +46,5 @@ export const contactPageClasses = {
   elsewhere: "pt-4",
   elsewhereList: "mt-3 flex flex-wrap gap-2",
 } as const;
+
+export const channelValueIsLtr = (value: string): boolean => /@|^https?:\/\/|^\+?[\d\s().-]{6,}$/i.test(value.trim());

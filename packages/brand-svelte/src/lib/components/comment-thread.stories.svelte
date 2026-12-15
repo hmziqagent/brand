@@ -20,6 +20,26 @@
 	]
 </script>
 
+<script lang="ts">
+	import { Button } from '$brand/ui/button/index.js'
+	import { Textarea } from '$brand/ui/textarea/index.js'
+</script>
+
+{#snippet customComposer()}
+	<form class="flex flex-col gap-3 rounded-card p-4 ring-1 ring-foreground/10">
+		<Textarea rows={3} placeholder="Leave a note for the author" />
+		<div class="flex justify-end"><Button size="sm">Send note</Button></div>
+	</form>
+{/snippet}
+
 <Story name="Default" asChild>
 	<CommentThread {comments} class="max-w-2xl" />
+</Story>
+
+<Story name="No composer" asChild>
+	<CommentThread {comments} composer={false} class="max-w-2xl" />
+</Story>
+
+<Story name="Custom composer" asChild>
+	<CommentThread {comments} composer={customComposer} class="max-w-2xl" />
 </Story>

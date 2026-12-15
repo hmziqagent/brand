@@ -1,8 +1,9 @@
 ---
 import { Minus, Plus } from "@lucide/astro";
 import type { QuestionProps } from "@hmziqrs/brand-core/props";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import Marker from "./marker.astro";
+import NumberedHeading from "./numbered-heading.astro";
 import Tag from "./tag.astro";
 
 interface Props extends QuestionProps {
@@ -19,17 +20,17 @@ const { question, open = false, number, topic, class: className, ...rest } = Ast
       number === undefined ? (
         <Marker class="text-muted-foreground group-open/q:bg-current group-open/q:text-brand-ink" />
       ) : (
-        <span class="min-w-8 tabular-nums text-brand-ink">{String(number).padStart(2, "0")}</span>
+        <NumberedHeading number={number} class="text-brand-ink" />
       )
     }
     <span>{Astro.slots.has("question") ? <slot name="question" /> : question}</span>
-    {topic && <Tag class="ml-auto">{topic}</Tag>}
-    <span class={cn("text-muted-foreground", topic ? "ml-3" : "ml-auto")} aria-hidden="true">
+    {topic && <Tag class="ms-auto">{topic}</Tag>}
+    <span class={cn("text-muted-foreground", topic ? "ms-3" : "ms-auto")} aria-hidden="true">
       <Plus class="size-4 group-open/q:hidden" />
       <Minus class="hidden size-4 group-open/q:block" />
     </span>
   </summary>
-  <div class={cn("max-w-2xl pr-8 pb-6 text-sm text-muted-foreground", number === undefined ? "pl-6" : "pl-12")}>
+  <div class={cn("max-w-2xl pe-8 pb-6 text-sm text-muted-foreground", number === undefined ? "ps-6" : "ps-12")}>
     <slot />
   </div>
 </details>

@@ -1,6 +1,7 @@
 <script lang="ts">
+	import { brandkit_kit_carousel_role } from "$paraglide/messages/brandkit_kit_carousel_role.js";
 	import { untrack } from "svelte";
-	import { cn, type WithElementRef } from "$brand/utils.js";
+	import { cn, type WithElementRef } from "$brand/brand-utils.js";
 	import {
 		type CarouselAPI,
 		type CarouselProps,
@@ -15,9 +16,10 @@
 		setApi = () => {},
 		orientation = "horizontal",
 		class: className,
+		labels,
 		children,
 		...restProps
-	}: WithElementRef<CarouselProps> = $props();
+	}: WithElementRef<CarouselProps> & { labels?: Partial<{ carousel: string }> } = $props();
 
 	let carouselState = $state<EmblaContext>(untrack(() => ({
 		api: undefined,
@@ -57,10 +59,13 @@
 	}
 
 	function handleKeyDown(e: KeyboardEvent) {
-		if (e.key === "ArrowLeft") {
+		const rtl = ref ? getComputedStyle(ref).direction === "rtl" : false;
+		const back = rtl ? "ArrowRight" : "ArrowLeft";
+		const forward = rtl ? "ArrowLeft" : "ArrowRight";
+		if (e.key === back) {
 			e.preventDefault();
 			scrollPrev();
-		} else if (e.key === "ArrowRight") {
+		} else if (e.key === forward) {
 			e.preventDefault();
 			scrollNext();
 		}
@@ -87,7 +92,7 @@
 	data-slot="carousel"
 	class={cn("relative", className)}
 	role="region"
-	aria-roledescription="carousel"
+	aria-roledescription={labels?.carousel ?? brandkit_kit_carousel_role()}
 	{...restProps}
 >
 	{@render children?.()}

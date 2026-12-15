@@ -1,0 +1,23 @@
+---
+import type { CtaPanelProps } from "@hmziqrs/brand-core/props";
+import * as recipes from "@hmziqrs/brand-core/recipes";
+import { cn } from "#brand/brand-utils.ts";
+import type { Root } from "#brand/types.ts";
+
+type Props = Root<"div", CtaPanelProps>;
+
+const { title, line, class: className, ...rest } = Astro.props;
+const hasActions = Astro.slots.has("actions");
+---
+
+<div {...rest} data-slot="cta-panel" class={cn("flex flex-wrap items-center justify-between gap-x-12 gap-y-6 rounded-card p-6 ring-1 ring-foreground/10 sm:p-12", className)}>
+  <div class="max-w-[34rem]">
+    <h2 class={recipes.type.section}>{title}</h2>
+    {line && <p class={cn("mt-3", recipes.type.lede)}>{line}</p>}
+  </div>
+  {hasActions && (
+    <div class="flex flex-wrap gap-3">
+      <slot name="actions" />
+    </div>
+  )}
+</div>

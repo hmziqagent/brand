@@ -175,7 +175,7 @@ writeFileSync(
     'if (!/^#[0-9A-F]{6}$/.test(tokens.colors.dark.brand.hex)) throw new Error("tokens has no dark brand hex")',
     "for (const entry of fonts) if (statSync(createRequire(import.meta.url).resolve(entry.specifier)).size === 0) throw new Error(`${entry.file} is empty`)",
     'const { renderEmailShell } = await import("@hmziqrs/brand-core/email")',
-    'const email = renderEmailShell({ subject: "s", siteName: "n", siteUrl: "https://a.test", unsubscribeUrl: "https://a.test/u", bodyHtml: "<p>b</p>" })',
+    'const email = renderEmailShell({ subject: "s", siteName: "n", siteUrl: "https://a.test", unsubscribeUrl: "https://a.test/u", bodyHtml: "<p>b</p>", strings: { reason: (name) => name, unsubscribe: "u" } })',
     'if (!email.includes(tokens.colors.light.brand.solid)) throw new Error("email shell lost the brand color")',
     'const font = createRequire(import.meta.url).resolve("@hmziqrs/brand-core/assets/fonts/onest-latin-400-normal.ttf")',
     'if (statSync(font).size === 0) throw new Error("font is empty")',

@@ -1,6 +1,9 @@
 ---
+import { getLocale, getTextDirection } from "$paraglide/runtime.js";
+const htmlLang = getLocale();
+const htmlDir = getTextDirection(htmlLang);
 import "../../styles/app.css";
 import LivePages from "#brand/blocks/live/live-pages.astro";
 import SiteHead from "#brand/blocks/site/site-head.astro";
 ---
-<html lang="en" class="dark"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><SiteHead title="Live components | product" description="Live Bento components for products and workspaces." canonical="https://example.com/live/product" /></head><body><LivePages variant="product" /></body></html>
+<html lang={htmlLang} dir={htmlDir} class="dark"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><SiteHead title="Live components | product" description="Live Bento components for products and workspaces." canonical="https://example.com/live/product" /></head><body><LivePages variant="product" /></body></html>

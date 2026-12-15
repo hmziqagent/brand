@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import type { WordmarkProps } from "@hmziqrs/brand-core/props";
-import { cn, mergeStyle, styleText } from "#brand/utils.ts";
+import { cn, mergeStyle, styleText } from "#brand/brand-utils.ts";
 import { WORDMARK_CLASS, logoDefaults, logoMotion, paint, surfaceStyle, wearsMaterial } from "@hmziqrs/brand-core/logo";
 import { shaderPosters } from "@hmziqrs/brand-core/shaders/posters";
 import { letterStyle } from "./logo-style";
@@ -31,7 +31,7 @@ const styles = l && motion ? mergeStyle({ ...letterStyle(l), ...plateStyle, "--l
       {...rest}
     >
       {name}
-      <i aria-hidden="true" class="ml-[0.07em] inline-block size-[0.36em] bg-primary"></i>
+      <i aria-hidden="true" class="ms-[0.07em] inline-block size-[0.36em] bg-primary"></i>
     </span>
   ) : (
     <span

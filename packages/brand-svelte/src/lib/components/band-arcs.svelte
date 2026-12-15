@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { SVGAttributes } from "svelte/elements";
-	import { cn, styleText } from "$brand/utils.js";
+	import { cn, styleText } from "$brand/brand-utils.js";
 	import type { BandArcsProps } from "@hmziqrs/brand-core/props";
 
 	let { class: className, style, ...rest }: BandArcsProps & Omit<SVGAttributes<SVGSVGElement>, keyof BandArcsProps | "class" | "style"> & { class?: string; style?: Record<string, string> } = $props();
@@ -30,7 +30,7 @@
 	});
 </script>
 
-<svg data-slot="band-arcs" viewBox="0 0 400 400" aria-hidden="true" class={cn("pointer-events-none absolute top-1/2 -right-[10%] hidden h-[170%] w-auto -translate-y-1/2 md:block", className)} style={styleText(style)} {...rest}>
+<svg data-slot="band-arcs" viewBox="0 0 400 400" aria-hidden="true" class={cn("pointer-events-none absolute top-1/2 -end-[10%] hidden h-[170%] w-auto -translate-y-1/2 md:block", className)} style={styleText(style)} {...rest}>
 	{#each arcsList as a (a.r)}
 		<circle {...a.attrs} />
 	{/each}

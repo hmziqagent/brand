@@ -3,11 +3,11 @@ import type { ComponentProps } from "astro/types";
 import type { ButtonLinkProps } from "@hmziqrs/brand-core/props";
 import { Button } from "#brand/starwind/button/index.ts";
 
-interface Props extends ButtonLinkProps, Omit<ComponentProps<typeof Button>, "as" | "href"> {}
+type Props = ButtonLinkProps & Omit<ComponentProps<typeof Button>, "as" | keyof ButtonLinkProps>;
 
-const { href, ...props } = Astro.props;
+const { href, ...rest } = Astro.props;
 ---
 
-<Button as="a" href={href} {...props}>
+<Button as="a" href={href} {...rest} data-slot="button-link">
   <slot />
 </Button>

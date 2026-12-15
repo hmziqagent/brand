@@ -1,17 +1,20 @@
 <script lang="ts">
+	import { brandkit_common_close } from "$paraglide/messages/brandkit_common_close.js";
 	import { Dialog as DialogPrimitive } from "bits-ui";
 	import { Button } from "$brand/ui/button/index.js";
-	import { cn, type WithElementRef } from "$brand/utils.js";
+	import { cn, type WithElementRef } from "$brand/brand-utils.js";
 	import type { HTMLAttributes } from "svelte/elements";
 
 	let {
 		ref = $bindable(null),
 		class: className,
+		labels,
 		children,
 		showCloseButton = false,
 		...restProps
 	}: WithElementRef<HTMLAttributes<HTMLDivElement>> & {
 		showCloseButton?: boolean;
+		labels?: Partial<{ close: string }>;
 	} = $props();
 </script>
 
@@ -25,7 +28,7 @@
 	{#if showCloseButton}
 		<DialogPrimitive.Close>
 			{#snippet child({ props })}
-				<Button variant="outline" {...props}>Close</Button>
+				<Button variant="outline" {...props}>{labels?.close ?? brandkit_common_close()}</Button>
 			{/snippet}
 		</DialogPrimitive.Close>
 	{/if}

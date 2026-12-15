@@ -1,6 +1,7 @@
 <script lang="ts">
+	import type { HTMLAttributes } from "svelte/elements";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
-	import { cn } from "$brand/utils.js";
+	import { cn } from "$brand/brand-utils.js";
 	import Container from "./container.svelte";
 	import OutlineCard from "./outline-card.svelte";
 	import FaqSection from "./faq-section.svelte";
@@ -12,15 +13,19 @@
 	import type { ContactDirectData } from "./company-types.js";
 	import { brandSite } from "$brand/site.js";
 	import type { ContactDirectProps } from "@hmziqrs/brand-core/props";
+	import { brandkit_kit_contact_cv } from "$paraglide/messages/brandkit_kit_contact_cv.js";
 
 	let {
 		data,
 		symbol = brandSite().author?.symbol,
-		class: className,
-	}: ContactDirectProps & { data: ContactDirectData; class?: string } = $props();
+		labels,
+		class: className, ...rest
+	}: Omit<HTMLAttributes<HTMLElement>, "class"> & ContactDirectProps & { data: ContactDirectData; class?: string } = $props();
+
+	const cvLabel = $derived(labels?.cv ?? brandkit_kit_contact_cv());
 </script>
 
-<div data-slot="contact-direct" class={cn("pb-24 md:pb-32", className)}>
+<div {...rest} data-slot="contact-direct" class={cn("pb-24 md:pb-32", className)}>
 	<Container size="wide" class="grid items-start gap-12 pt-16 md:pt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
 		<div class="min-w-0">
 			<h1 class="text-title font-semibold text-foreground">{data.title}</h1>
@@ -31,7 +36,7 @@
 					<b class="font-medium">{data.person.name}</b>
 					<span class="text-sm text-foreground/80">
 						{data.person.role} · {data.person.years} ·
-						<a href={data.person.cv} target="_blank" rel="noreferrer" class="inline-flex items-center gap-1 text-brand-ink underline underline-offset-3">CV<ArrowUpRight class="lucide size-4" /></a>
+						<a href={data.person.cv} target="_blank" rel="noreferrer" class="inline-flex items-center gap-1 text-brand-ink underline underline-offset-3">{cvLabel}<ArrowUpRight class="lucide size-4" /></a>
 					</span>
 					<Tag tone="green" marker>{data.person.status}</Tag>
 				</div>
@@ -50,7 +55,7 @@
 	<Container size="wide" class="mt-24 md:mt-32">
 		<section data-slot="fact-tiles">
 			<div class="mt-6 grid gap-4 md:grid-cols-3">
-				{#each data.facts.items as f (f.value)}
+				{#each data.facts.items as f, k (k)}
 					<StatTile value={f.value} label={f.label} tone={f.oxide ? "oxide" : "outline"} rings={f.oxide ? data.facts.seed : undefined} class="[&>p:first-of-type]:text-figure" />
 				{/each}
 			</div>

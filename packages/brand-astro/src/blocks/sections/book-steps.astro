@@ -1,32 +1,36 @@
 ---
+import type { HTMLAttributes } from "astro/types";
 import { RotateCcw } from "@lucide/astro";
 import { type } from "@hmziqrs/brand-core/recipes";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { Button } from "#brand/starwind/button/index.ts";
 import Tag from "#brand/components/tag.astro";
 import LineArt from "#brand/components/line-art.astro";
 import CornerRings from "#brand/components/corner-rings.astro";
 import Book from "#brand/components/book.astro";
-import SectionHead from "./section-head.astro";
+import SectionBlock from "#brand/blocks/site/section-block.astro";
 import type { BookStepsProps } from "@hmziqrs/brand-core/props";
+import { brandkit_kit_book_steps_show_cover } from "$paraglide/messages/brandkit_kit_book_steps_show_cover.js";
+import { brandkit_kit_book_steps_turn } from "$paraglide/messages/brandkit_kit_book_steps_turn.js";
 
-interface Props extends BookStepsProps {
+interface Props extends BookStepsProps, Omit<HTMLAttributes<"section">, keyof BookStepsProps | "class"> {
   class?: string;
 }
 
-const { data, class: className } = Astro.props;
+const { data, labels, class: className, ...rest } = Astro.props;
+const turnLabel = labels?.turn ?? brandkit_kit_book_steps_turn();
+const showCoverLabel = labels?.showCover ?? brandkit_kit_book_steps_show_cover();
 ---
 
-<section data-slot="book-steps" class={className}>
-  <SectionHead title={data.title} accent={data.accent} layout="stack" />
-  <div class="mt-12 grid gap-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-6">
+<SectionBlock {...rest} data-slot="book-steps" pad="none" title={data.title} accent={data.accent} layout="stack" class={className}>
+  <div class="grid gap-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-6">
     <div class="relative isolate flex min-h-[30rem] flex-col items-center justify-center overflow-hidden rounded-card px-6 pt-12 pb-6 ring-1 ring-foreground/10 sm:min-h-[36rem]">
       <CornerRings seed={data.seed} quiet class="-z-10 w-[55%] opacity-70" />
       <div class="my-auto w-[min(62%,17rem)]" data-line-art-host>
         {
           data.steps.map((s, i) => (
             <div data-book-step={i} class={cn(i !== 0 && "hidden")}>
-              <Book title={s.doc.title} note={s.meta.join(" · ")} tone={s.doc.tone} label="Turn it over">
+              <Book title={s.doc.title} note={s.meta.join(" · ")} tone={s.doc.tone} label={turnLabel}>
                 <span slot="art" class="relative block aspect-[16/10]">
                   <LineArt kind={s.doc.art} />
                 </span>
@@ -49,7 +53,7 @@ const { data, class: className } = Astro.props;
         }
         <Button variant="outline" size="sm" aria-pressed="false" data-book-turn>
           <RotateCcw data-icon="inline-start" />
-          <span data-book-turn-label>Turn it over</span>
+          <span data-book-turn-label data-turn={turnLabel} data-show-cover={showCoverLabel}>{turnLabel}</span>
         </Button>
       </div>
     </div>
@@ -61,7 +65,7 @@ const { data, class: className } = Astro.props;
               type="button"
               data-book-pick={i}
               aria-pressed={i === 0}
-              class="group/pick flex h-full w-full flex-col gap-3 rounded-card p-6 text-left ring-1 ring-foreground/10 transition-shadow outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/60 motion-reduce:transition-none aria-pressed:ring-primary aria-pressed:hover:ring-primary sm:p-8"
+              class="group/pick flex h-full w-full flex-col gap-3 rounded-card p-6 text-start ring-1 ring-foreground/10 transition-shadow outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/60 motion-reduce:transition-none aria-pressed:ring-primary aria-pressed:hover:ring-primary sm:p-8"
             >
               <span class="text-xl font-medium text-foreground">{s.title}</span>
               <span class="text-base text-foreground/85">{s.body}</span>
@@ -74,7 +78,7 @@ const { data, class: className } = Astro.props;
                     </Tag>
                   </>
                 ))}
-                <span class="ml-auto text-sm text-muted-foreground">{s.doc.title}</span>
+                <span class="ms-auto text-sm text-muted-foreground">{s.doc.title}</span>
               </span>
             </button>
           </li>
@@ -82,7 +86,7 @@ const { data, class: className } = Astro.props;
       }
     </ol>
   </div>
-</section>
+</SectionBlock>
 
 <script>
   import { mountEach } from "@hmziqrs/brand-core/page";
@@ -105,8 +109,8 @@ const { data, class: className } = Astro.props;
     const turned = active(root)?.getAttribute("aria-pressed") === "true";
     const turn = root.querySelector<HTMLElement>("[data-book-turn]");
     turn?.setAttribute("aria-pressed", String(turned));
-    const label = root.querySelector("[data-book-turn-label]");
-    if (label) label.textContent = turned ? "Show the cover" : "Turn it over";
+    const label = root.querySelector<HTMLElement>("[data-book-turn-label]");
+    if (label) label.textContent = (turned ? label.dataset.showCover : label.dataset.turn) ?? "";
   };
 
   mountEach<HTMLElement>("[data-slot='book-steps']", (root) => {

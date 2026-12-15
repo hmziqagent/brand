@@ -11,8 +11,22 @@ export const sourceRules: readonly SourceRule[] = [
   "classes",
   "comments",
   "suppressions",
+  "literal-text",
+  "rtl",
+  "intl",
+  "messages",
+  "locale-links",
+  "kit-shadow",
+  "sources",
 ];
-export const optInRules: readonly SourceRule[] = ["comments"];
+export const optInRules: readonly SourceRule[] = [
+  "comments",
+  "literal-text",
+  "rtl",
+  "intl",
+  "messages",
+  "locale-links",
+];
 export const htmlRules: readonly HtmlRule[] = ["above-h1", "labels", "footer-form", "duplicate-lede"];
 export const allRules = [
   "colors",
@@ -24,6 +38,13 @@ export const allRules = [
   "classes",
   "comments",
   "suppressions",
+  "literal-text",
+  "rtl",
+  "intl",
+  "messages",
+  "locale-links",
+  "kit-shadow",
+  "sources",
   "above-h1",
   "footer-form",
   "duplicate-lede",

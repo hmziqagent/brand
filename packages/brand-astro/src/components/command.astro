@@ -4,7 +4,7 @@ import type { CommandProps } from "@hmziqrs/brand-core/props";
 
 type Props = CommandProps;
 
-const { command } = Astro.props;
+const { command, ...rest} = Astro.props;
 ---
 
-<code class="font-mono"><span class="text-brand-ink select-none">$ </span><ShellParts command={command} /></code>
+<code dir="ltr" class="font-mono text-start" data-slot="command" {...rest}><span class="text-brand-ink select-none">$ </span><ShellParts command={command} /></code>

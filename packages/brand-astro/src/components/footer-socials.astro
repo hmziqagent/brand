@@ -2,15 +2,17 @@
 import type { HTMLAttributes } from "astro/types";
 import type { Social } from "@hmziqrs/brand-core/vocabulary";
 import type { FooterSocialsProps } from "@hmziqrs/brand-core/props";
+import { brandkit_kit_footer_socials } from "$paraglide/messages/brandkit_kit_footer_socials.js";
 import { platformOf, socialIcon, socialLabel } from "@hmziqrs/brand-core/social";
 import { focusRing } from "@hmziqrs/brand-core/recipes";
-import { cn } from "#brand/utils.ts";
+import { cn } from "#brand/brand-utils.ts";
 import { site } from "#brand/site.ts";
 import SocialIcon from "./social-icon.astro";
 
 type Props = Omit<HTMLAttributes<"ul">, keyof FooterSocialsProps | "children"> & FooterSocialsProps;
 
-const { socials, links, class: className, ...rest } = Astro.props;
+const { socials, links, labels, class: className, ...rest } = Astro.props;
+const socialsLabel = labels?.socials ?? brandkit_kit_footer_socials();
 
 const list: readonly Social[] =
   socials ??
@@ -21,7 +23,7 @@ const shown = list.filter((s) => s.footer !== false);
 
 {
   shown.length > 0 && (
-    <ul data-slot="footer-socials" aria-label={site.strings.footer.socials} class={cn("-mx-2 flex flex-wrap items-center gap-1", className)} {...rest}>
+    <ul data-slot="footer-socials" aria-label={socialsLabel} class={cn("-mx-2 flex flex-wrap items-center gap-1", className)} {...rest}>
       {shown.map((s) => {
         const label = s.label ?? socialLabel(s.platform);
         const named = socialIcon(s.platform).kind === "name";

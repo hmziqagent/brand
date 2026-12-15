@@ -84,7 +84,7 @@
 				<SidebarGroupLabel>Application</SidebarGroupLabel>
 				<SidebarGroupContent>
 					<SidebarMenu>
-						{#each items as item (item.title)}
+						{#each items as item, i (i)}
 							<SidebarMenuItem>
 								<SidebarMenuButton>
 									{#snippet child({ props })}
@@ -121,7 +121,7 @@
 								<SidebarMenuButton {...props}>
 									<User2 class="lucide" />
 									Username
-									<ChevronUp class="lucide ml-auto" />
+									<ChevronUp class="lucide ms-auto" />
 								</SidebarMenuButton>
 							{/snippet}
 						</DropdownMenuTrigger>
