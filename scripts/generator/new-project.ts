@@ -246,7 +246,11 @@ function wireKit(): void {
     rewrite(join(dest, "src/lib/example.ts"), [
       [/(export const site = \{\s*name: )['"][^'"]*['"]/, `$1${JSON.stringify(name)}`],
     ]);
-    rewrite(join(dest, "src/lib/site-frame.svelte"), [[/© 2026 example\./, "© 2026 {site.name}."]]);
+    rewriteIf(join(dest, "src/lib/site.ts"), [
+      [/^(\s*)name: "[^"]*",/m, "$1name: " + JSON.stringify(name) + ","],
+      [/^(\s*)wordmark: "[^"]*",/m, "$1wordmark: " + JSON.stringify(name) + ","],
+      [/\bid:\s*(["'])[^"']*\1/, `id: ${JSON.stringify(slug)}`],
+    ]);
     return;
   }
   const pkgPath = join(dest, "package.json");
@@ -347,7 +351,7 @@ function makeStatic(pkgPath: string): void {
       [/from ['"]@sveltejs\/adapter-bun['"];/, 'from "@sveltejs/adapter-static";'],
       [
         /adapter: adapter\(\)/,
-        `adapter: adapter(),\n\t\t\tprerender: { handleMissingId: 'ignore', entries: ${entries} }`,
+        `adapter: adapter(),\n\t\t\tpaths: { relative: false },\n\t\t\tprerender: { handleMissingId: 'ignore', entries: ${entries} }`,
       ],
     ]);
     remove(
@@ -366,20 +370,6 @@ function makeStatic(pkgPath: string): void {
       "src/lib/settings-tabs.ts",
     );
     writeFileSync(join(dest, "src/routes/+layout.ts"), "export const prerender = true;\n");
-    const inlangPath = join(dest, "project.inlang/settings.json");
-    if (existsSync(inlangPath)) {
-      const settings = readJson<{ "plugin.inlang.messageFormat"?: { pathPattern?: string[] }; [key: string]: unknown }>(
-        inlangPath,
-      );
-      const format = settings["plugin.inlang.messageFormat"];
-      if (format && Array.isArray(format.pathPattern)) {
-        format.pathPattern = format.pathPattern.filter(
-          (pattern) =>
-            !pattern.endsWith("/messages/app/{locale}.json") && !pattern.endsWith("/messages/auth/{locale}.json"),
-        );
-        writeJson(inlangPath, settings);
-      }
-    }
   }
   writeJson(pkgPath, pkg);
 }

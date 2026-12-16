@@ -20,7 +20,14 @@
 	let { children }: { children: Snippet } = $props();
 
 	const barePath = $derived(stripLocale(page.url.pathname, locales, baseLocale));
-	const fullPath = $derived(`${page.url.pathname}${page.url.search}${page.url.hash}`);
+	const fullPath = $derived.by(() => {
+		try {
+			return `${page.url.pathname}${page.url.search}${page.url.hash}`;
+		} catch {
+			// why: SvelteKit throws on url.search while prerendering, and prerendered entries have no query string.
+			return page.url.pathname;
+		}
+	});
 	const localizedAnnouncement = $derived({ ...announcement, href: localizeHref(announcement.href) });
 	const links = $derived(
 		site.nav.map((l) => ({
