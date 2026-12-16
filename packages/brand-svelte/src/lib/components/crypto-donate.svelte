@@ -120,7 +120,7 @@ import { container } from "@hmziqrs/brand-core/recipes";
 				class="flex h-12 w-full items-center gap-3 rounded-card px-2 pe-3 text-start ring-1 ring-foreground/10 transition-shadow outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/60 motion-reduce:transition-none"
 				aria-label={t.coinPicker(s.coin.name)}
 			>
-				<span class="grid size-8 shrink-0 place-items-center rounded-control border"><BrandIcon icon={s.coin.icon} /></span>
+				<span class="grid size-8 shrink-0 place-items-center rounded-card-inner border"><BrandIcon icon={s.coin.icon} /></span>
 				<span class="min-w-0 flex-1 truncate text-sm font-medium">{s.coin.name} <span class="font-mono text-xs font-normal text-muted-foreground">{s.coin.ticker}</span></span>
 				<ChevronsUpDown class="lucide size-4 text-muted-foreground" />
 			</Popover.Trigger>

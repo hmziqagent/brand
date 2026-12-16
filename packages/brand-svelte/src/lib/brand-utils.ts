@@ -6,12 +6,25 @@ export type BrandCnTokens = { text?: readonly string[]; radius?: readonly string
 
 type BrandCn = ReturnType<typeof createCn>;
 
+const brandRadius = [
+  "button",
+  "control",
+  "control-inner",
+  "chip",
+  "card",
+  "card-inner",
+  "overlay",
+  "overlay-inner",
+  "pill",
+];
+const brandShadow = ["raised", "overlay"];
+
 const brandCnConfig = (tokens: BrandCnTokens) => ({
   extend: {
     theme: {
       text: [...typeSizes, ...(tokens.text ?? [])],
-      radius: [...(tokens.radius ?? [])],
-      shadow: [...(tokens.shadow ?? [])],
+      radius: [...brandRadius, ...(tokens.radius ?? [])],
+      shadow: [...brandShadow, ...(tokens.shadow ?? [])],
     },
   },
 });

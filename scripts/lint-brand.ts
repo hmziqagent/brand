@@ -136,7 +136,7 @@ const checks = {
   scale: {
     why: "off the token set (spacing, type, radius, shadow)",
     paths: scale.paths,
-    scan: () => scan(scale, ["scale", "scale-names"]),
+    scan: () => scan(scale, ["scale", "scale-names", "radius-nesting"]),
     examples: ["scale-failing.css", "scale-passing.css"].map((file): Example => ({
       kind: "source",
       file,

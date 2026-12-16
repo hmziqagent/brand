@@ -27,7 +27,7 @@
 	const lines = $derived(tokenize(current.code, current.lang ?? "text"));
 	const bar = $derived(Boolean(files || label || langChip));
 	const chip =
-		"inline-flex h-5 items-center rounded-control border border-border px-2 py-0 font-mono text-xs text-muted-foreground";
+		"inline-flex h-5 items-center rounded-chip border border-border px-2 py-0 font-mono text-xs text-muted-foreground";
 </script>
 
 	<div data-slot="code-block" class={cn("relative overflow-hidden rounded-card border", className)} {...rest}>
@@ -45,7 +45,7 @@
 									aria-selected={i === index}
 									aria-controls={`${id}-panel`}
 									onclick={() => (index = i)}
-									class="h-7 rounded-control px-3 text-xs text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground"
+									class="h-7 rounded-card-inner px-3 text-xs text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground"
 								>
 									{f.label}
 								</button>
@@ -58,12 +58,12 @@
 						<span class={chip}>{current.lang}</span>
 					{/if}
 				</div>
-				{#if copy}<CopyButton text={current.code} />{/if}
+				{#if copy}<CopyButton text={current.code} class="rounded-card-inner" />{/if}
 			</div>
 		{/if}
 	{#if copy && !bar}
-		<div class="absolute top-2 end-2 rounded-control bg-background">
-			<CopyButton text={current.code} />
+		<div class="absolute top-2 end-2 rounded-card-inner bg-background">
+			<CopyButton text={current.code} class="rounded-card-inner" />
 		</div>
 	{/if}
 	<pre

@@ -26,7 +26,7 @@
 	const current = $derived(workspaces.find((workspace) => workspace.id === currentId) ?? workspaces[0]);
 
 	const itemClass =
-		"focus:bg-accent focus:text-accent-foreground relative flex cursor-default items-center gap-2 rounded-control px-2 py-2 text-sm outline-hidden select-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
+		"focus:bg-accent focus:text-accent-foreground relative flex cursor-default items-center gap-2 rounded-overlay-inner px-2 py-2 text-sm outline-hidden select-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
 	const text = $derived({
 		workspaces: labels?.workspaces ?? brandkit_app_workspace_switcher_workspaces(),
 		create: labels?.create ?? brandkit_app_workspace_switcher_create(),

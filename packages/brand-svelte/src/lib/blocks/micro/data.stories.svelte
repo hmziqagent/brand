@@ -95,7 +95,7 @@
 
 {#snippet node(id: string, label: string, children?: [string, string][])}
 	<li>
-		<button onclick={() => children && toggle(id)} class="flex w-full items-center gap-2 rounded-control px-2 py-1 hover:bg-muted/60">
+		<button onclick={() => children && toggle(id)} class="flex w-full items-center gap-2 rounded-card-inner px-2 py-1 hover:bg-muted/60">
 			{#if children}<ChevronRight class="lucide size-4 text-muted-foreground {open.includes(id) ? 'rotate-90' : ''}" /><Folder class="lucide size-4 text-brand-ink" />{:else}<span class="w-4"></span><FileCode class="lucide size-4 text-muted-foreground" />{/if}
 			{label}
 		</button>

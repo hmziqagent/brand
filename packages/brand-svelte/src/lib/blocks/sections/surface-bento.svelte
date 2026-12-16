@@ -61,7 +61,9 @@ const surfacePlace = (i: number, n: number) => {
 };
 const cardPlace = (n: number) =>
 	cn(n === 0 ? "lg:col-span-4 lg:col-start-1 lg:row-span-2 lg:row-start-1" : "lg:col-span-1 lg:col-start-4 lg:row-span-2 lg:row-start-1", smPlace(n, n + 1));
-const fit = { phone: "mx-auto max-w-[220px] bg-background", desktop: "mx-auto max-w-[440px] bg-background", web: "mx-auto max-w-[300px] bg-background", terminal: "mx-auto max-w-[300px]" };
+const uid = $props.id();
+const headId = `${uid}-title`;
+const fit = { phone: "mx-auto max-w-[220px] rounded-card-inner bg-background", desktop: "mx-auto max-w-[440px] rounded-card-inner bg-background", web: "mx-auto max-w-[300px] rounded-card-inner bg-background", terminal: "mx-auto max-w-[300px] rounded-card-inner" };
 </script>
 
 {#snippet tile(s: Surface, i: number, n: number)}
@@ -70,8 +72,8 @@ const fit = { phone: "mx-auto max-w-[220px] bg-background", desktop: "mx-auto ma
 	</SurfaceTile>
 {/snippet}
 
-<SectionBlock {...rest} data-slot="surface-bento" class={className}>
-	{#snippet head()}<SectionHead {title} {accent} {lede} {size} />{/snippet}
+<SectionBlock {...rest} data-slot="surface-bento" aria-labelledby={headId} class={className}>
+	{#snippet head()}<SectionHead id={headId} {title} {accent} {lede} {size} as="h2" />{/snippet}
 	<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[repeat(2,minmax(19rem,auto))]">
 		{#each surfaces as s, i (i)}{@render tile(s, i, surfaces.length)}{/each}
 		{#if card}

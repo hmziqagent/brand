@@ -18,7 +18,7 @@ const locale = getLocale();
 <div {...rest} data-slot="docs-search" class={cn("flex h-9 min-w-56 items-center gap-2 rounded-control border border-input pe-2 ps-3 text-sm transition-colors focus-within:border-foreground/30", className)}>
   <Search class="size-3.75 shrink-0 text-muted-foreground" />
   <input type="search" data-docs-search data-locale={locale} data-hotkey={hotkey ? undefined : "false"} aria-label={text} placeholder={text} class="h-auto w-full rounded-none border-0 bg-transparent p-0 [font:inherit] text-foreground shadow-none outline-none placeholder:text-muted-foreground" />
-  {hotkey && <kbd class="ms-auto hidden h-5 shrink-0 items-center rounded-control border px-2 py-0 font-sans text-xs text-muted-foreground lg:inline-flex">⌘K</kbd>}
+  {hotkey && <kbd class="ms-auto hidden h-5 shrink-0 items-center rounded-chip border px-2 py-0 font-sans text-xs text-muted-foreground lg:inline-flex">⌘K</kbd>}
 </div>
 
 <script>

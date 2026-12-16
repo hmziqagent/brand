@@ -46,7 +46,7 @@ const { site, maker, href = siteConfig.link("/"), tagline, columns, cta, status,
     {status && <Tag tone="green" marker class="self-start">{status}</Tag>}
   </Fragment>
   <Fragment slot="columns"><FooterColumns columns={columns} class="sm:grid-cols-4" linkClass="[text-shadow:0_1px_12px_var(--background)]" /></Fragment>
-  <Fragment slot="legal">{legal}</Fragment>
+  {legal?.trim() && <Fragment slot="legal">{legal}</Fragment>}
   {Astro.slots.has("legalAfter") && <Fragment slot="legalAfter"><slot name="legalAfter" /></Fragment>}
   {(aside || Astro.slots.has("end")) && <Fragment slot="end">{aside && <span>{aside}</span>}<slot name="end" /></Fragment>}
   <Container size={size} class="mt-16">

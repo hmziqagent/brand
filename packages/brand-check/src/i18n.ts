@@ -267,6 +267,7 @@ function checkCoverage(ctx: Ctx, strict: boolean): void {
 
 function checkNumeric(ctx: Ctx): void {
   for (const source of ctx.sources) {
+    if (source.locale === ctx.base) continue;
     for (const [key, value] of Object.entries(source.data)) {
       if (typeof value !== "string") continue;
       const numeric = placeholdersIn(value).filter((name) => NUMERIC_INPUT.test(name));
@@ -350,7 +351,7 @@ const CONFIGS = [
 function checkPlugin(ctx: Ctx, settings: Settings, base: string): void {
   const plugin = (settings.modules ?? []).find((entry) => /plugin-message-format/.test(entry));
   const version = plugin ? moduleVersion(base, plugin) : undefined;
-  if (!plugin || (version !== undefined && !(version >= 4)))
+  if (!plugin || version === undefined || !(version >= 4))
     ctx.push({
       level: "error",
       code: "plugin",
@@ -388,7 +389,7 @@ function outputIssue(text: string): string | undefined {
   const structure = /outputStructure\s*:\s*["'`]([\w-]+)/.exec(text)?.[1];
   if (structure && structure !== "message-modules")
     return `outputStructure is "${structure}"; brand components import one module per message, so pin "message-modules"`;
-  if (/paraglideVitePlugin\s*\(/.test(text) && !structure && !/brandI18n/.test(text))
+  if (/paraglideVitePlugin\s*\(/.test(text) && !structure)
     return 'pin outputStructure: "message-modules" (or use brandI18n from @hmziqrs/brand-core/vite, which pins it)';
   return undefined;
 }
@@ -428,12 +429,13 @@ function untranslated(
 }
 
 function checkTranslated(ctx: Ctx): void {
+  const base = merged(ctx.sources, ctx.base);
   for (const source of ctx.sources) {
-    if (source.locale === BRAND_BASE || source.kind === "project") continue;
+    if (source.locale === ctx.base) continue;
     const code = scriptOf(source.locale);
     const script = code && code !== "Latn" ? new RegExp(`\\p{sc=${code}}`, "u") : undefined;
     for (const [key, value] of Object.entries(source.data)) {
-      const english = ctx.english[key];
+      const english = base[key] ?? ctx.english[key];
       if (english === undefined) continue;
       const englishTexts = texts(english);
       const fallbackEnglish = englishTexts.at(-1) ?? "";

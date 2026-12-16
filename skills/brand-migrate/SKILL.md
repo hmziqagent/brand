@@ -31,7 +31,7 @@ Use this skill when migrating an existing Astro or SvelteKit project onto `@hmzi
 ## 3. Stylesheet & Tokens
 
 - Tailwind v4 in CSS only (`@import "tailwindcss";` + `@import "#brand/styles/index.css";`).
-- Tokens only: no `base-*`, no hex colors, no numbered Tailwind palettes, spacing on the kit's steps, radii by role (`rounded-control`, `rounded-card`, etc.).
+- Tokens only: no `base-*`, no hex colors, no numbered Tailwind palettes, spacing on the kit's steps, radii by role (`rounded-control`, `rounded-card`, etc.). Concentric inner radii subtract the container inset: `rounded-control p-1` → `rounded-control-inner`, `rounded-card`/`rounded-overlay p-1` → `rounded-overlay-inner`, `p-2` → `rounded-card-inner`. Use `rounded-chip` for standalone keycaps/thumbnails. Never nest the same radius inside a padded rounded parent; compose shared components instead of hand-rolling.
 - Dark mode is default (`<html class="dark">`); light mode must work cleanly.
 - Zero hover/press/focus motion — feedback is color only.
 
@@ -41,7 +41,7 @@ Before writing or editing UI, read `node_modules/@hmziqrs/brand-astro/src/index.
 
 - **Nothing above `<h1>`:** No kickers, eyebrows, category tags, dates, or repeated page titles above `h1`.
 - **No footer subscribe forms or oversized signatures:** Never place a `<form>` or newsletter input inside `SiteFooter`, and keep the giant footer `signature` wordmark off (`signature: false`, now the kit default). Use `<NewsletterBand />` or a dedicated `/newsletter/` page instead. (`footer-form` rule enforces this.)
-- **No filler ledes on utility pages:** Omit visible `lede` descriptions on `SitePage` and `LegalDocument` (`About`, `Contact`, `Categories`, `Tags`, `Changelog`, `Newsletter`, `Unsubscribe`, `Privacy`, `Terms`). Keep page descriptions in `<head>` meta tags for SEO and social cards only. Reserve visible ledes for editorial articles (`PostArticle`, newsletter issues) and error/status pages (`404`, `500`). (`duplicate-lede` rule enforces this.)
+- **No default header descriptions:** Page and section headers carry no description text by default. `lede` is optional and appears only when deliberately passed; never require or auto-fill it, and never add a paragraph after every section heading. Omit visible `lede` descriptions on `SitePage` and `LegalDocument` (`About`, `Contact`, `Categories`, `Tags`, `Changelog`, `Newsletter`, `Unsubscribe`, `Privacy`, `Terms`). Keep page descriptions in `<head>` meta tags for SEO and social cards only. Reserve visible ledes for editorial articles (`PostArticle`, newsletter issues) and error/status pages (`404`, `500`). (`duplicate-lede` rule enforces utility pages.)
 - **Containers:** One page-level `Container size="wide"` per section, aligned to header/footer. Never nest containers. Apply reading width (`max-w-[46rem]`) to text elements, never page wrappers.
 - **Full-page embeds** (e.g. `/api-docs`): Use `min-height`, never fixed `100vh`, so `SiteFooter` never overlaps overflowing content.
 - **URLs & SEO:** Match internal links to trailing-slash canonical URLs; keep `og` cards rendered via `@hmziqrs/brand-core/social/*` + bundled fonts; keep drafts out of production builds.

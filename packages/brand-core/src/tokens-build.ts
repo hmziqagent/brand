@@ -65,8 +65,12 @@ const radiusNames = {
   base: "--radius",
   button: "--radius-button",
   control: "--radius-control",
+  controlInner: "--radius-control-inner",
+  chip: "--radius-chip",
   card: "--radius-card",
+  cardInner: "--radius-card-inner",
   overlay: "--radius-overlay",
+  overlayInner: "--radius-overlay-inner",
   pill: "--radius-pill",
 } as const;
 
@@ -77,12 +81,29 @@ function declarations(css: string): Map<string, string> {
   return out;
 }
 
-function radius(value: string): BuiltRadius {
+function radiusPx(value: string, decls: Map<string, string>, seen = new Set<string>()): number {
+  const direct = value.match(/^([\d.]+)(rem|px)$/);
+  if (direct?.[1]) return Number(direct[1]) * (direct[2] === "rem" ? 16 : 1);
+  const ref = value.match(/^var\((--[\w-]+)\)$/);
+  if (ref?.[1]) {
+    if (seen.has(ref[1])) throw new Error(`Circular radius ${ref[1]}`);
+    const next = decls.get(ref[1]);
+    if (next === undefined) throw new Error(`Unknown radius ${ref[1]}`);
+    return radiusPx(next, decls, new Set([...seen, ref[1]]));
+  }
+  const subtract = value.match(/^max\(\s*([\d.]+)(?:px|rem)\s*,\s*calc\((.+?)\s*-\s*([\d.]+)(?:px|rem)\)\s*\)$/);
+  if (subtract?.[2]) {
+    const floor = Number(subtract[1]) * (value.includes(`${subtract[1]}rem,`) ? 16 : 1);
+    const base = radiusPx(subtract[2].trim(), decls, seen);
+    const minus = Number(subtract[3]) * (value.includes(`-${subtract[3]}rem`) ? 16 : 1);
+    return Math.max(floor, base - minus);
+  }
+  throw new Error(`Can't read radius ${value}`);
+}
+
+function radius(value: string, decls: Map<string, string>): BuiltRadius {
   if (/infinity/.test(value)) return { css: "9999px", px: 9999 };
-  const m = value.match(/^([\d.]+)(rem|px)$/);
-  if (!m?.[1]) throw new Error(`Can't read radius ${value}`);
-  const n = Number(m[1]);
-  return { css: value, px: m[2] === "rem" ? n * 16 : n };
+  return { css: value, px: radiusPx(value, decls) };
 }
 
 export type BuiltFont = {
@@ -132,7 +153,7 @@ export function buildTokens(css: string, fontFiles: readonly string[]) {
   };
   return {
     colors: { light: mode("light"), dark: mode("dark") },
-    radii: Object.fromEntries(Object.entries(radiusNames).map(([key, name]) => [key, radius(need(name))])),
+    radii: Object.fromEntries(Object.entries(radiusNames).map(([key, name]) => [key, radius(need(name), decls)])),
     fontWeights: Object.fromEntries(
       (["light", "normal", "medium", "semibold"] as const).map((w) => [w, Number(need(`--font-weight-${w}`))]),
     ),

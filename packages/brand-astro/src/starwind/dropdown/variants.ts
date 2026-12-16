@@ -6,7 +6,7 @@ export const dropdown = tv({
 
 export const dropdownCheckboxItem = tv({
   base: [
-    "data-highlighted:bg-accent data-highlighted:text-accent-foreground focus:bg-accent focus:text-accent-foreground hover:bg-accent hover:text-accent-foreground relative flex cursor-default items-center gap-2 rounded-control-inner py-2 pe-8 ps-2 transition-colors outline-none select-none",
+    "data-highlighted:bg-accent data-highlighted:text-accent-foreground focus:bg-accent focus:text-accent-foreground hover:bg-accent hover:text-accent-foreground relative flex cursor-default items-center gap-2 rounded-overlay-inner py-2 pe-8 ps-2 transition-colors outline-none select-none",
     "data-disabled:pointer-events-none data-disabled:opacity-50",
     "group/dropdown-item [&>svg]:size-4 [&>svg]:shrink-0",
   ],
@@ -43,7 +43,7 @@ export const dropdownContent = tv({
 
 export const dropdownItem = tv({
   base: [
-    "data-highlighted:bg-accent data-highlighted:text-accent-foreground focus:bg-accent focus:text-accent-foreground hover:bg-accent hover:text-accent-foreground relative flex cursor-default items-center gap-2 rounded-control-inner px-2 py-2 transition-colors outline-none select-none",
+    "data-highlighted:bg-accent data-highlighted:text-accent-foreground focus:bg-accent focus:text-accent-foreground hover:bg-accent hover:text-accent-foreground relative flex cursor-default items-center gap-2 rounded-overlay-inner px-2 py-2 transition-colors outline-none select-none",
     "data-disabled:pointer-events-none data-disabled:opacity-50",
     "group/dropdown-item [&>svg]:size-4 [&>svg]:shrink-0",
   ],
@@ -79,7 +79,7 @@ export const dropdownRadioGroup = tv({
 
 export const dropdownRadioItem = tv({
   base: [
-    "data-highlighted:bg-accent data-highlighted:text-accent-foreground focus:bg-accent focus:text-accent-foreground hover:bg-accent hover:text-accent-foreground relative flex cursor-default items-center gap-2 rounded-control-inner py-2 pe-8 ps-2 transition-colors outline-none select-none",
+    "data-highlighted:bg-accent data-highlighted:text-accent-foreground focus:bg-accent focus:text-accent-foreground hover:bg-accent hover:text-accent-foreground relative flex cursor-default items-center gap-2 rounded-overlay-inner py-2 pe-8 ps-2 transition-colors outline-none select-none",
     "data-disabled:pointer-events-none data-disabled:opacity-50",
     "group/dropdown-item [&>svg]:size-4 [&>svg]:shrink-0",
   ],

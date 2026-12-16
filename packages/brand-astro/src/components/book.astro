@@ -26,8 +26,8 @@ const hasArt = Astro.slots.has("art");
   data-rest={rest.join(",")}
   class={cn("relative mx-auto block w-full cursor-pointer rounded-control outline-none [perspective:1400px] focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:ring-offset-8 focus-visible:ring-offset-background", className)}
   style={`--d:${depth}cqw`} {...restAttrs}>
-  <span aria-hidden="true" data-part="shadow" data-book-shadow class="absolute -bottom-[6%] start-[10%] block h-[6%] w-[80%] rounded-[50%] blur-lg transition-transform duration-500 ease-out motion-reduce:transition-none"></span>
-  <span data-book-cube class="relative block aspect-[3/4] transition-transform duration-700 ease-out [transform-style:preserve-3d] motion-reduce:transition-none">
+  <span aria-hidden="true" data-part="shadow" data-book-shadow class="absolute -bottom-[6%] start-[10%] block h-[6%] w-[80%] rounded-[50%] blur-lg"></span>
+  <span data-book-cube class="relative block aspect-[3/4] [transform-style:preserve-3d]">
     <span aria-hidden="true" data-face={faceData} class={cn("absolute inset-0 block overflow-hidden rounded-s-control rounded-e-control p-[9%] text-start [backface-visibility:hidden]", face)} style="transform:rotateY(180deg) translateZ(calc(var(--d) / 2))">
       <span data-part="back-edge" class="absolute inset-y-0 end-0 block w-[4%]"></span>
       <span class="relative flex h-full flex-col"><slot name="back" /></span>

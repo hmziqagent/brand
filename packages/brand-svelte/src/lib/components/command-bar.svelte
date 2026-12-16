@@ -22,5 +22,5 @@
 	<div class="min-w-0 flex-1 overflow-x-auto whitespace-nowrap">
 		<Command {command} />
 	</div>
-	{#if copy}<CopyButton text={command} label={copyLabel} oncopied={oncopied ?? onCopied} />{/if}
+	{#if copy}<CopyButton text={command} label={copyLabel} oncopied={oncopied ?? onCopied} class="rounded-card-inner" />{/if}
 </div>

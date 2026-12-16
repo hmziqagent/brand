@@ -3689,6 +3689,7 @@
 				"local:live-bento-card",
 				"local:live-notification",
 				"local:live-widget",
+				"local:locale-switcher",
 				"local:mark",
 				"local:utils",
 				"local:wordmark"
@@ -5345,6 +5346,7 @@
 				"local:code-block",
 				"local:mark",
 				"local:marker",
+				"local:numbered-heading",
 				"local:utils"
 			],
 			"files": [
@@ -6072,7 +6074,6 @@
 				"local:footer-shell",
 				"local:footer-socials",
 				"local:mark",
-				"local:newsletter-form",
 				"local:utils",
 				"local:wordmark"
 			],

@@ -10,7 +10,10 @@ export type Props = FooterShellProps & Omit<HTMLAttributes<"footer">, keyof Foot
 
 const { family = true, size = "wide", credit = true, class: className, "data-slot": slot = "footer-shell", ...rest } = Astro.props;
 const has = (name: string) => Astro.slots.has(name);
+const clean = (value: string) => (value.trim() === "" ? "" : value);
 const stageHtml = has("stage") ? (await Astro.slots.render("stage")).trim() : "";
+const legalHtml = has("legal") ? clean(await Astro.slots.render("legal")) : "";
+const legalAfterHtml = has("legalAfter") ? clean(await Astro.slots.render("legalAfter")) : "";
 const familyProps = typeof family === "object" ? family : {};
 ---
 
@@ -27,11 +30,11 @@ const familyProps = typeof family === "object" ? family : {};
     {family !== false && <FooterFamily {...familyProps} class="border-t border-border pt-8" />}
   </Container>
   <slot />
-  <Container size={size} class="pb-12">
+  <Container size={size} class="mt-12 pb-12">
     <FooterBottom credit={credit}>
-      <Fragment slot="legal"><slot name="legal" /></Fragment>
-      <Fragment slot="legalAfter"><slot name="legalAfter" /></Fragment>
-      <Fragment slot="end"><slot name="end" /></Fragment>
+      {has("legal") && <Fragment slot="legal">{legalHtml}</Fragment>}
+      {has("legalAfter") && <Fragment slot="legalAfter">{legalAfterHtml}</Fragment>}
+      {has("end") && <Fragment slot="end"><slot name="end" /></Fragment>}
     </FooterBottom>
   </Container>
 </footer>

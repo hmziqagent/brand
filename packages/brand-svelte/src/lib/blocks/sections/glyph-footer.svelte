@@ -45,7 +45,7 @@
 	{#if socialLinks.length}<FooterSocials links={socialLinks} />{/if}{@render endSnippet?.()}
 {/snippet}
 
-<FooterShell data-slot="glyph-footer" class={className} family={family ? { site } : false} {size} {credit} legalAfter={legalAfterSnippet} end={socialLinks.length || endSnippet ? footerEnd : undefined} {...rest}>
+<FooterShell data-slot="glyph-footer" class={className} family={family ? { site } : false} {size} {credit} legal={legalText} legalAfter={legalAfterSnippet} end={socialLinks.length || endSnippet ? footerEnd : undefined} {...rest}>
 	{#snippet top()}
 		<div data-pointer-host>
 			<Container {size} class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pt-12">
@@ -61,5 +61,4 @@
 		<p class="max-w-[38ch] text-base">{tagline}</p>
 	{/snippet}
 	{#snippet columns()}<FooterColumns columns={columnList} />{/snippet}
-	{#snippet legal()}{legalText}{/snippet}
 </FooterShell>

@@ -5,6 +5,7 @@ const htmlDir = getTextDirection(htmlLang);
 import "../../styles/app.css";
 import LivePages from "#brand/blocks/live/live-pages.astro";
 import SiteHead from "#brand/blocks/site/site-head.astro";
+import LocalizedHead from "#brand/components/localized-head.astro";
 import { site } from "#brand/site.ts";
 ---
-<html lang={htmlLang} dir={htmlDir} class={site.theme.default === "light" ? undefined : "dark"}><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><SiteHead title="Live components | overview" description="Live Bento components for products and workspaces." canonical="https://example.com/live" /></head><body><LivePages variant="overview" /></body></html>
+<html lang={htmlLang} dir={htmlDir} class={site.theme.default === "light" ? undefined : "dark"}><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><SiteHead title="Live components | overview" description="Live Bento components for products and workspaces." canonical={false} /><LocalizedHead path={(Astro.locals as { originalPathname?: string }).originalPathname ?? Astro.url.pathname} /></head><body><LivePages variant="overview" /></body></html>

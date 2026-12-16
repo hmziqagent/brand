@@ -574,7 +574,7 @@ export type ConfirmActionProps = {
   confirmText?: string;
   successMessage?: string;
   open?: boolean;
-  returnFocus?: boolean;
+  returnFocus?: boolean | string | HTMLElement;
 };
 
 export type ToasterLabels = {

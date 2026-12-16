@@ -42,14 +42,13 @@
 	{#if socialLinks.length}<FooterSocials links={socialLinks} />{/if}{@render endSnippet?.()}
 {/snippet}
 
-<FooterShell data-slot="hatch-footer" class={className} family={family ? { site } : false} {size} {credit} legalAfter={legalAfterSnippet} end={socialLinks.length || endSnippet ? footerEnd : undefined} {...rest}>
+<FooterShell data-slot="hatch-footer" class={className} family={family ? { site } : false} {size} {credit} legal={legalText} legalAfter={legalAfterSnippet} end={socialLinks.length || endSnippet ? footerEnd : undefined} {...rest}>
 	{#snippet brand()}
 		<FooterBrand {site} {maker} {href} />
 		<p class="max-w-[36ch] text-base">{tagline}</p>
 		{#if contact}<Button href={contact.href} variant="outline" class="self-start">{contact.label}</Button>{/if}
 	{/snippet}
 	{#snippet columns()}<FooterColumns columns={columnList} />{/snippet}
-	{#snippet legal()}{legalText}{/snippet}
 	<div data-pointer-host class="relative isolate mt-16 overflow-hidden border-t border-border">
 		<DiagonalHatch variant="frame" class="-z-10 opacity-60" />
 		<Container {size} class="py-12 sm:py-16">

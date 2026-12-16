@@ -17,7 +17,7 @@ const file = [
 const checks = [
   ["Colors come from the theme.", "No raw color values in a component. A color is a theme token or it fails."],
   ["Nothing moves on hover or press.", "Color changes. Position doesn't."],
-  ["Eleven spacing steps, thirteen type styles, five corners, three shadows.", "Anything else fails. Off-steps round up: 5 becomes 6, 10 becomes 12."],
+  ["Eleven spacing steps, thirteen type styles, role radii with concentric inner tokens, three shadows.", "Anything else fails. Nested radii must subtract their inset. Off-steps round up: 5 becomes 6, 10 becomes 12."],
   ["Every class has to exist.", "Each class is compiled against the kit's real Tailwind sheets, so a made-up utility or a typo fails."],
   ["No comments, no suppressions.", "If code needs a comment, the names or types are wrong. Nothing can switch a check off."],
   ["Text passes contrast in both modes.", "Every text and background pair is measured in light and dark."],
@@ -79,7 +79,7 @@ const sections = [
 ---
 
 <Site title="My AI rules" description="The four-line file every agent reads, the checks that replaced the rest, and what I measured.">
-  <PageHero title="The rules I give every agent." lede="The file is four lines. Every rule I can check is a check, because an agent forgets a paragraph but can't argue with an error.">
+  <PageHero title="The rules I give every agent.">
     <div><ButtonLink href={links.rules} variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />Read the real file</ButtonLink></div>
   </PageHero>
   <div class="pb-16 md:pb-24">

@@ -14,7 +14,7 @@
 		title,
 		lede,
 		points,
-		headingLevel = 3,
+		headingLevel = 2,
 		width = "max-w-[560px]",
 		actions,
 		children,

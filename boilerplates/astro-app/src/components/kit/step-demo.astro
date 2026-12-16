@@ -32,10 +32,10 @@ const cursors = [
     <div data-step-picker class="w-full max-w-[250px] rounded-overlay bg-background p-2 shadow-overlay ring-1 ring-foreground/12" role="presentation">
       <p class="px-2 pt-2 pb-1 text-xs font-medium text-muted-foreground">What are we building?</p>
       {asks.map((a, j) => (
-        <button type="button" data-pick={j} aria-current={j === 1 ? "true" : undefined} class="group/ask flex w-full items-center gap-3 rounded-control px-2 py-2 text-left text-sm text-foreground transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50 aria-[current=true]:bg-primary aria-[current=true]:text-primary-foreground">
+        <button type="button" data-pick={j} aria-current={j === 1 ? "true" : undefined} class="group/ask flex w-full items-center gap-3 rounded-card-inner px-2 py-2 text-left text-sm text-foreground transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50 aria-[current=true]:bg-primary aria-[current=true]:text-primary-foreground">
           <a.Icon class="lucide size-4" />
           {a.label}
-          <kbd class="ml-auto rounded-control px-1 font-mono text-xs text-muted-foreground ring-1 ring-foreground/15 group-aria-[current=true]/ask:text-inherit group-aria-[current=true]/ask:ring-primary-foreground/40">{a.key}</kbd>
+          <kbd class="ml-auto rounded-chip px-1 font-mono text-xs text-muted-foreground ring-1 ring-foreground/15 group-aria-[current=true]/ask:text-inherit group-aria-[current=true]/ask:ring-primary-foreground/40">{a.key}</kbd>
         </button>
       ))}
     </div>

@@ -14,13 +14,14 @@ import TerminalBody from "#brand/components/terminal-body.astro";
 import TerminalLine from "#brand/components/terminal-line.astro";
 import TerminalWindow from "#brand/components/terminal-window.astro";
 import type { TerminalLineData } from "#brand/components/terminal-line.ts";
+import OutlineCard from "#brand/blocks/site/outline-card.astro";
 import PricingCard from "#brand/blocks/site/pricing-card.astro";
 import LiveDemo from "#brand/blocks/live/live-demo.astro";
 import type { PricingTier } from "#brand/blocks/site/pricing-types.ts";
 import { links } from "../lib/links";
 import roster from "@hmziqrs/brand-roster/pieces.json";
 
-const pieceCount = roster.pieces.filter((p) => p.svelte && p.astro).length;
+const pieceCount = roster.pieces.filter((p) => typeof p.svelte === "string" && p.svelte !== "not yet").length;
 
 const walks: PricingTier = {
   name: "Daily walks",
@@ -56,20 +57,20 @@ export default defineConfig({
   <div class="min-w-0 lg:col-span-5"><LiveDemo kind="downloads" placement="widget" /></div>
   <div class="min-w-0 lg:col-span-7"><ProductWindow panel preset="etched-silk" title="astro.config.ts" class="h-full"><CodeLines code={code} lang="typescript" /></ProductWindow></div>
 
-  <div class="min-w-0 rounded-card p-6 ring-1 ring-foreground/10 lg:col-span-12" data-pointer-host><DitherName name="hmziq" class="mx-auto max-w-xl" /></div>
+  <OutlineCard class="min-w-0 lg:col-span-12"><DitherName name="hmziq" hover={false} class="mx-auto max-w-xl" /></OutlineCard>
 
   <PricingCard tier={walks} class="lg:col-span-4" />
   <div class="flex min-w-0 flex-col gap-4 lg:col-span-4">
-    <div class="rounded-card p-6 ring-1 ring-foreground/10">
+    <OutlineCard class="gap-0">
       <Questions>
         <Question question="Can I use your orange?" open>You can, but then it's my orange.</Question>
         <Question question="Will my site look like yours?">If you copy it, yes. Copy the method instead.</Question>
         <Question question="Do I need to be a designer?">No. I'm not one.</Question>
       </Questions>
-    </div>
-    <div class="flex flex-1 items-center justify-around rounded-card p-6 ring-1 ring-foreground/10">
+    </OutlineCard>
+    <OutlineCard class="flex-row flex-1 items-center justify-around gap-0">
       <RingGauge value={1} /><RingGauge value={0.6} /><RingGauge value={5} />
-    </div>
+    </OutlineCard>
   </div>
   <div class="flex min-w-0 flex-col gap-4 lg:col-span-4">
     <TerminalWindow title="my-site"><TerminalBody>{terminal.map((line) => <TerminalLine line={line} />)}</TerminalBody></TerminalWindow>
@@ -77,7 +78,7 @@ export default defineConfig({
     <StatTile value={String(pieceCount)} label="parts in the kit" accent class="flex-1" />
   </div>
 
-  <SurfaceTile preset="copper-sweep" title="On a desktop" body="A real window with real numbers." tag="App" href={links.story("custom-app-mock--kinds")} class="lg:col-span-6"><AppMock kind="desktop" title="Ledgerline" class="mx-auto max-w-[440px] bg-background" /></SurfaceTile>
-  <SurfaceTile preset="chalk-dunes" title="On a phone" body="The same parts, smaller." tag="App" href={links.story("custom-app-mock--kinds")} class="lg:col-span-3"><AppMock kind="phone" class="mx-auto max-w-[200px] bg-background" /></SurfaceTile>
-  <div class="grid min-w-0 place-items-center rounded-card p-6 ring-1 ring-foreground/10 lg:col-span-3"><Book title="The no list" note="Press to turn over" class="w-44" /></div>
+  <SurfaceTile preset="copper-sweep" title="On a desktop" body="A real window with real numbers." tag="App" href={links.story("custom-app-mock--kinds")} class="lg:col-span-6"><AppMock kind="desktop" title="Ledgerline" class="mx-auto max-w-[440px] rounded-card-inner bg-background" /></SurfaceTile>
+  <SurfaceTile preset="chalk-dunes" title="On a phone" body="The same parts, smaller." tag="App" href={links.story("custom-app-mock--kinds")} class="lg:col-span-3"><AppMock kind="phone" class="mx-auto max-w-[200px] rounded-card-inner bg-background" /></SurfaceTile>
+  <OutlineCard class="grid min-w-0 place-items-center lg:col-span-3"><Book title="The no list" note="Press to turn over" class="w-44" /></OutlineCard>
 </div>

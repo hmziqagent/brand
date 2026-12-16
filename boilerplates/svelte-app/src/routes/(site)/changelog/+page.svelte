@@ -5,6 +5,6 @@
 	import { changelog } from '#lib/release.js';
 </script>
 
-<SiteHead site="svelte-app" title="Changelog · svelte-app" description="Every release, every change." url="https://example.com/changelog" canonical={false} />
+<SiteHead theme={false} title="Changelog · svelte-app" description="Every release, every change." url="https://example.com/changelog" canonical={false} />
 
-<ReleaseTimelinePage {...changelogPage(changelog)} title="Changelog" lede="Every release, newest first." />
+<ReleaseTimelinePage {...changelogPage(changelog)} title="Changelog" />

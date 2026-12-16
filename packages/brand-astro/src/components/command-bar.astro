@@ -17,5 +17,5 @@ const copyLabel = labels?.copy ?? brandkit_common_copy();
   <div class="min-w-0 flex-1 overflow-x-auto whitespace-nowrap">
     <Command command={command} />
   </div>
-  {copy && <CopyButton text={command} label={copyLabel} />}
+  {copy && <CopyButton text={command} label={copyLabel} class="rounded-card-inner" />}
 </div>

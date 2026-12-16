@@ -38,7 +38,7 @@
 </script>
 
 {#snippet headingBlock()}{#if heading}{@render heading()}{:else}<AccentTitle {title} {accent} class={cn("font-semibold text-foreground", stage && "[text-shadow:0_2px_40px_var(--background),0_0_14px_var(--background)]", centered ? "max-w-[18ch] text-display" : "max-w-[13ch] text-display")} />{/if}{/snippet}
-{#snippet ledeBlock()}{#if ledeContent}<div class={ledeClass}>{@render ledeContent()}</div>{:else}<p class={ledeClass}>{lede}</p>{/if}{/snippet}
+{#snippet ledeBlock()}{#if ledeContent}<div class={ledeClass}>{@render ledeContent()}</div>{:else if lede}<p class={ledeClass}>{lede}</p>{/if}{/snippet}
 {#snippet actionsBlock()}
 	{#if actions}<div data-slot="product-hero-actions" class={cn("mt-2 flex flex-wrap gap-3", centered && "justify-center")}>{@render actions()}</div>{/if}
 {/snippet}

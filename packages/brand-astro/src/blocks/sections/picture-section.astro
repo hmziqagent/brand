@@ -4,17 +4,19 @@ import type { PictureSectionProps } from "@hmziqrs/brand-core/props";
 import PictureGrid from "#brand/components/picture-grid.astro";
 import SectionBlock from "#brand/blocks/site/section-block.astro";
 import SectionHead from "./section-head.astro";
+import { pageId } from "#brand/brand-utils.ts";
 
 interface Props extends PictureSectionProps, Omit<HTMLAttributes<"section">, keyof PictureSectionProps | "class"> {
   class?: string;
 }
 
 const { title, accent, lede, items, href = "#", filter, class: className, ...rest } = Astro.props;
+const headId = `${pageId(Astro.locals, "pictures")}-title`;
 ---
 
-<SectionBlock {...rest} data-slot="picture-section" class={className}>
+<SectionBlock {...rest} data-slot="picture-section" aria-labelledby={headId} class={className}>
   <Fragment slot="head">
-    <SectionHead title={title} accent={accent} lede={lede}>
+    <SectionHead id={headId} title={title} accent={accent} lede={lede}>
       {Astro.slots.has("actions") && <slot name="actions" slot="aside" />}
     </SectionHead>
   </Fragment>

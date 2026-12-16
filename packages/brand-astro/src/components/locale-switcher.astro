@@ -52,7 +52,7 @@ const options = locales.map((code) => ({ code, href: localizedPath(path, code, {
             data-slot="locale-switcher-item"
             data-astro-reload
             aria-current={option.code === locale ? "true" : undefined}
-            class="flex items-center justify-between gap-3 rounded-control px-2 py-2 text-sm hover:bg-muted"
+            class="flex items-center justify-between gap-3 rounded-overlay-inner px-2 py-2 text-sm hover:bg-muted"
           >
             <span>{endonym(option.code)}</span>
             {option.code === locale && <Check class="lucide" aria-hidden="true" />}

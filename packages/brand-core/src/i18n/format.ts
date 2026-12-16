@@ -51,14 +51,15 @@ const BYTE_UNITS = ["byte", "kilobyte", "megabyte", "gigabyte", "terabyte"] as c
 
 export function formatBytes(bytes: number, locale: string, options: { maximumFractionDigits?: number } = {}): string {
   const size = Math.max(0, bytes);
-  let value = size / 1024;
-  let unit = 1;
-  while (value >= 1024 && unit < BYTE_UNITS.length - 1) {
+  const digits = options.maximumFractionDigits ?? 1;
+  const factor = 10 ** digits;
+  let value = size;
+  let unit = 0;
+  while (unit < BYTE_UNITS.length - 1 && Math.round(value * factor) / factor >= 1024) {
     value /= 1024;
     unit += 1;
   }
-  const digits = options.maximumFractionDigits ?? 1;
-  const floor = size > 0 ? 10 ** -digits : 0;
+  const floor = unit === 0 ? 0 : 10 ** -digits;
   return formatNumber(Math.max(value, floor), locale, {
     style: "unit",
     unit: BYTE_UNITS[unit],
@@ -69,12 +70,51 @@ export function formatBytes(bytes: number, locale: string, options: { maximumFra
 
 type DateInput = Date | string | number;
 
+const DAY_ONLY = /^(\d{4})-(\d{2})-(\d{2})$/;
+const MONTH_ONLY = /^(\d{4})-(\d{2})$/;
+
+function utcDate(year: number, month: number, day: number): Date {
+  const date = new Date(0);
+  date.setUTCHours(0, 0, 0, 0);
+  date.setUTCFullYear(year, month - 1, day);
+  return date;
+}
+
+function dateOnly(value: DateInput): Date | null | undefined {
+  if (typeof value !== "string") return undefined;
+  const day = DAY_ONLY.exec(value.trim());
+  if (day) {
+    const [year, month, date] = [Number(day[1]), Number(day[2]), Number(day[3])];
+    const parsed = utcDate(year, month, date);
+    return parsed.getUTCFullYear() === year && parsed.getUTCMonth() === month - 1 && parsed.getUTCDate() === date
+      ? parsed
+      : null;
+  }
+  const month = MONTH_ONLY.exec(value.trim());
+  if (month) {
+    const [year, part] = [Number(month[1]), Number(month[2])];
+    const parsed = utcDate(year, part, 1);
+    return parsed.getUTCFullYear() === year && parsed.getUTCMonth() === part - 1 ? parsed : null;
+  }
+  return undefined;
+}
+
 const toDate = (value: DateInput): Date => (value instanceof Date ? value : new Date(value));
 
+function dateArgs(
+  value: DateInput,
+  options?: Intl.DateTimeFormatOptions,
+): { date: Date; options: Intl.DateTimeFormatOptions } {
+  const calendar = dateOnly(value);
+  const date = calendar === null ? new Date(Number.NaN) : (calendar ?? toDate(value));
+  const settings = options ?? { dateStyle: "medium" as const };
+  return { date, options: calendar ? { ...settings, timeZone: "UTC" } : settings };
+}
+
 export function formatDate(value: DateInput, locale: string, options?: Intl.DateTimeFormatOptions): string {
-  const date = toDate(value);
+  const { date, options: settings } = dateArgs(value, options);
   if (Number.isNaN(date.getTime())) return "";
-  return new Intl.DateTimeFormat(pinned(locale), options ?? { dateStyle: "medium" }).format(date);
+  return new Intl.DateTimeFormat(pinned(locale), settings).format(date);
 }
 
 export function formatDateParts(
@@ -82,9 +122,9 @@ export function formatDateParts(
   locale: string,
   options?: Intl.DateTimeFormatOptions,
 ): Intl.DateTimeFormatPart[] {
-  const date = toDate(value);
+  const { date, options: settings } = dateArgs(value, options);
   if (Number.isNaN(date.getTime())) return [];
-  return new Intl.DateTimeFormat(pinned(locale), options ?? { dateStyle: "medium" }).formatToParts(date);
+  return new Intl.DateTimeFormat(pinned(locale), settings).formatToParts(date);
 }
 
 const RELATIVE_STEPS: [Intl.RelativeTimeFormatUnit, number][] = [

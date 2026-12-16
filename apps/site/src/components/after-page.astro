@@ -110,9 +110,9 @@ const brand = page.ground === "brand";
 <div class="after" aria-hidden="true" inert>
   <div class:list={["after-page relative flex flex-col overflow-hidden", brand ? "band-brand" : [page.ground, "bg-background text-foreground"]]}>
     {brand && <BandArcs />}
-    {business === "bread" && <Rings seed={page.name} label="" class="absolute top-1/2 right-0 w-[62%] -translate-y-1/2" />}
+    {business === "bread" && <Rings seed={page.name} aria-hidden="true" class="absolute top-1/2 end-0 w-[62%] -translate-y-1/2" />}
     <div class="relative flex items-center gap-8 px-12 pt-8 text-base">
-      <Wordmark name={page.name} class="mr-auto text-section" />
+      <Wordmark name={page.name} class="me-auto text-section" />
       {page.links.map((link) => <span class="text-muted-foreground">{link}</span>)}
       <ButtonLink href="#" size="sm" variant="outline">{page.cta}</ButtonLink>
     </div>

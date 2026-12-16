@@ -27,7 +27,7 @@ const {
 } = Astro.props;
 
 const newsletter = newsletterProp ?? site.newsletter;
-const lede = ledeProp ?? newsletter?.note;
+const lede = ledeProp;
 const rssPath = newsletter?.rss ?? site.feeds.rss;
 
 const title = titleProp ?? labels?.title ?? brandkit_kit_newsletter_title();

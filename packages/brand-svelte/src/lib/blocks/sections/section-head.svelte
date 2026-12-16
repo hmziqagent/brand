@@ -52,11 +52,11 @@
 		>
 			{parts.lead}{#if parts.hit}<span class="text-brand-display">{parts.hit}</span>{/if}{parts.tail}
 		</svelte:element>
-		{#if lede && layout !== "split"}<p class={recipes.type.lede}>{lede}</p>{/if}
+		{#if lede && layout !== "split"}<p data-slot="section-head-lede" class={recipes.type.lede}>{lede}</p>{/if}
 	</div>
 	{#if (lede && layout === "split") || aside || more}
 		<div class={cn("flex min-w-0 flex-col items-start gap-6", layout === "split" && "lg:items-end lg:justify-self-stretch", layout === "center" && "items-center")}>
-			{#if lede && layout === "split"}<p class={cn(recipes.type.lede, "max-w-[46ch]")}>{lede}</p>{/if}
+			{#if lede && layout === "split"}<p data-slot="section-head-lede" class={cn(recipes.type.lede, "max-w-[46ch]")}>{lede}</p>{/if}
 			{@render aside?.()}
 			{#if more}
 				<a
@@ -67,7 +67,7 @@
 					class={cn("inline-flex items-center gap-2 rounded-control text-sm font-medium text-brand-ink underline-offset-4 hover:underline", focusRing)}
 				>
 					{more.label}
-					<Arrow class="size-4" aria-hidden="true" />
+					<Arrow class="size-4 cn-rtl-flip" aria-hidden="true" />
 				</a>
 			{/if}
 		</div>

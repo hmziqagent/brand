@@ -123,7 +123,7 @@
 					aria-label={text.filterBy(label)}
 					placeholder={text.filter}
 					bind:value={needle}
-					class="mb-2 h-8 w-full rounded-control border border-border bg-background px-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+					class="mb-2 h-8 w-full rounded-card-inner border border-border bg-background px-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 				/>
 			{/if}
 			<div
@@ -135,7 +135,7 @@
 					<label
 						data-filter-option
 						data-value={option.value}
-						class="flex w-full cursor-default items-center gap-3 rounded-control px-2 py-2 text-start text-sm outline-none transition-colors hover:bg-muted has-checked:bg-muted"
+						class="flex w-full cursor-default items-center gap-3 rounded-card-inner px-2 py-2 text-start text-sm outline-none transition-colors hover:bg-muted has-checked:bg-muted"
 					>
 						{#if multiple}
 							<input
@@ -167,7 +167,7 @@
 			<div class="border-t border-border p-2 pt-2">
 				<button
 					type="button"
-					class="h-7 w-full rounded-control text-sm font-medium text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+					class="h-7 w-full rounded-card-inner text-sm font-medium text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
 					onclick={applyAndClose}
 				>
 					{text.apply}

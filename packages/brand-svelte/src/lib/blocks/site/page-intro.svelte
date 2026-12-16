@@ -33,7 +33,7 @@
 	{#if typeof lede === "string"}
 		{#if lede}<p data-slot="page-intro-lede" class={type.lede}>{lede}</p>{/if}
 	{:else if lede}
-		<p data-slot="page-intro-lede" class="max-w-[34rem] text-lede text-muted-foreground">{@render lede()}</p>
+		<p data-slot="page-intro-lede" class={type.lede}>{@render lede()}</p>
 	{/if}
 	{#if note}<p data-slot="page-intro-note" class={type.small}>{note}</p>{/if}
 	{#if actions}<div class="flex flex-wrap gap-3 pt-2">{@render actions()}</div>{/if}

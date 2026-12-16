@@ -8,7 +8,7 @@
 	const items = $derived(data.posts.map((p) => ({ ...p.metadata, href: p.href })));
 </script>
 
-<SiteHead
+<SiteHead theme={false}
 	site="blog"
 	title="Blog — svelte-app"
 	description="Example posts, written in Markdown through the kit's blocks."

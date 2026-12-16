@@ -10,8 +10,8 @@ interface Props extends GlassBandProps, Omit<HTMLAttributes<"div">, keyof GlassB
   class?: string;
 }
 
-const { preset = "etched-silk", align = "right", title, lede, points, headingLevel = 3, width = "max-w-[560px]", class: className, ...rest } = Astro.props;
-const Heading = `h${headingLevel}` as "h3";
+const { preset = "etched-silk", align = "right", title, lede, points, headingLevel = 2, width = "max-w-[560px]", class: className, ...rest } = Astro.props;
+const Heading = `h${headingLevel}` as "h2";
 ---
 
 <div {...rest} data-slot="glass-band" role="presentation" class={cn("relative isolate flex min-h-[40rem] items-center overflow-hidden", className)}>

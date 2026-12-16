@@ -1,7 +1,6 @@
 ---
-import Marker from '#brand/components/marker.astro';
+import Rings from '#brand/components/rings.astro';
 import SectionHead from '#brand/blocks/sections/section-head.astro';
-import * as recipes from '@hmziqrs/brand-core/recipes';
 import Scene from '#brand/components/scene.astro';
 import PageHero from '../../components/page/page-hero.astro';
 import Site from '../../layouts/Site.astro';
@@ -11,16 +10,16 @@ import { ArrowUpRight } from '@lucide/astro';
 import ButtonLink from '#brand/blocks/site/button-link.astro';
 import { links } from '../../lib/links';
 
-type Step = { title: string; todo: string; mine: string; links?: { label: string; href: string }[] };
+type Step = { title: string; todo: string; links?: { label: string; href: string }[] };
 
 const ready = {
   title: 'Have these ready',
   seed: 'recipe',
   items: [
-    { n: '01', emblem: 'claude' as const, title: 'Claude', body: 'The CLI or the desktop app.' },
-    { n: '02', emblem: 'globe' as const, title: 'Your sites', body: "All the sites you've built so far." },
-    { n: '03', emblem: 'star' as const, title: 'Sites you love', body: 'Sites whose look you love.' },
-    { n: '04', emblem: 'hourglass' as const, title: 'A couple of hours', body: 'What steps 1 to 6 took me.' },
+    { n: '01', emblem: 'claude' as const, title: 'Claude: the CLI or the desktop app.', body: '' },
+    { n: '02', emblem: 'globe' as const, title: "Your sites: all the sites you've built so far.", body: '' },
+    { n: '03', emblem: 'star' as const, title: 'Sites you love: sites whose look you love.', body: '' },
+    { n: '04', emblem: 'hourglass' as const, title: 'A couple of hours: what steps 1 to 6 took me.', body: '' },
   ],
 };
 
@@ -28,35 +27,29 @@ const first: Step[] = [
   {
     title: 'Use Claude, and have it build artifacts.',
     todo: "Use Claude Code, Claude Desktop or Claude Design. Don't ask for a framework like React or Astro. Let it use its default.",
-    mine: 'I used Opus 5.5 for all of it.',
   },
   {
     title: 'Give it your sites and sites you love.',
     todo: 'Your sites show it what the kit is for. Sites you love show it the look you want.',
-    mine: 'I gave it every site I have. My biggest inspiration was VoidZero.',
     links: [{ label: 'VoidZero', href: 'https://voidzero.dev' }],
   },
   {
     title: 'Tell it something you like.',
     todo: 'An inspiration, or just something you like.',
-    mine: 'I like Rust, and my username ends in its file extension, rs.',
     links: [{ label: 'Rust', href: 'https://www.rust-lang.org' }],
   },
   {
     title: 'Pick one color from variants.',
     todo: 'Ask for versions of your landing pages in a few colors, mix and match them, then pick one.',
-    mine: "I asked for blue, green and orange, and picked orange. It's the color of oxide, and oxide is rust.",
   },
   {
     title: 'Ask for a simple, unique graphic.',
     todo: "Ask for a simple graphic that's only yours, in a bunch of versions.",
-    mine: 'Some were icons and some were squares. I picked the rings, because they look like fingerprints.',
     links: [{ label: 'The rings', href: links.story('custom-rings--fingerprint') }, { label: 'Rings in a hero', href: links.story('custom-rings--hero') }],
   },
   {
     title: 'Ask for modes and section backgrounds.',
     todo: 'Ask for a light and a dark mode, and for sections on different backgrounds.',
-    mine: 'I have both modes, and a section can sit on the neutral, inverse or accent color.',
     links: [{ label: 'Light and dark switch', href: links.story('custom-theme-toggle--in-a-header') }],
   },
 ];
@@ -65,37 +58,30 @@ const second: Step[] = [
   {
     title: 'Move on to other pages.',
     todo: 'Wait until the color, sections, fonts, font weights and text colors are settled. Then start on other pages.',
-    mine: 'I made a changelog page and the logo.',
     links: [{ label: 'Changelog', href: links.story('content-changelog-release-timeline-page--claude-multi') }, { label: 'Logo', href: '/media/#logo' }, { label: 'Logo tweaker', href: links.story('custom-logo--tweaker') }],
   },
   {
     title: 'Create more identity.',
     todo: 'Ask for extras you can put in a hero or a section.',
-    mine: 'I asked for shaders to use in a hero or a section, and made some frosted glass components. After that the kit had a shape.',
     links: [{ label: 'Shader studio', href: links.story('tweakers-shader-studio--page') }, { label: 'Frosted glass', href: links.story('custom-glass--over-a-shader') }],
   },
   {
     title: 'Turn your rules into checks.',
     todo: "Once the look is settled, ask for a check for every rule you'd otherwise write down. Keep the file your agents read short, and delete the docs they don't need.",
-    mine: 'My file is four lines. A lint catches the rest after every edit, and agents did better without the long docs.',
     links: [{ label: 'My four-line file', href: links.rules }, { label: 'The checks', href: '/rules/#the-checks' }],
   },
 ];
-
-const numbered = (list: Step[], from: number) =>
-  list.map((step, i) => ({ ...step, n: String(from + i + 1).padStart(2, '0') }));
 
 const parts = [
   {
     id: 'find-your-look',
     title: 'Find your look.',
-    steps: numbered(first, 0),
+    steps: first,
   },
   {
     id: 'build-it-out',
     title: 'Build it out.',
-    lede: 'Steps one to six took me a couple of hours, and Opus 5.5 helped me make most of the calls.',
-    steps: numbered(second, first.length),
+    steps: second,
   },
 ];
 ---
@@ -104,38 +90,24 @@ const parts = [
   title="The recipe: how to build your own brand kit"
   description="The steps I took with Claude to make my design kit, written in the order I did them, so you can make your own."
 >
-  <PageHero
-    title="How to build your own brand kit."
-    lede="This is the recipe I followed, in the order I did it. Each step says what to do, and then what I did."
-  >
+  <PageHero title="How to build your own brand kit.">
     <Scene slot="visual" kind="blocks" seed="recipe" class="absolute inset-0" />
   </PageHero>
   <div class="pb-16 md:pb-24">
-    <Container size="wide" class="py-12 md:py-16">
-      <CommitmentCards data={ready} accent={false} class="lg:[&_ol]:grid-cols-4" />
-    </Container>
+    <CommitmentCards data={ready} accent={false} numbered={false} class="py-12 md:py-16 lg:[&_ol]:grid-cols-4" />
 
     {parts.map((part) => (
       <section aria-labelledby={part.id} class="scroll-mt-24 py-12 md:py-16">
         <Container size="wide">
-          <SectionHead id={part.id} title={part.title} lede={part.lede} layout="stack" />
+          <SectionHead id={part.id} title={part.title} layout="stack" />
           <ol class="mt-12 grid gap-4 sm:grid-cols-2 md:mt-16 lg:grid-cols-3">
             {part.steps.map((step) => (
-              <li class="row-span-5 grid min-w-0 grid-rows-subgrid gap-0 rounded-card p-6 ring-1 ring-foreground/10 sm:p-8">
-                <span aria-hidden="true" class={`${recipes.type.section} leading-none text-primary tabular-nums`}>{step.n}</span>
-                <h3 class="mt-8 text-xl font-medium text-balance text-foreground">
-                  <span class="sr-only">Step {step.n}: </span>{step.title}
-                </h3>
+              <li class="group relative isolate row-span-3 grid min-w-0 grid-rows-subgrid gap-0 overflow-hidden rounded-card p-6 ring-1 ring-foreground/10 sm:p-8">
+                <span aria-hidden="true" class="pointer-events-none absolute -bottom-16 -start-16 -z-10 block w-56 opacity-0 transition-opacity duration-500 group-hover:opacity-[0.16] group-focus-within:opacity-[0.16] motion-reduce:transition-none">
+                  <Rings seed={step.title} motion="breathe" speed={6} thin />
+                </span>
+                <h3 class="text-xl font-medium text-balance text-foreground">{step.title}</h3>
                 <p class="mt-3 text-base text-pretty text-foreground/85">{step.todo}</p>
-                <div class="pt-8">
-                  <div class="flex flex-col gap-2 border-t border-foreground/10 pt-6">
-                    <p class="flex items-center gap-2 text-sm font-medium text-primary">
-                      <Marker filled />
-                      What I did
-                    </p>
-                    <p class="text-base text-pretty text-foreground">{step.mine}</p>
-                  </div>
-                </div>
                 {step.links ? (
                   <div class="flex flex-wrap gap-2 pt-6">
                     {step.links.map((link) => (

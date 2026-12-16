@@ -34,6 +34,8 @@ export const site = {
   url: "https://example.com",
 };
 
+export const install = site.install;
+
 export const navLinks: NavLink[] = [
   { label: "Docs", href: "/docs" },
   { label: "Blog", href: "/blog" },
@@ -85,12 +87,21 @@ export const footerSocials = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/example" },
 ];
 
+export const footerCopy = { license: "MIT licensed.", aside: "Example footer" };
+
 export const landing = {
+  head: {
+    title: "svelte-app · an example site",
+    description:
+      "The SvelteKit starter for sites built with the kit: the theme, the brand kit, a product landing page and the content pages.",
+  },
   hero: {
     title: "Example headline, finished before it ships.",
     accent: "finished before it ships.",
-    lede: "One sentence on what this is and who it is for. Replace every word on this page with the project's own.",
+    primary: "Get started",
+    github: "GitHub",
   },
+  terminalTitle: "example-tool setup",
   terminal: [
     ["cmd", "example-tool add work"] as const,
     ["step", "Config directory", "~/.example-work"],
@@ -101,7 +112,6 @@ export const landing = {
     title: "Pick your example",
     accent: "example",
     tags: [{ label: "example-tool", tone: "brand" as Tone }, { label: "8 examples" }, { label: "Example copy" }],
-    lede: "Example copy: one sentence on what the choices are and what picking one does. Click a card to pick it.",
     items: [
       {
         id: "one",
@@ -152,7 +162,7 @@ export const landing = {
   },
   steps: {
     title: "From nothing installed to a first run.",
-    lede: "Three steps, in order. Example copy: replace each with what the project really does.",
+    cta: "Quick start",
     items: [
       {
         word: "Install",
@@ -196,7 +206,8 @@ export const landing = {
   ],
   closing: {
     title: "Example closing line, one sentence long.",
-    lede: "Example copy: who is behind this and the one thing to do next.",
+    docs: "Read the docs",
+    contact: "Get in touch",
   },
 };
 

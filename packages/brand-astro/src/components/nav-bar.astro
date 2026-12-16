@@ -76,6 +76,7 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
   variant === "floating" ? (
     <div data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "" : undefined} class={cn("relative z-40 px-4 pt-4", sticky && "sticky top-0", className)} {...rest}>
       <Glass as="header" variant="clear" class="mx-auto flex h-14 max-w-4xl items-center gap-4 rounded-full py-2 pe-2 ps-6">
+        <span aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 rounded-full bg-[radial-gradient(ellipse_90%_140%_at_50%_50%,color-mix(in_oklab,var(--background)_84%,transparent)_0%,color-mix(in_oklab,var(--background)_48%,transparent)_55%,transparent_85%)]"></span>
         <a href={href} class={brandClass}>
           <Wordmark name={wordmark} />
           {maker && <span class="hidden text-[0.78em] text-muted-foreground sm:inline">{maker}</span>}
@@ -98,6 +99,7 @@ const brandClass = cn("flex shrink-0 items-baseline gap-[0.35em] rounded-control
       class={cn("relative z-40 bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-sm backdrop-saturate-150", className)}
       {...rest}
     >
+      <span aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_90%_140%_at_50%_50%,color-mix(in_oklab,var(--background)_84%,transparent)_0%,color-mix(in_oklab,var(--background)_48%,transparent)_55%,transparent_85%)]"></span>
       {variant === "centered" ? (
         <Container {size} class={cn("grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-4", rowClass)}>
           <div class="flex min-w-0 items-center gap-2">

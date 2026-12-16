@@ -181,7 +181,7 @@ export function mountDitherName(
     name,
     block = 6,
     animate = false,
-    hover = true,
+    hover = false,
     fresh = "--brand",
     light = "--foreground",
     onHeight,

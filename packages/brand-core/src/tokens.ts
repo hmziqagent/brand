@@ -20,7 +20,17 @@ export type ColorTokens = Readonly<Record<ColorTokenName, TokenColor>>;
 
 export type TokenRadius = { css: string; px: number };
 
-export type RadiusName = "base" | "button" | "control" | "card" | "overlay" | "pill";
+export type RadiusName =
+  | "base"
+  | "button"
+  | "control"
+  | "controlInner"
+  | "chip"
+  | "card"
+  | "cardInner"
+  | "overlay"
+  | "overlayInner"
+  | "pill";
 
 export type FontWeightName = "light" | "normal" | "medium" | "semibold";
 

@@ -135,17 +135,18 @@ the Tailwind stylesheet for the `ui` scope, and never touches an existing
 
 ## Rules
 
-| Rule           | Runs on      | Reports                                                             |
-| -------------- | ------------ | ------------------------------------------------------------------- |
-| `colors`       | source       | A color typed in by hand instead of a theme token                   |
-| `motion`       | source       | Movement on hover, press or focus; feedback is color only           |
-| `labels`       | source, HTML | Mono or spaced-out uppercase labels                                 |
-| `scale`        | source       | Spacing, type, weight, radius or shadow off the scale               |
-| `scale-names`  | source       | Stock radius or shadow names instead of the roles                   |
-| `classes`      | source       | Classes Tailwind generates nothing for; needs the site's stylesheet |
-| `comments`     | source       | Code comments. Opt-in                                               |
-| `suppressions` | source       | `eslint-disable`, `brand-check-ignore` and other ignore markers     |
-| `above-h1`     | HTML         | Text above a page's h1                                              |
+| Rule             | Runs on      | Reports                                                             |
+| ---------------- | ------------ | ------------------------------------------------------------------- |
+| `colors`         | source       | A color typed in by hand instead of a theme token                   |
+| `motion`         | source       | Movement on hover, press or focus; feedback is color only           |
+| `labels`         | source, HTML | Mono or spaced-out uppercase labels                                 |
+| `scale`          | source       | Spacing, type, weight, radius or shadow off the scale               |
+| `scale-names`    | source       | Stock radius or shadow names instead of the roles                   |
+| `radius-nesting` | source       | Nested radii that do not subtract their container's inset           |
+| `classes`        | source       | Classes Tailwind generates nothing for; needs the site's stylesheet |
+| `comments`       | source       | Code comments. Opt-in                                               |
+| `suppressions`   | source       | `eslint-disable`, `brand-check-ignore` and other ignore markers     |
+| `above-h1`       | HTML         | Text above a page's h1                                              |
 
 `comments` allows `// why: …` lines, `/* why: … */` blocks in CSS, HTML,
 Astro and Svelte, `/// <reference>` lines, `/** @deprecated */` on an export,
@@ -206,7 +207,7 @@ export default defineConfig({
 A scope without `rules` gets its profile's rules.
 
 - `hmziq`, the default: every rule but `comments`. That is `colors`,
-  `motion`, `labels`, `scale`, `scale-names`, `classes`,
+  `motion`, `labels`, `scale`, `scale-names`, `radius-nesting`, `classes`,
   `suppressions` and `above-h1`.
 - `core`: `colors`, `motion`, `above-h1`, `classes` and
   `suppressions`, the rules any site on the kit keeps. Sites with their own

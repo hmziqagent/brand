@@ -12,7 +12,7 @@
 	const related = $derived(data.related.map((p) => ({ ...p.metadata, href: p.href })));
 </script>
 
-<SiteHead site="blog" title={`${entry.metadata.title} — svelte-app`} description={entry.metadata.summary ?? 'An example post.'} {url} canonical={false} />
+<SiteHead theme={false} site="blog" title={`${entry.metadata.title} — svelte-app`} description={entry.metadata.summary ?? 'An example post.'} {url} canonical={false} />
 
 <PostArticle
 	post={entry.metadata}

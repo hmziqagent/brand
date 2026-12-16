@@ -152,7 +152,7 @@
 											onSelect={() => choose(item)}
 										>
 											{#snippet child({ props })}
-												<ListRow {...props} href={item.href} class="group/item min-h-11 cursor-default rounded-control px-3 py-2 text-sm outline-none data-selected:bg-foreground/8">
+												<ListRow {...props} href={item.href} class="group/item min-h-11 cursor-default rounded-card-inner px-3 py-2 text-sm outline-none data-selected:bg-foreground/8">
 													{#snippet leading()}
 														<span class="grid size-7 shrink-0 place-items-center rounded-control border text-muted-foreground transition-colors group-data-selected/item:border-primary/50 group-data-selected/item:text-brand-ink [&_svg]:size-4">
 															{#if item.icon}<item.icon class="lucide" />{/if}
@@ -198,7 +198,7 @@
 						<Command.List class="p-2">
 							<p class="px-3 pt-2 pb-1 text-xs font-medium text-muted-foreground">{current.title}</p>
 							{#each actions as action, i (i)}
-								<Command.Item value={action.label} onSelect={() => choose(current, action)} class="flex h-9 cursor-default items-center gap-3 rounded-control px-3 text-sm outline-none data-selected:bg-foreground/8 [&_svg]:size-4 [&_svg]:text-muted-foreground">
+								<Command.Item value={action.label} onSelect={() => choose(current, action)} class="flex h-9 cursor-default items-center gap-3 rounded-card-inner px-3 text-sm outline-none data-selected:bg-foreground/8 [&_svg]:size-4 [&_svg]:text-muted-foreground">
 									{#if action.icon}<action.icon class="lucide" />{/if}
 									<span class="truncate">{action.label}</span>
 									{#if action.shortcut}<span class="ms-auto">{@render keys(action.shortcut)}</span>{/if}

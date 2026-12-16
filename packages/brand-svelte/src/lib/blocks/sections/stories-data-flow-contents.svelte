@@ -31,7 +31,7 @@
 		{#each ["bg-primary", "bg-teal", "bg-foreground", "bg-background", "bg-yellow"] as c (c)}
 			<span class={cn("size-6 rounded-full ring-1 ring-foreground/15", c)}></span>
 		{/each}
-		<span class="ml-auto font-mono text-xs text-foreground">12 screens</span>
+		<span class="ms-auto font-mono text-xs text-foreground">12 screens</span>
 	</div>
 {:else if i === 2}
 	<pre class="overflow-hidden rounded-card p-3 font-mono text-xs text-foreground ring-1 ring-foreground/10"><span class="text-brand-ink">fn</span> sync(queue: &amp;<span class="text-brand-ink">mut</span> Queue) {"{"}

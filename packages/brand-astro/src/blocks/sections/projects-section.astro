@@ -4,17 +4,19 @@ import type { ProjectsSectionProps } from "@hmziqrs/brand-core/props";
 import ProjectRows from "#brand/components/project-rows.astro";
 import SectionBlock from "#brand/blocks/site/section-block.astro";
 import SectionHead from "./section-head.astro";
+import { pageId } from "#brand/brand-utils.ts";
 
 interface Props extends ProjectsSectionProps, Omit<HTMLAttributes<"section">, keyof ProjectsSectionProps | "class"> {
   class?: string;
 }
 
 const { title, accent, lede, projects, href = "#", class: className, ...rest } = Astro.props;
+const headId = `${pageId(Astro.locals, "projects")}-title`;
 ---
 
-<SectionBlock {...rest} data-slot="projects-section" class={className}>
+<SectionBlock {...rest} data-slot="projects-section" aria-labelledby={headId} class={className}>
   <Fragment slot="head">
-    <SectionHead title={title} accent={accent} lede={lede}>
+    <SectionHead id={headId} title={title} accent={accent} lede={lede}>
       {Astro.slots.has("actions") && <slot name="actions" slot="aside" />}
     </SectionHead>
   </Fragment>

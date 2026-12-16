@@ -58,7 +58,7 @@ export const sidebarGroup = tv({
 export const sidebarGroupAction = tv({
   base: [
     "text-sidebar-foreground ring-sidebar-outline",
-    "absolute top-3.5 end-3 flex aspect-square w-5 items-center justify-center rounded-control p-0",
+    "absolute top-3.5 end-3 flex aspect-square w-5 items-center justify-center rounded-control group-data-[variant=floating]:rounded-card-inner group-data-[variant=inset]:rounded-card-inner p-0",
     "outline-hidden transition-transform",
     "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
     "focus-visible:ring-2",
@@ -75,7 +75,7 @@ export const sidebarGroupContent = tv({
 export const sidebarGroupLabel = tv({
   base: [
     "text-sidebar-foreground/70 ring-sidebar-outline",
-    "flex h-10 shrink-0 items-center rounded-control px-2 text-sm font-medium",
+    "flex h-10 shrink-0 items-center rounded-control group-data-[variant=floating]:rounded-card-inner group-data-[variant=inset]:rounded-card-inner px-2 text-sm font-medium",
     "outline-hidden transition-[margin,opacity] duration-200 ease-linear",
     "focus-visible:ring-2",
     "[&>svg]:size-5 [&>svg]:shrink-0",
@@ -102,7 +102,7 @@ export const sidebarInner = tv({
 });
 
 export const sidebarInput = tv({
-  base: "bg-background focus-visible:ring-sidebar-outline h-10 w-full shadow-none focus-visible:ring-2",
+  base: "bg-background focus-visible:ring-sidebar-outline h-10 w-full shadow-none group-data-[variant=floating]:rounded-card-inner group-data-[variant=inset]:rounded-card-inner focus-visible:ring-2",
 });
 
 export const sidebarInset = tv({
@@ -121,7 +121,7 @@ export const sidebarMenu = tv({
 export const sidebarMenuAction = tv({
   base: [
     "text-sidebar-foreground ring-sidebar-outline",
-    "absolute top-1.5 end-1 flex aspect-square w-5 items-center justify-center rounded-control p-0",
+    "absolute top-1.5 end-1 flex aspect-square w-5 items-center justify-center rounded-control group-data-[variant=floating]:rounded-card-inner group-data-[variant=inset]:rounded-card-inner p-0",
     "outline-hidden transition-transform",
     "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
     "peer-hover/menu-button:text-sidebar-accent-foreground",
@@ -147,7 +147,7 @@ export const sidebarMenuAction = tv({
 export const sidebarMenuBadge = tv({
   base: [
     "text-sidebar-foreground pointer-events-none absolute end-1 flex h-5 min-w-5",
-    "items-center justify-center rounded-control px-1 text-xs font-medium tabular-nums select-none",
+    "items-center justify-center rounded-pill px-1 text-xs font-medium tabular-nums select-none",
     "peer-hover/menu-button:text-sidebar-accent-foreground",
     "peer-data-[active=true]/menu-button:text-sidebar-accent-foreground",
     "peer-data-[size=sm]/menu-button:top-1",
@@ -159,7 +159,7 @@ export const sidebarMenuBadge = tv({
 
 export const sidebarMenuButton = tv({
   base: [
-    "peer/menu-button flex w-full items-center gap-3 overflow-hidden rounded-control p-3 text-start",
+    "peer/menu-button flex w-full items-center gap-3 overflow-hidden rounded-control group-data-[variant=floating]:rounded-card-inner group-data-[variant=inset]:rounded-card-inner p-3 text-start",
     "ring-sidebar-outline outline-hidden transition-[width,height,padding]",
     "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
     "focus-visible:ring-2",
@@ -197,7 +197,7 @@ export const sidebarMenuItem = tv({
 });
 
 export const sidebarMenuSkeleton = tv({
-  base: "flex h-8 items-center gap-2 rounded-control px-2",
+  base: "flex h-8 items-center gap-2 rounded-control group-data-[variant=floating]:rounded-card-inner group-data-[variant=inset]:rounded-card-inner px-2",
 });
 
 export const sidebarMenuSub = tv({
@@ -210,7 +210,7 @@ export const sidebarMenuSub = tv({
 export const sidebarMenuSubButton = tv({
   base: [
     "text-sidebar-foreground ring-sidebar-outline",
-    "flex h-8 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-control px-3",
+    "flex h-8 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-control group-data-[variant=floating]:rounded-card-inner group-data-[variant=inset]:rounded-card-inner px-3",
     "outline-hidden",
     "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
     "focus-visible:ring-2",

@@ -1,7 +1,7 @@
 ---
 import type { SurfaceBentoProps } from "@hmziqrs/brand-core/props";
 import type { Root } from "#brand/types.ts";
-import { cn } from "#brand/brand-utils.ts";
+import { cn, pageId } from "#brand/brand-utils.ts";
 import SectionBlock from "#brand/blocks/site/section-block.astro";
 import AppMock from "#brand/components/app-mock.astro";
 import CornerRings from "#brand/components/corner-rings.astro";
@@ -46,12 +46,13 @@ const surfacePlace = (i: number, n: number) => {
 };
 const cardPlace = (n: number) =>
   cn(n === 0 ? "lg:col-span-4 lg:col-start-1 lg:row-span-2 lg:row-start-1" : "lg:col-span-1 lg:col-start-4 lg:row-span-2 lg:row-start-1", smPlace(n, n + 1));
-const fit = { phone: "mx-auto max-w-[220px] bg-background", desktop: "mx-auto max-w-[440px] bg-background", web: "mx-auto max-w-[300px] bg-background", terminal: "mx-auto max-w-[300px]" };
+const headId = `${pageId(Astro.locals, "surface-bento")}-title`;
+const fit = { phone: "mx-auto max-w-[220px] rounded-card-inner bg-background", desktop: "mx-auto max-w-[440px] rounded-card-inner bg-background", web: "mx-auto max-w-[300px] rounded-card-inner bg-background", terminal: "mx-auto max-w-[300px] rounded-card-inner" };
 ---
 
-<SectionBlock {...rest} data-slot="surface-bento" class={className}>
+<SectionBlock {...rest} data-slot="surface-bento" aria-labelledby={headId} class={className}>
   <Fragment slot="head">
-    <SectionHead title={title} accent={accent} lede={lede} size={size} />
+    <SectionHead id={headId} title={title} accent={accent} lede={lede} size={size} as="h2" />
   </Fragment>
   <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[repeat(2,minmax(19rem,auto))]">
     {

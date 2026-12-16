@@ -136,7 +136,7 @@
 		data-slot="questionnaire-choice-shortcut"
 		data-shortcut={shortcut ?? undefined}
 		hidden={shortcut === null}
-		class="pointer-events-none ms-auto hidden size-5 shrink-0 translate-y-[--spacing(0.45)] items-center justify-center rounded-control-inner border border-input bg-background font-mono text-xs leading-none font-medium text-muted-foreground shadow-raised group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 group-data-[shortcut]/questionnaire-choice:inline-flex"
+		class="pointer-events-none ms-auto hidden size-5 shrink-0 translate-y-[--spacing(0.45)] items-center justify-center rounded-chip border border-input bg-background font-mono text-xs leading-none font-medium text-muted-foreground shadow-raised group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 group-data-[shortcut]/questionnaire-choice:inline-flex"
 	>
 		{shortcut}
 	</span>

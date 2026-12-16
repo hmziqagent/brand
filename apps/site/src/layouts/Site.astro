@@ -26,17 +26,17 @@ const next = [
 
 <SiteLayout head={{ title, description, noindex, image: ogImage(path) }} path={path} rhythm="flush" mainClassName="pt-16">
   <link slot="head" rel="sitemap" href="/sitemap-index.xml" />
-  <NavBar slot="header" rowClass="h-16" class="fixed inset-x-0 top-0 border-b border-foreground/10 bg-background/40 backdrop-blur-md backdrop-saturate-150" />
+  <NavBar slot="header" rowClass="h-16" class="fixed inset-x-0 top-0 z-40 border-b border-foreground/10 bg-background/40 backdrop-blur-md backdrop-saturate-150" />
 
   <slot />
 
   <Fragment slot="footer">
     {
       closing && (
-        <section class="band-brand relative overflow-hidden py-24 md:py-32">
+        <section aria-labelledby="closing-title" class="band-brand relative overflow-hidden py-24 md:py-32">
           <BandArcs />
           <Container size="wide" class="relative">
-            <SectionHead title="Now make yours." titleClass="max-w-[14em] text-title font-medium text-balance" />
+            <SectionHead id="closing-title" title="Now make yours." titleClass="max-w-[14em] text-title font-medium text-balance" />
             <div class="mt-8 flex flex-wrap gap-3">
               {next.map((n, i) => <ButtonLink href={n.href} size="lg" variant={i === 0 ? undefined : "outline"}>{n.label}</ButtonLink>)}
             </div>

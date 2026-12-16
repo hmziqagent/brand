@@ -553,7 +553,6 @@ export type SiteFooterProps = {
   lede?: string;
   tagline?: string;
   columns?: readonly FooterColumn[];
-  newsletter?: Newsletter | boolean;
   note?: string;
   rss?: string | false;
   maker?: string | false;

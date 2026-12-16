@@ -163,7 +163,7 @@ const customActions = Astro.slots.has("actions");
       banner.dispatchEvent(new CustomEvent(BRAND_EVENTS.ConsentBanner.event, { bubbles: true, detail: { allowed: kinds.filter((kind) => choices[kind]) } }));
     };
 
-    if (readConsent(key) === null) banner.hidden = false;
+    banner.hidden = readConsent(key) !== null;
 
     const onClick = (event: MouseEvent) => {
       const action = (event.target as Element | null)?.closest<HTMLElement>("[data-consent]")?.dataset.consent;

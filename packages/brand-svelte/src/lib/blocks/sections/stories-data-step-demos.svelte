@@ -45,10 +45,10 @@
 
 {#snippet cursor(name: string, ink: string, fill: string, drift: string, place: string)}
 	<span aria-hidden="true" class={cn("absolute inline-flex items-start", `story-drift-${drift}`, place)}>
-		<svg viewBox="0 0 16 16" class={cn("size-4 drop-shadow-[0_1px_2px_color-mix(in_oklab,black_40%,transparent)]", ink)}>
+		<svg viewBox="0 0 16 16" class={cn("size-4 drop-shadow-[0_1px_2px_color-mix(in_oklab,var(--foreground)_40%,transparent)]", ink)}>
 			<path d="M2 1.5 14 7l-5.2 1.6L6.6 14z" fill="currentColor" stroke="var(--background)" stroke-width="1" stroke-linejoin="round" />
 		</svg>
-		<span class={cn("mt-3 -ml-1 rounded-full px-2 py-1 text-xs font-medium whitespace-nowrap text-on-brand", fill)}>{name}</span>
+		<span class={cn("mt-3 -ms-1 rounded-full px-2 py-1 text-xs font-medium whitespace-nowrap text-on-brand", fill)}>{name}</span>
 	</span>
 {/snippet}
 
@@ -56,8 +56,8 @@
 	<div class="w-full max-w-[250px] rounded-overlay bg-background p-2 shadow-overlay ring-1 ring-foreground/12" role="presentation" onpointerenter={() => (hover = true)} onpointerleave={() => (hover = false)}>
 		<p class="px-2 pt-2 pb-1 text-xs font-medium text-muted-foreground">What are we building?</p>
 		{#each asks as a, j (j)}
-			<button type="button" onpointerenter={() => (pick = j)} onfocus={() => (pick = j)} onclick={() => (pick = j)} class={cn("flex w-full items-center gap-3 rounded-control px-2 py-2 text-left text-sm text-foreground transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50", pick === j && "bg-primary text-primary-foreground")}>
-				<a.Icon class="lucide size-4" />{a.label}<kbd class={cn("ml-auto rounded-control px-1 font-mono text-xs ring-1", pick === j ? "ring-primary-foreground/40" : "text-muted-foreground ring-foreground/15")}>{a.key}</kbd>
+			<button type="button" onpointerenter={() => (pick = j)} onfocus={() => (pick = j)} onclick={() => (pick = j)} class={cn("flex w-full items-center gap-3 rounded-card-inner px-2 py-2 text-start text-sm text-foreground transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50", pick === j && "bg-primary text-primary-foreground")}>
+				<a.Icon class="lucide size-4" />{a.label}<kbd class={cn("ms-auto rounded-chip px-1 font-mono text-xs ring-1", pick === j ? "ring-primary-foreground/40" : "text-muted-foreground ring-foreground/15")}>{a.key}</kbd>
 			</button>
 		{/each}
 	</div>
@@ -77,13 +77,13 @@
 				{/each}
 			</ul>
 		</div>
-		<div class="absolute -right-3 bottom-[34%] max-w-[180px] rounded-overlay bg-background p-3 text-xs text-foreground shadow-overlay ring-1 ring-foreground/12">
+		<div class="absolute -end-3 bottom-[34%] max-w-[180px] rounded-overlay bg-background p-3 text-xs text-foreground shadow-overlay ring-1 ring-foreground/12">
 			<p class="font-medium">Dana</p>
 			<p class="text-foreground/85">Can export sit top right?</p>
 			<p class="mt-2 border-t border-foreground/10 pt-2"><span class="font-medium">Sam</span> <span class="text-foreground/85">Moved in build 9.</span></p>
 		</div>
-		{@render cursor("Dana", "text-pink", "bg-pink", "a", "-top-[3%] right-[2%]")}
-		{@render cursor("Sam", "text-teal", "bg-teal", "b", "bottom-[6%] left-[16%]")}
+		{@render cursor("Dana", "text-pink", "bg-pink", "a", "-top-[3%] end-[2%]")}
+		{@render cursor("Sam", "text-teal", "bg-teal", "b", "bottom-[6%] start-[16%]")}
 	</div>
 {:else}
 	<div class="flex w-full items-center gap-4">

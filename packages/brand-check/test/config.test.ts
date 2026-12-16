@@ -277,6 +277,7 @@ describe("scope resolution", () => {
       "labels",
       "scale",
       "scale-names",
+      "radius-nesting",
       "classes",
       "suppressions",
       "kit-shadow",

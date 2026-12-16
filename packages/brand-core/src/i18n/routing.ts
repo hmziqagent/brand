@@ -72,9 +72,12 @@ export function localizedPath(path: string, locale: string, routing: LocaleRouti
   const baseLocale = routing.baseLocale ?? BRAND_BASE_LOCALE;
   const prefixBase = basePrefix(routing.basePath);
   const raw = rooted(path);
+  const [rawRoute, rawSuffix] = splitSuffix(raw);
   const withoutBase =
-    prefixBase && (raw === prefixBase || raw.startsWith(`${prefixBase}/`)) ? raw.slice(prefixBase.length) || "/" : raw;
-  const [route, suffix] = splitSuffix(stripLocale(withoutBase, routing.locales, baseLocale));
+    prefixBase && (rawRoute === prefixBase || rawRoute.startsWith(`${prefixBase}/`))
+      ? rawRoute.slice(prefixBase.length) || "/"
+      : rawRoute;
+  const [route, suffix] = splitSuffix(`${stripLocale(withoutBase, routing.locales, baseLocale)}${rawSuffix}`);
   const prefix = locale === baseLocale ? "" : `/${locale}`;
   const tail = route === "/" ? prefix || "/" : `${prefix}${route}`;
   return `${prefixBase}${tail}${suffix}`;

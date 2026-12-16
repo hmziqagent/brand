@@ -36,7 +36,7 @@ const panels = list.map((f, i) => ({ ...f, lines: tokenize(f.code, f.lang ?? "te
                   id={`${id}-tab-${i}`}
                   aria-selected={i === 0}
                   aria-controls={f.panelId}
-                  class="h-7 rounded-control px-3 text-xs text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground"
+                  class="h-7 rounded-card-inner px-3 text-xs text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-selected:bg-foreground/8 aria-selected:text-foreground"
                 >
                   {f.label}
                 </button>
@@ -45,17 +45,17 @@ const panels = list.map((f, i) => ({ ...f, lines: tokenize(f.code, f.lang ?? "te
           ) : (
             label && <span class="truncate text-xs text-muted-foreground">{label}</span>
           )}
-          {langChip && panels[0].lang && <span class="inline-flex h-5 items-center rounded-control border border-border px-2 py-0 font-mono text-xs text-muted-foreground">{panels[0].lang}</span>}
+          {langChip && panels[0].lang && <span class="inline-flex h-5 items-center rounded-chip border border-border px-2 py-0 font-mono text-xs text-muted-foreground">{panels[0].lang}</span>}
         </div>
-        {copy && <CopyButton text={panels[0].code} />}
+        {copy && <CopyButton text={panels[0].code} class="rounded-card-inner" />}
       </div>
     )
   }
   {
     copy &&
       !bar && (
-        <div class="absolute top-2 end-2 rounded-control bg-background">
-          <CopyButton text={panels[0].code} />
+        <div class="absolute top-2 end-2 rounded-card-inner bg-background">
+          <CopyButton text={panels[0].code} class="rounded-card-inner" />
         </div>
       )
   }

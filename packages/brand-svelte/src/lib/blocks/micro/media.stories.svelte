@@ -92,10 +92,10 @@
 </Story>
 
 <Story name="Image shimmer" asChild>
-	<div class="flex w-72 flex-col gap-3 rounded-card border bg-card p-3">
-		<div class="grid aspect-video place-items-center rounded-card bg-muted"><Image class="lucide size-6 text-muted-foreground/50" /></div>
-		<span class="h-3 w-3/4 rounded-control bg-muted"></span>
-		<span class="h-3 w-1/2 rounded-control bg-muted"></span>
+	<div class="flex w-72 flex-col gap-3 rounded-card border bg-card p-2">
+		<div class="grid aspect-video place-items-center rounded-card-inner bg-muted"><Image class="lucide size-6 text-muted-foreground/50" /></div>
+		<span class="h-3 w-3/4 rounded-card-inner bg-muted"></span>
+		<span class="h-3 w-1/2 rounded-card-inner bg-muted"></span>
 	</div>
 </Story>
 

@@ -44,7 +44,7 @@
 	{#if socialLinks.length}<FooterSocials links={socialLinks} />{/if}{@render endSnippet?.()}
 {/snippet}
 
-<FooterShell data-slot="voxel-footer" class={className} family={family ? { site } : false} {size} {credit} legalAfter={legalAfterSnippet} end={socialLinks.length || endSnippet ? footerEnd : undefined} {...rest}>
+<FooterShell data-slot="voxel-footer" class={className} family={family ? { site } : false} {size} {credit} legal={legalText} legalAfter={legalAfterSnippet} end={socialLinks.length || endSnippet ? footerEnd : undefined} {...rest}>
 	{#snippet top()}
 		<div data-pointer-host class="relative isolate overflow-hidden border-b border-border">
 			<VoxelField size={22} reach={150} lift={72} quiet class="-z-20" />
@@ -66,5 +66,4 @@
 		<p class="max-w-[34ch] text-base">{tagline}</p>
 	{/snippet}
 	{#snippet columns()}<FooterColumns columns={columnList} />{/snippet}
-	{#snippet legal()}{legalText}{/snippet}
 </FooterShell>

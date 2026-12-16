@@ -9,14 +9,14 @@ function sampleFor(rules: Intl.PluralRules, category: Intl.LDMLPluralRule): numb
   return undefined;
 }
 
-function templateOf(text: string, sample: number): string {
-  const digits = String(sample);
-  const at = text.lastIndexOf(digits);
-  if (at === -1) return text;
-  const before = text.charAt(at - 1);
-  const after = text.charAt(at + digits.length);
-  if (/\d/.test(before) || /\d/.test(after)) return text;
-  return text.slice(0, at) + COUNT + text.slice(at + digits.length);
+function templateOf(text: string, sample: number, locale: string): string {
+  const display = formatNumber(sample, locale, { maximumFractionDigits: 0 });
+  const digits = new RegExp(display.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g");
+  return text.replace(digits, (match, offset: number, source: string) => {
+    const before = source.charAt(offset - 1);
+    const after = source.charAt(offset + match.length);
+    return !/\d/.test(before) && !/\d/.test(after) ? COUNT : match;
+  });
 }
 
 export function pluralTemplates(render: (count: number) => string, locale: string): PluralTemplates {
@@ -24,7 +24,7 @@ export function pluralTemplates(render: (count: number) => string, locale: strin
   const out: PluralTemplates = {};
   for (const category of rules.resolvedOptions().pluralCategories) {
     const sample = sampleFor(rules, category);
-    if (sample !== undefined) out[category] = templateOf(render(sample), sample);
+    if (sample !== undefined) out[category] = templateOf(render(sample), sample, locale);
   }
   return out;
 }

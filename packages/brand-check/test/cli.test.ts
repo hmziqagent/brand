@@ -136,7 +136,9 @@ describe("init", () => {
     expect(config).toContain('stylesheet: "src/styles/global.css"');
     expect(config).toContain('name: "repo"');
     expect(config).toContain('enable: ["comments"]');
-    expect(config).toContain('rules: ["colors", "motion", "labels", "scale", "scale-names", "classes", "above-h1"]');
+    expect(config).toContain(
+      'rules: ["colors", "motion", "labels", "scale", "scale-names", "radius-nesting", "classes", "above-h1"]',
+    );
     expect(config).not.toContain('rules: ["colors", "motion", "labels", "scale", "scale-names", "classes", "comments"');
     expect(read(dir, "oxlint.config.ts")).toContain("@hmziqrs/brand-check/oxlint/type-aware");
     expect(JSON.parse(read(dir, ".oxfmtrc.json")).printWidth).toBe(120);

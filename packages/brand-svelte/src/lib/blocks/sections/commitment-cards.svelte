@@ -8,7 +8,7 @@
 	import type { CommitmentCardsProps } from "@hmziqrs/brand-core/props";
 	import type { CommitmentsData } from "$brand/blocks/site/company-types.js";
 
-	let { data, accent = true, class: className, ...rest }: Omit<HTMLAttributes<HTMLElement>, "class" | "title"> & CommitmentCardsProps & { data: CommitmentsData; class?: string } = $props();
+	let { data, accent = true, numbered = true, class: className, ...rest }: Omit<HTMLAttributes<HTMLElement>, "class" | "title"> & CommitmentCardsProps & { data: CommitmentsData; class?: string } = $props();
 </script>
 
 <SectionBlock {...rest} data-slot="commitment-cards" pad="none" title={data.title} layout="stack" class={className}>
@@ -19,10 +19,10 @@
 				{#if lead}<CornerRings seed={data.seed} color="var(--on-brand)" class="-z-10 w-1/2 opacity-60 [&_circle]:[stroke-width:0.5]" />{/if}
 				<span class="flex items-start justify-between gap-3">
 					{#if item.emblem}<Scene kind="emblem" seed={item.n} settings={{ shape: item.emblem }} controls={false} class="-m-4 size-32 shrink-0 sm:size-36" />{:else if item.icon}<IconTile class="size-11 rounded-control"><item.icon class="lucide size-5" /></IconTile>{/if}
-					<span class="text-sm font-medium text-foreground/75 tabular-nums">{item.n}</span>
+					{#if numbered}<span class="text-sm font-medium text-foreground/75 tabular-nums">{item.n}</span>{/if}
 				</span>
 				<h3 class="mt-auto pt-12 text-xl font-medium text-foreground">{item.title}</h3>
-				<p class="mt-3 text-base text-foreground/85">{item.body}</p>
+				{#if item.body}<p class="mt-3 text-base text-foreground/85">{item.body}</p>{/if}
 			</li>
 		{/each}
 	</ol>

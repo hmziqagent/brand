@@ -5,6 +5,7 @@
 	import { cn } from '$brand/brand-utils.js';
 	import Marker from '$brand/components/marker.svelte';
 	import CodeBlock from '$brand/components/code-block.svelte';
+	import NumberedHeading from '$brand/components/numbered-heading.svelte';
 	import RichText from './rich-text.svelte';
 	import { brandSite } from '$brand/site.js';
 
@@ -26,7 +27,7 @@
 		{:else if b[0] === 'ol'}
 			<ol class="flex list-none flex-col gap-3">
 				{#each b[1] as t, j (j)}
-					<li class="grid grid-cols-[1.75rem_minmax(0,1fr)] items-baseline"><span class={cn("text-xs", type.number)}>{String(j + 1).padStart(2, '0')}</span><span><RichText text={t} /></span></li>
+					<li class="grid grid-cols-[1.75rem_minmax(0,1fr)] items-baseline"><NumberedHeading number={j + 1} class={cn('min-w-0 text-xs', type.number)} /><span><RichText text={t} /></span></li>
 				{/each}
 			</ol>
 		{:else if b[0] === 'code'}

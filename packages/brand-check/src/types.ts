@@ -6,6 +6,7 @@ export type SourceRule =
   | "above-h1"
   | "scale"
   | "scale-names"
+  | "radius-nesting"
   | "classes"
   | "comments"
   | "suppressions"

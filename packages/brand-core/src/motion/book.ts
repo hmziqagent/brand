@@ -1,5 +1,3 @@
-import { reducedMotion } from "./canvas.ts";
-
 export const bookSpan = { y: 70, x: 36 } as const;
 
 export const bookRest: readonly [x: number, y: number] = [5, 28];
@@ -31,34 +29,19 @@ export function mountBooks(root: ParentNode = document) {
       rx !== undefined && ry !== undefined && Number.isFinite(rx) && Number.isFinite(ry)
         ? [rx, ry]
         : [bookRest[0], bookRest[1]];
-    let live: { rx: number; ry: number } | null = null;
     const apply = () => {
-      const pose = bookPose(live, host.getAttribute("aria-pressed") === "true", resting);
+      const pose = bookPose(null, host.getAttribute("aria-pressed") === "true", resting);
       cube.style.transform = `rotateX(${pose.x}deg) rotateY(${pose.y}deg)`;
       if (shadow) shadow.style.transform = `translateX(${pose.shadowX}%) scaleX(${pose.shadowScale})`;
-    };
-    const move = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse" || reducedMotion()) return;
-      const r = host.getBoundingClientRect();
-      live = bookTilt((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
-      apply();
-    };
-    const leave = () => {
-      live = null;
-      apply();
     };
     const flip = () => {
       host.setAttribute("aria-pressed", String(host.getAttribute("aria-pressed") !== "true"));
       apply();
     };
-    host.addEventListener("pointermove", move);
-    host.addEventListener("pointerleave", leave);
     host.addEventListener("click", flip);
     new MutationObserver(apply).observe(host, { attributes: true, attributeFilter: ["aria-pressed"] });
     apply();
     stops.push(() => {
-      host.removeEventListener("pointermove", move);
-      host.removeEventListener("pointerleave", leave);
       host.removeEventListener("click", flip);
     });
   }

@@ -35,5 +35,5 @@
 <div {...rest} data-slot="docs-search" class={cn("flex h-9 min-w-56 items-center gap-2 rounded-control border border-input pe-2 ps-3 text-sm transition-colors focus-within:border-foreground/30", className)}>
 	<Search class="lucide size-3.75 shrink-0 text-muted-foreground" />
 	<input bind:this={field} type="search" aria-label={text} placeholder={text} {value} oninput={input} class="w-full bg-transparent text-foreground outline-none placeholder:text-muted-foreground" />
-	{#if hotkey}<kbd class="ms-auto hidden h-5 shrink-0 items-center rounded-control border px-2 py-0 font-sans text-xs text-muted-foreground lg:inline-flex">⌘K</kbd>{/if}
+	{#if hotkey}<kbd class="ms-auto hidden h-5 shrink-0 items-center rounded-chip border px-2 py-0 font-sans text-xs text-muted-foreground lg:inline-flex">⌘K</kbd>{/if}
 </div>

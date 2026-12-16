@@ -21,7 +21,7 @@ const { name, treatment = "dot", role, line, socials = [], labels, class: classN
 const socialsLabel = labels?.socials ?? brandkit_kit_footer_socials();
 ---
 
-<HeroShell data-slot="personal-hero" {...rest} align="center" scrim={false} class={cn("flex min-h-[min(84svh,760px)] flex-col items-center justify-center px-4 py-24 sm:px-8", className)}>
+<HeroShell data-slot="personal-hero" {...rest} align="center" scrim={false} class={cn("flex min-h-[min(84svh,760px)] flex-col items-center justify-center py-24", className)}>
   <Fragment slot="stage"><slot name="stage" /></Fragment>
   <Fragment slot="heading">
     <h1 class="w-full">

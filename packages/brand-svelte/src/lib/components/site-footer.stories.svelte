@@ -17,7 +17,7 @@
 </script>
 
 <Story name="Columns" asChild>
-	<SiteFooter site="freeoxide" tagline="Free Rust tools, finished before they ship." {columns} newsletter github="#" x="#" />
+	<SiteFooter site="freeoxide" tagline="Free Rust tools, finished before they ship." {columns} github="#" x="#" />
 </Story>
 
 <Story name="Simple" asChild>

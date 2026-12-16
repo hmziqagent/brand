@@ -161,7 +161,7 @@
 	>
 		<Icon class={cn("lucide size-5 shrink-0", d.iconClass)} aria-hidden="true" />
 		{@render titleLine()}
-		{#if description}{@render descriptionLine()}{/if}
+		{@render descriptionLine()}
 		{#if onRetry || retry}
 			<Button type="button" variant="link" size="sm" class="h-auto p-0" onclick={runRetry} disabled={pending}>
 				<span data-retry-idle class={pending ? "hidden" : undefined}>{text.retry}</span>

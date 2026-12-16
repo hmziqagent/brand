@@ -3,7 +3,7 @@
 - **Date:** 2026-12-14
 - **Kit version audited:** 0.2.7 (the working tree, including the uncommitted SettingRow fix)
 - **Revised:** 2026-12-15, to build on [I18N_PLAN.md](I18N_PLAN.md). Where the two differ, I18N_PLAN wins.
-- **Status:** The audit is done. Implementation waits on the decisions in [section 10](#10-decisions-needed) and, from step 3 on, on I18N_PLAN Phases 0 to 2 ([step 2](#step-2-wait-for-the-i18n-foundation)).
+- **Status:** The audit is done and steps 0 to 8 are implemented on this branch for 0.3.0. Consumer-side adoption (I18N_PLAN Phase 7 and Easyquran) happens in the consumer repos.
 
 ## Contents
 

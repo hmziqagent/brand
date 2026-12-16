@@ -103,7 +103,9 @@ export const brandScale: Record<TokenKind, string[]> = {
   leading: ["leading-none"],
   tracking: [],
   family: ["sans", "heading", "mono"].map((s) => "font-" + s),
-  radius: ["button", "control", "card", "overlay", "pill"].map((s) => "rounded-" + s),
+  radius: ["button", "control", "control-inner", "chip", "card", "card-inner", "overlay", "overlay-inner", "pill"].map(
+    (s) => "rounded-" + s,
+  ),
   shadow: ["none", "raised", "overlay"].map((s) => "shadow-" + s),
   spacing: spacingSteps,
 };
@@ -688,7 +690,7 @@ function radiusVerdict({ token, file, allow, off, paren, bracket }: JudgeInput):
   if (
     bracket !== undefined &&
     (/^(?:inherit|[\d.]+%|[\d.]+em)$/.test(bracket) ||
-      /var\(--radius-(?:button|control|card|overlay|pill)\)/.test(bracket))
+      /var\(--radius-(?:button|control|control-inner|chip|card|card-inner|overlay|overlay-inner|pill)\)/.test(bracket))
   )
     return allow("geometry");
   return off;

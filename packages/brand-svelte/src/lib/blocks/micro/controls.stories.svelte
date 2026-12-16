@@ -81,7 +81,7 @@
 <Story name="Tab bar" asChild>
 	<nav class="flex gap-1 rounded-card border bg-card p-2">
 		{#each [["home", House], ["explore", Compass], ["alerts", Bell], ["me", User]] as const as [id, Icon] (id)}
-			<button onclick={() => (tab = id)} aria-label={id} class="flex items-center gap-2 rounded-card px-4 py-2 text-sm capitalize {tab === id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted'}">
+			<button onclick={() => (tab = id)} aria-label={id} class="flex items-center gap-2 rounded-card-inner px-4 py-2 text-sm capitalize {tab === id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted'}">
 				<Icon class="lucide size-4" />{#if tab === id}{id}{/if}
 			</button>
 		{/each}
@@ -95,7 +95,7 @@
 				aria-label={id}
 				aria-pressed={marks.includes(id)}
 				onclick={() => (marks = marks.includes(id) ? marks.filter((m) => m !== id) : [...marks, id])}
-				class="grid size-8 place-items-center rounded-control {marks.includes(id) ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted/60'}"
+				class="grid size-8 place-items-center rounded-control-inner {marks.includes(id) ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted/60'}"
 			><Icon class="lucide size-4" /></button>
 		{/each}
 	</div>
@@ -147,7 +147,7 @@
 	<div class="w-64 rounded-card border bg-card p-2 text-sm">
 		{#each ["Ada", "Grace", "Linus", "Margaret"] as name (name)}
 			{@const on = picked.includes(name)}
-			<button onclick={() => (picked = on ? picked.filter((p) => p !== name) : [...picked, name])} class="flex w-full items-center gap-3 rounded-control px-2 py-2 {on ? 'bg-muted' : 'hover:bg-muted/60'}">
+			<button onclick={() => (picked = on ? picked.filter((p) => p !== name) : [...picked, name])} class="flex w-full items-center gap-3 rounded-card-inner px-2 py-2 {on ? 'bg-muted' : 'hover:bg-muted/60'}">
 				<span class="grid size-6 place-items-center rounded-full bg-primary/20 text-xs font-semibold text-brand-ink">{name[0]}</span>
 				<span class="flex-1 text-left">{name}</span>
 				{#if on}<Check class="lucide size-4 text-brand-ink" />{/if}

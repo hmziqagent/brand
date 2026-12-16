@@ -15,10 +15,11 @@ const messages = {
   lockedToken: "locked brand scale token; keep the values from @hmziqrs/brand-core/system.css",
   family:
     "font is font-sans, font-heading or font-mono (code only), and weight font-normal, font-medium or font-semibold",
-  radius: "radius is a role: rounded-button, -control, -control-inner, -card, -overlay, -pill or -none",
+  radius:
+    "radius is a role: rounded-button, -control, -control-inner, -chip, -card, -card-inner, -overlay, -overlay-inner, -pill or -none",
   shadow: "shadow is shadow-none, shadow-raised or shadow-overlay",
   names:
-    "stock radius or shadow name; use the role (rounded-button, -control, -card, -overlay, -pill; shadow-raised, -overlay)",
+    "stock radius or shadow name; use the role (rounded-button, -control, -control-inner, -chip, -card, -card-inner, -overlay, -overlay-inner, -pill; shadow-raised, -overlay)",
 };
 
 const rhythm = "p|px|py|ps|pe|pt|pr|pb|pl|m|mx|my|ms|me|mt|mr|mb|ml|gap|gap-x|gap-y|space-x|space-y";
@@ -41,7 +42,7 @@ const font =
   /^font-(?!stretch-|features-|(?:family|size|weight|style|variant|kerning|synthesis|display|optical-sizing|feature-settings|variation-settings)$)[\w[(]/;
 const brandFont = /^font-(?:normal|medium|semibold|sans|heading|mono)$/;
 const radiusRole = new RegExp(
-  `^rounded${side}-(?:button|control|control-inner|card|overlay|pill|none|full|\\(--[\\w-]+\\))$`,
+  `^rounded${side}-(?:button|control|control-inner|chip|card|card-inner|overlay|overlay-inner|pill|none|full|\\(--[\\w-]+\\))$`,
 );
 const roundedAny = new RegExp(`^rounded${side}-[\\w[(]`);
 const shadowRole = /^shadow-(?:none|raised|overlay)$/;
@@ -51,7 +52,7 @@ const arbitraryRadius = new RegExp(`^rounded${side}-\\[(.+)\\]$`);
 const namedRadius = new RegExp(`^rounded${side}-(?:xs|sm|md|lg|xl|2xl|3xl|4xl)$`);
 const namedShadow = /^shadow-(?:2xs|xs|sm|md|lg|xl|2xl)$/;
 const shapeProperty = /^\[(border-radius|box-shadow):(.+)\]$/;
-const roleRadius = /var\(--radius-(?:button|control|control-inner|card|overlay|pill)\)/;
+const roleRadius = /var\(--radius-(?:button|control|control-inner|chip|card|card-inner|overlay|overlay-inner|pill)\)/;
 const stockRadius = /var\(--radius-(?:xs|sm|md|lg|xl|2xl|3xl|4xl)\)/;
 
 const looksLikeClasses = (text: string) => {
@@ -143,7 +144,7 @@ function radiusPasses(value: string) {
     .every(
       (part) =>
         /^(?:0|inherit|initial|unset|9999px|999px|[\d.]+(?:%|em|cqw|cqi|cqh))$/.test(part) ||
-        /^var\(--radius-(?:button|control|card|overlay|pill)\)$/.test(part),
+        /^var\(--radius-(?:button|control|control-inner|chip|card|card-inner|overlay|overlay-inner|pill)\)$/.test(part),
     );
 }
 
@@ -213,7 +214,7 @@ function scanCssBlocks(file: string, source: string, text: string, css: boolean)
 
 const isSystemCss = (file: string) => /brand-core[/\\]system\.css$/.test(file);
 const lockedToken =
-  /(?<![\w-])(--(?:text-(?:xs|sm|base|lg|xl|[2-9]xl|code|body|lede|section|headline|title|figure|display)|radius-(?:button|control|card|overlay|pill)))\s*:\s*([^;{}]+)/g;
+  /(?<![\w-])(--(?:text-(?:xs|sm|base|lg|xl|[2-9]xl|code|body|lede|section|headline|title|figure|display)|radius-(?:button|control|control-inner|chip|card|card-inner|overlay|overlay-inner|pill)))\s*:\s*([^;{}]+)/g;
 
 function scanLockedTokens(file: string, source: string, at: number, body: string): Finding[] {
   if (isSystemCss(file)) return [];

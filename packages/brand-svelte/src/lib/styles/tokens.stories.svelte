@@ -19,7 +19,7 @@
 	type Token = { name: string; value: string }
 	type Swatch = { name: string; colors: Record<string, string> }
 
-	const radius: Token[] = ['button', 'control', 'card', 'overlay', 'pill'].map((name) => ({ name, value: `--radius-${name}` }))
+	const radius: Token[] = ['button', 'control', 'control-inner', 'chip', 'card', 'card-inner', 'overlay', 'overlay-inner', 'pill'].map((name) => ({ name, value: `--radius-${name}` }))
 
 	const shadow: Token[] = ['raised', 'overlay'].map((name) => ({ name, value: `--shadow-${name}` }))
 

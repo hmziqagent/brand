@@ -1,5 +1,6 @@
 ---
 import Container from "#brand/blocks/site/container.astro";
+import Segmented from "#brand/components/segmented.astro";
 import { type } from "@hmziqrs/brand-core/recipes";
 import PageHero from "../../components/page/page-hero.astro";
 import PageSection from "../../components/page/page-section.astro";
@@ -15,7 +16,7 @@ const kinds: { kind: TokenKind; name: string; rule: string; specimen: string; sp
   { kind: "leading", name: "Line height", rule: "Line height comes from the type style; the one utility is for glyph boxes.", specimen: "The quick brown fox jumps over the lazy dog, then runs back across the field and does it again.", specimenClass: "max-w-[22em] text-base" },
   { kind: "tracking", name: "Letter spacing", rule: "No utilities; letter spacing comes from the type style.", specimen: "Aa The quick brown fox", specimenClass: "text-xl" },
   { kind: "family", name: "Families", rule: "3 families; mono is for code only.", specimen: "Aa The quick brown fox 0123", specimenClass: "text-xl" },
-  { kind: "radius", name: "Corners", rule: "5 corner radii, named by role.", specimen: "", specimenClass: "", swatch: "box" },
+  { kind: "radius", name: "Corners", rule: "Corner radii named by role, with concentric inner roles.", specimen: "", specimenClass: "", swatch: "box" },
   { kind: "shadow", name: "Shadows", rule: "3 shadows.", specimen: "", specimenClass: "", swatch: "box" },
   { kind: "spacing", name: "Spacing", rule: "11 spacing steps for padding, margin and gap.", specimen: "", specimenClass: "", swatch: "bar" },
 ];
@@ -57,29 +58,13 @@ const scopes = [
 ---
 
 <Site title="Tokens in use" description="Every type style, weight, line height, family, corner, shadow and spacing step the kits use, with where each one is used." closing={false} noindex>
-  <PageHero
-    title="Every token in use."
-    lede={`${usage.totals.elements} elements with token classes across ${usage.totals.files} files, read live from the working tree. ${usage.totals.off} off the scale.`}
-  />
+  <PageHero title="Every token in use." />
   <div data-type-tokens data-scope="all" class="group/scope pb-16 md:pb-24">
     <Container size="wide">
       <div class="flex flex-col gap-6">
         <div class="flex flex-wrap items-center gap-3">
           <span class={type.label}>Show uses in</span>
-          <div class="inline-flex rounded-full p-1 ring-1 ring-foreground/10">
-            {
-              scopes.map((scope) => (
-                <button
-                  type="button"
-                  data-scope-pick={scope.id}
-                  aria-pressed={scope.id === "all" ? "true" : "false"}
-                  class="rounded-full px-4 py-1 text-sm text-muted-foreground hover:text-foreground aria-pressed:bg-muted aria-pressed:text-foreground"
-                >
-                  {scope.label}
-                </button>
-              ))
-            }
-          </div>
+          <Segmented label="Show uses in" value="all" options={scopes.map((scope) => ({ value: scope.id, label: scope.label }))} />
         </div>
         <ul data-token-summary class="grid grid-cols-2 gap-px overflow-hidden rounded-card bg-border ring-1 ring-border sm:grid-cols-3">
           {
@@ -97,7 +82,7 @@ const scopes = [
             <a href="#combos" class="flex h-full flex-col gap-1 p-4 hover:bg-muted">
               <span class={type.label}>Combinations</span>
               <span class="text-lg font-medium"><span class="tabular-nums text-muted-foreground">{usage.combos.length}</span> distinct</span>
-              <span class={type.small}>Size, weight, line height and spacing together</span>
+              <span class={type.small}>Size, weight, line height and letter spacing together</span>
             </a>
           </li>
         </ul>
@@ -171,15 +156,10 @@ const scopes = [
   onPage(() => {
     const root = document.querySelector<HTMLElement>("[data-type-tokens]");
     if (!root) return;
-    const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-scope-pick]")];
     const pick = (event: Event): void => {
-      const chosen = (event.currentTarget as HTMLButtonElement).dataset.scopePick ?? "all";
-      root.dataset.scope = chosen;
-      for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.scopePick === chosen));
+      root.dataset.scope = (event as CustomEvent<{ value?: string }>).detail?.value ?? "all";
     };
-    for (const button of buttons) button.addEventListener("click", pick);
-    return () => {
-      for (const button of buttons) button.removeEventListener("click", pick);
-    };
+    document.addEventListener("segmented-change", pick);
+    return () => document.removeEventListener("segmented-change", pick);
   });
 </script>

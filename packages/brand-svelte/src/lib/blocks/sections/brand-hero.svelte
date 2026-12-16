@@ -35,7 +35,7 @@
 </script>
 
 {#snippet body()}
-	<p class={cn("text-lede text-pretty text-foreground", center ? "mx-auto max-w-[40rem]" : "max-w-[36rem]")}>{lede}</p>
+	{#if lede}<p class={cn("text-lede text-pretty text-foreground", center ? "mx-auto max-w-[40rem]" : "max-w-[36rem]")}>{lede}</p>{/if}
 	{#if actions}<div class={cn("mt-8 flex flex-wrap gap-3", center && "justify-center")}>{@render actions()}</div>{/if}
 {/snippet}
 {#snippet headingBlock()}
@@ -52,9 +52,9 @@
 		/>{/if}
 {/snippet}
 {#snippet ledeBlock()}
-	{#if panel}
+	{#if panel && (lede || actions)}
 		<Glass variant="smoke" class={cn("mt-6 rounded-card p-6 sm:p-8", center ? "mx-auto max-w-[44rem]" : "max-w-[40rem]")}>{@render body()}</Glass>
-	{:else}
+	{:else if lede || actions}
 		<div class="mt-2">{@render body()}</div>
 	{/if}
 {/snippet}

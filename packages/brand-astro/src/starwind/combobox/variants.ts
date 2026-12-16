@@ -72,7 +72,7 @@ export const comboboxInputGroup = tv({
 
 export const comboboxItem = tv({
   base: [
-    "data-highlighted:bg-accent data-highlighted:text-accent-foreground focus:bg-accent focus:text-accent-foreground relative flex w-full cursor-default items-center gap-2 rounded-control py-2 pe-8 ps-2 outline-none select-none",
+    "data-highlighted:bg-accent data-highlighted:text-accent-foreground focus:bg-accent focus:text-accent-foreground relative flex w-full cursor-default items-center gap-2 rounded-overlay-inner py-2 pe-8 ps-2 outline-none select-none",
     "data-disabled:pointer-events-none data-disabled:opacity-50",
     "group/combobox-item [&>svg]:size-4 [&>svg]:shrink-0",
   ],

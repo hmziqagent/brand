@@ -35,7 +35,7 @@ const hint = hintProp ?? labels?.hint ?? brandkit_kit_glyph_footer_hint();
     <p class="max-w-[38ch] text-base">{tagline}</p>
   </Fragment>
   <Fragment slot="columns"><FooterColumns columns={columns} /></Fragment>
-  <Fragment slot="legal">{legal}</Fragment>
+  {legal?.trim() && <Fragment slot="legal">{legal}</Fragment>}
   {Astro.slots.has("legalAfter") && <Fragment slot="legalAfter"><slot name="legalAfter" /></Fragment>}
   {(socials.length > 0 || Astro.slots.has("end")) && <Fragment slot="end">{socials.length > 0 && <FooterSocials socials={toSocials(socials)} />}<slot name="end" /></Fragment>}
 </FooterShell>

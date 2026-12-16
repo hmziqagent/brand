@@ -8,8 +8,9 @@ import type { Props as SiteHeadProps } from "#brand/blocks/site/site-head.astro"
 import { site } from "#brand/site.ts";
 import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
 import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
-import { announcement, install } from "../lib/example";
+import { announcement, footerCopy, install } from "../lib/example";
 import { latest } from "../lib/release";
+import { brandkit_kit_changelog_latest_release } from "$paraglide/messages/brandkit_kit_changelog_latest_release.js";
 
 interface Props {
   head: SiteHeadProps;
@@ -25,10 +26,12 @@ const footerColumns = site.footer.columns.map((col) => ({
   ...col,
   links: col.links.map((item) => ({ ...item, href: go(item.href) })),
 }));
+const localizedAnnouncement = { ...announcement, href: go(announcement.href) };
+const localizedPathname = locals.originalPathname ?? Astro.url.pathname;
 ---
 
-<SiteLayout head={{ ...head, canonical: false }} path={locals.originalPathname ?? Astro.url.pathname} rhythm="flush" nav={{ href: go("/"), links: navLinks, cta: site.cta ? { ...site.cta, href: go(site.cta.href) } : undefined, announcement, sticky: true }}>
-  <LocalizedHead slot="head" path={pagePath} />
+<SiteLayout head={{ ...head, canonical: false }} path={localizedPathname} rhythm="flush" nav={{ href: go("/"), links: navLinks, cta: site.cta ? { ...site.cta, href: go(site.cta.href) } : undefined, announcement: localizedAnnouncement, sticky: true }}>
+  <LocalizedHead slot="head" path={localizedPathname} />
   <LocaleSwitcher slot="nav-end" path={pagePath} />
   <slot />
   <HeatFooter
@@ -39,9 +42,9 @@ const footerColumns = site.footer.columns.map((col) => ({
     tagline={site.tagline ?? ""}
     columns={footerColumns}
     command={install}
-    status={latest ? { label: `Latest release ${latest.v}`, href: go("/changelog") } : undefined}
+    status={latest ? { label: `${brandkit_kit_changelog_latest_release()} ${latest.v}`, href: go("/changelog") } : undefined}
     socials={site.socials}
-    legal={`${site.legal} MIT licensed.`}
-    aside="Example footer"
+    legal={`${site.legal} ${footerCopy.license}`}
+    aside={footerCopy.aside}
   />
 </SiteLayout>

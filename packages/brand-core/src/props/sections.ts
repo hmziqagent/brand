@@ -24,7 +24,7 @@ export type AccentTitleProps = {
 export type BrandHeroProps = {
   title: string;
   accent?: string;
-  lede: string;
+  lede?: string;
   align?: "start" | "center" | "left";
   panel?: boolean;
   scrim?: boolean;
@@ -61,14 +61,8 @@ export type LivePagesLabels = {
   livePreviews: string;
   examplesLabel: string;
   bentoHeading: string;
-  overviewLede: string;
-  detailLede: string;
-  overviewNote: string;
-  detailNote: string;
   overviewSummary: string;
   detailSummary: string;
-  overviewHelp: string;
-  detailHelp: string;
 };
 
 export type LivePagesProps = {
@@ -246,6 +240,7 @@ export type ProjectsSectionProps = {
 export type CommitmentCardsProps = {
   data: CommitmentsData;
   accent?: boolean;
+  numbered?: boolean;
 };
 
 export type PersonalHeroProps = {

@@ -7,8 +7,7 @@
 	const page = $derived(data.site.pages[data.site.start]);
 </script>
 
-<SiteHead
-	site="svelte-app"
+<SiteHead theme={false}
 	title={`${page.title} · svelte-app docs`}
 	description={page.desc ?? 'Example docs page.'}
 	url={`https://example.com/docs/${page.key}`}

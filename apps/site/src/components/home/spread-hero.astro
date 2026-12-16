@@ -31,7 +31,7 @@ const cards = [
   <script is:inline>
     document.documentElement.classList.add('ha-js');
   </script>
-  <div class="ha-stage sticky top-0 flex h-svh min-h-[40rem] flex-col overflow-hidden pt-16">
+  <div class="ha-stage sticky top-0 flex min-h-svh flex-col overflow-hidden pt-16">
     <canvas
       data-rust-canvas
       aria-hidden="true"
@@ -39,7 +39,7 @@ const cards = [
     ></canvas>
     <div
       data-rust
-      class="ha-rings pointer-events-none absolute top-16 right-0 hidden w-[22rem] xl:block"
+      class="ha-rings pointer-events-none absolute top-16 end-0 hidden w-[22rem] xl:block"
       aria-hidden="true"
     >
       <Rings seed="hmziq" class="h-auto w-full" />
@@ -58,9 +58,6 @@ const cards = [
           .
         </span>
       </h1>
-      <p data-rust class="ha-lede mt-6 max-w-[36rem] text-lede text-pretty">
-        brand is the design kit my AI agents build my sites with.
-      </p>
       <div class="mt-8 flex flex-wrap justify-center gap-3">
         <ButtonLink data-rust href="/recipe/" size="lg" class="ha-go">
           Read the recipe
@@ -78,7 +75,7 @@ const cards = [
           Read my rules
         </ButtonLink>
       </div>
-      <ul class="mt-16 grid w-full max-w-[60rem] gap-3 text-left sm:grid-cols-3 lg:gap-6">
+      <ul class="mt-16 grid w-full max-w-[60rem] gap-3 text-start sm:grid-cols-3 lg:gap-6">
         {cards.map((card) => (
           <li
             data-rust
@@ -111,7 +108,6 @@ const cards = [
   .ha-card,
   .ha-rings,
   .ha-word,
-  .ha-lede,
   .ha-go,
   .ha-alt {
     transition:
@@ -184,7 +180,6 @@ const cards = [
   }
 
   :global(.ha-js) .ha-title:not([data-stage='2'], [data-stage='3']),
-  :global(.ha-js) .ha-lede:not([data-stage='2'], [data-stage='3']),
   :global(.ha-js) .ha-card:not([data-stage='2'], [data-stage='3']),
   :global(.ha-js) .ha-go:not([data-stage='2'], [data-stage='3']),
   :global(.ha-js) .ha-alt:not([data-stage='2'], [data-stage='3']) {
@@ -204,11 +199,6 @@ const cards = [
     background-image: linear-gradient(90deg, var(--purple), var(--pink));
     background-clip: text;
     color: transparent;
-  }
-
-  :global(.ha-js)
-    .ha-lede:not([data-stage='1'], [data-stage='2'], [data-stage='3']) {
-    color: color-mix(in oklab, var(--foreground) 78%, var(--purple));
   }
 
   :global(.ha-js)
@@ -262,7 +252,6 @@ const cards = [
     .ha-card,
     .ha-rings,
     .ha-word,
-    .ha-lede,
     .ha-go,
     .ha-alt {
       transition: none;

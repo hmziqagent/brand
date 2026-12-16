@@ -2,14 +2,13 @@
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
 	import type { SiteFooterProps } from "@hmziqrs/brand-core/props";
-	import type { Newsletter, Social } from "@hmziqrs/brand-core/vocabulary";
+	import type { Social } from "@hmziqrs/brand-core/vocabulary";
 	import { focusRing, signatureSize, type as typeRole } from "@hmziqrs/brand-core/recipes";
 	import { cn } from "$brand/brand-utils.js";
 	import { SIGNATURE_CLASS } from "@hmziqrs/brand-core/logo";
 	import { brandSite } from "$brand/site.js";
 	import { brandkit_kit_footer_follow_rss } from "$paraglide/messages/brandkit_kit_footer_follow_rss.js";
 	import { footerLink, linkSegments } from "./footer-ui.js";
-	import NewsletterForm from "./newsletter-form.svelte";
 	import Container from "$brand/blocks/site/container.svelte";
 	import DiagonalHatch from "./diagonal-hatch.svelte";
 	import FooterShell from "./footer-shell.svelte";
@@ -37,7 +36,6 @@
 		lede: ledeProp,
 		tagline: taglineProp,
 		columns: columnsProp,
-		newsletter: newsletterProp,
 		note: noteProp,
 		rss: rssProp,
 		maker: makerProp,
@@ -72,23 +70,16 @@
 				links: col.links.map((l) => ({ ...l, href: config.link(l.href), external: l.external ?? config.isExternal(l.href) })),
 			})),
 	);
-	const fromConfig = $derived(
-		config.newsletter ? { ...config.newsletter, action: config.link(config.newsletter.action), page: config.newsletter.page ? config.link(config.newsletter.page) : undefined } : undefined,
-	);
-	const news = $derived(
-		newsletterProp === false || newsletterProp === undefined ? undefined : newsletterProp === true ? (fromConfig ?? ({ action: config.link("/newsletter"), method: "get", mode: "form" } satisfies Newsletter as Newsletter)) : newsletterProp,
-	);
-	const form = $derived(news && (news.page ? ({ action: news.page, method: "get", mode: "form" } satisfies Newsletter as Newsletter) : news));
 	const legacy: Social[] = $derived([...(github ? [{ platform: "github" as const, href: github }] : []), ...(x ? [{ platform: "x" as const, href: x }] : [])]);
 	const socials: readonly Social[] = $derived(
 		socialsProp ?? (legacy.length ? legacy : config.socials.map((s) => ({ ...s, href: config.link(s.href) }))),
 	);
-	const note = $derived(noteProp ?? news?.note);
+	const note = $derived(noteProp);
 	const feedRss = $derived(config.feeds.rss ? config.link(config.feeds.rss) : undefined);
 	const rssInLinks = $derived(
 		Boolean(feedRss && (socials.some((s) => s.platform === "rss") || columnList.some((c) => c.links.some((l) => l.href === feedRss)))),
 	);
-	const rss = $derived(rssProp === false ? undefined : (rssProp ?? news?.rss ?? (rssInLinks ? undefined : feedRss)));
+	const rss = $derived(rssProp === false ? undefined : (rssProp ?? (rssInLinks ? undefined : feedRss)));
 	const followSegments = $derived(
 		labels?.followRss ? [{ text: labels.followRss, link: true }] : linkSegments(brandkit_kit_footer_follow_rss.parts()),
 	);
@@ -109,6 +100,8 @@
 	family={full && family ? { site: siteAlias } : false}
 	{size}
 	{credit}
+	legal={legalProp}
+	legalAfter={legalAfterProp}
 	stage={stageProp || calm ? stageContent : undefined}
 	class={className}
 	{...rest}
@@ -116,8 +109,7 @@
 	{#snippet brand()}
 		<FooterBrand site={wordmark} maker={calm ? maker : undefined} {href} />
 		{#if full && lede}<p class={cn(typeRole.body, "text-sm text-muted-foreground")}>{lede}</p>{/if}
-		{#if full && form}<NewsletterForm config={form} variant="inline" uid={`${config.id}-footer-newsletter`} />{/if}
-		{#if full && form && (note || rss)}
+		{#if full && (note || rss)}
 			<p class="text-sm text-muted-foreground">
 				{note}
 				{#if rss}{note ? " " : ""}{#each followSegments as s, i (i)}{#if s.link}<a href={rss} class={cn(footerLink, "decoration-foreground/40")}>{s.text}</a>{:else}{s.text}{/if}{/each}{/if}
@@ -136,15 +128,13 @@
 			<FooterColumns columns={columnList} />
 		{/if}
 	{/snippet}
-	{#snippet legal()}{#if typeof legalProp === "string"}{legalProp}{:else if legalProp}{@render legalProp()}{/if}{/snippet}
-	{#snippet legalAfter()}{@render legalAfterProp?.()}{/snippet}
 	{#snippet end()}
 		<FooterSocials {socials} />
 		{#if edit}<a href={edit.href} class={footerLink}>{edit.label}</a>{/if}
 		{@render endProp?.()}
 	{/snippet}
 	{#if full && signature}
-		<Container {size}>
+		<Container {size} class="mt-12">
 			<div class="@container overflow-hidden border-t border-border pt-12">
 				<Wordmark name={signature} class={SIGNATURE_CLASS} style={{ fontSize: signatureSize(signature) }} />
 			</div>

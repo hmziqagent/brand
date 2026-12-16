@@ -66,7 +66,7 @@
 	data-slot="personal-hero"
 	align="center"
 	scrim={false}
-	class={cn("flex min-h-[min(84svh,760px)] flex-col items-center justify-center px-4 py-24 sm:px-8", className)}
+	class={cn("flex min-h-[min(84svh,760px)] flex-col items-center justify-center py-24", className)}
 	{stage}
 	heading={headingBlock}
 	lede={ledeBlock}

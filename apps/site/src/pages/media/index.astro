@@ -20,9 +20,9 @@ const marks = [
 ---
 
 <Site title="Media assets" description="The live motion graphics, logos and link images behind every hmziq video.">
-  <PageHero title="The raw files for every video." lede="Live graphics, built like the rest of this site. Open one, record it at any size, and cut it into a video." />
+  <PageHero title="The raw files for every video." />
   <div class="pb-16 md:pb-24">
-    <PageSection title="Motion" lede="Add ?t=2 to a raw file's address to hold it at two seconds." layout="stack">
+    <PageSection title="Motion" layout="stack">
       <div class="grid items-start gap-6 lg:grid-cols-[1fr_17rem]">
         <figure class="min-w-0" data-asset>
           <div class="overflow-hidden rounded-card ring-1 ring-foreground/10" data-stage><Splash layout="wide" /></div>
@@ -79,7 +79,7 @@ const marks = [
       </div>
     </PageSection>
 
-    <PageSection title="Link image" lede="Made with the blog's signed card. Every page has its own, 1200 by 630. This is the home page's." layout="stack">
+    <PageSection title="Link image" layout="stack">
       <a href="/og.png" download class="group block max-w-3xl" aria-label="Download the link image">
         <img src="/og.png" alt="" width="1200" height="630" loading="lazy" class="h-auto w-full rounded-card ring-1 ring-foreground/10 group-hover:ring-primary/50" />
       </a>

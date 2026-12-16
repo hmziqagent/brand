@@ -6,6 +6,7 @@ import { cn } from "#brand/brand-utils.ts";
 import { site } from "#brand/site.ts";
 import Marker from "#brand/components/marker.astro";
 import CodeBlock from "#brand/components/code-block.astro";
+import NumberedHeading from "#brand/components/numbered-heading.astro";
 import RichText from "./rich-text.astro";
 
 interface Props extends RichBlocksProps, Omit<HTMLAttributes<"div">, keyof RichBlocksProps | "class"> {
@@ -35,7 +36,7 @@ const { blocks, class: className, ...rest } = Astro.props;
         <ol class="flex list-none flex-col gap-3">
           {b[1].map((t, j) => (
             <li class="grid grid-cols-[1.75rem_minmax(0,1fr)] items-baseline">
-              <span class={cn("text-xs", recipes.type.number)}>{String(j + 1).padStart(2, "0")}</span>
+              <NumberedHeading number={j + 1} class={cn("min-w-0 text-xs", recipes.type.number)} />
               <span>
                 <RichText text={t} />
               </span>

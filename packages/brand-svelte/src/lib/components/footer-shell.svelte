@@ -28,8 +28,8 @@
 			top?: Snippet;
 			brand?: Snippet;
 			columns?: Snippet;
-			legal?: Snippet;
-			legalAfter?: Snippet;
+			legal?: string | Snippet;
+			legalAfter?: string | Snippet;
 			end?: Snippet;
 			children?: Snippet;
 		} = $props();
@@ -50,7 +50,7 @@
 		{#if family}<FooterFamily {...familyProps} class="border-t border-border pt-8" />{/if}
 	</Container>
 	{@render children?.()}
-	<Container {size} class="pb-12">
+	<Container {size} class="mt-12 pb-12">
 		<FooterBottom {credit} {legal} {legalAfter} {end} />
 	</Container>
 </footer>

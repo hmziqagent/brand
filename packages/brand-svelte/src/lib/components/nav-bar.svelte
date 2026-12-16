@@ -18,7 +18,7 @@
 	import { siGithub } from "simple-icons";
 	import type { NavBarProps } from "@hmziqrs/brand-core/props";
 	import { isCurrent } from "@hmziqrs/brand-core/site";
-	import { container } from "@hmziqrs/brand-core/recipes";
+	import { container, focusRing } from "@hmziqrs/brand-core/recipes";
 	import { cn } from "$brand/brand-utils.js";
 	import { brandSite } from "$brand/site.js";
 	import * as NavigationMenu from "$brand/ui/navigation-menu/index.js";
@@ -102,6 +102,7 @@
 	const half = $derived(Math.ceil(links.length / 2));
 
 	const linkClass = "h-8 justify-center bg-transparent px-3 text-sm font-normal text-muted-foreground hover:bg-transparent hover:text-foreground focus:bg-transparent data-open:bg-transparent data-open:text-foreground aria-[current=page]:text-foreground";
+	const row = cn("rounded-control px-2 py-2 text-sm text-muted-foreground transition-colors hover:bg-foreground/8 hover:text-foreground aria-[current=page]:text-foreground motion-reduce:transition-none", focusRing);
 </script>
 
 <svelte:document
@@ -138,7 +139,7 @@
 							<ul class={cn("grid gap-1", items.length > 3 ? "w-[440px] grid-cols-2" : "w-[300px]")}>
 								{#each items as item, i (i)}
 									<li>
-										<NavigationMenu.Link href={item.href} class="block rounded-control p-3 hover:bg-foreground/5 focus:bg-foreground/5">
+										<NavigationMenu.Link href={item.href} class="block rounded-card-inner p-3 hover:bg-foreground/5 focus:bg-foreground/5">
 											<span class="flex items-center gap-2 text-sm text-foreground">
 												{#if item.icon}<item.icon class="lucide size-4 shrink-0 text-brand-ink" />{:else}<i class="size-2 shrink-0 bg-primary" aria-hidden="true"></i>{/if}
 												{item.label}
@@ -149,8 +150,10 @@
 								{/each}
 							</ul>
 						</NavigationMenu.Content>
+					{:else if link.href}
+						<NavigationMenu.Link href={link.href} aria-current={link.current ? "page" : undefined} class={linkClass}>{link.label}</NavigationMenu.Link>
 					{:else}
-						<NavigationMenu.Link href={link.href ?? "#"} aria-current={link.current ? "page" : undefined} class={linkClass}>{link.label}</NavigationMenu.Link>
+						<span class={linkClass}>{link.label}</span>
 					{/if}
 				</NavigationMenu.Item>
 			{/each}
@@ -169,9 +172,9 @@
 		{#if barCta}<ButtonLink href={barCta.href} size="sm" class={cn("hidden sm:inline-flex", variant === "floating" && "rounded-full")}>{barCta.label}</ButtonLink>{/if}
 		{#if toggle}<ThemeToggle />{/if}
 		<details bind:this={phone} bind:open data-nav-bar-phone class="group lg:hidden">
-			<summary aria-label={menuLabel} class={cn(buttonVariants({ variant: "ghost", size: "icon-sm" }), "cursor-pointer list-none [&::-webkit-details-marker]:hidden")}>
-				<Menu class="lucide group-open:hidden" aria-hidden="true" />
-				<X class="lucide hidden group-open:block" aria-hidden="true" />
+			<summary aria-label={menuLabel} class={cn(buttonVariants({ variant: "ghost", size: "icon" }), "cursor-pointer list-none [&::-webkit-details-marker]:hidden")}>
+				<Menu class="lucide size-5 group-open:hidden" aria-hidden="true" />
+				<X class="lucide hidden size-5 group-open:block" aria-hidden="true" />
 			</summary>
 			<div
 				data-slot="nav-bar-phone"
@@ -181,25 +184,25 @@
 				)}
 			>
 				<div class={cn("mx-auto w-full px-6", variant !== "floating" && container[size])}>
-					<nav aria-label={mainLabel} class="-mx-2 flex flex-col gap-6 py-6">
+					<nav aria-label={menuLabel} class="-mx-2 flex flex-col gap-6 py-6">
 						{#each links as link, i (i)}
 							{@const items = link.children}
 							{#if items.length}
 								<div class="flex flex-col gap-1">
 									<p class="px-2 text-xs font-medium text-muted-foreground">{link.label}</p>
 									{#each items as item, i (i)}
-										<a href={item.href} onclick={() => (open = false)} class="rounded-control px-2 py-2 hover:bg-foreground/8">
-											<span class="block text-sm">{item.label}</span>
+										<a href={item.href} onclick={() => (open = false)} aria-current={item.current ? "page" : undefined} class={row}>
+											<span class="block">{item.label}</span>
 											{#if item.description}<span class="mt-1 block text-xs text-muted-foreground">{item.description}</span>{/if}
 										</a>
 									{/each}
 								</div>
 							{:else}
-								<a href={link.href ?? "#"} onclick={() => (open = false)} aria-current={link.current ? "page" : undefined} class="rounded-control px-2 py-2 text-sm text-muted-foreground transition-colors hover:bg-foreground/8 hover:text-foreground aria-[current=page]:text-foreground motion-reduce:transition-none">{link.label}</a>
+								{#if link.href}<a href={link.href} onclick={() => (open = false)} aria-current={link.current ? "page" : undefined} class={row}>{link.label}</a>{:else}<span class={row}>{link.label}</span>{/if}
 							{/if}
 						{/each}
 						{#if github}
-							<a href={github} onclick={() => (open = false)} class="flex items-center gap-2 rounded-control px-2 py-2 text-sm hover:bg-foreground/8"><BrandIcon icon={siGithub} class="size-4" />{githubLabel}</a>
+							<a href={github} onclick={() => (open = false)} class={cn(row, "flex items-center gap-2")}><BrandIcon icon={siGithub} class="size-4" />{githubLabel}</a>
 						{/if}
 										{@render menu?.()}
 				</nav>
@@ -219,6 +222,7 @@
 	{@render banner()}
 	<div data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "" : undefined} class={cn("relative z-40 px-4 pt-4", sticky && "sticky top-0", className)} {...rest}>
 		<Glass as="header" variant="clear" class="mx-auto flex h-14 max-w-4xl items-center gap-4 rounded-full py-2 pe-2 ps-6">
+			<span aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 rounded-full bg-[radial-gradient(ellipse_90%_140%_at_50%_50%,color-mix(in_oklab,var(--background)_84%,transparent)_0%,color-mix(in_oklab,var(--background)_48%,transparent)_55%,transparent_85%)]"></span>
 			{@render brand()}
 			{@render start?.()}
 			<div class={cn(align === "end" ? "ms-auto" : "me-auto")}>{@render nav(links, align)}</div>
@@ -228,8 +232,9 @@
 {:else if variant === "centered"}
 	{@render banner()}
 	<header data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "" : undefined} class={cn("relative z-40 bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-sm backdrop-saturate-150", className)} {...rest}>
+		<span aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_90%_140%_at_50%_50%,color-mix(in_oklab,var(--background)_84%,transparent)_0%,color-mix(in_oklab,var(--background)_48%,transparent)_55%,transparent_85%)]"></span>
 		<Container {size} class={cn("grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-4", rowClass)}>
-			<div class="flex min-w-0 items-center gap-2">{@render start?.()}{@render nav(links.slice(0, half), align)}</div>
+			<div class="flex min-w-0 items-center gap-2">{@render start?.()}{@render nav(links.slice(0, half), "start")}</div>
 			{@render brand()}
 			<div class="flex items-center justify-end gap-2">
 				<div class="hidden lg:block">{@render nav(links.slice(half), "end", moreLabel)}</div>
@@ -240,6 +245,7 @@
 {:else}
 	{@render banner()}
 	<header data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "" : undefined} class={cn("relative z-40 bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-sm backdrop-saturate-150", className)} {...rest}>
+		<span aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_90%_140%_at_50%_50%,color-mix(in_oklab,var(--background)_84%,transparent)_0%,color-mix(in_oklab,var(--background)_48%,transparent)_55%,transparent_85%)]"></span>
 		<Container {size} class={cn("flex h-14 items-center gap-6", rowClass)}>
 			{@render brand()}
 			{@render start?.()}

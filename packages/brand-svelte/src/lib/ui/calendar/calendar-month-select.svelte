@@ -37,7 +37,7 @@
 				{/each}
 			</select>
 			<span
-				class="flex h-(--cell-size) items-center gap-1 rounded-control ps-2 pe-1 text-sm font-medium select-none [&>svg]:size-4 [&>svg]:text-muted-foreground"
+				class="flex h-(--cell-size) items-center gap-1 ps-2 pe-1 text-sm font-medium select-none [&>svg]:size-4 [&>svg]:text-muted-foreground"
 				aria-hidden="true"
 			>
 				{monthItems.find((item) => item.value === value)?.label || selectedMonthItem.label}

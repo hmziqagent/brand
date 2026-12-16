@@ -2,7 +2,10 @@
 import { ArrowUpRight } from "@lucide/astro";
 import * as recipes from "@hmziqrs/brand-core/recipes";
 import { site } from "#brand/site.ts";
+import { Button } from "#brand/starwind/button/index.ts";
 import CodeBlock from "#brand/components/code-block.astro";
+import InlineCode from "#brand/components/inline-code.astro";
+import Segmented from "#brand/components/segmented.astro";
 import PageHero from "../../components/page/page-hero.astro";
 import PageSection from "../../components/page/page-section.astro";
 import type { PromoFeedItem } from "../../components/promo-types";
@@ -13,7 +16,8 @@ import feed from "../../data/promos.json";
 const items = feed.items as PromoFeedItem[];
 const nutter = items.find((i) => i.id === "nutter-tools") ?? items[0];
 const quickLinks = (nutter.custom?.quickLinks ?? []) as Array<{ label: string; href: string }>;
-const toolCount = String(nutter.custom?.toolCount ?? "1,000+");
+const rawToolCount = nutter.custom?.toolCount;
+const toolCount = typeof rawToolCount === "number" ? new Intl.NumberFormat("en-US").format(rawToolCount) : String(rawToolCount ?? "1,000+");
 const privacyNote = String(nutter.custom?.privacy ?? "Local in-browser processing");
 
 const embedSnippet = `<script type="module" src="https://hmziq.rs/promo/v1/embed.js"></script>
@@ -55,75 +59,54 @@ const nutterJsonPreview = JSON.stringify(
   2,
 );
 
-const prose = "max-w-[42rem] text-lede text-muted-foreground text-pretty";
 const variantLabel = `mb-3 ${recipes.type.label}`;
-const replayButton = "inline-flex h-8 cursor-pointer items-center rounded-button border border-border px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted";
-const modeButton = "mode-btn cursor-pointer rounded-control px-3 py-2 transition-colors";
 ---
 
 <Site
   title="House ads for my products"
   description="One JSON feed on hmziq.rs drives the ads for my products: banners, sliders, sidebars, a strip and a pop-up, each in dark and light."
 >
-  <PageHero
-    title="Ads for my own products."
-    lede="Each ad follows the page into dark or light mode and keeps the product's own logo and color. They all read from one JSON feed."
-  >
-    <div class="inline-flex self-start items-center gap-1 rounded-control border border-border bg-card p-1 text-sm font-medium" role="group" aria-label="Accent mode">
-      <button type="button" data-mode-switch="product" aria-pressed="true" class={modeButton}>
-        Product accent
-      </button>
-      <button type="button" data-mode-switch="host" aria-pressed="false" class={modeButton}>
-        Host accent
-      </button>
-    </div>
+  <PageHero title="Ads for my own products.">
+    <Segmented
+      class="self-start"
+      label="Accent mode"
+      value="product"
+      options={[
+        { value: "product", label: "Product accent" },
+        { value: "host", label: "Host accent" },
+      ]}
+    />
   </PageHero>
 
   <div class="pb-16 md:pb-24">
-    <PageSection
-      title="Banner"
-      lede="A card with the product's logo cropped large in one corner. Switch the theme in the header to see both modes."
-      layout="stack"
-    >
+    <PageSection title="Banner" layout="stack">
       <div>
         <p class={variantLabel}>1B · Cropped Watermark</p>
         <PromoVariants items={[nutter]} design="watermark" layout="banner" />
       </div>
     </PageSection>
 
-    <PageSection
-      title="Slider"
-      lede="Turns through Nutter Tools, Free Oxide and claude-multi. The height stays the same for every product."
-      layout="stack"
-    >
+    <PageSection title="Slider" layout="stack">
       <div>
         <p class={variantLabel}>Cropped Watermark Slider</p>
         <PromoVariants items={items} design="watermark" layout="banner" slider interval={7000} />
       </div>
     </PageSection>
 
-    <PageSection
-      title="Sidebar, at 260px"
-      lede="One card, or a slider, at the width of a blog or docs sidebar."
-      layout="stack"
-    >
+    <PageSection title="Sidebar, at 260px" layout="stack">
       <div class="grid items-start gap-8 sm:grid-cols-2 lg:grid-cols-4">
-        <div>
+        <div class="w-full max-w-[16.25rem]">
           <p class={variantLabel}>B · Cropped Watermark</p>
           <PromoVariants items={[nutter]} design="watermark" layout="sidebar" />
         </div>
-        <div>
+        <div class="w-full max-w-[16.25rem]">
           <p class={variantLabel}>Watermark Sidebar Slider</p>
           <PromoVariants items={items} design="watermark" layout="sidebar" slider interval={5500} />
         </div>
       </div>
     </PageSection>
 
-    <PageSection
-      title="One-line strip"
-      lede="A 44px row for phone headers, docs footers and the space under an article. The rotating version scrolls up one product at a time and keeps its height."
-      layout="stack"
-    >
+    <PageSection title="One-line strip" layout="stack">
       <div class="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_23.4375rem]">
         <div class="flex min-w-0 flex-col gap-8">
           <div>
@@ -137,9 +120,9 @@ const modeButton = "mode-btn cursor-pointer rounded-control px-3 py-2 transition
         </div>
         <div>
           <p class={variantLabel}>Mobile · 375px</p>
-          <div class="flex flex-col gap-3 rounded-card p-3 ring-1 ring-foreground/10">
-            <PromoVariants items={[nutter]} layout="strip" />
-            <PromoVariants items={items} layout="strip" slider interval={4500} />
+          <div class="flex w-[23.4375rem] max-w-full flex-col gap-3 rounded-card p-2 ring-1 ring-foreground/10">
+            <PromoVariants items={[nutter]} layout="strip" radius="card-inner" />
+            <PromoVariants items={items} layout="strip" slider interval={4500} radius="card-inner" />
             <div class="flex flex-col gap-2 px-1 pt-2" aria-hidden="true">
               <span class="h-2 w-4/5 rounded-full bg-foreground/8"></span>
               <span class="h-2 w-3/5 rounded-full bg-foreground/8"></span>
@@ -150,21 +133,17 @@ const modeButton = "mode-btn cursor-pointer rounded-control px-3 py-2 transition
       </div>
     </PageSection>
 
-    <PageSection
-      title="Pop-up"
-      lede="A card that slides into the corner once the page is in view. The close button or Escape dismisses it. On phones it sits full width at the bottom."
-      layout="stack"
-    >
+    <PageSection title="Pop-up" layout="stack">
       <Fragment slot="aside">
         <div class="flex gap-2">
-          <button type="button" data-popup-replay="popup-desktop" class={replayButton}>Replay desktop</button>
-          <button type="button" data-popup-replay="popup-mobile" class={replayButton}>Replay mobile</button>
+          <Button type="button" variant="outline" size="sm" data-popup-replay="popup-desktop">Replay desktop</Button>
+          <Button type="button" variant="outline" size="sm" data-popup-replay="popup-mobile">Replay mobile</Button>
         </div>
       </Fragment>
       <div class="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_23.4375rem]">
         <div>
           <p class={variantLabel}>Desktop · bottom-right</p>
-          <div class="@container relative h-[28rem] overflow-hidden rounded-card ring-1 ring-foreground/10">
+          <div class="@container relative isolate h-[28rem] overflow-hidden rounded-card ring-1 ring-foreground/10">
             <div class="flex flex-col gap-3 p-8" aria-hidden="true">
               <span class="h-4 w-1/3 rounded-full bg-foreground/10"></span>
               <span class="mt-4 h-2 w-3/4 rounded-full bg-foreground/8"></span>
@@ -177,7 +156,7 @@ const modeButton = "mode-btn cursor-pointer rounded-control px-3 py-2 transition
         </div>
         <div>
           <p class={variantLabel}>Mobile · 375px</p>
-          <div class="@container relative h-[28rem] overflow-hidden rounded-card ring-1 ring-foreground/10">
+          <div class="@container relative isolate h-[28rem] w-[23.4375rem] max-w-full overflow-hidden rounded-card ring-1 ring-foreground/10">
             <div class="flex flex-col gap-3 p-6" aria-hidden="true">
               <span class="h-4 w-1/2 rounded-full bg-foreground/10"></span>
               <span class="mt-4 h-2 w-full rounded-full bg-foreground/8"></span>
@@ -191,14 +170,11 @@ const modeButton = "mode-btn cursor-pointer rounded-control px-3 py-2 transition
     </PageSection>
 
     <PageSection title="Your own ad data and themes" layout="stack">
-      <p class={prose}>
-        A site that doesn't use this kit can read the <code class="rounded-control bg-muted px-2 py-1 font-mono text-sm text-foreground">brand</code> and
-        <code class="rounded-control bg-muted px-2 py-1 font-mono text-sm text-foreground">custom</code> fields straight from
-        <code class="rounded-control bg-muted px-2 py-1 font-mono text-sm text-foreground">feed.json</code>.
-      </p>
-
       <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
         <div class="flex min-w-0 flex-col gap-6">
+          <p class="max-w-[46rem] text-sm text-muted-foreground">
+            Any site can read the <InlineCode>brand</InlineCode> and <InlineCode>custom</InlineCode> fields straight from <InlineCode>feed.json</InlineCode>.
+          </p>
           <div class="rounded-card bg-card p-6 ring-1 ring-foreground/10">
             <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
               <span class="inline-flex items-center gap-2">
@@ -241,27 +217,13 @@ const modeButton = "mode-btn cursor-pointer rounded-control px-3 py-2 transition
   </div>
 </Site>
 
-<style>
-  .mode-btn {
-    color: var(--muted-foreground);
-  }
-  .mode-btn[aria-pressed="true"] {
-    background: var(--primary);
-    color: var(--primary-foreground);
-  }
-</style>
-
 <script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-mode-switch]");
   const demos = document.querySelectorAll<HTMLElement>("[data-promo-demo], [data-promo-popup]");
 
-  buttons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const mode = btn.dataset.modeSwitch ?? "product";
-      buttons.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
-      demos.forEach((el) => {
-        el.dataset.appearance = mode;
-      });
+  document.addEventListener("segmented-change", (event) => {
+    const mode = (event as CustomEvent<{ value?: string }>).detail?.value ?? "product";
+    demos.forEach((el) => {
+      el.dataset.appearance = mode;
     });
   });
 </script>

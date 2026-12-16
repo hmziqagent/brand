@@ -33,7 +33,7 @@
 
 	const uid = $props.id();
 	const newsletter = $derived(newsletterProp ?? site.newsletter);
-	const lede = $derived(ledeProp ?? newsletter?.note);
+	const lede = $derived(ledeProp);
 	const rssPath = $derived(newsletter?.rss ?? site.feeds.rss);
 	const title = $derived(titleProp ?? labels?.title ?? brandkit_kit_newsletter_title());
 	const subscribeLabel = $derived(labels?.subscribe ?? brandkit_kit_newsletter_submit());

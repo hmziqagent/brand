@@ -72,7 +72,7 @@
 
 {#snippet player()}
   {#if controls}{@render controls()}{:else if !supplied}
-    <Button variant="ghost" size="icon-sm" class="rounded-control text-muted-foreground" aria-label={playbackLabel} onclick={() => controller?.toggle()}>{#if playback === "complete"}<RotateCcw class="lucide size-4" />{:else if playback === "running" || playback === "waiting"}<Pause class="lucide size-4" />{:else}<Play class="lucide size-4" />{/if}</Button>
+    <Button variant="ghost" size="icon-sm" class={presentation === "notification" ? "rounded-none text-muted-foreground" : "rounded-control text-muted-foreground"} aria-label={playbackLabel} onclick={() => controller?.toggle()}>{#if playback === "complete"}<RotateCcw class="lucide size-4" />{:else if playback === "running" || playback === "waiting"}<Pause class="lucide size-4" />{:else}<Play class="lucide size-4" />{/if}</Button>
   {/if}
 {/snippet}
 
@@ -102,8 +102,8 @@
       <ul data-live-people class="mt-auto flex h-48 flex-col justify-center gap-3 px-6 pb-6">{#each snapshot.people as person (person.id)}<li class="flex min-w-0 items-center gap-3"><span class="relative grid size-8 shrink-0 place-items-center rounded-full bg-muted text-xs font-medium">{person.initials}<span class="absolute end-0 bottom-0 size-2 rounded-full bg-success ring-2 ring-card"></span></span><div class="min-w-0"><p class="truncate text-xs font-medium">{person.name}</p><p class="truncate text-xs text-muted-foreground">{person.action}</p></div></li>{/each}</ul>
     {:else}
       <div class="relative isolate mx-6 mt-6 flex flex-1 flex-col justify-center pb-6">
-        <ShaderMaterial rendering="image" preset="copper-sweep" controls={false} opacity={0.22} class="absolute inset-x-0 bottom-0 -z-10 h-36 rounded-card" />
-        <Glass variant="frost" class="flex flex-col gap-6 rounded-card p-6"><div class="flex items-center gap-3"><FileText class="lucide size-7 text-brand-ink" /><div><span data-live-number class="text-xl leading-none font-medium"><RollingNumber value={snapshot.number} /></span><p data-live-field="unit" class="mt-1 text-xs text-muted-foreground">{snapshot.unit}</p></div><Check class="lucide ms-auto size-4 text-success" /></div><ul class="flex flex-col gap-3">{#each snapshot.rows as row (row.id)}<li class="flex items-center justify-between gap-3 text-xs"><span class={type.small}>{row.label}</span><span data-live-row={row.id} class={row.active ? "text-success" : "text-muted-foreground"}>{row.active ? row.value : text.syncing}</span></li>{/each}</ul></Glass>
+        <ShaderMaterial rendering="image" preset="copper-sweep" controls={false} opacity={0.22} class="absolute inset-x-0 bottom-0 -z-10 h-36 rounded-card-inner" />
+        <Glass variant="frost" class="flex flex-col gap-6 rounded-card-inner p-6"><div class="flex items-center gap-3"><FileText class="lucide size-7 text-brand-ink" /><div><span data-live-number class="text-xl leading-none font-medium"><RollingNumber value={snapshot.number} /></span><p data-live-field="unit" class="mt-1 text-xs text-muted-foreground">{snapshot.unit}</p></div><Check class="lucide ms-auto size-4 text-success" /></div><ul class="flex flex-col gap-3">{#each snapshot.rows as row (row.id)}<li class="flex items-center justify-between gap-3 text-xs"><span class={type.small}>{row.label}</span><span data-live-row={row.id} class={row.active ? "text-success" : "text-muted-foreground"}>{row.active ? row.value : text.syncing}</span></li>{/each}</ul></Glass>
       </div>
     {/if}
     <footer class="mt-auto flex items-center justify-between gap-3 border-t border-border/60 px-6 py-3 text-xs text-muted-foreground"><span data-live-field="project">{snapshot.project}</span><span class="flex items-center gap-2"><span class="size-1 rounded-full bg-success"></span><span data-live-badge>{snapshot.complete ? text.complete : text.live}</span></span></footer>

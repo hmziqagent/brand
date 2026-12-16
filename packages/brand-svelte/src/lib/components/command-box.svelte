@@ -11,5 +11,5 @@
 	<div class="min-w-0 flex-1 overflow-x-auto py-1 whitespace-nowrap">
 		<Command {command} />
 	</div>
-	<CopyButton text={command} oncopied={oncopied ?? onCopied} />
+	<CopyButton text={command} oncopied={oncopied ?? onCopied} class="rounded-control-inner" />
 </div>

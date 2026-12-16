@@ -1,7 +1,7 @@
 ---
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { changelogPage, changelogSummary } from "@hmziqrs/brand-core/changelog";
+import { changelogPage } from "@hmziqrs/brand-core/changelog";
 import ReleaseTimelinePage from "#brand/blocks/content/release-timeline-page.astro";
 import Container from "#brand/blocks/site/container.astro";
 import PageHero from "../../components/page/page-hero.astro";
@@ -10,12 +10,10 @@ import { links } from "../../lib/links";
 import { root } from "../../lib/repo-root";
 
 const markdown = readFileSync(join(root, "CHANGELOG.md"), "utf8");
-const { latest } = changelogSummary(markdown);
-const lede = `${latest ? `The kit is at ${latest.v}. ` : ""}Every release of brand-core, brand-astro and brand-check, newest first.`;
 ---
 
 <Site title="Changelog" description="Every release of the hmziq brand kit on npm, newest first: what was added, changed and fixed, and what a site has to change.">
-  <PageHero title="What changed." lede={lede} />
+  <PageHero title="What changed." />
   <Container size="wide" class="pb-24 md:pb-32">
     <ReleaseTimelinePage
       {...changelogPage(markdown)}

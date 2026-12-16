@@ -24,7 +24,7 @@ const { site, maker, href = siteConfig.link("/"), tagline, columns, contact, soc
     {contact && <Button href={contact.href} variant="outline" class="self-start">{contact.label}</Button>}
   </Fragment>
   <Fragment slot="columns"><FooterColumns columns={columns} /></Fragment>
-  <Fragment slot="legal">{legal}</Fragment>
+  {legal?.trim() && <Fragment slot="legal">{legal}</Fragment>}
   {Astro.slots.has("legalAfter") && <Fragment slot="legalAfter"><slot name="legalAfter" /></Fragment>}
   {(socials.length > 0 || Astro.slots.has("end")) && <Fragment slot="end">{socials.length > 0 && <FooterSocials socials={toSocials(socials)} />}<slot name="end" /></Fragment>}
   <div data-pointer-host class="relative isolate mt-16 overflow-hidden border-t border-border">

@@ -27,21 +27,23 @@ const headingClass = cn(
     {Astro.slots.has("wordmark") && <div data-display class={cn("mb-8 w-full", center && "flex justify-center")}><slot name="wordmark" /></div>}
     {Astro.slots.has("heading") ? <slot name="heading" /> : <AccentTitle title={title} accent={accent} class={headingClass} />}
   </Fragment>
-  <Fragment slot="lede">
-    {
-      panel ? (
-        <Glass variant="smoke" class={cn("mt-6 rounded-card p-6 sm:p-8", center ? "mx-auto max-w-[44rem]" : "max-w-[40rem]")}>
-          <p class={ledeClass}>{lede}</p>
-          {Astro.slots.has("actions") && <div class={actionsClass}><slot name="actions" /></div>}
-        </Glass>
-      ) : (
-        <div class="mt-2">
-          <p class={ledeClass}>{lede}</p>
-          {Astro.slots.has("actions") && <div class={actionsClass}><slot name="actions" /></div>}
-        </div>
-      )
-    }
-  </Fragment>
+  {
+    (lede || Astro.slots.has("actions")) && (
+      <Fragment slot="lede">
+        {panel ? (
+          <Glass variant="smoke" class={cn("mt-6 rounded-card p-6 sm:p-8", center ? "mx-auto max-w-[44rem]" : "max-w-[40rem]")}>
+            {lede && <p class={ledeClass}>{lede}</p>}
+            {Astro.slots.has("actions") && <div class={actionsClass}><slot name="actions" /></div>}
+          </Glass>
+        ) : (
+          <div class="mt-2">
+            {lede && <p class={ledeClass}>{lede}</p>}
+            {Astro.slots.has("actions") && <div class={actionsClass}><slot name="actions" /></div>}
+          </div>
+        )}
+      </Fragment>
+    )
+  }
   <Fragment slot="note">
     {Astro.slots.has("meta") && <div class="mt-6 w-full"><slot name="meta" /></div>}
   </Fragment>

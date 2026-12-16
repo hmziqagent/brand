@@ -43,14 +43,14 @@
 </script>
 
 {#snippet footerLegalAfter()}
-	{#if aside}{" · "}{aside}{/if}{@render legalAfterSnippet?.()}
+	{#if legalText && aside}{" · "}{/if}{aside}{@render legalAfterSnippet?.()}
 {/snippet}
 
 {#snippet footerEnd()}
 	{#if socialLinks.length}<FooterSocials links={socialLinks} />{/if}{@render endSnippet?.()}
 {/snippet}
 
-<FooterShell data-slot="heat-footer" class={cn("overflow-hidden", className)} family={family ? { site } : false} {size} {credit} legalAfter={aside || legalAfterSnippet ? footerLegalAfter : undefined} end={socialLinks.length || endSnippet ? footerEnd : undefined} {...rest}>
+<FooterShell data-slot="heat-footer" class={cn("overflow-hidden", className)} family={family ? { site } : false} {size} {credit} legal={legalText} legalAfter={aside || legalAfterSnippet ? footerLegalAfter : undefined} end={socialLinks.length || endSnippet ? footerEnd : undefined} {...rest}>
 	{#snippet brand()}
 		<FooterBrand {site} {maker} {href} />
 		<p class="max-w-[34ch] text-base">{tagline}</p>
@@ -58,7 +58,6 @@
 		{#if status}<Tag tone="green" marker href={status.href} class="self-start">{status.label}</Tag>{/if}
 	{/snippet}
 	{#snippet columns()}<FooterColumns columns={columnList} />{/snippet}
-	{#snippet legal()}{legalText}{/snippet}
 	<div class="relative mt-6">
 		<div class="relative h-[clamp(150px,21vw,300px)]">
 			<HeatField class="[mask-image:linear-gradient(to_bottom,black_58%,transparent)]" />

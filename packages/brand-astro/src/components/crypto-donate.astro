@@ -182,7 +182,7 @@ const catalog = JSON.stringify({
           aria-label={t.coinPicker(selected.name)}
           class="flex h-12 w-full items-center gap-3 rounded-card px-2 pe-3 text-start ring-1 ring-foreground/10 transition-shadow outline-none hover:ring-primary/50 focus-visible:ring-3 focus-visible:ring-ring/60 motion-reduce:transition-none"
         >
-          <span class="grid size-8 shrink-0 place-items-center rounded-control border"><BrandIcon icon={selected.icon} /></span>
+          <span class="grid size-8 shrink-0 place-items-center rounded-card-inner border"><BrandIcon icon={selected.icon} /></span>
           <span class="min-w-0 flex-1 truncate text-sm font-medium"><span data-donate-coin-name>{selected.name}</span> <span class="font-mono text-xs font-normal text-muted-foreground" data-donate-coin-ticker>{selected.ticker}</span></span>
           <ChevronsUpDown class="lucide size-4 text-muted-foreground" />
         </button>
@@ -199,7 +199,7 @@ const catalog = JSON.stringify({
           </div>
         </template>
         <template data-donate-picker-option>
-          <li role="option" aria-selected="false" data-donate-picker-item class="relative flex cursor-default items-center gap-2 rounded-control px-2 py-2 text-sm outline-hidden select-none [&_svg]:shrink-0">
+          <li role="option" aria-selected="false" data-donate-picker-item class="relative flex cursor-default items-center gap-2 rounded-overlay-inner px-2 py-2 text-sm outline-hidden select-none [&_svg]:shrink-0">
             <BrandIcon icon={{ path: "" }} />
             <span data-donate-option-name></span>
             <span class="font-mono text-xs text-muted-foreground" data-donate-option-ticker></span>

@@ -58,7 +58,7 @@
 					lang={option.code}
 					data-slot="locale-switcher-item"
 					aria-current={option.code === locale ? "true" : undefined}
-					class="flex items-center justify-between gap-3 rounded-control px-2 py-2 text-sm hover:bg-muted"
+					class="flex items-center justify-between gap-3 rounded-overlay-inner px-2 py-2 text-sm hover:bg-muted"
 				>
 					<span>{endonym(option.code)}</span>
 					{#if option.code === locale}

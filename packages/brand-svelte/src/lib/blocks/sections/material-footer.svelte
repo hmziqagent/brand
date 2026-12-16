@@ -44,7 +44,7 @@
 	{#if aside}<span>{aside}</span>{/if}{@render endSnippet?.()}
 {/snippet}
 
-<FooterShell data-slot="material-footer" class={cn("dark", className)} family={family ? { site } : false} {size} {credit} legalAfter={legalAfterSnippet} end={aside || endSnippet ? footerEnd : undefined} {...rest}>
+<FooterShell data-slot="material-footer" class={cn("dark", className)} family={family ? { site } : false} {size} {credit} legal={legalText} legalAfter={legalAfterSnippet} end={aside || endSnippet ? footerEnd : undefined} {...rest}>
 	{#snippet stage()}
 		<div class="absolute -inset-10 [filter:blur(10px)_brightness(0.7)_saturate(1.2)]">
 			<ShaderMaterial {preset} rendering="image" controls={false} sizes="100vw" opacity={0.85} class="absolute inset-0 h-full w-full" />
@@ -70,7 +70,6 @@
 		{#if status}<Tag tone="green" marker class="self-start">{status}</Tag>{/if}
 	{/snippet}
 	{#snippet columns()}<FooterColumns columns={columnList} class="sm:grid-cols-4" linkClass="[text-shadow:0_1px_12px_var(--background)]" />{/snippet}
-	{#snippet legal()}{legalText}{/snippet}
 	<Container {size} class="mt-16">
 		<DitherName name={site} block={6} animate />
 	</Container>

@@ -20,7 +20,7 @@
 	bind:this={ref}
 	data-slot="sidebar-menu-skeleton"
 	data-sidebar="menu-skeleton"
-	class={cn("h-8 gap-2 rounded-control px-2 flex items-center", className)}
+	class={cn("h-8 gap-2 rounded-control group-data-[variant=floating]:rounded-card-inner px-2 flex items-center", className)}
 	{...restProps}
 >
 	{#if showIcon}

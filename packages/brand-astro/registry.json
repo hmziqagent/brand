@@ -3235,7 +3235,8 @@
 			"registryDependencies": [
 				"@hmziq/picture-grid",
 				"@hmziq/section-block",
-				"@hmziq/section-head"
+				"@hmziq/section-head",
+				"@hmziq/utils"
 			],
 			"files": [
 				{
@@ -3576,7 +3577,8 @@
 			"registryDependencies": [
 				"@hmziq/project-rows",
 				"@hmziq/section-block",
-				"@hmziq/section-head"
+				"@hmziq/section-head",
+				"@hmziq/utils"
 			],
 			"files": [
 				{
@@ -3906,6 +3908,7 @@
 			"registryDependencies": [
 				"@hmziq/code-block",
 				"@hmziq/marker",
+				"@hmziq/numbered-heading",
 				"@hmziq/utils"
 			],
 			"files": [
@@ -4252,7 +4255,6 @@
 				"@hmziq/footer-columns",
 				"@hmziq/footer-shell",
 				"@hmziq/footer-socials",
-				"@hmziq/newsletter-form",
 				"@hmziq/utils",
 				"@hmziq/wordmark"
 			],
@@ -5817,7 +5819,8 @@
 			"registryDependencies": [
 				"@hmziq/section-block",
 				"@hmziq/section-head",
-				"@hmziq/step-cards"
+				"@hmziq/step-cards",
+				"@hmziq/utils"
 			],
 			"files": [
 				{

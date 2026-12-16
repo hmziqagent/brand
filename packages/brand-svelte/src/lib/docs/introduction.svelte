@@ -45,7 +45,7 @@
 				</td>
 			</tr>
 			<tr><td>Mode</td><td>Dark by default, light available. Both pass readability checks.</td></tr>
-			<tr><td>Corners</td><td><code>0.625rem</code> radius, the shadcn default.</td></tr>
+			<tr><td>Corners</td><td>Role radii from <code>system.css</code>; nested controls step down by their inset.</td></tr>
 			<tr><td>Motion</td><td>Nothing moves when you hover, press or focus it. Only colors change.</td></tr>
 			<tr><td>Components</td><td>shadcn/ui on Tailwind v4, Vega style, built on Base UI.</td></tr>
 			<tr><td>Words</td><td>Plain language. Say what a thing does for the person reading.</td></tr>

@@ -1,3 +1,9 @@
+<script lang="ts" module>
+	import { setBrandSite } from '$brand/site.js';
+	import site from '#lib/site.js';
+	setBrandSite(site);
+</script>
+
 <script lang="ts">
 	import '../app.css';
 	import ThemeInit from '$brand/components/theme-init.svelte';

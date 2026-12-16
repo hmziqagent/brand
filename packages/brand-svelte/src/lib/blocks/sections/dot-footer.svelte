@@ -41,14 +41,13 @@
 	{#if socialLinks.length}<FooterSocials links={socialLinks} />{/if}{@render endSnippet?.()}
 {/snippet}
 
-<FooterShell data-slot="dot-footer" data-pointer-host="" class={className} family={family ? { site } : false} {size} {credit} legalAfter={legalAfterSnippet} end={socialLinks.length || endSnippet ? footerEnd : undefined} {...rest}>
+<FooterShell data-slot="dot-footer" data-pointer-host="" class={className} family={family ? { site } : false} {size} {credit} legal={legalText} legalAfter={legalAfterSnippet} end={socialLinks.length || endSnippet ? footerEnd : undefined} {...rest}>
 	{#snippet brand()}
 		<FooterBrand {site} {maker} {href} />
 		<p class="max-w-[36ch] text-base [overflow-wrap:anywhere]">{tagline}</p>
 		{#if status}<Tag tone="green" marker class="self-start">{status}</Tag>{/if}
 	{/snippet}
 	{#snippet columns()}<FooterColumns columns={columnList} />{/snippet}
-	{#snippet legal()}{legalText}{/snippet}
 	<Container {size} class="mt-12">
 		<div class="border-t border-border pt-8">
 			<PixelName text={site} look="dots" pitch={9} min={5} cols={140} reach={130} class="aspect-[5.4/1]" />

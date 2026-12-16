@@ -117,7 +117,7 @@ export default defineConfig({
     {
       name: "scale",
       paths: [...kit, ...coreCss],
-      rules: ["scale", "scale-names"],
+      rules: ["scale", "scale-names", "radius-nesting"],
       exempt: {
         scale: drawings.filter((path) => path !== ditherName),
       },

@@ -46,9 +46,9 @@
 </script>
 
 <Story name="Copy field" asChild>
-	<div class="flex w-80 items-center gap-2 rounded-control border bg-card p-2 pl-3">
+	<div class="flex w-80 items-center gap-2 rounded-control border bg-card p-1 ps-3">
 		<code class="min-w-0 flex-1 truncate font-mono text-sm">bun add @hmziqrs/brand</code>
-		<Button size="sm" variant={copied ? "default" : "outline"} onclick={() => (copied = true)}>
+		<Button size="sm" variant={copied ? "default" : "outline"} class="rounded-control-inner" onclick={() => (copied = true)}>
 			{#if copied}<Check class="lucide" />Copied{:else}<Copy class="lucide" />Copy{/if}
 		</Button>
 	</div>
@@ -120,7 +120,7 @@
 		</div>
 		<ul class="p-2 text-sm">
 			{#each [["Deploy to production", "⌘D"], ["Dependencies", "⌘J"], ["Open deploy logs", ""]] as [label, key], i (label)}
-				<li class="flex items-center justify-between rounded-control px-3 py-2 {i === 0 ? 'bg-muted' : 'hover:bg-muted/60'}">
+				<li class="flex items-center justify-between rounded-card-inner px-3 py-2 {i === 0 ? 'bg-muted' : 'hover:bg-muted/60'}">
 					<span>{label}</span>
 					{#if key}<Kbd>{key}</Kbd>{:else if i === 0}<CornerDownLeft class="lucide size-4" />{/if}
 				</li>

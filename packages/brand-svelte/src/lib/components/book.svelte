@@ -5,8 +5,7 @@
 	import { brandkit_kit_book_turn } from "$paraglide/messages/brandkit_kit_book_turn.js";
 	import { brandkit_kit_book_aria } from "$paraglide/messages/brandkit_kit_book_aria.js";
 	import { cn } from "$brand/brand-utils.js";
-	import { bookPose, bookTilt } from "@hmziqrs/brand-core/motion/book";
-	import { reducedMotion } from "@hmziqrs/brand-core/motion/canvas";
+	import { bookPose } from "@hmziqrs/brand-core/motion/book";
 
 	let {
 		title,
@@ -32,30 +31,19 @@
 	const faceData = $derived(tone === "oxide" ? undefined : tone);
 	const action = $derived(label ?? labels?.label ?? brandkit_kit_book_turn());
 
-	let host: HTMLButtonElement | undefined = $state();
-	let live = $state<{ rx: number; ry: number } | null>(null);
-	const pose = $derived(bookPose(live, turned, rest));
-
-	const move = (e: PointerEvent) => {
-		if (e.pointerType !== "mouse" || !host || reducedMotion()) return;
-		const r = host.getBoundingClientRect();
-		live = bookTilt((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
-	};
+	const pose = $derived(bookPose(null, turned, rest));
 </script>
 
 <button
-	bind:this={host}
 	type="button"
-	onpointermove={move}
-	onpointerleave={() => (live = null)}
 	onclick={() => (turned = !turned)}
 	aria-pressed={turned}
 	aria-label={brandkit_kit_book_aria({ title, action })}
 	data-slot="book"
 	class={cn("relative mx-auto block w-full cursor-pointer rounded-control outline-none [perspective:1400px] focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:ring-offset-8 focus-visible:ring-offset-background", className)}
 	style:--d="{depth}cqw" {...restAttrs}>
-	<span aria-hidden="true" data-part="shadow" class="absolute -bottom-[6%] start-[10%] block h-[6%] w-[80%] rounded-[50%] blur-lg transition-transform duration-500 ease-out motion-reduce:transition-none" style:transform="translateX({pose.shadowX}%) scaleX({pose.shadowScale})"></span>
-	<span class="relative block aspect-[3/4] transition-transform duration-700 ease-out [transform-style:preserve-3d] motion-reduce:transition-none" style:transform="rotateX({pose.x}deg) rotateY({pose.y}deg)">
+	<span aria-hidden="true" data-part="shadow" class="absolute -bottom-[6%] start-[10%] block h-[6%] w-[80%] rounded-[50%] blur-lg" style:transform="translateX({pose.shadowX}%) scaleX({pose.shadowScale})"></span>
+	<span class="relative block aspect-[3/4] [transform-style:preserve-3d]" style:transform="rotateX({pose.x}deg) rotateY({pose.y}deg)">
 		<span aria-hidden="true" data-face={faceData} class={cn("absolute inset-0 block overflow-hidden rounded-s-control rounded-e-control p-[9%] text-start [backface-visibility:hidden]", face)} style:transform="rotateY(180deg) translateZ(calc(var(--d) / 2))">
 			<span data-part="back-edge" class="absolute inset-y-0 end-0 block w-[4%]"></span>
 			<span class="relative flex h-full flex-col">{@render back?.()}</span>

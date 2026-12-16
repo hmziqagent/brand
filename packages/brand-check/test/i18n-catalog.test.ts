@@ -59,7 +59,13 @@ beforeAll(() => {
     brandkit_kit_gone: "قديم",
     brandkit_kit_items: plural("عنصر واحد", "{count} عنصر"),
   });
-  put("bad/messages/en.json", { $schema: schema, brandkit_kit_extra: "Nope", app_count: "{count} files" });
+  put("bad/messages/en.json", {
+    $schema: schema,
+    brandkit_kit_extra: "Nope",
+    app_title: "My app",
+    app_count: "{count} files",
+  });
+  put("bad/messages/ar.json", { $schema: schema, app_title: "My app", app_count: "{count} ملفات" });
 });
 
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
@@ -72,11 +78,35 @@ describe("checkI18n", () => {
     expect(i18nFailed(findings)).toBe(false);
   });
 
-  test("reports placeholders, plural forms, orphans, brand keys outside overrides and counts", async () => {
+  test("reports placeholders, plural forms, orphans, brand keys outside overrides, untranslated project text and counts", async () => {
     const cwd = project("bad", [brand, "./messages/brand/{locale}.json", "./messages/{locale}.json"]);
-    const codes = new Set((await checkI18n({ cwd })).map((finding) => finding.code));
-    for (const code of ["placeholders", "plurals", "orphan", "brand-key", "numeric"])
+    const findings = await checkI18n({ cwd });
+    const codes = new Set(findings.map((finding) => finding.code));
+    for (const code of ["placeholders", "plurals", "orphan", "brand-key", "untranslated", "numeric"])
       expect(codes.has(code)).toBe(true);
+    expect(findings.some((finding) => finding.code === "numeric" && finding.locale === "ar")).toBe(true);
+  });
+
+  test("flags a bare paraglide plugin even beside brandI18n", async () => {
+    const cwd = project("config", [brand]);
+    put(
+      "config/vite.config.ts",
+      'import { brandI18n } from "@hmziqrs/brand-core/vite";\nimport { paraglideVitePlugin } from "@inlang/paraglide-js";\nbrandI18n();\nparaglideVitePlugin({ project: "./project.inlang" });\n',
+    );
+    const findings = await checkI18n({ cwd });
+    expect(findings.some((finding) => finding.code === "output")).toBe(true);
+  });
+
+  test("requires a resolvable plugin-message-format v4 module", async () => {
+    const cwd = project("plugin-missing", [brand]);
+    put("plugin-missing/project.inlang/settings.json", {
+      baseLocale: "en",
+      locales: ["en"],
+      modules: ["./node_modules/@inlang/plugin-message-format/dist/index.js"],
+      "plugin.inlang.messageFormat": { pathPattern: [brand] },
+    });
+    const findings = await checkI18n({ cwd });
+    expect(findings.some((finding) => finding.code === "plugin")).toBe(true);
   });
 
   test("wants the brand packs before the project's own files", async () => {

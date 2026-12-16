@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import type { SiteFooterProps } from "@hmziqrs/brand-core/props";
-import type { FooterColumn, Newsletter, Social } from "@hmziqrs/brand-core/vocabulary";
+import type { FooterColumn, Social } from "@hmziqrs/brand-core/vocabulary";
 import { focusRing, signatureSize, type as typeRole } from "@hmziqrs/brand-core/recipes";
 import { cn } from "#brand/brand-utils.ts";
 import { SIGNATURE_CLASS } from "@hmziqrs/brand-core/logo";
@@ -14,7 +14,6 @@ import FooterShell from "./footer-shell.astro";
 import FooterBrand from "./footer-brand.astro";
 import FooterColumns from "./footer-columns.astro";
 import FooterSocials from "./footer-socials.astro";
-import NewsletterForm from "./newsletter-form.astro";
 import { footerLink, linkSegments } from "./footer-ui";
 
 export type Props = SiteFooterProps & Omit<HTMLAttributes<"footer">, "children" | keyof SiteFooterProps>;
@@ -23,7 +22,6 @@ const {
   variant = config.footer.variant,
   lede: ledeProp,
   columns: columnsProp,
-  newsletter: newsletterProp,
   socials: socialsProp,
   family: familyProp,
   credit: creditProp,
@@ -59,30 +57,24 @@ const columns: readonly FooterColumn[] =
     links: col.links.map((l) => ({ ...l, href: config.link(l.href), external: l.external ?? config.isExternal(l.href) })),
   }));
 
-const fromConfig = config.newsletter
-  ? { ...config.newsletter, action: config.link(config.newsletter.action), page: config.newsletter.page ? config.link(config.newsletter.page) : undefined }
-  : undefined;
-const newsletter: Newsletter | undefined =
-  newsletterProp === false || newsletterProp === undefined
-    ? undefined
-    : newsletterProp === true
-      ? (fromConfig ?? { action: config.link("/newsletter"), method: "get", mode: "form" })
-      : newsletterProp;
-const footerForm: Newsletter | undefined = newsletter && (newsletter.page ? { action: newsletter.page, method: "get", mode: "form" } : newsletter);
 const legacySocials: Social[] = [...(github ? [{ platform: "github" as const, href: github }] : []), ...(x ? [{ platform: "x" as const, href: x }] : [])];
 const socials: readonly Social[] = socialsProp ?? (legacySocials.length ? legacySocials : config.socials.map((s) => ({ ...s, href: config.link(s.href) })));
 
-const note = noteProp ?? newsletter?.note;
+const note = noteProp;
 const feedRss = config.feeds.rss ? config.link(config.feeds.rss) : undefined;
 const rssInLinks = Boolean(feedRss && (socials.some((s) => s.platform === "rss") || columns.some((c) => c.links.some((l) => l.href === feedRss))));
-const rssDefault = newsletter?.rss ?? (rssInLinks ? undefined : feedRss);
+const rssDefault = rssInLinks ? undefined : feedRss;
 const rss = rssProp === false ? undefined : (rssProp ?? rssDefault);
 const followSegments = labels?.followRss ? [{ text: labels.followRss, link: true }] : linkSegments(brandkit_kit_footer_follow_rss.parts());
 
 const calm = variant === "calm";
 const full = calm || variant === "columns";
+const clean = (value: string) => (value.trim() === "" ? "" : value);
 const stageHtml = Astro.slots.has("stage") ? (await Astro.slots.render("stage")).trim() : "";
-const legalHtml = Astro.slots.has("legal") ? (await Astro.slots.render("legal")).trim() : "";
+const legalHtml = Astro.slots.has("legal") ? clean(await Astro.slots.render("legal")) : "";
+const legalAfterHtml = Astro.slots.has("legalAfter") ? clean(await Astro.slots.render("legalAfter")) : "";
+const legalAfterDashedHtml = Astro.slots.has("legal-after") ? clean(await Astro.slots.render("legal-after")) : "";
+const resolvedLegalAfter = `${legalAfterHtml}${legalAfterDashedHtml}`;
 const quiet = cn("text-muted-foreground transition-colors hover:text-foreground motion-reduce:transition-none rounded-control", focusRing);
 ---
 
@@ -100,9 +92,8 @@ const quiet = cn("text-muted-foreground transition-colors hover:text-foreground 
   <Fragment slot="brand">
     <FooterBrand site={wordmark} maker={calm ? maker : undefined} href={href} />
     {full && lede && <p class={cn(typeRole.body, "text-sm text-muted-foreground")}>{lede}</p>}
-    {full && footerForm && <NewsletterForm config={footerForm} variant="inline" uid={`${config.id}-footer-newsletter`} />}
     {
-      full && footerForm && (note || rss) && (
+      full && (note || rss) && (
         <p class="text-sm text-muted-foreground">
           {note}
           {rss && (
@@ -131,8 +122,8 @@ const quiet = cn("text-muted-foreground transition-colors hover:text-foreground 
     )}
     {full && columns.length > 0 && <FooterColumns columns={columns} />}
   </Fragment>
-  <Fragment slot="legal">{legalHtml ? <Fragment set:html={legalHtml} /> : legal}</Fragment>
-  <Fragment slot="legalAfter"><slot name="legalAfter" /><slot name="legal-after" /></Fragment>
+  {(legalHtml || legal?.trim()) && <Fragment slot="legal">{legalHtml ? <Fragment set:html={legalHtml} /> : legal}</Fragment>}
+  {resolvedLegalAfter && <Fragment slot="legalAfter" set:html={resolvedLegalAfter} />}
   <Fragment slot="end">
     <FooterSocials socials={socials} />
     {edit && <a href={edit.href} class={footerLink}>{edit.label}</a>}
@@ -140,7 +131,7 @@ const quiet = cn("text-muted-foreground transition-colors hover:text-foreground 
   </Fragment>
   {
     full && signature && (
-      <Container size={size}>
+      <Container size={size} class="mt-12">
         <div class="@container overflow-hidden border-t border-border pt-12">
           <Wordmark name={signature} class={SIGNATURE_CLASS} style={{ fontSize: signatureSize(signature) }} />
         </div>

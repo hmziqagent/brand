@@ -75,9 +75,12 @@
 @theme static {
   --radius-button: 0.5rem;
   --radius-control: 0.5rem;
-  --radius-control-inner: max(2px, calc(var(--radius-control) - 4px));
+  --radius-control-inner: max(0px, calc(var(--radius-control) - 4px));
+  --radius-chip: 0.25rem;
   --radius-card: 0.875rem;
+  --radius-card-inner: max(0px, calc(var(--radius-card) - 8px));
   --radius-overlay: 0.875rem;
+  --radius-overlay-inner: max(0px, calc(var(--radius-overlay) - 4px));
   --radius-pill: calc(infinity * 1px);
 
   --shadow-raised: 0 1px 2px 0 rgb(0 0 0 / 0.05);

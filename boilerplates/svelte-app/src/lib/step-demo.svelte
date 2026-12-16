@@ -10,7 +10,7 @@
 {#if i === 0}
 	<CommandBox command="bun add -g example-tool" class="w-full bg-background" />
 {:else if i === 1}
-	<TerminalWindow title="example-tool add" class="w-full max-w-[22rem]">
+	<TerminalWindow title="example-tool add" class="w-full max-w-[22rem] rounded-none">
 		<TerminalBody>
 			<TerminalLine line={['cmd', 'example-tool add work']} />
 			<TerminalLine line={['step', 'Config directory', '~/.example-work']} />
@@ -18,7 +18,7 @@
 		</TerminalBody>
 	</TerminalWindow>
 {:else}
-	<TerminalWindow title="example-work" class="w-full max-w-[22rem]">
+	<TerminalWindow title="example-work" class="w-full max-w-[22rem] rounded-none">
 		<TerminalBody>
 			<TerminalLine line={['cmd', 'example-work run']} />
 			<TerminalLine line={['note', 'Example output']} />

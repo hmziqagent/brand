@@ -22,7 +22,7 @@ const noteClass = cn("mt-2", centered && "flex justify-center");
 <HeroShell {...rest} data-slot="product-hero" data-layout={layout} align={centered ? "center" : "start"} scrim={centered ? "centered" : stage ? "reading" : false} asideSize="wide" class={cn(centered ? "pt-16 pb-16 lg:pt-24" : "py-16 lg:py-32", className)}>
   <Fragment slot="stage"><slot name="stage" /></Fragment>
   <Fragment slot="heading">{Astro.slots.has("heading") ? <slot name="heading" /> : <AccentTitle title={title} accent={accent} class={titleClass} />}</Fragment>
-  <Fragment slot="lede">{Astro.slots.has("lede") ? <div class={ledeClass}><slot name="lede" /></div> : <p class={ledeClass}>{lede}</p>}</Fragment>
+  <Fragment slot="lede">{Astro.slots.has("lede") ? <div class={ledeClass}><slot name="lede" /></div> : lede && <p class={ledeClass}>{lede}</p>}</Fragment>
   <Fragment slot="actions">{Astro.slots.has("actions") && <div data-slot="product-hero-actions" class={actionsClass}><slot name="actions" /></div>}</Fragment>
   <Fragment slot="note">
     {install && <div class={installClass}>{installLabel && <p class={installLabelClass}>{installLabel}</p>}<CommandBox command={install} class="bg-background text-start" /></div>}

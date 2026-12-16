@@ -6,7 +6,7 @@ import SiteFooter, { type Props as SiteFooterAstroProps } from "#brand/component
 
 type Props = CalmFooterProps & Omit<SiteFooterAstroProps, keyof SiteFooterProps | "variant" | "socials">;
 
-const { socials, newsletter = true, ...rest } = Astro.props;
+const { socials, ...rest } = Astro.props;
 const list: Social[] | undefined = socials?.map((s) =>
   "platform" in s ? s : { platform: platformOf(s.label) ?? platformOf(s.href) ?? "link", href: s.href, label: s.label },
 );
@@ -22,7 +22,7 @@ const [introHtml, stageHtml, endHtml, legalHtml, legalAfterHtml, legalAfterDashe
 const resolvedLegalAfter = legalAfterHtml || legalAfterDashedHtml;
 ---
 
-<SiteFooter data-slot="calm-footer" variant="calm" socials={list} newsletter={newsletter} {...rest}>
+<SiteFooter data-slot="calm-footer" variant="calm" socials={list} {...rest}>
   {introHtml && <Fragment slot="intro" set:html={introHtml} />}
   {stageHtml && <Fragment slot="stage" set:html={stageHtml} />}
   {endHtml && <Fragment slot="end" set:html={endHtml} />}

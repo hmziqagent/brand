@@ -96,9 +96,9 @@
 
 <Story name="Collapsing sidebar" asChild>
 	<aside class="flex h-80 flex-col gap-1 rounded-card border bg-card p-2 {collapsed ? 'w-14' : 'w-56'}">
-		<button aria-label="Toggle sidebar" onclick={() => (collapsed = !collapsed)} class="mb-2 grid size-9 place-items-center rounded-control text-muted-foreground hover:bg-muted"><PanelLeft class="lucide size-4" /></button>
+		<button aria-label="Toggle sidebar" onclick={() => (collapsed = !collapsed)} class="mb-2 grid size-9 place-items-center rounded-card-inner text-muted-foreground hover:bg-muted"><PanelLeft class="lucide size-4" /></button>
 		{#each nav as [label, Icon] (label)}
-			<button onclick={() => (active = label)} class="relative flex h-9 items-center gap-3 rounded-control px-3 text-sm {active === label ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted/60'}">
+			<button onclick={() => (active = label)} class="relative flex h-9 items-center gap-3 rounded-card-inner px-3 text-sm {active === label ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted/60'}">
 				{#if active === label}<span class="absolute top-2 bottom-2 left-0 w-1 rounded-full bg-primary"></span>{/if}
 				<Icon class="lucide size-4 shrink-0" />{#if !collapsed}{label}{/if}
 			</button>
@@ -112,7 +112,7 @@
 		{#if created}
 			<div class="w-56 rounded-card border bg-card p-2 text-sm">
 				{#each [["Document", FileText, "D"], ["Image", Image, "I"], ["Folder", Folder, "F"], ["Link", Link, "L"]] as const as [label, Icon, key] (label)}
-					<button class="flex w-full items-center gap-3 rounded-control px-2 py-2 hover:bg-muted"><Icon class="lucide size-4 text-muted-foreground" /><span class="flex-1 text-left">{label}</span><span class="font-mono text-xs text-muted-foreground">{key}</span></button>
+					<button class="flex w-full items-center gap-3 rounded-card-inner px-2 py-2 hover:bg-muted"><Icon class="lucide size-4 text-muted-foreground" /><span class="flex-1 text-left">{label}</span><span class="font-mono text-xs text-muted-foreground">{key}</span></button>
 				{/each}
 			</div>
 		{/if}
@@ -134,7 +134,7 @@
 <Story name="Dock" asChild>
 	<nav class="flex items-end gap-2 rounded-card border bg-card/80 p-2 backdrop-blur">
 		{#each nav as [label, Icon] (label)}
-			<button aria-label={label} onclick={() => (active = label)} class="relative grid size-12 place-items-center rounded-card {active === label ? 'bg-primary text-primary-foreground' : 'bg-muted hover:bg-muted-foreground/20'}">
+			<button aria-label={label} onclick={() => (active = label)} class="relative grid size-12 place-items-center rounded-card-inner {active === label ? 'bg-primary text-primary-foreground' : 'bg-muted hover:bg-muted-foreground/20'}">
 				<Icon class="lucide size-5" />
 				{#if active === label}<span class="absolute -bottom-1.5 size-1 rounded-full bg-foreground"></span>{/if}
 			</button>
@@ -145,7 +145,7 @@
 <Story name="Canvas toolbar" asChild>
 	<div class="flex items-center gap-1 rounded-card border bg-card p-1 shadow-raised">
 		{#each [["select", MousePointer2], ["hand", Hand], ["frame", Square], ["text", Type], ["pen", Pen]] as const as [id, Icon] (id)}
-			<button aria-label={id} onclick={() => (tool = id)} class="grid size-9 place-items-center rounded-control {tool === id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted'}"><Icon class="lucide size-4" /></button>
+			<button aria-label={id} onclick={() => (tool = id)} class="grid size-9 place-items-center rounded-overlay-inner {tool === id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted'}"><Icon class="lucide size-4" /></button>
 		{/each}
 		<span class="mx-1 h-5 w-px bg-border"></span>
 		<span class="px-2 font-mono text-xs text-muted-foreground">100%</span>

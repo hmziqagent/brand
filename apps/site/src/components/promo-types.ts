@@ -16,7 +16,7 @@ export interface PromoWordmarkPart {
 export interface PromoWordmark {
   parts: PromoWordmarkPart[];
   font?: "sans" | "mono";
-  weight?: 400 | 500 | 600 | 700;
+  weight?: 400 | 500 | 600;
 }
 
 export interface PromoSpecimen {

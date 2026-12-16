@@ -114,7 +114,7 @@ const locale = getLocale();
                           data-keywords={JSON.stringify([item.title, item.subtitle ?? "", item.kind ?? "", ...(item.keywords ?? [])])}
                           data-actions={JSON.stringify((item.actions ?? []).map((action) => ({ label: action.label, shortcut: action.shortcut, href: action.href })))}
                           href={item.href}
-                          class="group/item min-h-11 cursor-default rounded-control px-3 py-2 text-sm outline-none data-selected:bg-foreground/8"
+                          class="group/item min-h-11 cursor-default rounded-card-inner px-3 py-2 text-sm outline-none data-selected:bg-foreground/8"
                         >
                           <span slot="leading" class="grid size-7 shrink-0 place-items-center rounded-control border text-muted-foreground transition-colors group-data-selected/item:border-primary/50 group-data-selected/item:text-brand-ink [&_svg]:size-4">
                             {Icon && <Icon class="lucide" />}
@@ -257,7 +257,7 @@ const locale = getLocale();
     el.setAttribute("aria-disabled", "false");
     el.setAttribute("data-command-item", "");
     el.setAttribute("data-value", action.label);
-    el.className = "flex h-9 cursor-default items-center gap-3 rounded-control px-3 text-sm outline-none data-selected:bg-foreground/8 [&_svg]:size-4 [&_svg]:text-muted-foreground";
+    el.className = "flex h-9 cursor-default items-center gap-3 rounded-card-inner px-3 text-sm outline-none data-selected:bg-foreground/8 [&_svg]:size-4 [&_svg]:text-muted-foreground";
     panelActionFor.set(el, action);
     if (icon) el.append(icon.content.cloneNode(true));
     const label = document.createElement("span");

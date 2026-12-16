@@ -21,10 +21,12 @@
 		children?: Snippet;
 		class?: string;
 	} = $props();
+	const uid = $props.id();
+const headId = `${uid}-title`;
 </script>
 
-<SectionBlock {...rest} data-slot="steps-section" class={className}>
-	{#snippet head()}<SectionHead {title} {accent} {lede} aside={actions} />{/snippet}
+<SectionBlock {...rest} data-slot="steps-section" aria-labelledby={headId} class={className}>
+	{#snippet head()}<SectionHead id={headId} {title} {accent} {lede} aside={actions} />{/snippet}
 	<StepCards {steps} {demo} />
 	{@render children?.()}
 </SectionBlock>

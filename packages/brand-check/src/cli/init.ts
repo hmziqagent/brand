@@ -97,6 +97,7 @@ function uiScope(stylesheet: string | null): string {
     "labels",
     "scale",
     "scale-names",
+    "radius-nesting",
     ...(stylesheet === null ? [] : ["classes"]),
     "above-h1",
   ];

@@ -36,7 +36,6 @@
 		title: Snippet | string;
 		description: Snippet | string;
 		onConfirm: () => Promise<FormResult>;
-		returnFocus?: HTMLElement | string;
 		class?: string;
 	} = $props();
 
@@ -64,7 +63,16 @@
 	}
 
 	function focusAfterClose(event: Event) {
-		const target = typeof returnFocus === "string" ? document.querySelector<HTMLElement>(returnFocus) : (returnFocus ?? opener);
+		if (returnFocus === false) {
+			event.preventDefault();
+			return;
+		}
+		const target =
+			typeof returnFocus === "string"
+				? document.querySelector<HTMLElement>(returnFocus)
+				: returnFocus instanceof HTMLElement
+					? returnFocus
+					: opener;
 		if (!target) return;
 		event.preventDefault();
 		requestAnimationFrame(() => target.focus());

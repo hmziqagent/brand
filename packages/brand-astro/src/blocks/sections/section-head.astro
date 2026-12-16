@@ -30,12 +30,12 @@ const Arrow = external ? ArrowUpRight : ArrowRight;
       id={id}
       class={cn(size === "lg" ? recipes.type.section : "text-xl font-medium text-balance", layout === "center" && "max-w-[18ch]", titleClass)}
     >{parts.lead}{parts.hit && <span class="text-brand-display">{parts.hit}</span>}{parts.tail}</Heading>
-    {lede && layout !== "split" && <p class={recipes.type.lede}>{lede}</p>}
+    {lede && layout !== "split" && <p data-slot="section-head-lede" class={recipes.type.lede}>{lede}</p>}
   </div>
   {
     ((lede && layout === "split") || aside || more) && (
       <div class={cn("flex min-w-0 flex-col items-start gap-6", layout === "split" && "lg:items-end lg:justify-self-stretch", layout === "center" && "items-center")}>
-        {lede && layout === "split" && <p class={cn(recipes.type.lede, "max-w-[46ch]")}>{lede}</p>}
+        {lede && layout === "split" && <p data-slot="section-head-lede" class={cn(recipes.type.lede, "max-w-[46ch]")}>{lede}</p>}
         <slot name="aside" />
         {
           more && (
@@ -47,7 +47,7 @@ const Arrow = external ? ArrowUpRight : ArrowRight;
               class={cn("inline-flex items-center gap-2 rounded-control text-sm font-medium text-brand-ink underline-offset-4 hover:underline", recipes.focusRing)}
             >
               {more.label}
-              <Arrow class="size-4" aria-hidden="true" />
+              <Arrow class="size-4 cn-rtl-flip" aria-hidden="true" />
             </a>
           )
         }

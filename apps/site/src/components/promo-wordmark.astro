@@ -9,16 +9,16 @@ interface Props {
 const { brand, class: className } = Astro.props;
 const wm = brand.wordmark;
 const parts = wm?.parts?.length ? wm.parts : [{ text: brand.name }];
-const weight = wm?.weight ?? 500;
+const weight = wm?.weight === 400 ? "font-normal" : wm?.weight === 600 ? "font-semibold" : "font-medium";
 ---
 
 <span
   class:list={[
     "pw-mark whitespace-nowrap text-foreground",
+    weight,
     wm?.font === "mono" && "font-mono",
     className,
   ]}
-  style={`font-weight:${weight}`}
 >
   {parts.map((part) => <span data-tone={part.tone ?? "ink"}>{part.text}</span>)}
 </span>

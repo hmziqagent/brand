@@ -20,6 +20,11 @@ describe("cn", () => {
     expect(cn("text-primary", "text-muted-foreground")).toBe("text-muted-foreground");
     expect(cn("px-2 py-1", false, { "px-4": true })).toBe("py-1 px-4");
   });
+
+  it("merges brand radius and shadow roles by default", () => {
+    expect(cn("rounded-button", "rounded-control-inner")).toBe("rounded-control-inner");
+    expect(cn("shadow-raised", "shadow-overlay")).toBe("shadow-overlay");
+  });
 });
 
 describe("setBrandCn", () => {

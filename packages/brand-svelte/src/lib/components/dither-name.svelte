@@ -7,7 +7,7 @@
 		name,
 		block = 6,
 		animate = false,
-		hover = true,
+		hover = false,
 		class: className,
 		...rest
 	}: DitherNameProps & { class?: string } = $props();

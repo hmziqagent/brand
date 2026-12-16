@@ -16,7 +16,8 @@
 .live-carousel-top {
   position: absolute;
   z-index: 3;
-  inset: 1rem 1rem auto auto;
+  inset-block-start: 1rem;
+  inset-inline-end: 1rem;
 }
 .live-carousel-stage {
   position: relative;
@@ -39,7 +40,7 @@
   opacity: 1;
 }
 .live-carousel-scene[data-type="image"] {
-  padding-top: 3.5rem;
+  padding-top: 4rem;
 }
 .live-carousel-image {
   position: relative;
@@ -47,7 +48,7 @@
   min-height: 11rem;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-card-inner);
   background: var(--background);
 }
 .live-carousel-image img {
@@ -56,7 +57,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top left;
+  object-position: top center;
 }
 .live-carousel-image .live-carousel-backdrop {
   display: none;
@@ -75,8 +76,8 @@
   margin-top: auto;
 }
 .live-carousel-glass {
-  padding: 1.125rem;
-  border-radius: var(--radius-card);
+  padding: 1rem;
+  border-radius: var(--radius-card-inner);
 }
 .live-carousel-copy {
   margin-top: 1.5rem;
@@ -91,7 +92,7 @@
   overflow-wrap: anywhere;
 }
 .live-carousel-copy p {
-  margin: 0.65rem 0 0;
+  margin: 0.75rem 0 0;
   max-width: 31rem;
   font-size: var(--text-sm);
   line-height: 1.6;
@@ -120,7 +121,7 @@
 }
 .live-carousel-scene[data-type="text"] {
   justify-content: center;
-  padding-top: 3.5rem;
+  padding-top: 4rem;
 }
 .live-carousel-scene[data-type="text"] .live-carousel-copy {
   margin-top: 0;
@@ -269,7 +270,7 @@
   place-items: center;
   flex: 1;
   min-width: 0;
-  height: 2.75rem;
+  height: 3rem;
   cursor: pointer;
   border-radius: var(--radius-control);
   outline-offset: 3px;
@@ -288,6 +289,9 @@
   background: var(--primary);
   transform: scaleX(0);
   transform-origin: left;
+}
+:dir(rtl) .live-carousel-fill {
+  transform-origin: right;
 }
 .live-carousel-page[data-visited="true"] .live-carousel-fill {
   transform: scaleX(1);
@@ -330,7 +334,7 @@
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    padding: 0 1.25rem 0.75rem;
+    padding: 0 1.5rem 0.75rem;
   }
   .live-carousel-label {
     line-height: 1.5;

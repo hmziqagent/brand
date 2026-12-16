@@ -10,6 +10,7 @@ import { kitMap, kitShadow, sourcesFindings } from "./src/rules/kit.ts";
 import { checkPage } from "./src/rules/html.ts";
 import { labels } from "./src/rules/labels.ts";
 import { motion } from "./src/rules/motion.ts";
+import { radiusNesting } from "./src/rules/radius.ts";
 import { scanScale } from "./src/rules/scale.ts";
 import { htmlRules, optInRules, sourceRules } from "./src/rules.ts";
 import { suppressions } from "./src/rules/suppressions.ts";
@@ -44,6 +45,7 @@ const scanners = {
   intl,
   messages,
   "locale-links": localeLinks,
+  "radius-nesting": radiusNesting,
 };
 const gates = { comments, suppressions };
 

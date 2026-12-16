@@ -3,7 +3,7 @@
 - **Date:** 2026-12-14
 - **Kit version planned against:** 0.2.7
 - **Target release:** 0.3.0 (breaking)
-- **Status:** Planning is done, including a study of Easyquran's Paraglide setup ([section 5](#5-what-easyquran-teaches)). Phase 0 (spike) is next. Implementation waits on the spike and on the decisions in [section 12](#12-decisions-needed).
+- **Status:** Implemented on this branch for 0.3.0 (message packs, guards, RTL, locale setup and the fixture). The Arabic packs still need a native review, and the consumer migrations in Phase 7 happen in the consumer repos.
 
 ## Contents
 

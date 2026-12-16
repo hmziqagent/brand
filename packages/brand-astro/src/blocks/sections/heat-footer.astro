@@ -27,8 +27,8 @@ const { site, maker, href = siteConfig.link("/"), tagline, columns, command, sta
     {status && <Tag tone="green" marker href={status.href} class="self-start">{status.label}</Tag>}
   </Fragment>
   <Fragment slot="columns"><FooterColumns columns={columns} /></Fragment>
-  <Fragment slot="legal">{legal}</Fragment>
-  {(aside || Astro.slots.has("legalAfter")) && <Fragment slot="legalAfter">{aside && <Fragment>{" · "}{aside}</Fragment>}<slot name="legalAfter" /></Fragment>}
+  {legal?.trim() && <Fragment slot="legal">{legal}</Fragment>}
+  {(aside || Astro.slots.has("legalAfter")) && <Fragment slot="legalAfter">{aside && <Fragment>{legal?.trim() ? " · " : ""}{aside}</Fragment>}<slot name="legalAfter" /></Fragment>}
   {(socials.length > 0 || Astro.slots.has("end")) && <Fragment slot="end">{socials.length > 0 && <FooterSocials socials={toSocials(socials)} />}<slot name="end" /></Fragment>}
   <div class="relative mt-6">
     <div class="relative h-[clamp(150px,21vw,300px)]">
