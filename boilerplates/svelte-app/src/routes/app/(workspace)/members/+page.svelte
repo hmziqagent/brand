@@ -489,7 +489,7 @@
 {/snippet}
 
 <AppPage>
-	<AppPageHeader title="Members" description="People who can see this workspace.">
+	<AppPageHeader title="Members">
 		{#snippet actions()}
 			<Button type="button" onclick={() => (inviteOpen = true)}>Invite people</Button>
 		{/snippet}

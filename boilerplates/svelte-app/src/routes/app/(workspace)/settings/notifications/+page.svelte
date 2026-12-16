@@ -50,7 +50,6 @@
 <AppPage width="narrow">
 	<AppPageHeader
 		title="Settings"
-		description="When Sightline emails you."
 		tabs={settingsTabs}
 		currentPath={page.url.pathname}
 		tabsLabel="Settings sections"
@@ -65,7 +64,6 @@
 		{/snippet}
 		<SettingsSection
 			title="Notifications"
-			description="Email about the workspace, sent to your address."
 		>
 			{#each prefs as pref (pref.id)}
 				<SettingRow

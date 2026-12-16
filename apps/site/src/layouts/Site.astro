@@ -7,6 +7,7 @@ import ButtonLink from "#brand/blocks/site/button-link.astro";
 import Container from "#brand/blocks/site/container.astro";
 import SectionHead from "#brand/blocks/sections/section-head.astro";
 import SiteLayout from "#brand/blocks/site/site-layout.astro";
+import FirebaseAnalytics from "../components/firebase-analytics.astro";
 import { ogImage } from "../lib/og-pages";
 
 interface Props {
@@ -46,6 +47,7 @@ const next = [
     }
     <SiteFooter />
   </Fragment>
+  <FirebaseAnalytics slot="after" />
 </SiteLayout>
 
 <style is:global>

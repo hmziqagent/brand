@@ -12,7 +12,7 @@ export type LegalDoc = {
   other: string;
   history: string;
   close: { label: string; href: string };
-  ask: string;
+  ask?: string;
 };
 
 export const legalIds = (doc: LegalDoc): { id: string; label: string }[] => {
@@ -74,7 +74,7 @@ export function toLegalDocument(doc: LegalDoc): LegalDocument {
     lede: doc.short || undefined,
     sections: doc.sections.map((s, i) => ({ id: ids[i], title: s.title, blocks: s.blocks })),
     history: doc.history || undefined,
-    ask: doc.ask || undefined,
+    ask: doc.ask,
     close: doc.close?.href ? { label: doc.close.label, href: doc.close.href } : undefined,
   };
 }

@@ -50,13 +50,13 @@
 {/snippet}
 
 {#snippet planSkeleton()}
-	<DetailSection title="Plan" description="What the workspace pays, and when it renews.">
+	<DetailSection title="Plan">
 		{#snippet actions()}
 			<Skeleton class="h-8 w-24" aria-hidden="true" />
 		{/snippet}
 		<SkeletonDetails rows={4} />
 	</DetailSection>
-	<DetailSection title="Usage" description="What the workspace has used of what the plan allows.">
+	<DetailSection title="Usage">
 		<div class="flex flex-col divide-y" aria-hidden="true">
 			<div class="py-4">
 				<div class="flex flex-col gap-2">
@@ -83,7 +83,7 @@
 			</div>
 		</div>
 	</DetailSection>
-	<DetailSection title="Invoices" description="Everything billed to the card, newest first.">
+	<DetailSection title="Invoices">
 		<Table.Root>
 			{@render invoiceHead()}
 			<Table.Body>
@@ -113,7 +113,6 @@
 <AppPage width="narrow">
 	<AppPageHeader
 		title="Settings"
-		description="The plan this workspace is on, and its invoices."
 		tabs={settingsTabs}
 		currentPath={page.url.pathname}
 		tabsLabel="Settings sections"
@@ -126,7 +125,7 @@
 		{#snippet error()}
 			{@render errorBlock()}
 		{/snippet}
-		<DetailSection title="Plan" description="What the workspace pays, and when it renews.">
+		<DetailSection title="Plan">
 			{#snippet actions()}
 				<Button type="button" variant="outline" size="sm">Change plan</Button>
 			{/snippet}
@@ -139,7 +138,7 @@
 				]}
 			/>
 		</DetailSection>
-		<DetailSection title="Usage" description="What the workspace has used of what the plan allows.">
+		<DetailSection title="Usage">
 			<div class="flex flex-col divide-y">
 				<div class="py-4">
 					<UsageMeter
@@ -158,7 +157,7 @@
 				</div>
 			</div>
 		</DetailSection>
-		<DetailSection title="Invoices" description="Everything billed to the card, newest first.">
+		<DetailSection title="Invoices">
 			<Table.Root>
 				{@render invoiceHead()}
 				<Table.Body>

@@ -12,8 +12,7 @@
 			: {
 					...notFoundData,
 					status: String(page.status),
-					title: 'Something went wrong',
-					lede: 'An error happened while drawing this page. Trying again usually fixes it.'
+					title: 'Something went wrong'
 				}
 	);
 </script>

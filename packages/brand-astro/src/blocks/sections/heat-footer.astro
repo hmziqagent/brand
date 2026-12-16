@@ -22,7 +22,7 @@ const { site, maker, href = siteConfig.link("/"), tagline, columns, command, sta
 <FooterShell data-slot="heat-footer" class={cn("overflow-hidden", className)} family={family ? { site } : false} size={size} credit={credit} {...rest}>
   <Fragment slot="brand">
     <FooterBrand site={site} maker={maker} href={href} />
-    <p class="max-w-[34ch] text-base">{tagline}</p>
+    {tagline && <p class="max-w-[34ch] text-base">{tagline}</p>}
     {command && <CommandBox command={command} class="w-full max-w-sm bg-background" />}
     {status && <Tag tone="green" marker href={status.href} class="self-start">{status.label}</Tag>}
   </Fragment>

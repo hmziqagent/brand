@@ -28,7 +28,7 @@ const name = stateful ? (pressed ? toLight : toDark) : label;
   data-to-dark={stateful ? toDark : undefined}
   aria-pressed={pressed ? "true" : "false"}
   aria-label={name}
-  class={cn(button({ variant: "ghost", size: "icon" }), "text-muted-foreground hover:text-foreground", className)}
+  class={cn(button({ variant: "ghost", size: "icon" }), "text-foreground hover:bg-foreground/8", className)}
   {...rest}
 >
   <Sun class="lucide hidden size-5 dark:block" aria-hidden="true" />

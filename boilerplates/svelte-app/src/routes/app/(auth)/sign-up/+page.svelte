@@ -26,7 +26,7 @@
 	<title>Create your account — svelte-app</title>
 </svelte:head>
 
-<AuthFrame title="Create your account" description="Start tracking your product with Sightline.">
+<AuthFrame title="Create your account">
 	<form
 		method="POST"
 		action="?/signUp"

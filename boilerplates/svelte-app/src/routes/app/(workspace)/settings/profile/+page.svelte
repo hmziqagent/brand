@@ -56,7 +56,6 @@
 <AppPage width="narrow">
 	<AppPageHeader
 		title="Settings"
-		description="Your name, email and time zone."
 		tabs={settingsTabs}
 		currentPath={page.url.pathname}
 		tabsLabel="Settings sections"
@@ -104,7 +103,6 @@
 	>
 		<SettingsSection
 			title="Profile"
-			description="How you appear in the workspace, and when Sightline counts your day from."
 		>
 			<SettingRow
 				label="Name"

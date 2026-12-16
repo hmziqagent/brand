@@ -66,7 +66,7 @@
 		<div class="flex flex-col gap-6">
 			<h1 class={cn("max-w-[14ch]", type.title)}>{intro.title[0]}<span class="text-brand-display">{intro.title[1]}</span></h1>
 			<div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
-				<p class={cn(type.lede, "max-w-[38rem]")}><RichText text={intro.lede} /></p>
+				{#if intro.lede}<p class={cn(type.lede, "max-w-[38rem]")}><RichText text={intro.lede} /></p>{/if}
 				<div class="flex w-full max-w-[26rem] flex-col gap-2">
 					<SearchBox label={searchLabel} value={query} onChange={(v) => (query = v)} class="h-11" />
 					<p data-faq-count class={type.small} aria-live="polite" data-faq-of={shownOf("{shown}")} data-faq-all={summary}>{needle ? shownOf(String(shown.length)) : summary}</p>

@@ -136,7 +136,6 @@
 	<Container size="wide" class="mt-24 md:mt-32">
 		<div class="grid gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
 			<h2 class={sectionTitle}>{words.shelf}</h2>
-			<p class={cn("max-w-[36ch]", type.lede)}>{words.shelfLede}</p>
 		</div>
 		<TopicCards items={shelf} value={topic} onChange={pick} {tone} {all} class="mt-12" />
 	</Container>

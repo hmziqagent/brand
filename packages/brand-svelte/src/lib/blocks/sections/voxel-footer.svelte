@@ -63,7 +63,7 @@
 	{/snippet}
 	{#snippet brand()}
 		<FooterBrand {site} {maker} {href} />
-		<p class="max-w-[34ch] text-base">{tagline}</p>
+		{#if tagline}<p class="max-w-[34ch] text-base">{tagline}</p>{/if}
 	{/snippet}
 	{#snippet columns()}<FooterColumns columns={columnList} />{/snippet}
 </FooterShell>

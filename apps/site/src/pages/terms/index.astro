@@ -1,0 +1,9 @@
+---
+import LegalDocument from "#brand/blocks/content/legal-document.astro";
+import Site from "../../layouts/Site.astro";
+import { terms } from "../../data/legal";
+---
+
+<Site title="Terms of Service" description="The terms for reading, referencing, and using the hmziq brand website." closing={false}>
+  <LegalDocument doc={terms} class="pt-12 pb-16 md:pt-24 md:pb-24" />
+</Site>

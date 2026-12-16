@@ -110,7 +110,7 @@ export type DotFooterProps = FooterFrameProps & {
   site: string;
   maker?: string;
   href?: string;
-  tagline: string;
+  tagline?: string;
   columns: readonly FooterColumn[];
   status?: string;
   socials?: readonly (Social | { label: string; href: string })[];
@@ -122,7 +122,7 @@ export type GlyphFooterProps = FooterFrameProps & {
   site: string;
   maker?: string;
   href?: string;
-  tagline: string;
+  tagline?: string;
   columns: readonly FooterColumn[];
   hint?: string;
   socials?: readonly (Social | { label: string; href: string })[];
@@ -139,7 +139,7 @@ export type HatchFooterProps = FooterFrameProps & {
   site: string;
   maker?: string;
   href?: string;
-  tagline: string;
+  tagline?: string;
   columns: readonly FooterColumn[];
   contact?: { label: string; href: string };
   socials?: readonly (Social | { label: string; href: string })[];
@@ -151,7 +151,7 @@ export type HeatFooterProps = FooterFrameProps & {
   site: string;
   maker?: string;
   href?: string;
-  tagline: string;
+  tagline?: string;
   columns: readonly FooterColumn[];
   command?: string;
   status?: { label: string; href: string };
@@ -165,7 +165,7 @@ export type MaterialFooterProps = FooterFrameProps & {
   site: string;
   maker?: string;
   href?: string;
-  tagline: string;
+  tagline?: string;
   columns: FooterColumn[];
   cta?: { title: string; primary: { label: string; href: string }; secondary?: { label: string; href: string } };
   status?: string;
@@ -179,7 +179,7 @@ export type VoxelFooterProps = FooterFrameProps & {
   site: string;
   maker?: string;
   href?: string;
-  tagline: string;
+  tagline?: string;
   columns: FooterColumn[];
   cta?: { title: string; primary: { label: string; href: string }; secondary?: { label: string; href: string } };
   command?: string;

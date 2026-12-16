@@ -1,4 +1,19 @@
 import type { StorybookConfig } from "@storybook/sveltekit";
+import {
+  firebaseAnalyticsCode,
+  firebaseAnalyticsEnabled,
+  type FirebaseAnalyticsConfig,
+} from "@hmziqrs/brand-core/firebase-analytics";
+
+const firebaseConfig: FirebaseAnalyticsConfig = {
+  apiKey: "AIzaSyByZub3oOlSm5Xt-i7RHvzHtcxFA-WDBeI",
+  authDomain: "hmziq-brand.firebaseapp.com",
+  projectId: "hmziq-brand",
+  storageBucket: "hmziq-brand.firebasestorage.app",
+  messagingSenderId: "839867921307",
+  appId: "1:839867921307:web:f895f325fb908b3e8aa73e",
+  measurementId: "G-BVFV5G45JS",
+};
 
 const config: StorybookConfig = {
   stories: ["../src/lib/**/*.stories.svelte"],
@@ -11,6 +26,10 @@ const config: StorybookConfig = {
   ],
   core: {
     disableTelemetry: true,
+  },
+  managerHead: (head, options) => {
+    const enabled = firebaseAnalyticsEnabled(options.configType === "PRODUCTION", process.env.PUBLIC_ANALYTICS);
+    return enabled ? `${head}<script type="module">${firebaseAnalyticsCode(firebaseConfig)}</script>` : head;
   },
 };
 

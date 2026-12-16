@@ -282,7 +282,7 @@ export type ReleaseDeskProps = {
   releases: ChangeRelease[];
   title: string;
   accent?: string;
-  lede: string;
+  lede?: string;
   preset?: string;
   windowTitle: string;
   numbers?: [string, string][];

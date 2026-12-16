@@ -51,7 +51,7 @@ const github = /(^|\.)github\.com\//i.test((primary?.href ?? "").replace(/^https
     <div class="flex flex-col gap-6">
       <h1 class={cn("max-w-[14ch]", recipes.type.title)}>{intro.title[0]}<span class="text-brand-display">{intro.title[1]}</span></h1>
       <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
-        <p class={cn(recipes.type.lede, "max-w-[38rem]")}><RichText text={intro.lede} /></p>
+        {intro.lede && <p class={cn(recipes.type.lede, "max-w-[38rem]")}><RichText text={intro.lede} /></p>}
         <div class="flex w-full max-w-[26rem] flex-col gap-2">
           <SearchBox label={searchLabel} class="h-11" />
           <p data-faq-count class={recipes.type.small} aria-live="polite" data-faq-of={shownOf("{shown}")} data-faq-all={summary}>{summary}</p>

@@ -1,7 +1,7 @@
 {
   "target": "social",
   "command": "bun run render-assets --only social",
-  "digest": "ae24c9602eec3688981ca517da1970dcd3c5978de19d0b8cd2a9e990ac5f2e92",
+  "digest": "fb3e92e1e0b8456d9b177b4154bfb6618c9479a882ce5879ade91ead4a75ce7d",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -193,7 +193,7 @@
     },
     {
       "path": "packages/brand-core/src/motion/dither-name.ts",
-      "sha256": "9847a40bc6d0205aef666390eaa41f18828ac90a21e5948d828f96b0cb817d3f"
+      "sha256": "07c3b8a9fcf13dc53e33e16280eaed16ecf57b2c1b7d7cfe5bdea243184c4497"
     },
     {
       "path": "packages/brand-core/src/motion/dot-field.ts",

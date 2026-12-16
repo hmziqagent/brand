@@ -74,7 +74,7 @@
 		class="pt-16 pb-16 md:pt-24 md:pb-24"
 		stage={stageBlock}
 		heading={headingBlock}
-		lede={ledeBlock}
+		lede={hero.lede ? ledeBlock : undefined}
 		actions={actionsBlock}
 		note={noteBlock}
 		below={tiersBlock}

@@ -42,7 +42,7 @@ const { site, maker, href = siteConfig.link("/"), tagline, columns, cta, status,
   </Fragment>
   <Fragment slot="brand">
     <FooterBrand site={site} maker={maker} href={href} />
-    <p class="max-w-[34ch] text-lg">{tagline}</p>
+    {tagline && <p class="max-w-[34ch] text-lg">{tagline}</p>}
     {status && <Tag tone="green" marker class="self-start">{status}</Tag>}
   </Fragment>
   <Fragment slot="columns"><FooterColumns columns={columns} class="sm:grid-cols-4" linkClass="[text-shadow:0_1px_12px_var(--background)]" /></Fragment>

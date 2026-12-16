@@ -44,11 +44,11 @@ const row = cn("rounded-control px-2 py-2 text-sm text-muted-foreground transiti
       </ButtonLink>
     )
   }
-  {secondary && <ButtonLink href={secondary.href} variant="ghost" size="sm" class="hidden sm:inline-flex">{secondary.label}</ButtonLink>}
+  {secondary && <ButtonLink href={secondary.href} variant="ghost" size="sm" data-nav-aura class="hidden sm:inline-flex">{secondary.label}</ButtonLink>}
   {ctaDesktop && <ButtonLink href={ctaDesktop.href} size="sm" class={cn("hidden sm:inline-flex", pill && "rounded-full")}>{ctaDesktop.label}</ButtonLink>}
-  {toggle && <ThemeToggle />}
+  {toggle && <ThemeToggle data-nav-aura />}
   <details data-nav-bar-phone class="group lg:hidden">
-    <summary aria-label={menuLabel} class={button({ variant: "ghost", size: "icon", class: "cursor-pointer list-none [&::-webkit-details-marker]:hidden" })}>
+    <summary aria-label={menuLabel} data-nav-aura class={button({ variant: "ghost", size: "icon", class: "cursor-pointer list-none [&::-webkit-details-marker]:hidden" })}>
       <Menu class="lucide size-5 group-open:hidden" aria-hidden="true" />
       <X class="lucide hidden size-5 group-open:block" aria-hidden="true" />
     </summary>

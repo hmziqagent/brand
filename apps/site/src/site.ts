@@ -35,6 +35,13 @@ export default defineSite({
           { label: "Source", href: links.github },
         ],
       },
+      {
+        title: "Small print",
+        links: [
+          { label: "Privacy", href: "/privacy/" },
+          { label: "Terms", href: "/terms/" },
+        ],
+      },
     ],
   },
   socials: [

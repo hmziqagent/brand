@@ -39,6 +39,7 @@
 <details data-slot={slot} data-locale={locale} class={cn("relative inline-block", className)} {...rest}>
 	<summary
 		data-slot="locale-switcher-trigger"
+		data-nav-aura
 		class={cn(buttonVariants({ variant: "ghost", size: "sm" }), "cursor-pointer list-none [&::-webkit-details-marker]:hidden")}
 	>
 		<Languages class="lucide" aria-hidden="true" />

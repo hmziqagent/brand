@@ -76,7 +76,6 @@
 <AppPage width="narrow">
 	<AppPageHeader
 		title="Settings"
-		description="The workspace's name and address."
 		tabs={settingsTabs}
 		currentPath={page.url.pathname}
 		tabsLabel="Settings sections"
@@ -118,7 +117,6 @@
 	>
 		<SettingsSection
 			title="Workspace"
-			description="The name members see, and the address the workspace lives at."
 		>
 			<SettingRow
 				label="Name"
@@ -176,7 +174,6 @@
 		<SettingsSection
 			tone="destructive"
 			title="Delete this workspace"
-			description="Events, dashboards and members go with it. This can't be undone."
 		>
 			<SettingRow
 				label="Deleting can't be undone"

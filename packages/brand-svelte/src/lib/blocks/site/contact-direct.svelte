@@ -29,7 +29,7 @@
 	<Container size="wide" class="grid items-start gap-12 pt-16 md:pt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
 		<div class="min-w-0">
 			<h1 class="text-title font-semibold text-foreground">{data.title}</h1>
-			<p class="mt-8 max-w-[34rem] text-lg text-pretty text-foreground">{data.lede}</p>
+			{#if data.lede}<p class="mt-8 max-w-[34rem] text-lg text-pretty text-foreground">{data.lede}</p>{/if}
 			<OutlineCard class="mt-12 w-full max-w-[30rem] flex-row items-center gap-4 px-6 py-6">
 				{#if symbol}<Mark {symbol} size={56} />{/if}
 				<div class="flex min-w-0 flex-col gap-2">
@@ -43,7 +43,7 @@
 			</OutlineCard>
 		</div>
 		<div class="min-w-0 lg:pt-3">
-			<p class="mb-6 max-w-[34rem] text-lg text-foreground">{data.pick}</p>
+			{#if data.pick}<p class="mb-6 max-w-[34rem] text-lg text-foreground">{data.pick}</p>{/if}
 			<ContactChannels variant="cards" channels={data.channels} note={data.replies} />
 		</div>
 	</Container>

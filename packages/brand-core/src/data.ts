@@ -78,7 +78,7 @@ export type PricingCell = boolean | string;
 export type PricingCompareData = {
   title: string;
   accent: string;
-  lede: string;
+  lede?: string;
   corner: string;
   groups: PricingGroup[];
   foot: string;
@@ -88,7 +88,7 @@ export type PricingFaqData = { title: string; lede?: string; items: { q: string;
 
 export type PricingGroup = { name: string; rows: [string, ...PricingCell[]][] };
 
-export type PricingHeroData = { title: string; accent: string; lede: string };
+export type PricingHeroData = { title: string; accent: string; lede?: string };
 
 export type PricingTier = {
   name: string;
@@ -221,8 +221,8 @@ export type ChannelData = Omit<Channel, "icon">;
 
 export type ContactDirectData = {
   title: string;
-  lede: string;
-  pick: string;
+  lede?: string;
+  pick?: string;
   replies: string;
   person: ContactPerson;
   channels: ChannelData[];
@@ -234,14 +234,14 @@ export type ContactDirectData = {
 export type AboutEssayData = {
   title: string;
   accent: string;
-  lede: string;
+  lede?: string;
   believe: {
     title: string;
     lead: { before: string; hit: string; after: string };
     paragraphs: string[];
   };
   commitments: CommitmentsData;
-  stack: { title: string; aside: string; foot: string; items: StackDiscipline[] };
+  stack: { title: string; aside?: string; foot: string; items: StackDiscipline[] };
   who: {
     title: string;
     body: string;

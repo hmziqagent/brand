@@ -1,0 +1,17 @@
+---
+import { firebaseAnalyticsCode, firebaseAnalyticsEnabled, type FirebaseAnalyticsConfig } from "@hmziqrs/brand-core/firebase-analytics";
+
+const env = import.meta.env as { PROD?: boolean; PUBLIC_ANALYTICS?: string };
+const enabled = firebaseAnalyticsEnabled(env.PROD === true, env.PUBLIC_ANALYTICS);
+const config: FirebaseAnalyticsConfig = {
+  apiKey: "AIzaSyByZub3oOlSm5Xt-i7RHvzHtcxFA-WDBeI",
+  authDomain: "hmziq-brand.firebaseapp.com",
+  projectId: "hmziq-brand",
+  storageBucket: "hmziq-brand.firebasestorage.app",
+  messagingSenderId: "839867921307",
+  appId: "1:839867921307:web:f895f325fb908b3e8aa73e",
+  measurementId: "G-BVFV5G45JS",
+};
+---
+
+{enabled && <script is:inline type="module" set:html={firebaseAnalyticsCode(config)} />}

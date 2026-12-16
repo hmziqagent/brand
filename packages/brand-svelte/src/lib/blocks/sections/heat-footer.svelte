@@ -53,7 +53,7 @@
 <FooterShell data-slot="heat-footer" class={cn("overflow-hidden", className)} family={family ? { site } : false} {size} {credit} legal={legalText} legalAfter={aside || legalAfterSnippet ? footerLegalAfter : undefined} end={socialLinks.length || endSnippet ? footerEnd : undefined} {...rest}>
 	{#snippet brand()}
 		<FooterBrand {site} {maker} {href} />
-		<p class="max-w-[34ch] text-base">{tagline}</p>
+		{#if tagline}<p class="max-w-[34ch] text-base">{tagline}</p>{/if}
 		{#if command}<CommandBox {command} class="w-full max-w-sm bg-background" />{/if}
 		{#if status}<Tag tone="green" marker href={status.href} class="self-start">{status.label}</Tag>{/if}
 	{/snippet}

@@ -8,50 +8,41 @@ import Site from "../../layouts/Site.astro";
 
 type Tool = { name: string; icon?: { path: string; title?: string } };
 
-const groups: { name: string; note: string; tools: Tool[] }[] = [
+const groups: { name: string; tools: Tool[] }[] = [
   {
     name: "Websites",
-    note: "One stack per kind of site. Astro for reading, SvelteKit when there's an app inside.",
     tools: [{ name: "Astro", icon: siAstro }, { name: "Starwind UI" }, { name: "SvelteKit", icon: siSvelte }, { name: "shadcn-svelte" }, { name: "Tailwind 4", icon: siTailwindcss }, { name: "three.js", icon: siThreedotjs }],
   },
   {
     name: "Apps",
-    note: "Computers and the terminal.",
     tools: [{ name: "Rust", icon: siRust }, { name: "GPUI" }, { name: "Dioxus" }, { name: "Tauri", icon: siTauri }],
   },
   {
     name: "AI",
-    note: "Whichever does the job. Opus plans and judges, Sonnet does the repeat runs, DeepSeek clears mechanical lint fixes. They all hit the same checks.",
     tools: [{ name: "Claude Code", icon: siClaude }, { name: "Codex" }, { name: "Gemini CLI", icon: siGooglegemini }, { name: "OpenCode", icon: siOpencode }, { name: "DeepSeek" }, { name: "ZCode" }],
   },
   {
     name: "Running agents",
-    note: "One thread plans and verifies. The agents work in terminals I can watch and steer, and a headless browser looks at what they made.",
     tools: [{ name: "herdr-core" }, { name: "agent-browser" }],
   },
   {
     name: "Editors",
-    note: "Where I read what the agents wrote.",
     tools: [{ name: "Zed", icon: siZedindustries }, { name: "VS Code" }, { name: "Xcode", icon: siXcode }, { name: "Helix", icon: siHelix }, { name: "Ghostty", icon: siGhostty }, { name: "Zellij" }],
   },
   {
     name: "Tooling",
-    note: "Bun for everything. One lockfile.",
     tools: [{ name: "Bun", icon: siBun }, { name: "TypeScript", icon: siTypescript }, { name: "Storybook", icon: siStorybook }],
   },
   {
     name: "Checks",
-    note: "Every rule I can check is a check. They run on every edit an agent makes.",
     tools: [{ name: "oxlint", icon: siOxc }, { name: "brand-check" }, { name: "svelte-check", icon: siSvelte }, { name: "astro check", icon: siAstro }, { name: "Playwright" }],
   },
   {
     name: "The look",
-    note: "Normal width, normal weight, one set of icons.",
     tools: [{ name: "Onest" }, { name: "JetBrains Mono" }, { name: "Lucide", icon: siLucide }, { name: "Simple Icons" }],
   },
   {
     name: "Shipping",
-    note: "Plain files on the edge when a page needs no server.",
     tools: [{ name: "Cloudflare Workers", icon: siCloudflare }, { name: "GitHub", icon: siGithub }],
   },
 ];
@@ -72,7 +63,6 @@ const past = [
             <li class="grid gap-4 border-t border-foreground/10 py-8 lg:grid-cols-12 lg:gap-6">
               <div class="flex flex-col gap-2 lg:col-span-4">
                 <h2 class="text-lg font-medium">{group.name}</h2>
-                <p class="text-muted-foreground text-pretty">{group.note}</p>
               </div>
               <ul class="flex flex-wrap content-start gap-2 lg:col-span-8">
                 {group.tools.map((tool) => (

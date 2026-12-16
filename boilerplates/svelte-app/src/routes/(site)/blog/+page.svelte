@@ -18,5 +18,4 @@
 
 <BlogIndex posts={items} {topics} tone={topicTone}>
 	{#snippet title()}The <span class="whitespace-nowrap">example</span> blog{/snippet}
-	{#snippet lede()}Build notes, deep dives and the occasional rant. New posts whenever there's something worth saying. Example copy.{/snippet}
 </BlogIndex>

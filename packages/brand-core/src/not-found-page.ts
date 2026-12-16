@@ -1,6 +1,6 @@
 export type NotFoundPageData = {
   title: string;
-  lede: string;
+  lede?: string;
   status?: string;
   host?: string;
   home?: { label: string; href: string };

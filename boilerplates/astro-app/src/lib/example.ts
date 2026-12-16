@@ -214,7 +214,6 @@ export const releases: Release[] = [
 const hero: PricingHeroData = {
   title: "Example pricing, written down before it ships.",
   accent: "written down before it ships.",
-  lede: "Example copy: one sentence on how the product is priced and who pays what. Replace every number with the real ones.",
 };
 
 const billing: PricingBilling = { label: "Billing", options: ["Monthly", "Yearly, 2 months free"] };
@@ -266,7 +265,6 @@ const tiers: PricingTier[] = [
 const compare: PricingCompareData = {
   title: "Compare the plans",
   accent: "plans",
-  lede: "Example copy: same tool on every plan; what changes is how much of it and who answers.",
   corner: "Plan",
   groups: [
     {
@@ -292,7 +290,6 @@ const compare: PricingCompareData = {
 
 const pricingFaq: PricingFaqData = {
   title: "Good questions, short answers.",
-  lede: "Example copy: anything else, write in.",
   items: [
     { q: "Can I switch plans later?", a: "Example copy: yes, and what happens to the bill when you do." },
     { q: "Is there a free trial?", a: "Example copy: the free plan has no time limit; say what Pro adds." },
@@ -314,10 +311,8 @@ export const faqData: FaqPageData = {
   intro: {
     reviewed: "2026-10-31",
     title: ["Frequently asked ", "questions."],
-    lede: "Example copy: straight answers with links to the [docs](/docs), the [changelog](/changelog) and the [blog](/blog).",
     close: {
       title: "Open an issue",
-      line: "If your question is missing, ask on GitHub. Example copy.",
       primary: { label: "Ask on GitHub", href: "https://github.com" },
       secondary: { label: "Browse docs", href: "/docs" },
     },
@@ -393,7 +388,6 @@ export const privacy: LegalDoc = {
   other: "Read the terms",
   history: issues,
   close: { label: "Open an issue", href: issues },
-  ask: "Example copy: questions, concerns or takedown requests go to GitHub, where they leave a public record.",
   sections: [
     {
       id: "scope",
@@ -490,7 +484,6 @@ export const terms: LegalDoc = {
   other: "Read the privacy policy",
   history: issues,
   close: { label: "View source on GitHub", href: issues },
-  ask: "Example copy: where legal questions go.",
   sections: [
     {
       id: "acceptance",
@@ -547,7 +540,6 @@ export const notFoundData: NotFoundPageData = {
   status: "404",
   host: "example.com",
   title: "Page not found",
-  lede: "This URL doesn’t point to anything. The page probably moved, or the link was wrong.",
   home: { label: "Back to home", href: "/" },
   docs: { label: "Read the docs", href: "/docs" },
   hint: "Point at the 404. It scatters.",
@@ -633,8 +625,6 @@ const how: ContactDirectData["how"] = {
 
 export const contactData: ContactDirectData = {
   title: "Get in touch.",
-  lede: "No form to fill out. Pick a channel below. Example copy: email is the most direct line, and GitHub and the socials work too.",
-  pick: "Click a channel to open it. Example copy.",
   replies: "Replies from a person · weekdays",
   person,
   channels: [
@@ -677,7 +667,6 @@ export const contactData: ContactDirectData = {
 export const aboutData: AboutEssayData = {
   title: "An example, deliberately small.",
   accent: "deliberately small.",
-  lede: "Example copy: one honest paragraph on what this is, who it is for, and what it is not. Replace every word on this page.",
   believe: {
     title: "A small philosophy, repeated daily.",
     lead: {
@@ -735,7 +724,6 @@ export const aboutData: AboutEssayData = {
   },
   stack: {
     title: "What we work in.",
-    aside: "example list, the tools used daily",
     foot: "Example copy: if a project needs something outside this list, say so.",
     items: [
       {

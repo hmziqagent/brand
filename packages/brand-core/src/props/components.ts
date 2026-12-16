@@ -397,6 +397,7 @@ export type RingsProps = {
   motion?: RingPreset | RingMotion;
   paused?: boolean;
   thin?: boolean;
+  tall?: boolean;
   speed?: number;
   labels?: Partial<RingsLabels>;
 };

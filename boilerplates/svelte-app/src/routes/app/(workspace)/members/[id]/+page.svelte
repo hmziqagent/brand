@@ -150,10 +150,10 @@
 
 		<DataState status={load.status} loadingLabel="Loading member" class="mt-8 flex flex-col gap-8">
 			{#snippet loading()}
-				<DetailSection title="Profile" description="Who they are in the workspace.">
+				<DetailSection title="Profile">
 					<SkeletonDetails rows={4} />
 				</DetailSection>
-				<DetailSection title="Access" description="How they sign in, and when they were last here.">
+				<DetailSection title="Access">
 					<SkeletonDetails rows={4} />
 				</DetailSection>
 				<DetailSection tone="destructive" title="Remove from workspace">
@@ -172,7 +172,7 @@
 					{/snippet}
 				</ErrorState>
 			{/snippet}
-			<DetailSection title="Profile" description="Who they are in the workspace.">
+			<DetailSection title="Profile">
 				<DetailList
 					items={[
 						{ label: 'Name', value: member.name },
@@ -182,7 +182,7 @@
 					]}
 				/>
 			</DetailSection>
-			<DetailSection title="Access" description="How they sign in, and when they were last here.">
+			<DetailSection title="Access">
 				<DetailList
 					items={[
 						{

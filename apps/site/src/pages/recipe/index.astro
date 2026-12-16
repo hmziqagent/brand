@@ -102,9 +102,9 @@ const parts = [
           <SectionHead id={part.id} title={part.title} layout="stack" />
           <ol class="mt-12 grid gap-4 sm:grid-cols-2 md:mt-16 lg:grid-cols-3">
             {part.steps.map((step) => (
-              <li class="group relative isolate row-span-3 grid min-w-0 grid-rows-subgrid gap-0 overflow-hidden rounded-card p-6 ring-1 ring-foreground/10 sm:p-8">
-                <span aria-hidden="true" class="pointer-events-none absolute -bottom-16 -start-16 -z-10 block w-56 opacity-0 transition-opacity duration-500 group-hover:opacity-[0.16] group-focus-within:opacity-[0.16] motion-reduce:transition-none">
-                  <Rings seed={step.title} motion="breathe" speed={6} thin />
+              <li class="recipe-step group relative isolate row-span-3 grid min-w-0 grid-rows-subgrid gap-0 overflow-hidden rounded-card p-6 ring-1 ring-foreground/10 sm:p-8">
+                <span aria-hidden="true" class="recipe-rings pointer-events-none absolute -bottom-24 -end-2 -z-10 block w-40">
+                  <Rings seed={step.title} tall motion={{ gray: { kind: 'ripple', every: 1.8, cross: 1.2, glow: 1.8, strength: 1 } }} />
                 </span>
                 <h3 class="text-xl font-medium text-balance text-foreground">{step.title}</h3>
                 <p class="mt-3 text-base text-pretty text-foreground/85">{step.todo}</p>
@@ -128,3 +128,37 @@ const parts = [
     ))}
   </div>
 </Site>
+
+<style>
+  .recipe-step .recipe-rings {
+    --line: color-mix(in oklab, var(--foreground) 50%, transparent);
+    --fade: 300ms;
+    opacity: 0;
+    transition: opacity var(--fade) ease-out;
+  }
+  .recipe-step .recipe-rings :global(circle) {
+    vector-effect: non-scaling-stroke;
+  }
+  .recipe-step:hover .recipe-rings,
+  .recipe-step:focus-within .recipe-rings {
+    opacity: 1;
+  }
+  .recipe-step :global([data-move="ripple"]) {
+    animation: none;
+  }
+  .recipe-step:hover :global([data-move="ripple"]),
+  .recipe-step:focus-within :global([data-move="ripple"]) {
+    animation-name: var(--keyframes);
+    animation-duration: calc(var(--duration) * var(--ring-speed, 1));
+    animation-delay: calc(var(--fade) + var(--delay, 0s) * var(--ring-speed, 1));
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: 1;
+    animation-fill-mode: both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .recipe-step:hover :global([data-move="ripple"]),
+    .recipe-step:focus-within :global([data-move="ripple"]) {
+      animation: none;
+    }
+  }
+</style>

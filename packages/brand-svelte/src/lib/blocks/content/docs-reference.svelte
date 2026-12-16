@@ -80,7 +80,7 @@
 				{@const near = docsNeighbours(site, page.key)}
 				{@const stamp = [page.reviewed, page.updated && updatedLabel(page.updated)].filter(Boolean).join(" · ")}
 				<article data-docs-page-body={page.key} class={cn("max-w-[46rem] min-w-0", page.key !== key && "hidden")}>
-					<DocsTitle title={page.title} lede={page.desc} seed={site.product} thin />
+					<DocsTitle title={page.title} seed={site.product} thin />
 					{#if page.applies}<Tag marker tone="brand" class="relative mt-6">{page.applies}</Tag>{/if}
 					<Prose class="docs-prose mt-8 text-sm [&_h2]:mt-8 [&>h2:first-child]:mt-0">
 						<DocsBlocks blocks={page.blocks} {prefix} html={link.html} />

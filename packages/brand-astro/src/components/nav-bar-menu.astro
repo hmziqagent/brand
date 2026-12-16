@@ -20,7 +20,7 @@ const { links, align = "start", label: labelProp, labels } = Astro.props;
 const label = labelProp ?? labels?.main ?? brandkit_kit_nav_main();
 const uid = pageId(Astro.locals, "nav-bar");
 const linkClass = cn(
-  "flex h-8 items-center justify-center gap-2 rounded-control bg-transparent px-3 py-2 text-sm font-normal text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground motion-reduce:transition-none",
+  "flex h-8 items-center justify-center gap-2 rounded-control bg-transparent px-3 py-2 text-sm font-normal text-foreground underline decoration-transparent decoration-[1.5px] underline-offset-[5px] transition-[text-decoration-color] duration-150 hover:decoration-brand-ink focus-visible:decoration-brand-ink aria-[current=page]:decoration-brand-ink motion-reduce:transition-none",
   focusRing,
 );
 const iconOf = (icon: unknown) => (typeof icon === "function" ? (icon as AstroPiece) : undefined);
@@ -37,11 +37,12 @@ const iconOf = (icon: unknown) => (typeof icon === "function" ? (icon as AstroPi
                 type="button"
                 data-slot="navigation-menu-trigger"
                 data-nav-bar-trigger
+                data-nav-aura
                 data-current={link.current ? "" : undefined}
                 aria-expanded="false"
                 aria-controls={`${uid}-${i}`}
                 class={cn(
-                  "group/navigation-menu-trigger inline-flex h-8 w-max items-center justify-center rounded-control bg-transparent px-3 py-2 text-sm font-normal text-muted-foreground transition-colors hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground data-current:text-foreground motion-reduce:transition-none",
+                  "group/navigation-menu-trigger inline-flex h-8 w-max items-center justify-center rounded-control bg-transparent px-3 py-2 text-sm font-normal text-foreground underline decoration-transparent decoration-[1.5px] underline-offset-[5px] transition-colors duration-150 hover:decoration-brand-ink focus-visible:decoration-brand-ink aria-expanded:bg-muted aria-expanded:decoration-brand-ink data-current:decoration-brand-ink motion-reduce:transition-none",
                   focusRing,
                 )}
               >
@@ -79,11 +80,11 @@ const iconOf = (icon: unknown) => (typeof icon === "function" ? (icon as AstroPi
               </div>
             </>
           ) : link.href ? (
-            <a href={link.href} data-slot="navigation-menu-link" aria-current={link.current ? "page" : undefined} class={linkClass}>
+            <a href={link.href} data-slot="navigation-menu-link" data-nav-aura aria-current={link.current ? "page" : undefined} class={linkClass}>
               {link.label}
             </a>
           ) : (
-            <span data-slot="navigation-menu-link" class={linkClass}>{link.label}</span>
+            <span data-slot="navigation-menu-link" data-nav-aura class={linkClass}>{link.label}</span>
           )}
         </li>
       ))

@@ -32,7 +32,7 @@ const hint = hintProp ?? labels?.hint ?? brandkit_kit_glyph_footer_hint();
   </Fragment>
   <Fragment slot="brand">
     <FooterBrand site={site} maker={maker} href={href} />
-    <p class="max-w-[38ch] text-base">{tagline}</p>
+    {tagline && <p class="max-w-[38ch] text-base">{tagline}</p>}
   </Fragment>
   <Fragment slot="columns"><FooterColumns columns={columns} /></Fragment>
   {legal?.trim() && <Fragment slot="legal">{legal}</Fragment>}

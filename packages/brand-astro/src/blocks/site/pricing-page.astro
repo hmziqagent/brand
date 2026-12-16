@@ -33,7 +33,7 @@ const tierCols = tiers.length === 1 ? "grid-cols-1" : tiers.length === 2 ? "sm:g
       <h1 class="text-title font-semibold text-balance text-foreground">{parts.lead}{parts.hit && <span class="text-brand-display">{parts.hit}</span>}{parts.tail}</h1>
     </Fragment>
     <Fragment slot="lede">
-      <p class="mt-2 max-w-[42rem] text-lg text-pretty text-foreground">{hero.lede}</p>
+      {hero.lede && <p class="mt-2 max-w-[42rem] text-lg text-pretty text-foreground">{hero.lede}</p>}
     </Fragment>
     <Fragment slot="actions">
       <Segmented label={billing.label} class="mt-4 bg-background" value={String(mode)} options={billing.options.map((label, i) => ({ value: String(i), label }))} data-pricing-mode />

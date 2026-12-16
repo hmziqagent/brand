@@ -7,10 +7,10 @@ export type FaqEntry = { id: string; topic: string; q: string; blocks: RichBlock
 export type FaqPageIntro = {
   reviewed: string;
   title: [string, string];
-  lede: string;
+  lede?: string;
   close: {
     title: string;
-    line: string;
+    line?: string;
     primary?: { label: string; href: string };
     secondary?: { label: string; href: string };
   };

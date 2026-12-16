@@ -6,7 +6,6 @@ export default defineSite({
   name: "example",
   wordmark: "example",
   maker: "by Example author",
-  tagline: "Example tagline: one sentence on what the project does. Replace it with your own.",
   description: "The SvelteKit starter: the theme, the brand kit, a product landing page and the content pages.",
   nav: [
     { label: "Docs", href: "/docs" },

@@ -14,6 +14,7 @@
 		motion = "still",
 		paused,
 		thin = false,
+		tall = false,
 		speed = 1,
 		class: className,
 		style,
@@ -31,10 +32,10 @@
 		return arcs(random, { cx: 440, cy: 225, radii: Array.from({ length: 11 }, (_, i) => 34 + i * 34), accent, accentGap: 0.52, gap: [0.06, 0.3] });
 	});
 	const { moves, css } = $derived(ringMoves(typeof motion === "string" ? ringPresets[motion] : motion, list, seed));
-	const center = $derived({ "--cx": "440px", "--cy": "225px", "--ring-speed": `${speed}` });
+	const center = $derived({ "--cx": "440px", "--cy": tall ? "376px" : "225px", "--ring-speed": `${speed}` });
 </script>
 
-<svg data-slot="rings" data-paused={paused || undefined} viewBox="0 0 520 440" role="img" aria-label={ariaLabel} class={cn("h-auto w-full", className)} style={styleText({ ...center, ...style })} {...rest}>
+<svg data-slot="rings" data-paused={paused || undefined} viewBox={tall ? "0 -151 520 752" : "0 0 520 440"} role="img" aria-label={ariaLabel} class={cn("h-auto w-full", className)} style={styleText({ ...center, ...style })} {...rest}>
 	{#if css}{@html `<style>${css}</style>`}{/if}
 	<RingCircles list={list} cx={440} cy={225} color="var(--primary)" width={thin ? [1.25, 1.25] : [1.25, 3]} dot={thin ? 5 : 7} moves={moves} />
 </svg>

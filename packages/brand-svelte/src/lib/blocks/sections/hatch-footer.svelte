@@ -45,7 +45,7 @@
 <FooterShell data-slot="hatch-footer" class={className} family={family ? { site } : false} {size} {credit} legal={legalText} legalAfter={legalAfterSnippet} end={socialLinks.length || endSnippet ? footerEnd : undefined} {...rest}>
 	{#snippet brand()}
 		<FooterBrand {site} {maker} {href} />
-		<p class="max-w-[36ch] text-base">{tagline}</p>
+		{#if tagline}<p class="max-w-[36ch] text-base">{tagline}</p>{/if}
 		{#if contact}<Button href={contact.href} variant="outline" class="self-start">{contact.label}</Button>{/if}
 	{/snippet}
 	{#snippet columns()}<FooterColumns columns={columnList} />{/snippet}

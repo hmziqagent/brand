@@ -22,7 +22,7 @@
 	<title>Forgot your password? — svelte-app</title>
 </svelte:head>
 
-<AuthFrame title="Forgot your password?" description="We'll email you a link to set a new one.">
+<AuthFrame title="Forgot your password?">
 	<form
 		method="POST"
 		action="?/send"

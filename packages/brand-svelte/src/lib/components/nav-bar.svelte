@@ -101,7 +101,7 @@
 	let phone = $state<HTMLDetailsElement | null>(null);
 	const half = $derived(Math.ceil(links.length / 2));
 
-	const linkClass = "h-8 justify-center bg-transparent px-3 text-sm font-normal text-muted-foreground hover:bg-transparent hover:text-foreground focus:bg-transparent data-open:bg-transparent data-open:text-foreground aria-[current=page]:text-foreground";
+	const linkClass = "h-8 justify-center bg-transparent px-3 text-sm font-normal text-foreground underline decoration-transparent decoration-[1.5px] underline-offset-[5px] transition-[text-decoration-color] duration-150 hover:bg-transparent hover:decoration-brand-ink focus:bg-transparent focus-visible:decoration-brand-ink data-open:bg-transparent data-open:decoration-brand-ink aria-[current=page]:decoration-brand-ink motion-reduce:transition-none";
 	const row = cn("rounded-control px-2 py-2 text-sm text-muted-foreground transition-colors hover:bg-foreground/8 hover:text-foreground aria-[current=page]:text-foreground motion-reduce:transition-none", focusRing);
 </script>
 
@@ -115,7 +115,7 @@
 />
 
 {#snippet brand()}
-	<a {href} class="flex shrink-0 items-baseline gap-[0.35em] rounded-control text-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+	<a {href} data-nav-aura="brand" class="flex shrink-0 items-baseline gap-[0.35em] rounded-control text-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
 		<Wordmark name={wordmark} />
 		{#if maker}<span class="hidden text-[0.78em] text-muted-foreground sm:inline">{maker}</span>{/if}
 	</a>
@@ -134,7 +134,7 @@
 				{@const items = link.children}
 				<NavigationMenu.Item>
 					{#if items.length}
-						<NavigationMenu.Trigger class={linkClass}>{link.label}</NavigationMenu.Trigger>
+						<NavigationMenu.Trigger data-nav-aura class={linkClass}>{link.label}</NavigationMenu.Trigger>
 						<NavigationMenu.Content class="left-1/2 mt-2 -translate-x-1/2 rounded-overlay border bg-popover p-2 shadow-overlay ring-0 group-data-[viewport=false]/navigation-menu:rounded-overlay group-data-[viewport=false]/navigation-menu:shadow-overlay group-data-[viewport=false]/navigation-menu:ring-0">
 							<ul class={cn("grid gap-1", items.length > 3 ? "w-[440px] grid-cols-2" : "w-[300px]")}>
 								{#each items as item, i (i)}
@@ -151,9 +151,9 @@
 							</ul>
 						</NavigationMenu.Content>
 					{:else if link.href}
-						<NavigationMenu.Link href={link.href} aria-current={link.current ? "page" : undefined} class={linkClass}>{link.label}</NavigationMenu.Link>
+						<NavigationMenu.Link href={link.href} data-nav-aura aria-current={link.current ? "page" : undefined} class={linkClass}>{link.label}</NavigationMenu.Link>
 					{:else}
-						<span class={linkClass}>{link.label}</span>
+						<span data-nav-aura class={linkClass}>{link.label}</span>
 					{/if}
 				</NavigationMenu.Item>
 			{/each}
@@ -168,11 +168,11 @@
 		{#if github}
 			<ButtonLink href={github} variant="outline" size="sm" class={cn("hidden sm:inline-flex", variant === "floating" && "rounded-full")}><BrandIcon icon={siGithub} class="size-4" />{githubLabel}</ButtonLink>
 		{/if}
-		{#if secondary}<ButtonLink href={secondary.href} variant="ghost" size="sm" class="hidden sm:inline-flex">{secondary.label}</ButtonLink>{/if}
+		{#if secondary}<ButtonLink href={secondary.href} variant="ghost" size="sm" data-nav-aura class="hidden sm:inline-flex">{secondary.label}</ButtonLink>{/if}
 		{#if barCta}<ButtonLink href={barCta.href} size="sm" class={cn("hidden sm:inline-flex", variant === "floating" && "rounded-full")}>{barCta.label}</ButtonLink>{/if}
-		{#if toggle}<ThemeToggle />{/if}
+		{#if toggle}<ThemeToggle data-nav-aura />{/if}
 		<details bind:this={phone} bind:open data-nav-bar-phone class="group lg:hidden">
-			<summary aria-label={menuLabel} class={cn(buttonVariants({ variant: "ghost", size: "icon" }), "cursor-pointer list-none [&::-webkit-details-marker]:hidden")}>
+			<summary aria-label={menuLabel} data-nav-aura class={cn(buttonVariants({ variant: "ghost", size: "icon" }), "cursor-pointer list-none [&::-webkit-details-marker]:hidden")}>
 				<Menu class="lucide size-5 group-open:hidden" aria-hidden="true" />
 				<X class="lucide hidden size-5 group-open:block" aria-hidden="true" />
 			</summary>
@@ -222,7 +222,6 @@
 	{@render banner()}
 	<div data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "" : undefined} class={cn("relative z-40 px-4 pt-4", sticky && "sticky top-0", className)} {...rest}>
 		<Glass as="header" variant="clear" class="mx-auto flex h-14 max-w-4xl items-center gap-4 rounded-full py-2 pe-2 ps-6">
-			<span aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 rounded-full bg-[radial-gradient(ellipse_90%_140%_at_50%_50%,color-mix(in_oklab,var(--background)_84%,transparent)_0%,color-mix(in_oklab,var(--background)_48%,transparent)_55%,transparent_85%)]"></span>
 			{@render brand()}
 			{@render start?.()}
 			<div class={cn(align === "end" ? "ms-auto" : "me-auto")}>{@render nav(links, align)}</div>
@@ -232,7 +231,6 @@
 {:else if variant === "centered"}
 	{@render banner()}
 	<header data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "" : undefined} class={cn("relative z-40 bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-sm backdrop-saturate-150", className)} {...rest}>
-		<span aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_90%_140%_at_50%_50%,color-mix(in_oklab,var(--background)_84%,transparent)_0%,color-mix(in_oklab,var(--background)_48%,transparent)_55%,transparent_85%)]"></span>
 		<Container {size} class={cn("grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-4", rowClass)}>
 			<div class="flex min-w-0 items-center gap-2">{@render start?.()}{@render nav(links.slice(0, half), "start")}</div>
 			{@render brand()}
@@ -245,7 +243,6 @@
 {:else}
 	{@render banner()}
 	<header data-slot="nav-bar" data-variant={variant} data-sticky={sticky ? "" : undefined} class={cn("relative z-40 bg-background", sticky && "sticky top-0 bg-background/40 backdrop-blur-sm backdrop-saturate-150", className)} {...rest}>
-		<span aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_90%_140%_at_50%_50%,color-mix(in_oklab,var(--background)_84%,transparent)_0%,color-mix(in_oklab,var(--background)_48%,transparent)_55%,transparent_85%)]"></span>
 		<Container {size} class={cn("flex h-14 items-center gap-6", rowClass)}>
 			{@render brand()}
 			{@render start?.()}
@@ -261,5 +258,11 @@
 	}
 	:global(:root:has([data-slot="nav-bar"][data-sticky][data-variant="floating"])) {
 		--nav-h: 4.5rem;
+	}
+	:global([data-slot="nav-bar"] [data-nav-aura]) {
+		text-shadow: 0 0 3.4rem color-mix(in oklab, var(--background) 28%, transparent);
+	}
+	:global([data-slot="nav-bar"] [data-nav-aura] svg) {
+		filter: drop-shadow(0 0 1.2rem color-mix(in oklab, var(--background) 28%, transparent));
 	}
 </style>

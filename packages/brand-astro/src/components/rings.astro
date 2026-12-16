@@ -11,20 +11,20 @@ type Props = RingsProps & Omit<HTMLAttributes<"svg">, "children" | "style" | key
   style?: string | Record<string, string>;
 };
 
-const { seed, label, labels, motion = "still", paused, thin = false, speed = 1, class: className, style, ...rest } = Astro.props;
+const { seed, label, labels, motion = "still", paused, thin = false, tall = false, speed = 1, class: className, style, ...rest } = Astro.props;
 const ariaLabel = label ?? labels?.label ?? brandkit_kit_rings_label();
 
 const random = rng(hash(seed) + 7);
 const accent = 3 + Math.floor(random() * 3);
 const list = arcs(random, { cx: 440, cy: 225, radii: Array.from({ length: 11 }, (_, i) => 34 + i * 34), accent, accentGap: 0.52, gap: [0.06, 0.3] });
-const center = { "--cx": "440px", "--cy": "225px", "--ring-speed": `${speed}` };
+const center = { "--cx": "440px", "--cy": tall ? "376px" : "225px", "--ring-speed": `${speed}` };
 const { moves, css } = ringMoves(typeof motion === "string" ? ringPresets[motion] : motion, list, seed);
 ---
 
 <svg
   data-slot="rings"
   data-paused={paused || undefined}
-  viewBox="0 0 520 440"
+  viewBox={tall ? "0 -151 520 752" : "0 0 520 440"}
   role="img"
   aria-label={ariaLabel}
   class={cn("h-auto w-full", className)}

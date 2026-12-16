@@ -44,7 +44,7 @@
 {/snippet}
 
 <div {...rest} data-slot="about-essay" class={cn("pb-24 md:pb-32", className)}>
-	<HeroShell class="border-b border-border py-24 md:py-32 lg:py-32" scrim={false} stage={stageBlock} heading={headingBlock} lede={ledeBlock} />
+	<HeroShell class="border-b border-border py-24 md:py-32 lg:py-32" scrim={false} stage={stageBlock} heading={headingBlock} lede={data.lede ? ledeBlock : undefined} />
 
 	<Container size="wide" class="mt-24 grid gap-12 md:mt-32 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
 		<SectionHead title={b.title} layout="stack" titleClass="max-w-[13ch]" class="lg:sticky lg:top-[calc(var(--company-top,0px)+2rem)] lg:self-start" />

@@ -1,7 +1,7 @@
 {
   "target": "test-card",
   "command": "bun run render-assets --only test-card",
-  "digest": "0ad4f8e0cf1af23fe53279d309bd333fd36657a787500a37e12c2fd4f14ca45d",
+  "digest": "cae101fd86d72d2e81676b8d77ea045eb9501906771ee2f7904edb3e91aa28f5",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -87,7 +87,7 @@
     },
     {
       "path": "packages/brand-core/src/motion/dither-name.ts",
-      "sha256": "9847a40bc6d0205aef666390eaa41f18828ac90a21e5948d828f96b0cb817d3f"
+      "sha256": "07c3b8a9fcf13dc53e33e16280eaed16ecf57b2c1b7d7cfe5bdea243184c4497"
     },
     {
       "path": "packages/brand-core/src/motion/dot-field.ts",

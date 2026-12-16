@@ -25,7 +25,7 @@
 	<title>Sign in — svelte-app</title>
 </svelte:head>
 
-<AuthFrame variant="split" title="Sign in" description="Sign in to your Sightline workspace.">
+<AuthFrame variant="split" title="Sign in">
 	<form
 		method="POST"
 		action="?/signIn"

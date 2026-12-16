@@ -66,7 +66,7 @@
 	{/snippet}
 	{#snippet brand()}
 		<FooterBrand {site} {maker} {href} />
-		<p class="max-w-[34ch] text-lg">{tagline}</p>
+		{#if tagline}<p class="max-w-[34ch] text-lg">{tagline}</p>{/if}
 		{#if status}<Tag tone="green" marker class="self-start">{status}</Tag>{/if}
 	{/snippet}
 	{#snippet columns()}<FooterColumns columns={columnList} class="sm:grid-cols-4" linkClass="[text-shadow:0_1px_12px_var(--background)]" />{/snippet}

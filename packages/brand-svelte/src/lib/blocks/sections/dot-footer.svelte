@@ -44,7 +44,7 @@
 <FooterShell data-slot="dot-footer" data-pointer-host="" class={className} family={family ? { site } : false} {size} {credit} legal={legalText} legalAfter={legalAfterSnippet} end={socialLinks.length || endSnippet ? footerEnd : undefined} {...rest}>
 	{#snippet brand()}
 		<FooterBrand {site} {maker} {href} />
-		<p class="max-w-[36ch] text-base [overflow-wrap:anywhere]">{tagline}</p>
+		{#if tagline}<p class="max-w-[36ch] text-base [overflow-wrap:anywhere]">{tagline}</p>{/if}
 		{#if status}<Tag tone="green" marker class="self-start">{status}</Tag>{/if}
 	{/snippet}
 	{#snippet columns()}<FooterColumns columns={columnList} />{/snippet}

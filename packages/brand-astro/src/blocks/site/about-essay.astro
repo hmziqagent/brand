@@ -36,9 +36,9 @@ const initials = data.person.name.split(" ").map((p) => p[0]).join("").slice(0, 
       <h1 class="max-w-[11ch] text-title font-semibold text-foreground [text-shadow:0_2px_40px_var(--background),0_0_14px_var(--background)]">{parts.lead}{parts.hit && <span class="text-brand-display">{parts.hit}</span>}{parts.tail}</h1>
     </Fragment>
     <Fragment slot="lede">
-      <Glass class="mt-6 max-w-[40rem] rounded-card p-6 sm:p-8">
+      {data.lede && <Glass class="mt-6 max-w-[40rem] rounded-card p-6 sm:p-8">
         <p class="text-lg text-pretty text-foreground">{data.lede}</p>
-      </Glass>
+      </Glass>}
     </Fragment>
   </HeroShell>
 

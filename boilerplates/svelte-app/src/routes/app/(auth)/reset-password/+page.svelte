@@ -25,7 +25,7 @@
 	<title>Reset your password — svelte-app</title>
 </svelte:head>
 
-<AuthFrame title="Reset your password" description="Pick a new password for your account.">
+<AuthFrame title="Reset your password">
 	<form
 		method="POST"
 		action="?/reset"

@@ -1,7 +1,7 @@
 {
   "target": "logos",
   "command": "bun run render-assets --only logos",
-  "digest": "ebf6edb22ee6cf6ec918e7fce51475dd2070fde5845b11e246e83d8d4abc7802",
+  "digest": "dc961318acbf159d3aeb6dbeb3b680cc9ff95406d40b46e25d7961e6aa17b01c",
   "renderers": {
     "@resvg/resvg-js": "2.6.2",
     "opentype.js": "2.0.0",
@@ -133,7 +133,7 @@
     },
     {
       "path": "packages/brand-core/src/motion/dither-name.ts",
-      "sha256": "9847a40bc6d0205aef666390eaa41f18828ac90a21e5948d828f96b0cb817d3f"
+      "sha256": "07c3b8a9fcf13dc53e33e16280eaed16ecf57b2c1b7d7cfe5bdea243184c4497"
     },
     {
       "path": "packages/brand-core/src/motion/dot-field.ts",

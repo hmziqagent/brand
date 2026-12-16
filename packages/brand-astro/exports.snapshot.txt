@@ -481,6 +481,7 @@
 @hmziqrs/brand-core/events
 @hmziqrs/brand-core/faq-document
 @hmziqrs/brand-core/faq-search
+@hmziqrs/brand-core/firebase-analytics
 @hmziqrs/brand-core/format
 @hmziqrs/brand-core/glass.css
 @hmziqrs/brand-core/head

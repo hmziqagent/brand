@@ -19,7 +19,7 @@ const { site, maker, href = siteConfig.link("/"), tagline, columns, status, soci
 <FooterShell data-slot="dot-footer" data-pointer-host="" class={className} family={family ? { site } : false} size={size} credit={credit} {...rest}>
   <Fragment slot="brand">
     <FooterBrand site={site} maker={maker} href={href} />
-    <p class="max-w-[36ch] text-base [overflow-wrap:anywhere]">{tagline}</p>
+    {tagline && <p class="max-w-[36ch] text-base [overflow-wrap:anywhere]">{tagline}</p>}
     {status && <Tag tone="green" marker class="self-start">{status}</Tag>}
   </Fragment>
   <Fragment slot="columns"><FooterColumns columns={columns} /></Fragment>

@@ -64,7 +64,7 @@
 		site={site.wordmark}
 		maker={site.maker}
 		href={localizeHref('/')}
-		tagline={site.tagline ?? ''}
+		tagline={site.tagline}
 		{columns}
 		command={install}
 		{status}
