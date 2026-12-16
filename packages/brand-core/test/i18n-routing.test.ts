@@ -5,6 +5,7 @@ import {
   localizedPath,
   localizedSitemap,
   localizedUrl,
+  robotsText,
   stripLocale,
   suggestLocale,
 } from "../src/i18n/routing";
@@ -100,5 +101,56 @@ describe("localizedSitemap", () => {
     expect(xml).toContain('hreflang="x-default" href="https://brand.example/faq?a=1&amp;b=2"');
     expect(xml).toContain("<loc>https://brand.example/ar/ar-only</loc>");
     expect(xml).not.toContain("<loc>https://brand.example/ar-only</loc>");
+  });
+});
+describe("sitemap twins, priority, and robots", () => {
+  it("emits a markdown twin alternate per locale only when asked", () => {
+    const withTwin = localizedSitemap([{ path: "/guide/", mdTwin: true }], locales, site);
+    expect(withTwin).toContain(
+      '<xhtml:link rel="alternate" type="text/markdown" hreflang="en" href="https://brand.example/guide.md" />',
+    );
+    expect(withTwin).toContain(
+      '<xhtml:link rel="alternate" type="text/markdown" hreflang="ar" href="https://brand.example/ar/guide.md" />',
+    );
+    const home = localizedSitemap([{ path: "/", mdTwin: true }], ["en"], site);
+    expect(home).toContain('href="https://brand.example/index.md"');
+
+    const without = localizedSitemap([{ path: "/guide/" }], locales, site);
+    expect(without).not.toContain("text/markdown");
+  });
+
+  it("emits priority and changefreq only when supplied and never invents lastmod", () => {
+    const bare = localizedSitemap([{ path: "/bare" }], ["en"], site);
+    expect(bare).not.toContain("<lastmod>");
+    expect(bare).not.toContain("<priority>");
+    expect(bare).not.toContain("<changefreq>");
+
+    const rich = localizedSitemap([{ path: "/rich", priority: 0.8, changefreq: "weekly" }], ["en"], site);
+    expect(rich).toContain("<priority>0.8</priority>");
+    expect(rich).toContain("<changefreq>weekly</changefreq>");
+    expect(rich).not.toContain("<lastmod>");
+  });
+
+  it("limits sitemap urls to the declared locale subset", () => {
+    const xml = localizedSitemap([{ path: "/only-ar", locales: ["ar"] }], locales, site);
+    expect(xml.match(/<loc>/g)).toHaveLength(1);
+    expect(xml).toContain("<loc>https://brand.example/ar/only-ar</loc>");
+    expect(xml).not.toContain('only-ar</loc>\n    <xhtml:link rel="alternate" hreflang="en"');
+  });
+
+  it("builds robots text with allow, disallow, extra lines, and the sitemap", () => {
+    expect(robotsText({ sitemapUrl: "https://brand.example/sitemap.xml" })).toBe(
+      "User-agent: *\nAllow: /\nSitemap: https://brand.example/sitemap.xml\n",
+    );
+    expect(
+      robotsText({
+        sitemapUrl: "https://brand.example/sitemap.xml",
+        allow: ["/docs/"],
+        disallow: ["/admin/", "/drafts/"],
+        extra: "Host: brand.example",
+      }),
+    ).toBe(
+      "User-agent: *\nAllow: /docs/\nDisallow: /admin/\nDisallow: /drafts/\nHost: brand.example\nSitemap: https://brand.example/sitemap.xml\n",
+    );
   });
 });

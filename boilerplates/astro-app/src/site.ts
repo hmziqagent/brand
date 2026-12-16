@@ -3,10 +3,20 @@ import { defineSite } from "@hmziqrs/brand-core/site";
 export default defineSite({
   id: "example",
   url: "https://example.com",
+  trailingSlash: "always",
   name: "example",
   wordmark: "example",
   maker: "by Example author",
   description: "The Astro starter: the theme, the brand kit, a product landing page and the content pages.",
+  contactEmail: "hello@example.com",
+  firebase: {
+    apiKey: "YOUR_FIREBASE_API_KEY",
+    projectId: "YOUR_FIREBASE_PROJECT_ID",
+    appId: "YOUR_FIREBASE_APP_ID",
+    measurementId: "G-XXXXXXXXXX",
+  },
+  feeds: { rss: "/feed.xml", atom: "/feed.atom" },
+  sitemap: "/sitemap.xml",
   nav: [
     { label: "Docs", href: "/docs" },
     { label: "Blog", href: "/blog" },

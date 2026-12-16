@@ -1,7 +1,7 @@
 <script lang="ts">
 	import SiteFrame from '#lib/site-frame.svelte';
 
-	let { children } = $props();
+	let { data, children } = $props();
 </script>
 
-<SiteFrame>{@render children()}</SiteFrame>
+<SiteFrame head={data.head} locales={data.locales} docSlugs={data.docSlugs}>{@render children()}</SiteFrame>

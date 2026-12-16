@@ -1,5 +1,4 @@
 import { defineConfig } from "astro/config";
-import sitemap from "@astrojs/sitemap";
 import brand from "@hmziqrs/brand-astro/integration";
 
 export default defineConfig({
@@ -7,8 +6,5 @@ export default defineConfig({
   output: "static",
   trailingSlash: "always",
   devToolbar: { enabled: false },
-  integrations: [
-    brand({ site: "./src/site.ts", css: "all", check: "error" }),
-    sitemap({ filter: (page) => !page.includes("/media/raw/") && !page.includes("/tokens/") }),
-  ],
+  integrations: [brand({ site: "./src/site.ts", css: "all", check: "error" })],
 });

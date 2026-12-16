@@ -78,6 +78,15 @@ import LineArt from "#brand/components/line-art.astro";
 import PictureCard from "#brand/components/picture-card.astro";
 import PostMeta from "#brand/blocks/content/post-meta.astro";
 import PictureGrid from "#brand/components/picture-grid.astro";
+import ContactForm from "#brand/components/contact-form.astro";
+import SearchModal from "#brand/components/search-modal.astro";
+import ProjectCard from "#brand/components/project-card.astro";
+import ProviderCard from "#brand/components/provider-card.astro";
+import FeedbackWidget from "#brand/components/feedback-widget.astro";
+import Marquee from "#brand/components/marquee.astro";
+import FirebaseAnalytics from "#brand/components/firebase-analytics.astro";
+import TweaksInit from "#brand/components/tweaks-init.astro";
+import TweaksPanel from "#brand/components/tweaks-panel.astro";
 import ProjectRows from "#brand/components/project-rows.astro";
 import ReleaseLoop from "#brand/components/release-loop.astro";
 import StatTile from "#brand/components/stat-tile.astro";
@@ -967,6 +976,64 @@ const windowCode = `pub fn users(cx: &mut App) -> Query<Vec<User>> {
           <h3 class="mb-2 text-xs font-medium text-muted-foreground">Numbered</h3>
           <Toc items={[{ id: "a", label: "Scope" }, { id: "b", label: "Data we collect" }]} numbered />
         </div>
+      </div>
+    </section>
+
+    <section id="piece-contact-form" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">ContactForm</h2>
+      <div class="max-w-md">
+        <ContactForm config={{"action": "/api/contact"}} />
+      </div>
+    </section>
+
+    <section id="piece-search-modal" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">SearchModal</h2>
+      <SearchModal results={[{"id": "install", "title": "Install the cli", "excerpt": "One command sets up the tunnel on your machine.", "kind": "Guide", "meta": "4 min"}, {"id": "changelog", "title": "Changelog", "subtitle": "What changed in every release", "kind": "Page"}]} />
+      <p class="text-sm text-muted-foreground">Press ⌘K anywhere on the site to open it.</p>
+    </section>
+
+    <section id="piece-project-card" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">ProjectCard</h2>
+      <div class="max-w-md">
+        <ProjectCard project={{"id": "query-kit", "name": "query-kit", "symbol": "Qk", "preset": "mineral-fault", "category": "Data loading", "title": "Load data without writing the plumbing.", "body": "Typed keys, one shared cache and refetch in the background.", "facts": ["Rust", "GPUI", "MIT"], "stars": 1240, "forks": 86, "topics": ["Rust", "GPUI", "Async"], "status": "Shipped"}} />
+      </div>
+    </section>
+
+    <section id="piece-provider-card" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">ProviderCard</h2>
+      <div class="max-w-md">
+        <ProviderCard provider={{"id": "glm", "name": "GLM Coding Plan", "tagline": "Run Claude Code with GLM-5.3 via the Z.ai Coding Plan.", "letter": "Z", "baseUrl": "https://api.z.ai/api/anthropic", "models": ["glm-5.3", "glm-5-turbo"], "pricing": "Coding Plan subscription", "docsHref": "#glm-docs"}} />
+      </div>
+    </section>
+
+    <section id="piece-feedback-widget" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">FeedbackWidget</h2>
+      <div class="max-w-md">
+        <FeedbackWidget />
+      </div>
+    </section>
+
+    <section id="piece-marquee" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">Marquee</h2>
+      <Marquee items={[{"label": "GitHub", "href": "#github", "icon": siGithub}, {"label": "Rust", "href": "#rust", "letter": "R"}, {"label": "Svelte", "letter": "S"}, {"label": "Astro", "letter": "A"}]} />
+    </section>
+
+    <section id="piece-firebase-analytics" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">FirebaseAnalytics</h2>
+      <FirebaseAnalytics enabled={false} />
+      <p class="text-sm text-muted-foreground">Renders nothing when disabled; mount it in a layout with a real config to track page views.</p>
+    </section>
+
+    <section id="piece-tweaks-init" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">TweaksInit</h2>
+      <TweaksInit config={{"fields": [{"key": "density", "kind": "segmented", "label": "Density", "options": [{"value": "comfortable", "label": "Comfortable"}, {"value": "compact", "label": "Compact"}]}], "defaults": {"density": "comfortable"}}} />
+      <p class="text-sm text-muted-foreground">An inline script that applies saved tweaks before first paint; it renders no visible markup.</p>
+    </section>
+
+    <section id="piece-tweaks-panel" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">TweaksPanel</h2>
+      <div class="max-w-sm">
+        <TweaksPanel config={{"fields": [{"key": "density", "kind": "segmented", "label": "Density", "options": [{"value": "comfortable", "label": "Comfortable"}, {"value": "compact", "label": "Compact"}]}, {"key": "glow", "kind": "slider", "label": "Glow", "min": 0, "max": 100, "step": 5}], "defaults": {"density": "comfortable", "glow": 40}}} />
       </div>
     </section>
   </Container>

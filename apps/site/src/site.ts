@@ -48,5 +48,16 @@ export default defineSite({
     { platform: "github", href: "https://github.com/hmziqrs" },
     { platform: "x", href: "https://x.com/hmziqrs" },
   ],
+  contactEmail: "hmziqrs@gmail.com",
+  sitemap: "/sitemap.xml",
+  firebase: {
+    apiKey: "AIzaSyByZub3oOlSm5Xt-i7RHvzHtcxFA-WDBeI",
+    authDomain: "hmziq-brand.firebaseapp.com",
+    projectId: "hmziq-brand",
+    storageBucket: "hmziq-brand.firebasestorage.app",
+    messagingSenderId: "839867921307",
+    appId: "1:839867921307:web:f895f325fb908b3e8aa73e",
+    measurementId: "G-BVFV5G45JS",
+  },
   og: { image: { src: "/og.png", width: 1200, height: 630, alt: "hmziq brand" } },
 });

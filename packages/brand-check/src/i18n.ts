@@ -52,6 +52,7 @@ const NUMERIC_INPUT =
   /^(?:count|n|num|minutes|hours|days|weeks|months|years|seconds|items|pages|posts|results|digits)$/i;
 const DEFAULT_ALLOW = [
   "GitHub",
+  "LinkedIn",
   "RSS",
   "RSS feed",
   "hmziq",

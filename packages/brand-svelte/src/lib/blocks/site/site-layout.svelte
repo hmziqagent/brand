@@ -8,6 +8,7 @@
 	import SiteFooter from "$brand/components/site-footer.svelte";
 	import SiteHead from "./site-head.svelte";
 	import BrandDevCheck from "./brand-dev-check.svelte";
+	import FirebaseAnalytics from "$brand/components/firebase-analytics.svelte";
 
 	const rhythms = {
 		landing: "flex flex-col gap-24 py-16 md:gap-32 md:py-24",
@@ -89,5 +90,6 @@
 		<SiteFooter {...footerProps} />
 	{/if}
 	{@render after?.()}
+	<FirebaseAnalytics />
 </div>
 {#if import.meta.env.DEV}<BrandDevCheck />{/if}

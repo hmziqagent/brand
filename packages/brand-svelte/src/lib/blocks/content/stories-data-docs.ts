@@ -1,9 +1,13 @@
 import type { DocsBlock, DocsMenuGroup, DocsPageData, DocsSiteData } from "@hmziqrs/brand-core/docs-reference";
 
 const page = (key: string, title: string, group: string | null, desc: string, blocks: DocsBlock[]): DocsPageData => ({
+  slug: key,
+  translationKey: key,
+  locale: "en",
   key,
   title,
   group,
+  groupPath: key.split("/").filter(Boolean).slice(0, -1),
   desc,
   blocks,
 });
@@ -168,10 +172,12 @@ export const gpuiQueryDocs: DocsSiteData = {
   product: "gpui-query",
   base: "https://gpui-query.freeoxide.com",
   github: "https://github.com/freeoxide/gpui-query",
+  locale: "en",
+  locales: ["en"],
   start: "getting-started/installation",
   menu: gpuiMenu,
-  pages: Object.fromEntries(gpuiPages.map((p) => [p.key, p])),
-  order: gpuiPages.map((p) => p.key),
+  pages: Object.fromEntries(gpuiPages.map((p) => [p.slug, p])),
+  order: gpuiPages.map((p) => p.slug),
 };
 
 const multiPages: DocsPageData[] = [
@@ -224,6 +230,8 @@ export const claudeMultiDocs: DocsSiteData = {
   product: "claude-multi",
   base: "https://claude-multi.hmziq.xyz",
   github: "https://github.com/hmziqrs/claude-multi",
+  locale: "en",
+  locales: ["en"],
   start: "getting-started",
   menu: [
     {
@@ -234,6 +242,6 @@ export const claudeMultiDocs: DocsSiteData = {
       ],
     },
   ],
-  pages: Object.fromEntries(multiPages.map((p) => [p.key, p])),
-  order: multiPages.map((p) => p.key),
+  pages: Object.fromEntries(multiPages.map((p) => [p.slug, p])),
+  order: multiPages.map((p) => p.slug),
 };

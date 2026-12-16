@@ -1,0 +1,232 @@
+---
+import type { CommandPaletteItem } from "@hmziqrs/brand-core/data";
+import type { SearchModalProps } from "@hmziqrs/brand-core/props";
+import { cn, pageId } from "#brand/brand-utils.ts";
+import type { Root } from "#brand/types.ts";
+import { Kbd } from "#brand/starwind/kbd/index.ts";
+import Glass from "#brand/components/glass.astro";
+import { getLocale } from "$paraglide/runtime.js";
+import { brandkit_command_palette_nothing_matches } from "$paraglide/messages/brandkit_command_palette_nothing_matches.js";
+import { brandkit_command_palette_placeholder } from "$paraglide/messages/brandkit_command_palette_placeholder.js";
+import { brandkit_command_search_hint } from "$paraglide/messages/brandkit_command_search_hint.js";
+import { brandkit_command_search_loading } from "$paraglide/messages/brandkit_command_search_loading.js";
+import { brandkit_command_search_results_label } from "$paraglide/messages/brandkit_command_search_results_label.js";
+
+type Props = Root<"dialog", SearchModalProps>;
+
+const { open = false, placeholder: placeholderProp, hotkey = true, results = [], loading = false, query = "", labels, onquery: _onquery, onselect: _onselect, class: className, ...rest } = Astro.props;
+
+const t = {
+  placeholder: placeholderProp ?? brandkit_command_palette_placeholder(),
+  loading: labels?.loading ?? brandkit_command_search_loading(),
+  resultsLabel: labels?.resultsLabel ?? brandkit_command_search_results_label(),
+  hint: labels?.hint ?? brandkit_command_search_hint(),
+  nothingMatches: labels?.nothingMatches ?? ((value: string) => brandkit_command_palette_nothing_matches({ search: value })),
+};
+
+const uid = pageId(Astro.locals, "search-modal");
+const locale = getLocale();
+---
+
+<dialog
+  data-search-dialog
+  aria-label={t.resultsLabel}
+  class="fixed top-[14vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 bg-transparent p-0 outline-none backdrop:bg-background/50 open:animate-in open:fade-in-0 motion-reduce:animate-none"
+>
+  <Glass
+    data-search-modal
+    data-slot="search-modal"
+    data-open={open ? "" : undefined}
+    data-locale={locale}
+    data-hotkey={hotkey ? undefined : "false"}
+    data-label-nothing-matches={t.nothingMatches("{search}")}
+    variant="smoke"
+    class={cn("relative flex flex-col overflow-hidden rounded-overlay shadow-overlay", className)}
+    {...rest}
+  >
+    <div data-search-root tabindex="-1" class="flex flex-col">
+      <label for={`${uid}-input`} class="sr-only">{t.resultsLabel}</label>
+      <div class="flex h-14 items-center gap-3 px-6">
+        <input
+          id={`${uid}-input`}
+          type="text"
+          role="combobox"
+          aria-expanded="true"
+          aria-autocomplete="list"
+          aria-controls={`${uid}-list`}
+          data-search-input
+          placeholder={t.placeholder}
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+          value={query}
+          class="h-full min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground"
+        />
+        <span class="flex gap-1"><Kbd class="bg-foreground/8">esc</Kbd></span>
+      </div>
+      <div
+        id={`${uid}-list`}
+        tabindex="0"
+        role="listbox"
+        aria-label={t.resultsLabel}
+        aria-busy={loading}
+        data-search-list
+        class="max-h-[22rem] overflow-y-auto border-t px-2 py-2 outline-none [scrollbar-width:thin] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
+      >
+        <div data-search-results>
+          {
+            loading ? (
+              <div role="status" data-search-loading class="px-3 py-12 text-center text-sm text-muted-foreground">{t.loading}</div>
+            ) : (
+              <>
+                {results.map((item: CommandPaletteItem, i: number) => (
+                  <div
+                    id={`${uid}-result-${i}`}
+                    role="option"
+                    aria-selected="false"
+                    tabindex="-1"
+                    data-search-item
+                    data-value={item.id}
+                    data-href={item.href}
+                    data-keywords={JSON.stringify([item.title, item.subtitle ?? "", item.excerpt ?? "", item.meta ?? "", item.kind ?? "", ...(item.keywords ?? [])])}
+                    class="flex min-h-11 cursor-default items-center gap-3 rounded-card-inner px-3 py-2 text-sm outline-none data-selected:bg-foreground/8"
+                  >
+                    <span class="flex min-w-0 flex-1 flex-col gap-1">
+                      <span class="truncate">{item.title}</span>
+                      {(item.excerpt ?? item.subtitle) && <span class="truncate text-muted-foreground">{item.excerpt ?? item.subtitle}</span>}
+                    </span>
+                    <span class="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
+                      {item.kind && <span>{item.kind}</span>}
+                      {item.meta && <span>{item.meta}</span>}
+                      {item.shortcut && <span class="flex gap-1">{item.shortcut.map((key: string) => <Kbd class="bg-foreground/8">{key}</Kbd>)}</span>}
+                    </span>
+                  </div>
+                ))}
+                <div data-search-empty hidden={results.length > 0 ? "" : undefined} class="px-3 py-12 text-center text-sm text-muted-foreground">{t.nothingMatches(query)}</div>
+              </>
+            )
+          }
+        </div>
+      </div>
+      <div class="flex h-11 items-center gap-3 border-t px-4 text-xs">
+        <span class="min-w-0 flex-1 truncate text-muted-foreground">{t.hint}</span>
+      </div>
+    </div>
+  </Glass>
+</dialog>
+
+<script>
+  import { mountEach } from "@hmziqrs/brand-core/page";
+  import { matchesSearch } from "@hmziqrs/brand-core/i18n/format";
+
+  const mark = (all: HTMLElement[], el: HTMLElement | null) => {
+    for (const option of all) {
+      option.removeAttribute("data-selected");
+      option.setAttribute("aria-selected", "false");
+    }
+    if (el) {
+      el.setAttribute("data-selected", "");
+      el.setAttribute("aria-selected", "true");
+      el.scrollIntoView({ block: "nearest" });
+    }
+  };
+
+  const step = (all: HTMLElement[], current: HTMLElement | null, dir: 1 | -1): HTMLElement | null => {
+    if (!all.length) return null;
+    const i = current ? all.indexOf(current) : -1;
+    if (i < 0) return dir > 0 ? all[0] : all[all.length - 1];
+    return all[(i + dir + all.length) % all.length];
+  };
+
+  mountEach<HTMLElement>("[data-slot='search-modal']", (modal) => {
+    const dialog = modal.closest<HTMLDialogElement>("[data-search-dialog]");
+    const root = modal.querySelector<HTMLElement>("[data-search-root]");
+    const input = modal.querySelector<HTMLInputElement>("[data-search-input]");
+    const list = modal.querySelector<HTMLElement>("[data-search-list]");
+    const empty = modal.querySelector<HTMLElement>("[data-search-empty]");
+    if (!dialog || !root || !input || !list) return;
+    const ac = new AbortController();
+    const { signal } = ac;
+    const locale = modal.dataset.locale ?? "en";
+    const nothingMatches = modal.dataset.labelNothingMatches ?? "";
+    const hotkey = modal.dataset.hotkey !== "false";
+    let highlighted: HTMLElement | null = null;
+    let returnFocus: HTMLElement | null = null;
+
+    const items = () => [...modal.querySelectorAll<HTMLElement>("[data-search-item]")];
+    const visible = () => items().filter((el) => !el.hidden);
+    const highlight = (el: HTMLElement | null) => {
+      highlighted = el;
+      mark(items(), el);
+      if (el) input.setAttribute("aria-activedescendant", el.id);
+      else input.removeAttribute("aria-activedescendant");
+    };
+    const choose = (el: HTMLElement) => {
+      const href = el.dataset.href;
+      if (dialog.open) dialog.close();
+      if (href) location.assign(href);
+    };
+    const filter = () => {
+      if (modal.querySelector("[data-search-loading]")) return;
+      const query = input.value;
+      for (const el of items()) {
+        const keywords = (JSON.parse(el.dataset.keywords ?? "[]") as string[]).join(" ");
+        el.hidden = !matchesSearch(`${el.textContent ?? ""} ${keywords}`, query, locale);
+      }
+      const shown = visible();
+      if (empty) {
+        empty.hidden = shown.length > 0;
+        if (!shown.length) empty.textContent = nothingMatches.replace("{search}", () => query);
+      }
+      highlight(shown[0] ?? null);
+    };
+    const openDialog = () => {
+      if (dialog.open) return;
+      returnFocus = document.activeElement as HTMLElement | null;
+      dialog.showModal();
+      filter();
+      input.focus();
+    };
+
+    input.addEventListener("input", filter, { signal });
+    list.addEventListener("pointermove", (event) => {
+      const el = (event.target as Element).closest<HTMLElement>("[data-search-item]");
+      if (el && el !== highlighted && !el.hidden) highlight(el);
+    }, { signal });
+    root.addEventListener("click", (event) => {
+      const el = (event.target as Element).closest<HTMLElement>("[data-search-item]");
+      if (el && !el.hidden) choose(el);
+    }, { signal });
+    root.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        highlight(step(visible(), highlighted, event.key === "ArrowDown" ? 1 : -1));
+        return;
+      }
+      if (event.key !== "Enter" || (!(event.target instanceof HTMLInputElement) && event.target !== list)) return;
+      event.preventDefault();
+      if (highlighted) choose(highlighted);
+    }, { signal });
+    if (hotkey) {
+      window.addEventListener("keydown", (event) => {
+        if (event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey)) return;
+        event.preventDefault();
+        if (dialog.open) dialog.close();
+        else openDialog();
+      }, { signal });
+    }
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    }, { signal });
+    dialog.addEventListener("close", () => {
+      input.value = "";
+      filter();
+      returnFocus?.focus();
+      returnFocus = null;
+    }, { signal });
+
+    filter();
+    if (modal.hasAttribute("data-open")) openDialog();
+    return () => ac.abort();
+  });
+</script>

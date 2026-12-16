@@ -5,8 +5,10 @@ import type {
   PersonalSocialLink,
   PictureItem,
   ProjectRow,
+  ServiceSection,
   StepCard,
   Surface,
+  TestimonialItem,
 } from "../data.ts";
 import type { LiveTileKind } from "../live.ts";
 import type { LivePageLink, LivePageVariant } from "../live-pages.ts";
@@ -279,4 +281,30 @@ export type NewsletterBandLabels = {
   title: string;
   subscribe: string;
   rss: string;
+};
+
+export type TestimonialsLabels = {
+  label: string;
+  rating: (value: number) => string;
+};
+
+export type TestimonialsProps = {
+  title?: string;
+  accent?: string;
+  lede?: string;
+  items: TestimonialItem[];
+  variant?: "grid" | "featured" | "list";
+  labels?: Partial<TestimonialsLabels>;
+};
+
+export type ServicesPageLabels = {
+  navLabel: string;
+};
+
+export type ServicesPageProps = {
+  title: string;
+  accent?: string;
+  lede?: string;
+  sections: ServiceSection[];
+  labels?: Partial<ServicesPageLabels>;
 };

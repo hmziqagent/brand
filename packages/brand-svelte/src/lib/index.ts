@@ -35,6 +35,16 @@ export { default as TerminalBody } from "./components/terminal-body.svelte";
 export { default as TerminalLine } from "./components/terminal-line.svelte";
 export { default as TerminalWindow } from "./components/terminal-window.svelte";
 export { default as ThemeInit } from "./components/theme-init.svelte";
+export { default as FirebaseAnalytics } from "./components/firebase-analytics.svelte";
+export { default as TweaksInit } from "./components/tweaks-init.svelte";
+export { default as TweaksPanel } from "./components/tweaks-panel.svelte";
+export { default as Turnstile } from "./components/turnstile.svelte";
+export { default as ContactForm } from "./components/contact-form.svelte";
+export { default as SearchModal } from "./components/search-modal.svelte";
+export { default as ProjectCard } from "./components/project-card.svelte";
+export { default as ProviderCard } from "./components/provider-card.svelte";
+export { default as FeedbackWidget } from "./components/feedback-widget.svelte";
+export { default as Marquee } from "./components/marquee.svelte";
 export { default as ThemedImage } from "./components/themed-image.svelte";
 export { default as Toc } from "./components/toc.svelte";
 export { default as RailNav } from "./components/rail-nav.svelte";
@@ -106,6 +116,8 @@ export { default as ContactChannels } from "./blocks/content/contact-channels.sv
 export { default as DocsBlocks } from "./blocks/content/docs-blocks.svelte";
 export { default as DocsNav } from "./blocks/content/docs-nav.svelte";
 export { default as DocsPager } from "./blocks/content/docs-pager.svelte";
+export { default as DocsLayout } from "./blocks/content/docs-layout.svelte";
+export { default as DocsSidebar } from "./blocks/content/docs-sidebar.svelte";
 export { default as DocsReference } from "./blocks/content/docs-reference.svelte";
 export type { DocsBlock, DocsMenuGroup, DocsPageData, DocsSiteData } from "@hmziqrs/brand-core/docs-reference";
 export { default as DocsSearch } from "./blocks/content/docs-search.svelte";
@@ -116,6 +128,11 @@ export { default as KindTag } from "./blocks/content/kind-tag.svelte";
 export { default as LegalSection } from "./blocks/content/legal-section.svelte";
 export { default as LegalPage } from "./blocks/content/legal-page.svelte";
 export type { LegalDoc } from "@hmziqrs/brand-core/legal-page";
+export { default as ProjectDetail } from "./blocks/content/project-detail.svelte";
+export { default as ProjectIndex } from "./blocks/content/project-index.svelte";
+export { default as ProviderPage } from "./blocks/content/provider-page.svelte";
+export { default as DownloadPage } from "./blocks/content/download-page.svelte";
+export { default as InstallPage } from "./blocks/content/install-page.svelte";
 export { default as RichBlocks } from "./blocks/content/rich-blocks.svelte";
 export { default as RichText } from "./blocks/content/rich-text.svelte";
 export type { RichBlock, RichDef, RichLang } from "@hmziqrs/brand-core/rich-blocks";
@@ -326,6 +343,8 @@ export { default as ProjectsSection } from "./blocks/sections/projects-section.s
 export { default as StepsSection } from "./blocks/sections/steps-section.svelte";
 export { default as SurfaceBento } from "./blocks/sections/surface-bento.svelte";
 export type { Surface } from "./blocks/sections/surface-bento.svelte";
+export { default as ServicesPage } from "./blocks/sections/services-page.svelte";
+export { default as Testimonials } from "./blocks/sections/testimonials.svelte";
 
 export { brandSite, brandStrings, setBrandSite } from "./site.js";
 export { brandLocale, setBrandLocale } from "./i18n.js";
@@ -340,3 +359,19 @@ export { createLocalizedReroute } from "./i18n/reroute.js";
 export { localizeHref, localizedLink } from "./i18n/href.js";
 export { createLocaleSuggest } from "./i18n/suggest.svelte.js";
 export { localizedAlternates, localizedPath, localizedSitemap } from "@hmziqrs/brand-core/i18n/routing";
+export {
+  pagesMessages,
+  standardContactPage,
+  standardFaqIntro,
+  standardLegalDocs,
+  standardNotFoundPage,
+} from "./pages.js";
+export type {
+  PagesMessages,
+  StandardContactChannel,
+  StandardContactChannelId,
+  StandardContactPageData,
+  StandardLegalExtraSection,
+  StandardPagesInput,
+  StandardSocials,
+} from "./pages.js";

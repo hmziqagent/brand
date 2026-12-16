@@ -75,7 +75,13 @@ const kinds = {
 
 const marker = /^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\][ \t]*([^\n]*)(?:\n([\s\S]*))?$/;
 
-type Callout = { first: Element; kind: (typeof kinds)[keyof typeof kinds]; title: string; rest: string };
+type Callout = {
+  first: Element;
+  kind: (typeof kinds)[keyof typeof kinds];
+  kindName: keyof typeof kinds;
+  title: string;
+  rest: string;
+};
 
 function calloutMatch(node: Element): Callout | undefined {
   if (node.tagName !== "blockquote") return undefined;
@@ -89,7 +95,7 @@ function calloutMatch(node: Element): Callout | undefined {
   const [, word, ownTitle = "", rest] = match;
   const kind = kinds[word as keyof typeof kinds];
   const title = ownTitle.trim() || kind.title;
-  return { first, kind, title, rest: rest ?? "" };
+  return { first, kind, kindName: word as keyof typeof kinds, title, rest: rest ?? "" };
 }
 
 function clearLead(first: Element, rest: string) {
@@ -116,17 +122,27 @@ function calloutBody(first: Element, blocks: ElementContent[]): ElementContent[]
   return [first, ...restOfQuote];
 }
 
+export function alertElement(kindName: string, title: string, body: ElementContent[]): Element | undefined {
+  const kind = kinds[kindName.toUpperCase() as keyof typeof kinds];
+  if (!kind) return undefined;
+  return el(
+    "div",
+    { dataSlot: "alert", role: "note", class: alertClasses[kind.tone] },
+    kind.icon(),
+    el("div", { dataSlot: "alert-title", class: titleClass }, text(title.trim() || kind.title)),
+    ...(body.length > 0 ? [el("div", { dataSlot: "alert-description", class: descriptionClass }, ...body)] : []),
+  );
+}
+
 function renderCallout(node: Element, callout: Callout) {
   clearLead(callout.first, callout.rest);
   const blocks = node.children.filter((child) => child.type !== "text" || child.value.trim() !== "");
   const body = calloutBody(callout.first, blocks);
-  node.tagName = "div";
-  node.properties = { dataSlot: "alert", role: "note", class: alertClasses[callout.kind.tone] };
-  node.children = [
-    callout.kind.icon(),
-    el("div", { dataSlot: "alert-title", class: titleClass }, text(callout.title)),
-    ...(body.length > 0 ? [el("div", { dataSlot: "alert-description", class: descriptionClass }, ...body)] : []),
-  ];
+  const alert = alertElement(callout.kindName, callout.title, body);
+  if (!alert) return;
+  node.tagName = alert.tagName;
+  node.properties = alert.properties;
+  node.children = alert.children;
 }
 
 export const callout: Plugin<[], Root> = () => (tree) => {

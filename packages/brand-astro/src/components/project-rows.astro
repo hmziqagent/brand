@@ -74,6 +74,7 @@ const exploreFor = (name: string) => (explore ? `${explore} ${name}` : (labels?.
             <span aria-hidden="true" data-project-material class="absolute -inset-[7%] -z-10 transition-transform duration-700 ease-[cubic-bezier(.2,.7,.2,1)]" style="transform: none;">
               <ShaderMaterial preset={p.preset} rendering="image" controls={false} sizes="(min-width: 1280px) 40vw, 100vw" class="absolute inset-0" />
             </span>
+            {p.panel && (
             <div class="dark w-full max-w-[34rem] shadow-overlay">
               {p.panel.kind === "terminal" ? (
                 <TerminalWindow title={p.panel.title} class="bg-background/90 backdrop-blur-md">
@@ -92,6 +93,7 @@ const exploreFor = (name: string) => (explore ? `${explore} ${name}` : (labels?.
                 </TerminalWindow>
               )}
             </div>
+            )}
           </div>
         </article>
       ))

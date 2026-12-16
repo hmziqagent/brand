@@ -1,0 +1,60 @@
+---
+import { render } from "astro:content";
+import Docs from "../../layouts/Docs.astro";
+import Prose from "#brand/blocks/site/prose.astro";
+import { docsForLocale, docsNeighboursV2, docsTocFromMarkdown, docsTrail } from "@hmziqrs/brand-core/docs-reference";
+import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
+import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
+import { docsRawEntries, docsSite } from "../../lib/docs-site";
+import siteConfig from "../../site";
+
+type Props = Record<string, never>;
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const data = await docsSite();
+  const slugs = new Set(Object.values(data.pages).filter((page) => !page.draft).map((page) => page.slug));
+  return [{ params: { slug: undefined } }, ...[...slugs].map((slug) => ({ params: { slug } }))];
+}
+
+const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
+const go = (href: string) => localizedPath(href, locale, { locales, baseLocale, basePath: siteConfig.basePath });
+const rawSlug = Astro.params.slug ?? "";
+const segments = rawSlug.split("/").filter(Boolean);
+const first = segments[0] ?? "";
+const knownLocales: readonly string[] = locales;
+const slugPath =
+  knownLocales.includes(first) && first !== baseLocale && segments.length > 1 ? segments.slice(1).join("/") : rawSlug;
+const fullSite = await docsSite();
+const view = docsForLocale(fullSite, locale);
+const page = slugPath ? view.pages[slugPath] : (view.pages[view.start] ?? Object.values(view.pages)[0]);
+if (!page) return Astro.redirect(go("/404"));
+
+const raw = (await docsRawEntries()).find((entry) => entry.slugPath === page.slug && entry.locale === locale);
+if (!raw) return Astro.redirect(go("/404"));
+
+const { Content } = await render(raw.entry);
+const toc = docsTocFromMarkdown(raw.entry.body ?? "", locale);
+const trail = docsTrail(view, page);
+const neighbours = docsNeighboursV2(view, page);
+---
+
+<Docs site={view} page={page} locale={locale} toc={toc} trail={trail} prev={neighbours.prev} next={neighbours.next}>
+  <Prose copy>
+    <Content />
+  </Prose>
+</Docs>
+<script is:inline>
+  (() => {
+    const match = /^#~([^~]+)~(.*)$/.exec(location.hash);
+    if (!match) return;
+    const key = match[1] ?? "";
+    const anchor = (match[2] ?? "").replace(/^docs-/, "");
+    const parts = location.pathname.split("/").filter(Boolean);
+    const at = parts.indexOf("docs");
+    const prefix = at > 0 ? "/" + parts.slice(0, at).join("/") : "";
+    const route = key && key !== "index" ? prefix + "/docs/" + key + "/" : prefix + "/docs/";
+    history.replaceState(null, "", route + (anchor ? "#" + anchor : ""));
+  })();
+</script>

@@ -3,15 +3,19 @@ import type {
   CatalogItem,
   CodeLanguage,
   CommandPaletteGroup,
+  CommandPaletteItem,
+  ContactMessage,
   DropItem,
   ExperienceRole,
   FlowStepData,
   LineTab,
+  MarqueeItem,
   NewsletterMessage,
   NotificationItem,
   PersonLink,
   PictureItem,
   ProjectRow,
+  ProviderVendor,
   ReleaseInstaller,
   ReleaseStep,
   StepCard,
@@ -19,6 +23,7 @@ import type {
   ThreadComment,
 } from "../data.ts";
 import type { DonateOption } from "../donate/chains.ts";
+import type { FirebaseAnalyticsConfig, FirebaseAnalyticsInput } from "../firebase-analytics.ts";
 import type { LiveTileKind, LiveTileSnapshot } from "../live.ts";
 import type { LiveBentoPreset, LiveBentoScene } from "../live-carousel.ts";
 import type { ShaderMountLabels } from "../shaders/mount.ts";
@@ -30,8 +35,10 @@ import type { SceneKind } from "../motion/scenes/index.ts";
 import type { ShaderRecipe } from "../shaders/catalog.ts";
 import type { SocialPlatform } from "../social.ts";
 import type { ThemeMode } from "../theme.ts";
+import type { TweakField, TweaksConfig, TweaksState } from "../tweaks.ts";
 import type { Tone } from "../tones.ts";
 import type {
+  ContactConfig,
   FamilyEntry,
   FooterColumn,
   HeadingLevel,
@@ -43,6 +50,7 @@ import type {
   Side,
   Social,
   TocItem,
+  TurnstileOptions,
 } from "../vocabulary.ts";
 
 export type MaterialGridProps = {
@@ -1008,4 +1016,145 @@ export type PersonCardProps = {
 export type SidebarLabels = {
   title: string;
   description: string;
+};
+
+export type FirebaseAnalyticsProps = {
+  config?: FirebaseAnalyticsInput | FirebaseAnalyticsConfig | null;
+  enabled?: boolean;
+  version?: string;
+  performance?: boolean;
+  consent?: boolean;
+};
+
+export type TurnstileProps = {
+  sitekey?: string;
+  action?: string;
+  cData?: string;
+  size?: "normal" | "flexible" | "compact";
+  appearance?: "always" | "execute" | "interaction-only";
+  language?: string;
+  responseFieldName?: string;
+  options?: TurnstileOptions;
+};
+
+export type ContactFormLabels = {
+  nameLabel: string;
+  emailLabel: string;
+  messageLabel: string;
+  messagePlaceholder: string;
+  subjectLabel?: string;
+  submit: string;
+  sending: string;
+  done: string;
+  invalid: string;
+  required: string;
+  captcha: string;
+  busy: string;
+  failed: string;
+  offline: string;
+};
+
+export type ContactFormProps = {
+  config?: ContactConfig;
+  fields?: { name?: boolean; subject?: boolean };
+  honeypot?: string | false;
+  turnstile?: false | TurnstileOptions;
+  retryAfter?: number;
+  uid?: string;
+  messages?: Partial<Record<ContactMessage, string>>;
+  labels?: Partial<ContactFormLabels>;
+  onsubmitted?: (detail: { name?: string; email: string; subject?: string; message: string }) => void;
+};
+
+export type MarqueeLabels = {
+  label: string;
+};
+
+export type MarqueeProps = {
+  items: MarqueeItem[];
+  label?: string;
+  speed?: number;
+  labels?: Partial<MarqueeLabels>;
+};
+
+export type FeedbackWidgetLabels = {
+  label: string;
+  question: string;
+  yes: string;
+  no: string;
+  thanks: string;
+};
+
+export type FeedbackWidgetProps = {
+  question?: string;
+  options?: { value: string; label: string }[];
+  thanks?: string;
+  path?: string;
+  value?: string;
+  labels?: Partial<FeedbackWidgetLabels>;
+  onfeedback?: (detail: { value: string; path?: string }) => void;
+};
+
+export type ProjectCardLabels = {
+  stars: (count: number) => string;
+  forks: (count: number) => string;
+  lastCommit: (date: string) => string;
+  topicsLabel: string;
+  linksLabel: string;
+};
+
+export type ProjectCardProps = {
+  project: ProjectRow;
+  href?: string;
+  labels?: Partial<ProjectCardLabels>;
+};
+
+export type ProviderCardLabels = {
+  docs: string;
+  signup: string;
+  pricing: string;
+  models: string;
+  baseUrl: string;
+  apiKey: string;
+};
+
+export type ProviderCardProps = {
+  provider: ProviderVendor;
+  labels?: Partial<ProviderCardLabels>;
+};
+
+export type SearchModalLabels = {
+  loading: string;
+  resultsLabel: string;
+  hint: string;
+  nothingMatches: (query: string) => string;
+};
+
+export type SearchModalProps = {
+  open?: boolean;
+  placeholder?: string;
+  hotkey?: boolean;
+  results?: CommandPaletteItem[];
+  loading?: boolean;
+  query?: string;
+  labels?: Partial<SearchModalLabels>;
+  onquery?: (q: string) => void;
+  onselect?: (item: CommandPaletteItem) => void;
+};
+
+export type TweaksInitProps = {
+  config?: TweaksConfig;
+};
+
+export type TweaksPanelLabels = {
+  label: string;
+  reset: string;
+};
+
+export type TweaksPanelProps = {
+  config: TweaksConfig;
+  fields?: TweakField[];
+  value?: TweaksState;
+  labels?: Partial<TweaksPanelLabels>;
+  onchange?: (state: TweaksState) => void;
 };

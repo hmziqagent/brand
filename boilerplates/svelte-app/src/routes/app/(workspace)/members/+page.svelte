@@ -237,7 +237,7 @@
 			return;
 		}
 		if (addresses.some((address) => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address))) {
-			inviteError = 'Enter valid email addresses, like ada@example.com.';
+			inviteError = 'Enter valid email addresses, like ada@lovelace.dev.';
 			document.getElementById('invite-emails')?.focus();
 			return;
 		}
@@ -305,7 +305,7 @@
 				id="invite-emails"
 				name="emails"
 				bind:value={inviteEmails}
-				placeholder="ada@example.com, grace@example.com"
+				placeholder="ada@lovelace.dev, grace@lovelace.dev"
 				aria-invalid={inviteError ? true : undefined}
 				aria-describedby={inviteError ? 'invite-emails-error' : undefined}
 			/>

@@ -59,6 +59,7 @@ const result = headTags(
     twitter: xHandle || creator ? { site: xHandle, creator } : undefined,
     og: site.og,
     feeds: feedList(site.feeds),
+    sitemap: site.sitemap === false ? false : typeof site.sitemap === "string" ? site.sitemap : "/sitemap.xml",
   },
   {
     origin: site.url,

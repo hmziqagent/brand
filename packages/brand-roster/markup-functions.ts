@@ -25,7 +25,9 @@ const lineTabs: LineTabsItem[] = [
   },
 ];
 
-export const markupFunctions = { lineTabs } as const;
+const docsHrefForSlug = (slug: string) => "/docs/" + slug;
+
+export const markupFunctions = { lineTabs, docsHrefForSlug } as const;
 export type MarkupFunctionName = keyof typeof markupFunctions;
 
 export function markupFunction(name: string): (typeof markupFunctions)[MarkupFunctionName] {

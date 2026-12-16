@@ -3,8 +3,12 @@ import { changelogPage } from "@hmziqrs/brand-core/changelog";
 import ReleaseTimelinePage from "#brand/blocks/content/release-timeline-page.astro";
 import Site from "../layouts/Site.astro";
 import { changelog } from "../lib/release";
+import siteConfig from "../site";
+import { brandkit_pages_head_changelog_description } from "$paraglide/messages/brandkit_pages_head_changelog_description.js";
+import { brandkit_pages_head_title } from "$paraglide/messages/brandkit_pages_head_title.js";
+import { brandkit_pages_nav_changelog } from "$paraglide/messages/brandkit_pages_nav_changelog.js";
 ---
 
-<Site head={{ title: "Changelog · astro-app", description: "Every release, every change.", canonical: "https://example.com/changelog" }}>
+<Site head={{ title: brandkit_pages_head_title({ page: brandkit_pages_nav_changelog(), siteName: siteConfig.name }), description: brandkit_pages_head_changelog_description({ siteName: siteConfig.name }) }}>
   <ReleaseTimelinePage {...changelogPage(changelog)} title="Changelog" />
 </Site>

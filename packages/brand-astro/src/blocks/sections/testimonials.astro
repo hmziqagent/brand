@@ -1,0 +1,93 @@
+---
+import { Star } from "@lucide/astro";
+import type { TestimonialsProps } from "@hmziqrs/brand-core/props";
+import type { TestimonialItem } from "@hmziqrs/brand-core/data";
+import { cn } from "#brand/brand-utils.ts";
+import type { Root } from "#brand/types.ts";
+import { brandkit_kit_testimonials_label } from "$paraglide/messages/brandkit_kit_testimonials_label.js";
+import { brandkit_kit_testimonials_rating } from "$paraglide/messages/brandkit_kit_testimonials_rating.js";
+import { Avatar, AvatarFallback, AvatarImage } from "#brand/starwind/avatar/index.ts";
+import SectionHead from "#brand/blocks/sections/section-head.astro";
+import ListRow from "#brand/components/list-row.astro";
+import PullQuote from "#brand/blocks/content/pull-quote.astro";
+
+type Props = Root<"section", TestimonialsProps>;
+
+const { title, accent, lede, items, variant = "grid", labels, class: className, ...rest } = Astro.props;
+const label = labels?.label ?? brandkit_kit_testimonials_label();
+const ratingLabel = labels?.rating ?? ((value: number) => brandkit_kit_testimonials_rating({ value }));
+const signOf = (item: TestimonialItem) => [item.name, item.role, item.company].filter(Boolean).join(" · ");
+const initialsOf = (name: string) => name.split(" ").map((w) => w[0]).join("").slice(0, 2);
+const avatarSrc = (item: TestimonialItem) => (item.avatar ? (typeof item.avatar.src === "string" ? item.avatar.src : item.avatar.src.src) : undefined);
+const shown = variant === "featured" ? items.slice(1) : items;
+---
+
+<section {...rest} data-slot="testimonials" aria-label={label} class={cn("flex min-w-0 flex-col gap-8", className)}>
+  {title && <SectionHead title={title} accent={accent} lede={lede} layout="stack" />}
+  {variant === "featured" && items[0] && (
+    <PullQuote variant="oxide" sign={signOf(items[0])}>
+      {items[0].quote}
+    </PullQuote>
+  )}
+  {
+    variant === "list" ? (
+      <ul class="flex flex-col divide-y">
+        {shown.map((item) => (
+          <li class="py-4 first:pt-0 last:pb-0">
+            <ListRow as="span">
+              <Avatar slot="leading" size="sm">
+                {avatarSrc(item) && <AvatarImage src={avatarSrc(item)} alt={item.name} />}
+                <AvatarFallback class="bg-transparent font-medium ring-1 ring-foreground/15">{initialsOf(item.name)}</AvatarFallback>
+              </Avatar>
+              <span slot="title" class="text-sm font-medium text-foreground">
+                {item.href ? <a href={item.href} class="rounded-control decoration-brand-ink underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50">{item.name}</a> : <bdi>{item.name}</bdi>}
+              </span>
+              <span slot="meta" class="flex flex-col gap-1">
+                {(item.role || item.company) && <span class="text-sm text-muted-foreground">{[item.role, item.company].filter(Boolean).join(" · ")}</span>}
+                <span class="text-body text-foreground/85">{item.quote}</span>
+              </span>
+              <Fragment slot="actions">
+                {item.rating !== undefined && (
+                  <span role="img" aria-label={ratingLabel(item.rating)} dir="ltr" class="inline-flex gap-1">
+                    {[0, 1, 2, 3, 4].map((i) => (
+                      <Star aria-hidden="true" class={i < Math.round(item.rating ?? 0) ? "lucide size-4 fill-current text-brand-ink" : "lucide size-4 text-muted-foreground"} />
+                    ))}
+                  </span>
+                )}
+              </Fragment>
+            </ListRow>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {shown.map((item) => (
+          <li>
+            <article class="flex h-full min-w-0 flex-col gap-4 rounded-card p-6 ring-1 ring-foreground/10">
+              <PullQuote variant="signed">{item.quote}</PullQuote>
+              <div class="mt-auto flex items-center gap-3">
+                <Avatar size="sm">
+                  {avatarSrc(item) && <AvatarImage src={avatarSrc(item)} alt={item.name} />}
+                  <AvatarFallback class="bg-transparent font-medium ring-1 ring-foreground/15">{initialsOf(item.name)}</AvatarFallback>
+                </Avatar>
+                <span class="flex min-w-0 flex-col">
+                  <span class="truncate text-sm font-medium text-foreground">
+                    {item.href ? <a href={item.href} class="rounded-control decoration-brand-ink underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50">{item.name}</a> : <bdi>{item.name}</bdi>}
+                  </span>
+                  {(item.role || item.company) && <span class="truncate text-sm text-muted-foreground">{[item.role, item.company].filter(Boolean).join(" · ")}</span>}
+                </span>
+                {item.rating !== undefined && (
+                  <span role="img" aria-label={ratingLabel(item.rating)} dir="ltr" class="ms-auto inline-flex shrink-0 gap-1">
+                    {[0, 1, 2, 3, 4].map((i) => (
+                      <Star aria-hidden="true" class={i < Math.round(item.rating ?? 0) ? "lucide size-4 fill-current text-brand-ink" : "lucide size-4 text-muted-foreground"} />
+                    ))}
+                  </span>
+                )}
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</section>

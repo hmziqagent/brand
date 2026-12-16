@@ -2,8 +2,12 @@
 import Site from "../layouts/Site.astro";
 import PricingPage from "#brand/blocks/site/pricing-page.astro";
 import { pricing } from "../lib/example";
+import siteConfig from "../site";
+import { brandkit_pages_head_pricing_description } from "$paraglide/messages/brandkit_pages_head_pricing_description.js";
+import { brandkit_pages_head_title } from "$paraglide/messages/brandkit_pages_head_title.js";
+import { brandkit_pages_nav_pricing } from "$paraglide/messages/brandkit_pages_nav_pricing.js";
 ---
 
-<Site head={{ title: "Pricing · astro-app", description: "Plans side by side. Example content.", canonical: "https://example.com/pricing" }}>
+<Site head={{ title: brandkit_pages_head_title({ page: brandkit_pages_nav_pricing(), siteName: siteConfig.name }), description: brandkit_pages_head_pricing_description({ siteName: siteConfig.name }) }}>
   <PricingPage {...pricing} class="[--pricing-top:4rem]" />
 </Site>

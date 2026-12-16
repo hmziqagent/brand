@@ -1,9 +1,6 @@
 <script lang="ts">
-	import SiteHead from '$brand/blocks/site/site-head.svelte';
-	import ContactDirect from '$brand/blocks/site/contact-direct.svelte';
-	import { contactData } from '#lib/example.js';
+	import ContactPage from '$brand/blocks/content/contact-page.svelte';
+	import { contactPage } from '#lib/pages.js';
 </script>
 
-<SiteHead theme={false} title="Contact · svelte-app" description="Pick a channel. Every message gets a real human reply. Example content." url="https://example.com/contact" canonical={false} />
-
-<ContactDirect data={contactData} class="[--company-top:4rem]" />
+<ContactPage data={contactPage()} class="[--pages-top:4rem]" />

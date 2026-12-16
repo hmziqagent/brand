@@ -77,6 +77,8 @@ import ProjectsSection from "#brand/blocks/sections/projects-section.astro";
 import SectionHead from "#brand/blocks/sections/section-head.astro";
 import StepsSection from "#brand/blocks/sections/steps-section.astro";
 import SurfaceBento from "#brand/blocks/sections/surface-bento.astro";
+import ServicesPage from "#brand/blocks/sections/services-page.astro";
+import Testimonials from "#brand/blocks/sections/testimonials.astro";
 import PictureGrid from "#brand/components/picture-grid.astro";
 import StepDemo from "../../components/kit/step-demo.astro";
 import { glassPoints, playbooks, projects, providers, steps, surfaceCard, surfaces, work } from "../../components/kit/features-data";
@@ -790,5 +792,31 @@ const personalSocials = [
   <section id="piece-pricing-page" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide"><h2 class="text-lg font-medium">PricingPage per-tier slot</h2></Container>
     <PricingPage {...productPricing} class="[--pricing-top:0px]">{(tier: (typeof productPricing.tiers)[number]) => <ButtonLink href={tier.href ?? "#"} size="lg" variant="outline" class="mt-6 w-full" data-demo="action">{tier.cta}</ButtonLink>}</PricingPage>
+  </section>
+
+  <section id="piece-services-page" class="flex flex-col gap-4 border-t pt-8">
+    <Container size="wide"><h2 class="text-lg font-medium">ServicesPage</h2></Container>
+    <ServicesPage
+      title="Services"
+      accent="Services"
+      lede="Fixed-scope projects or a monthly retainer."
+      sections={[
+        { id: "design", title: "Design", accent: "Design", lede: "Screens you can click through before a line of app code exists.", paragraphs: ["Every engagement starts with real screens in the real product shell, not slide decks."], items: providers.slice(0, 4) },
+        { id: "build", title: "Build", lede: "A working build every week, with a short written update.", paragraphs: ["The engineer on your first call writes your code."], items: providers.slice(4, 6) },
+      ]}
+    />
+  </section>
+
+  <section id="piece-testimonials" class="flex flex-col gap-4 border-t pt-8">
+    <Container size="wide"><h2 class="text-lg font-medium">Testimonials</h2></Container>
+    <Testimonials
+      title="Kind words"
+      lede="Teams who shipped with a weekly build."
+      items={[
+        { quote: "The weekly build made review easy. I commented on a screen on Monday and the fix was in Friday's build.", name: "Adaeze Okafor", role: "Founder", company: "Northwind Studio", rating: 5 },
+        { quote: "It still holds up after the third feature. The tokens and spacing survived every change we made.", name: "Jonas Lindqvist", role: "CTO", company: "Fjord Labs", rating: 5 },
+        { quote: "One codebase in both app stores, and it works offline on a train. That was the whole brief.", name: "Mei Chen", role: "Product lead", company: "Railset", rating: 4 },
+      ]}
+    />
   </section>
 </SiteLayout>

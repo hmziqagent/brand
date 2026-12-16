@@ -14,6 +14,7 @@
 		ref = $bindable(null),
 		open = $bindable(true),
 		onOpenChange = () => {},
+		persistenceKey,
 		class: className,
 		style,
 		children,
@@ -21,7 +22,9 @@
 	}: WithElementRef<HTMLAttributes<HTMLDivElement>> & {
 		open?: boolean;
 		onOpenChange?: (open: boolean) => void;
+		persistenceKey?: string;
 	} = $props();
+
 
 	const sidebar = setSidebar({
 		open: () => open,
@@ -29,7 +32,8 @@
 			open = value;
 			onOpenChange(value);
 
-			document.cookie = `${SIDEBAR_COOKIE_NAME}=${open}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`;
+			const cookieName = persistenceKey ? `${SIDEBAR_COOKIE_NAME}-${persistenceKey}` : SIDEBAR_COOKIE_NAME;
+			document.cookie = `${cookieName}=${open}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`;
 		},
 	});
 </script>

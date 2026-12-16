@@ -7,6 +7,7 @@
 	import { Button } from "$brand/ui/button/index.js";
 	import * as Tooltip from "$brand/ui/tooltip/index.js";
 	import type { CopyButtonProps } from "@hmziqrs/brand-core/props";
+	import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
 
 	let {
 		text,
@@ -28,10 +29,11 @@
 
 	let done = $state(false);
 
-	function copyText() {
+	function copyText(event: MouseEvent) {
 		navigator.clipboard?.writeText(text).then(
 			() => {
 				done = true;
+				(event.currentTarget as HTMLElement).dispatchEvent(new CustomEvent(BRAND_EVENTS.CopyButton.event, { bubbles: true, detail: { text } }));
 				(oncopied ?? onCopied)?.(text);
 				window.setTimeout(() => (done = false), 2000);
 			},

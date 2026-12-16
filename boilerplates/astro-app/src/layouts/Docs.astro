@@ -1,0 +1,60 @@
+---
+import DocsLayout from "#brand/blocks/content/docs-layout.astro";
+import HeatFooter from "#brand/blocks/sections/heat-footer.astro";
+import LocaleSwitcher from "#brand/components/locale-switcher.astro";
+import type { DocsLayoutProps } from "@hmziqrs/brand-core/props";
+import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
+import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
+import { site } from "#brand/site.ts";
+import { footerCopy, install } from "../lib/example";
+
+type Props = DocsLayoutProps;
+
+const { site: docsSiteData, page, ...rest } = Astro.props;
+const locals = Astro.locals as { locale?: string; originalPathname?: string; originalPath?: string };
+const pageLocale = locals.locale ?? rest.locale ?? page.locale ?? getLocale();
+const pagePath = locals.originalPath ?? `${locals.originalPathname ?? Astro.url.pathname}${Astro.url.search}`;
+const localizedPathname = locals.originalPathname ?? Astro.url.pathname;
+const go = (href: string) => {
+  if (!href.startsWith("/")) return href;
+  if (href === "/docs" || href.startsWith("/docs/")) {
+    const slug = href.slice("/docs".length).replace(/^\/|\/$/g, "");
+    if (slug && !docsSiteData.pages[slug]) return localizedPath(href, baseLocale, { locales, baseLocale, basePath: site.basePath });
+  }
+  return localizedPath(href, pageLocale, { locales, baseLocale, basePath: site.basePath });
+};
+const footerColumns = site.footer.columns.map((col) => ({
+  ...col,
+  links: col.links.map((item) => ({ ...item, href: go(item.href) })),
+}));
+---
+
+<DocsLayout site={docsSiteData} page={page} {...rest} path={localizedPathname}>
+  <LocaleSwitcher slot="nav-end" path={pagePath} locales={page.alternates?.map((alternate) => alternate.locale)} />
+  <HeatFooter
+    slot="footer"
+    site={site.wordmark}
+    maker={site.maker}
+    href={go("/")}
+    tagline={site.tagline}
+    columns={footerColumns}
+    command={install}
+    socials={site.socials}
+    legal={`${site.legal} ${footerCopy.license}`}
+    aside={footerCopy.aside}
+  />
+  <script slot="after">
+    import { logAnalyticsEvent } from "@hmziqrs/brand-core/firebase-analytics";
+
+    window.addEventListener("docs-search", (event) => {
+      const detail = event instanceof CustomEvent ? event.detail : undefined;
+      logAnalyticsEvent("search", {
+        surface: "docs",
+        query_length: Math.min(200, detail?.query?.length ?? 0),
+        result_count: detail?.results ?? 0,
+        locale: detail?.locale,
+      });
+    });
+  </script>
+  <slot />
+</DocsLayout>

@@ -36,6 +36,12 @@ import PagerLink from "#brand/components/pager-link.astro";
 import NumberedHeading from "#brand/components/numbered-heading.astro";
 import Checks from "#brand/blocks/content/checks.astro";
 import InstallBlock from "#brand/blocks/content/install-block.astro";
+import InstallPage from "#brand/blocks/content/install-page.astro";
+import DownloadPage from "#brand/blocks/content/download-page.astro";
+import ProjectDetail from "#brand/blocks/content/project-detail.astro";
+import ProjectIndex from "#brand/blocks/content/project-index.astro";
+import ProviderPage from "#brand/blocks/content/provider-page.astro";
+import type { ProjectRow, ProviderPageData, ReleaseChannel } from "@hmziqrs/brand-core/data";
 import "../../styles/app.css";
 import { releases } from "../../lib/example";
 import { contactData } from "../../components/kit/company-data";
@@ -104,6 +110,97 @@ const faqDocumentData: FaqDocumentData = {
     { id: "install", q: "How do I install it?", a: "Add the package and import the pieces you need." },
   ],
 };
+
+const galleryTunnel: ProjectRow = {
+  id: "tunnel",
+  name: "tunnel",
+  symbol: "Tn",
+  preset: "liquid-chrome",
+  category: "Share from your computer",
+  title: "A public link for a folder on your computer.",
+  body: "One command puts a folder at a public link. Stop it, and the link is gone.",
+  facts: ["Rust", "CLI", "MIT / Apache-2.0"],
+  stars: 842,
+  forks: 31,
+  lastCommit: "2026-07-30",
+  topics: ["Rust", "CLI", "Networking"],
+  status: "Shipped",
+  kind: "Command-line tool",
+  language: "Rust",
+  links: [
+    { label: "Repository", href: "#", external: true },
+    { label: "Documentation", href: "#" },
+  ],
+  panel: {
+    kind: "terminal",
+    title: "tunnel",
+    lines: [
+      ["cmd", "cargo install tunnel"],
+      ["cmd", "tunnel ./dist"],
+      ["step", "Sharing", "./dist"],
+      ["ok", "Live. Ctrl+C takes it down."],
+    ],
+  },
+};
+const galleryProjects: ProjectRow[] = [
+  {
+    id: "desktop-starter",
+    name: "desktop-starter",
+    symbol: "Ds",
+    preset: "copper-sweep",
+    category: "Desktop app starter",
+    title: "Start a desktop app with the boring parts done.",
+    body: "Routing, 24 themes, translations, SQLite, keyring, tray and signed updates are built and tested.",
+    facts: ["Rust", "GPUI", "MIT"],
+    topics: ["Rust", "GPUI", "Desktop"],
+    stars: 2100,
+    status: "Shipped",
+  },
+  galleryTunnel,
+];
+const galleryProviders: ProviderPageData = {
+  title: "Provider pages",
+  lede: "Endpoints and model mappings for every template, in one place.",
+  providers: [
+    {
+      id: "deepseek",
+      name: "DeepSeek",
+      href: "#deepseek",
+      tagline: "Run Claude Code with DeepSeek V4 models, pay per token.",
+      letter: "D",
+      baseUrl: "https://api.deepseek.com/anthropic",
+      models: ["deepseek-v4-pro", "deepseek-v4-flash"],
+      pricing: "Pay per token",
+      docsHref: "https://api-docs.deepseek.com",
+    },
+    {
+      id: "glm",
+      name: "GLM Coding Plan",
+      tagline: "Run Claude Code with GLM-5.3 via the Z.ai Coding Plan.",
+      letter: "Z",
+      baseUrl: "https://api.z.ai/api/anthropic",
+      models: ["glm-5.3", "glm-5-turbo"],
+      pricing: "Coding Plan subscription",
+      docsHref: "#glm-docs",
+    },
+  ],
+  faq: {
+    title: "Provider questions",
+    items: [{ q: "Can I use local models?", a: "Yes, as long as your local server exposes an Anthropic-compatible endpoint." }],
+  },
+};
+const galleryChannels: ReleaseChannel[] = [
+  {
+    id: "stable",
+    version: "1.4.0",
+    date: "2026-08-20",
+    notesHref: "#release-notes",
+    assets: [
+      { os: "mac", target: "aarch64-apple-darwin", file: "Fieldnotes-1.4.0-arm64.dmg", sign: "signed + notarized", size: "11.8 MB", href: "#download-mac-arm" },
+      { os: "windows", target: "x86_64-pc-windows-msvc", file: "Fieldnotes-1.4.0-x64.msi", sign: "Authenticode", size: "9.6 MB", href: "#download-win-x64" },
+    ],
+  },
+];
 ---
 
 <SiteLayout rhythm="page" nav={{ maker: "the kit" }} head={{ title: "Content blocks · the kit", description: "Every content-page block the Astro kit ships.", canonical: "https://example.com/kit/content" }}>
@@ -394,6 +491,41 @@ const faqDocumentData: FaqDocumentData = {
     <section id="piece-install-block" class="flex flex-col gap-4 border-t pt-8">
       <h2 class="text-lg font-medium">InstallBlock</h2>
       <InstallBlock commands={[["npm","npm install @hmziqrs/brand-svelte"],["pnpm","pnpm add @hmziqrs/brand-svelte"],["bun","bun add @hmziqrs/brand-svelte"]]} items={["Svelte 5 runes","Tree-shaken per component"]} />
+    </section>
+
+    <section id="piece-install-page" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">InstallPage</h2>
+      <InstallPage
+        title="Install the kit"
+        lede="Use the package manager you already have."
+        packageName="@hmziqrs/brand-astro"
+        version="0.12.0"
+        commands={[["bun", "bun add @hmziqrs/brand-astro"], ["npm", "npm install @hmziqrs/brand-astro"]]}
+        features={["Astro 5+", "Tree-shaken per component"]}
+        steps={[{ title: "Add a provider", body: "Give it a name, a provider and your key.", command: "bunx brand add deepseek --api-key sk-your-key" }]}
+      />
+    </section>
+
+    <section id="piece-download-page" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">DownloadPage</h2>
+      <DownloadPage title="Download" lede="Signed installers for every platform." channels={galleryChannels} />
+    </section>
+
+    <section id="piece-project-detail" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">ProjectDetail</h2>
+      <ProjectDetail project={galleryTunnel} back={{ label: "All projects", href: "#" }}>
+        <p>tunnel binds a local folder to a short-lived public address. The link only exists while the process runs.</p>
+      </ProjectDetail>
+    </section>
+
+    <section id="piece-project-index" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">ProjectIndex</h2>
+      <ProjectIndex title="Projects" lede="Tools built to be picked up and finished by someone else." projects={galleryProjects} />
+    </section>
+
+    <section id="piece-provider-page" class="flex flex-col gap-4 border-t pt-8">
+      <h2 class="text-lg font-medium">ProviderPage</h2>
+      <ProviderPage data={galleryProviders} />
     </section>
 
   </Container>

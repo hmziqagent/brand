@@ -3,6 +3,19 @@ import { defineSite } from "@hmziqrs/brand-core/site";
 export default defineSite({
   id: "example",
   url: "https://example.com",
+  trailingSlash: "always",
+  contactEmail: "hello@example.com",
+  feeds: { rss: "/feed.xml", atom: "/feed.atom" },
+  sitemap: "/sitemap.xml",
+  firebase: {
+    apiKey: "YOUR_FIREBASE_API_KEY",
+    authDomain: "YOUR_FIREBASE_AUTH_DOMAIN",
+    projectId: "YOUR_FIREBASE_PROJECT_ID",
+    storageBucket: "YOUR_FIREBASE_STORAGE_BUCKET",
+    messagingSenderId: "YOUR_FIREBASE_MESSAGING_SENDER_ID",
+    appId: "YOUR_FIREBASE_APP_ID",
+    measurementId: "YOUR_FIREBASE_MEASUREMENT_ID",
+  },
   name: "example",
   wordmark: "example",
   maker: "by Example author",
@@ -61,7 +74,11 @@ export default defineSite({
       { platform: "x", href: "https://x.com/example" },
     ],
   },
-  topics: { tones: { Engineering: "teal", Design: "purple", Notes: "pink", "Deep dive": "teal" } },
+  topics: {
+    tones: { Engineering: "teal", Design: "purple", Notes: "pink", "Deep dive": "teal" },
+    href: (topic) => `/category/${encodeURIComponent(topic)}`,
+  },
+  tags: { href: (tag) => `/tags/${encodeURIComponent(tag)}` },
   og: { image: { src: "/og.png", width: 1200, height: 630, alt: "example: the SvelteKit starter" } },
   icons: true,
 });

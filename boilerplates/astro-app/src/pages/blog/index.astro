@@ -1,18 +1,19 @@
 ---
-import { getCollection } from "astro:content";
 import Site from "../../layouts/Site.astro";
 import BlogIndex from "#brand/blocks/content/blog-index.astro";
-import { topics } from "../../lib/example";
+import { blogItems } from "../../lib/site-index";
+import siteConfig from "../../site";
+import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
+import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
+import { brandkit_pages_head_title } from "$paraglide/messages/brandkit_pages_head_title.js";
+import { brandkit_pages_nav_blog } from "$paraglide/messages/brandkit_pages_nav_blog.js";
 
-const posts = (await getCollection("blog"))
-  .toSorted((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .map((p) => ({ title: p.data.title, summary: p.data.summary, date: p.data.date, readingTime: p.data.readingTime, updated: p.data.updated, topic: p.data.topic, art: p.data.art, href: `/blog/${p.id}` }));
+const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
+const go = (href: string) => localizedPath(href, locale, { locales, baseLocale, basePath: siteConfig.basePath });
+const posts = await blogItems(locale, (slug) => go("/blog/" + slug + "/"));
+const topics = [...new Set(posts.map((post) => post.topic).filter((topic): topic is string => Boolean(topic)))];
 ---
 
-<Site head={{ title: "Blog · astro-app", description: "Example posts, written in Markdown through the kit's blocks.", canonical: "https://example.com/blog" }}>
-  <BlogIndex
-    posts={posts}
-    topics={topics}
-    title="The example blog"
-  />
+<Site head={{ title: brandkit_pages_head_title({ page: brandkit_pages_nav_blog(), siteName: siteConfig.name }), description: siteConfig.description }}>
+  <BlogIndex posts={posts} topics={topics} title={brandkit_pages_nav_blog()} />
 </Site>

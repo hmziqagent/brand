@@ -1,0 +1,17 @@
+---
+import RootPage from "../../tags/[tag].astro";
+import { blogGroups } from "../../../lib/site-index";
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const groups = await blogGroups();
+  const labels = new Set<string>();
+  for (const group of groups) {
+    for (const tag of group.byLocale["ar"]?.data.tags ?? []) labels.add(tag);
+  }
+  return [...labels].map((tag) => ({ params: { tag } }));
+}
+---
+
+<RootPage />

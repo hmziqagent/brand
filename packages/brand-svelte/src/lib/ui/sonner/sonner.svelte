@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { mode } from "mode-watcher";
+	import { getTheme, onThemeChange, type ThemeState } from "@hmziqrs/brand-core/theme";
 	import { Toaster as Sonner, type ToasterProps as SonnerProps } from "svelte-sonner";
 	import Loader2Icon from '@lucide/svelte/icons/loader-2';
 	import CircleCheckIcon from '@lucide/svelte/icons/circle-check';
@@ -8,11 +8,14 @@
 	import TriangleAlertIcon from '@lucide/svelte/icons/triangle-alert';
 
 	let { ...restProps }: SonnerProps = $props();
+
+	let theme = $state<ThemeState>(getTheme());
+	$effect(() => onThemeChange((state) => { theme = state; }));
 </script>
 
 <Sonner
 	data-slot="toaster"
-	theme={mode.current}
+	theme={theme.resolved}
 	class="toaster group"
 	style="--normal-bg: var(--color-popover); --normal-text: var(--color-popover-foreground); --normal-border: var(--color-border);"
 	toastOptions={{

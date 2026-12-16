@@ -1,9 +1,15 @@
 ---
 import Site from "../layouts/Site.astro";
 import LegalPage from "#brand/blocks/content/legal-page.astro";
-import { privacy, terms } from "../lib/example";
+import { legalDocs } from "../lib/pages";
+import siteConfig from "../site";
+import { brandkit_pages_head_privacy_description } from "$paraglide/messages/brandkit_pages_head_privacy_description.js";
+import { brandkit_pages_head_title } from "$paraglide/messages/brandkit_pages_head_title.js";
+
+const docs = legalDocs();
+const privacyDoc = docs[0];
 ---
 
-<Site head={{ title: "Privacy policy · astro-app", description: "What this site collects and what it does not. Example content.", canonical: "https://example.com/privacy" }}>
-  <LegalPage docs={[privacy, terms]} class="[--pages-top:4rem]" />
+<Site head={{ title: brandkit_pages_head_title({ page: privacyDoc?.tab ?? "Privacy", siteName: siteConfig.name }), description: brandkit_pages_head_privacy_description({ siteName: siteConfig.name }) }}>
+  <LegalPage docs={docs} class="[--pages-top:4rem]" />
 </Site>

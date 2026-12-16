@@ -1,0 +1,13 @@
+---
+import RootPage from "../../blog/[id].astro";
+import { blogGroups } from "../../../lib/site-index";
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const groups = await blogGroups();
+  return groups.filter((group) => group.byLocale["ar"]).map((group) => ({ params: { id: group.slug } }));
+}
+---
+
+<RootPage />

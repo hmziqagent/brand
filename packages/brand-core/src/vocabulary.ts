@@ -47,6 +47,26 @@ export type Newsletter = {
   retryAfter?: number;
 };
 
+export type TurnstileOptions = {
+  sitekey: string;
+  action?: string;
+  cData?: string;
+  size?: "normal" | "flexible" | "compact";
+  appearance?: "always" | "execute" | "interaction-only";
+  language?: string;
+  responseFieldName?: string;
+};
+
+export type ContactConfig = {
+  action: string;
+  method?: "post" | "get";
+  mode?: "json" | "form";
+  rename?: Readonly<Record<string, string>>;
+  retryAfter?: number;
+  honeypot?: string | boolean;
+  turnstile?: false | TurnstileOptions;
+};
+
 export type Width = "narrow" | "wide";
 
 export type Layout = "stack" | "split" | "center";

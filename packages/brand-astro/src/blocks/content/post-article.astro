@@ -17,6 +17,7 @@ import NewsletterBand from "#brand/blocks/sections/newsletter-band.astro";
 import CodeBlock from "#brand/components/code-block.astro";
 import Marker from "#brand/components/marker.astro";
 import Byline from "./byline.astro";
+import DocsPager from "./docs-pager.astro";
 import PostContents from "./post-contents.astro";
 import PostHeader from "./post-header.astro";
 import PostList from "./post-list.astro";
@@ -32,6 +33,7 @@ const {
   contents = "inline",
   author: authorProp,
   tagHref,
+  topicHref,
   header = {},
   share = true,
   cta,
@@ -45,6 +47,9 @@ const {
   tldr,
   sections = [],
   quote,
+  prev,
+  next,
+  pagerLabels,
   class: className,
   ...rest
 } = Astro.props;
@@ -80,6 +85,7 @@ const rightRail = Astro.slots.has("aside");
       readingTime={post.readingTime}
       minutes={post.minutes}
       topic={post.topic}
+      topicHref={topicHref}
       tone={post.tone ?? (post.topic ? tone?.(post.topic) : undefined)}
       author={author ?? false}
       tags={tags}
@@ -177,6 +183,7 @@ const rightRail = Astro.slots.has("aside");
                 </CtaPanel>
               )
             }
+            {(prev || next) && <DocsPager {prev} {next} labels={pagerLabels} class="mt-16" />}
           </div>
         </div>
         {

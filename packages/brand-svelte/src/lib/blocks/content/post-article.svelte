@@ -14,6 +14,7 @@
 	import { brandkit_kit_post_related } from "$paraglide/messages/brandkit_kit_post_related.js";
 	import { brandkit_kit_post_tldr } from "$paraglide/messages/brandkit_kit_post_tldr.js";
 	import Byline from "./byline.svelte";
+	import DocsPager from "./docs-pager.svelte";
 	import PostContents from "./post-contents.svelte";
 	import PostHeader from "./post-header.svelte";
 	import PostList from "./post-list.svelte";
@@ -33,6 +34,7 @@
 		contents = "inline",
 		author: authorProp,
 		tagHref,
+		topicHref,
 		header = {},
 		share = true,
 		cta,
@@ -47,6 +49,9 @@
 		tldr,
 		sections = [],
 		quote,
+		prev,
+		next,
+		pagerLabels,
 		class: className,
 		children,
 		rail,
@@ -92,6 +97,7 @@
 			readingTime={post.readingTime}
 			minutes={post.minutes}
 			topic={post.topic}
+			{topicHref}
 			tone={post.tone ?? (post.topic ? tone?.(post.topic) : undefined)}
 			author={author ?? false}
 			{tags}
@@ -165,6 +171,7 @@
 								{/snippet}
 							</CtaPanel>
 						{/if}
+						{#if prev || next}<DocsPager {prev} {next} labels={pagerLabels} class="mt-16" />{/if}
 					</div>
 				</div>
 				{#if aside}

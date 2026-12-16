@@ -1,9 +1,14 @@
 ---
 import Site from "../layouts/Site.astro";
-import ContactDirect from "#brand/blocks/site/contact-direct.astro";
-import { contactData } from "../lib/example";
+import ContactPage from "#brand/blocks/content/contact-page.astro";
+import { contactPage } from "../lib/pages";
+import siteConfig from "../site";
+import { brandkit_pages_head_contact_description } from "$paraglide/messages/brandkit_pages_head_contact_description.js";
+import { brandkit_pages_head_title } from "$paraglide/messages/brandkit_pages_head_title.js";
+
+const page = contactPage();
 ---
 
-<Site head={{ title: "Contact · astro-app", description: "Pick a channel. Every message gets a real human reply. Example content.", canonical: "https://example.com/contact" }}>
-  <ContactDirect data={contactData} class="[--company-top:4rem]" />
+<Site head={{ title: brandkit_pages_head_title({ page: page.title, siteName: siteConfig.name }), description: brandkit_pages_head_contact_description({ siteName: siteConfig.name }) }}>
+  <ContactPage data={page} class="[--company-top:4rem]" />
 </Site>

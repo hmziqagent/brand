@@ -1,9 +1,13 @@
 import type { DocsBlock, DocsMenuGroup, DocsPageData, DocsSiteData } from "@hmziqrs/brand-core/docs-reference";
 
 const page = (key: string, title: string, group: string | null, desc: string, blocks: DocsBlock[]): DocsPageData => ({
+  slug: key,
+  translationKey: key,
+  locale: "en",
   key,
   title,
   group,
+  groupPath: key.split("/").filter(Boolean).slice(0, -1),
   desc,
   blocks,
 });
@@ -168,10 +172,12 @@ export const queryKitDocs: DocsSiteData = {
   product: "query-kit",
   base: "https://query-kit.acme.test",
   github: "https://github.com/acme/query-kit",
+  locale: "en",
+  locales: ["en"],
   start: "getting-started/installation",
   menu: queryKitMenu,
-  pages: Object.fromEntries(queryKitPages.map((p) => [p.key, p])),
-  order: queryKitPages.map((p) => p.key),
+  pages: Object.fromEntries(queryKitPages.map((p) => [p.slug, p])),
+  order: queryKitPages.map((p) => p.slug),
 };
 
 const multiPages: DocsPageData[] = [
@@ -222,6 +228,8 @@ export const relayDocs: DocsSiteData = {
   product: "relay",
   base: "https://relay.acme.test",
   github: "https://github.com/acme/relay",
+  locale: "en",
+  locales: ["en"],
   start: "getting-started",
   menu: [
     {
@@ -232,6 +240,6 @@ export const relayDocs: DocsSiteData = {
       ],
     },
   ],
-  pages: Object.fromEntries(multiPages.map((p) => [p.key, p])),
-  order: multiPages.map((p) => p.key),
+  pages: Object.fromEntries(multiPages.map((p) => [p.slug, p])),
+  order: multiPages.map((p) => p.slug),
 };

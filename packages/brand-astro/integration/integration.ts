@@ -8,6 +8,7 @@ import { loadSite } from "./load-site.ts";
 import { lucidePlugin } from "./lucide.ts";
 import { brandMarkdown } from "./markdown.ts";
 import { parseOptions } from "./options.ts";
+import { runPagefind } from "./pagefind.ts";
 import { requireFile, resolveFrom } from "./paths.ts";
 import { brandAliases } from "./import-graph.ts";
 import { createSources, missingSources, sourcesPlugin } from "./sources.ts";
@@ -202,6 +203,7 @@ async function runBuildDone(args: {
     );
   reportMissingSources(sources, options.check, logger);
   if (options.check) await checkBuiltHtml({ dir, root, level: options.check, logger });
+  runPagefind({ options, dir, root, logger });
   await runExtensions("brand:build:done", {
     site,
     config: astroConfig as AstroConfig,

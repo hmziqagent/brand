@@ -15,6 +15,7 @@ const { createRawSnippet } = await import(req.resolve("svelte"));
 const isFile = (path: string) => existsSync(path) && statSync(path).isFile();
 
 const paraglide = join(root, "i18n/paraglide");
+const appStub = join(root, "scripts/markup/app-stub.ts");
 
 const ALIASES: [RegExp, string][] = [
   [/^\$paraglide\//, `${paraglide}/`],
@@ -54,13 +55,14 @@ Bun.plugin({
 
     build.onLoad({ filter: /\.svelte\.(ts|js)$/ }, async ({ path }) => {
       let source = await Bun.file(path).text();
+      source = source.replace(/from\s+["']\$app\/[^"']+["']/g, `from "${appStub}"`);
       if (path.endsWith(".ts")) source = new Bun.Transpiler({ loader: "ts" }).transformSync(source);
       const { js } = compileModule(source, { generate: "server", filename: path });
       return { contents: js.code, loader: "js" };
     });
 
     build.onLoad({ filter: /\.svelte$/ }, async ({ path }) => {
-      const source = await Bun.file(path).text();
+      const source = (await Bun.file(path).text()).replace(/from\s+["']\$app\/[^"']+["']/g, `from "${appStub}"`);
       const { js } = compile(source, { generate: "server", filename: path, dev: false, runes: runesFor(path) });
       return { contents: js.code, loader: "js" };
     });

@@ -1,0 +1,47 @@
+---
+import type { ServicesPageProps } from "@hmziqrs/brand-core/props";
+import * as recipes from "@hmziqrs/brand-core/recipes";
+import { focusRing } from "@hmziqrs/brand-core/recipes";
+import { cn } from "#brand/brand-utils.ts";
+import type { Root } from "#brand/types.ts";
+import { brandkit_kit_services_nav_label } from "$paraglide/messages/brandkit_kit_services_nav_label.js";
+import PageIntro from "#brand/blocks/site/page-intro.astro";
+import Prose from "#brand/blocks/site/prose.astro";
+import SectionBlock from "#brand/blocks/site/section-block.astro";
+import CatalogCard from "#brand/components/catalog-card.astro";
+
+type Props = Root<"div", ServicesPageProps>;
+
+const { title, accent, lede, sections, labels, class: className, ...rest } = Astro.props;
+const navLabel = labels?.navLabel ?? brandkit_kit_services_nav_label();
+const chip = cn("inline-flex h-8 items-center justify-center rounded-pill bg-background px-3 text-sm font-medium ring-1 ring-foreground/15 transition-colors hover:bg-foreground/5", focusRing);
+---
+
+<div {...rest} data-slot="services-page" class={cn("flex min-w-0 flex-col gap-12", className)}>
+  <PageIntro title={title} accent={accent} lede={lede} />
+  <nav aria-label={navLabel} class="sticky top-24 z-10 flex flex-wrap gap-2">
+    {sections.map((section) => (
+      <a href={`#${section.id}`} class={chip}>{section.title}</a>
+    ))}
+  </nav>
+  {
+    sections.map((section) => (
+      <SectionBlock id={section.id} pad="none" title={section.title} accent={section.accent} lede={section.lede} layout="stack">
+        {section.paragraphs && section.paragraphs.length > 0 && (
+          <Prose size="page" class={recipes.measure}>
+            {section.paragraphs.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </Prose>
+        )}
+        {section.items && section.items.length > 0 && (
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {section.items.map((item) => (
+              <CatalogCard item={item} />
+            ))}
+          </div>
+        )}
+      </SectionBlock>
+    ))
+  }
+</div>

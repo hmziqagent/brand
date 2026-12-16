@@ -37,7 +37,7 @@ export default defineConfig({
       },
     },
     {
-      files: ["packages/brand-core/src/theme.ts"],
+      files: ["packages/brand-core/src/theme.ts", "packages/brand-core/src/tweaks.ts"],
       rules: {
         "max-lines-per-function": "off",
       },

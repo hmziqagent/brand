@@ -1547,6 +1547,56 @@
       "props": "InstallBlockProps"
     },
     {
+      "name": "InstallPage",
+      "group": "content",
+      "svelte": "content-docs-install-page--default",
+      "astro": "install-page",
+      "svelteFile": "blocks/content/install-page.svelte",
+      "svelteItem": "install-page",
+      "astroItem": "install-page",
+      "props": "InstallPageProps"
+    },
+    {
+      "name": "DownloadPage",
+      "group": "content",
+      "svelte": "content-download-page--channels-and-sniffed-asset",
+      "astro": "download-page",
+      "svelteFile": "blocks/content/download-page.svelte",
+      "svelteItem": "download-page",
+      "astroItem": "download-page",
+      "props": "DownloadPageProps"
+    },
+    {
+      "name": "ProjectDetail",
+      "group": "content",
+      "svelte": "content-projects-project-detail--with-panel-and-body",
+      "astro": "project-detail",
+      "svelteFile": "blocks/content/project-detail.svelte",
+      "svelteItem": "project-detail",
+      "astroItem": "project-detail",
+      "props": "ProjectDetailProps"
+    },
+    {
+      "name": "ProjectIndex",
+      "group": "content",
+      "svelte": "content-projects-project-index--default",
+      "astro": "project-index",
+      "svelteFile": "blocks/content/project-index.svelte",
+      "svelteItem": "project-index",
+      "astroItem": "project-index",
+      "props": "ProjectIndexProps"
+    },
+    {
+      "name": "ProviderPage",
+      "group": "content",
+      "svelte": "content-providers-provider-page--full-page",
+      "astro": "provider-page",
+      "svelteFile": "blocks/content/provider-page.svelte",
+      "svelteItem": "provider-page",
+      "astroItem": "provider-page",
+      "props": "ProviderPageProps"
+    },
+    {
       "name": "RichBlocks",
       "group": "content",
       "svelte": "content-rich-blocks--default",
@@ -2802,6 +2852,26 @@
       "props": "ProjectRowsProps"
     },
     {
+      "name": "ProjectCard",
+      "group": "brand",
+      "svelte": "custom-project-card--full",
+      "astro": "project-card",
+      "svelteFile": "components/project-card.svelte",
+      "svelteItem": "project-card",
+      "astroItem": "project-card",
+      "props": "ProjectCardProps"
+    },
+    {
+      "name": "ProviderCard",
+      "group": "brand",
+      "svelte": "custom-provider-card--with-icon",
+      "astro": "provider-card",
+      "svelteFile": "components/provider-card.svelte",
+      "svelteItem": "provider-card",
+      "astroItem": "provider-card",
+      "props": "ProviderCardProps"
+    },
+    {
       "name": "ListRow",
       "group": "brand",
       "svelte": "custom-list-row--default",
@@ -3120,6 +3190,26 @@
       "props": "CatalogSectionProps"
     },
     {
+      "name": "ServicesPage",
+      "group": "site",
+      "svelte": "sections-services-page--default",
+      "astro": "services-page",
+      "svelteFile": "blocks/sections/services-page.svelte",
+      "svelteItem": "services-page",
+      "astroItem": "services-page",
+      "props": "ServicesPageProps"
+    },
+    {
+      "name": "Testimonials",
+      "group": "site",
+      "svelte": "sections-testimonials--grid",
+      "astro": "testimonials",
+      "svelteFile": "blocks/sections/testimonials.svelte",
+      "svelteItem": "testimonials",
+      "astroItem": "testimonials",
+      "props": "TestimonialsProps"
+    },
+    {
       "name": "LiveActivity",
       "group": "app",
       "svelte": "custom-live-activity--build",
@@ -3306,6 +3396,26 @@
       "props": "DocsBlocksProps"
     },
     {
+      "name": "DocsSidebar",
+      "group": "content",
+      "svelte": "content-docs-sidebar--default",
+      "astro": "docs-sidebar",
+      "svelteFile": "blocks/content/docs-sidebar.svelte",
+      "svelteItem": "docs-sidebar",
+      "astroItem": "docs-sidebar",
+      "props": "DocsSidebarProps"
+    },
+    {
+      "name": "DocsLayout",
+      "group": "content",
+      "svelte": "content-docs-layout--default",
+      "astro": "docs-layout",
+      "svelteFile": "blocks/content/docs-layout.svelte",
+      "svelteItem": "docs-layout",
+      "astroItem": "docs-layout",
+      "props": "DocsLayoutProps"
+    },
+    {
       "name": "ContactDirect",
       "group": "site",
       "svelte": "site-company-contact-page--oxlabs-dev",
@@ -3465,13 +3575,82 @@
     {
       "name": "Turnstile",
       "group": "brand",
-      "pending": "svelte",
-      "svelte": "not yet",
+      "svelte": "custom-turnstile--test-key",
       "astro": "turnstile",
-      "svelteFile": "not yet",
-      "svelteItem": "not yet",
+      "svelteFile": "components/turnstile.svelte",
+      "svelteItem": "turnstile",
       "astroItem": "turnstile",
-      "astroFile": "components/turnstile.astro"
+      "props": "TurnstileProps"
+    },
+    {
+      "name": "ContactForm",
+      "group": "brand",
+      "svelte": "custom-contact-form--default",
+      "astro": "contact-form",
+      "svelteFile": "components/contact-form.svelte",
+      "svelteItem": "contact-form",
+      "astroItem": "contact-form",
+      "props": "ContactFormProps"
+    },
+    {
+      "name": "SearchModal",
+      "group": "brand",
+      "svelte": "custom-search-modal--dialog",
+      "astro": "search-modal",
+      "svelteFile": "components/search-modal.svelte",
+      "svelteItem": "search-modal",
+      "astroItem": "search-modal",
+      "props": "SearchModalProps"
+    },
+    {
+      "name": "FeedbackWidget",
+      "group": "brand",
+      "svelte": "custom-feedback-widget--default",
+      "astro": "feedback-widget",
+      "svelteFile": "components/feedback-widget.svelte",
+      "svelteItem": "feedback-widget",
+      "astroItem": "feedback-widget",
+      "props": "FeedbackWidgetProps"
+    },
+    {
+      "name": "Marquee",
+      "group": "brand",
+      "svelte": "custom-marquee--default",
+      "astro": "marquee",
+      "svelteFile": "components/marquee.svelte",
+      "svelteItem": "marquee",
+      "astroItem": "marquee",
+      "props": "MarqueeProps"
+    },
+    {
+      "name": "FirebaseAnalytics",
+      "group": "brand",
+      "svelte": "custom-firebase-analytics--disabled",
+      "astro": "firebase-analytics",
+      "svelteFile": "components/firebase-analytics.svelte",
+      "svelteItem": "firebase-analytics",
+      "astroItem": "firebase-analytics",
+      "props": "FirebaseAnalyticsProps"
+    },
+    {
+      "name": "TweaksInit",
+      "group": "brand",
+      "svelte": null,
+      "astro": "tweaks-init",
+      "svelteFile": "components/tweaks-init.svelte",
+      "svelteItem": "tweaks-init",
+      "astroItem": "tweaks-init",
+      "props": "TweaksInitProps"
+    },
+    {
+      "name": "TweaksPanel",
+      "group": "brand",
+      "svelte": "custom-tweaks-panel--default",
+      "astro": "tweaks-panel",
+      "svelteFile": "components/tweaks-panel.svelte",
+      "svelteItem": "tweaks-panel",
+      "astroItem": "tweaks-panel",
+      "props": "TweaksPanelProps"
     },
     {
       "name": "SocialIcon",

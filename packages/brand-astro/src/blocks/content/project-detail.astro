@@ -1,0 +1,134 @@
+---
+import { FileCode } from "@lucide/astro";
+import type { ProjectDetailProps } from "@hmziqrs/brand-core/props";
+import { formatDate } from "@hmziqrs/brand-core/format";
+import { formatNumber } from "@hmziqrs/brand-core/i18n/format";
+import * as recipes from "@hmziqrs/brand-core/recipes";
+import { cn } from "#brand/brand-utils.ts";
+import type { Root } from "#brand/types.ts";
+import { getLocale } from "$paraglide/runtime.js";
+import { brandkit_kit_project_forks } from "$paraglide/messages/brandkit_kit_project_forks.js";
+import { brandkit_kit_project_kind } from "$paraglide/messages/brandkit_kit_project_kind.js";
+import { brandkit_kit_project_language } from "$paraglide/messages/brandkit_kit_project_language.js";
+import { brandkit_kit_project_last_commit } from "$paraglide/messages/brandkit_kit_project_last_commit.js";
+import { brandkit_kit_project_status } from "$paraglide/messages/brandkit_kit_project_status.js";
+import { brandkit_kit_project_links_label } from "$paraglide/messages/brandkit_kit_project_links_label.js";
+import { brandkit_kit_project_stars } from "$paraglide/messages/brandkit_kit_project_stars.js";
+import { brandkit_kit_project_topics_label } from "$paraglide/messages/brandkit_kit_project_topics_label.js";
+import BackLink from "#brand/blocks/site/back-link.astro";
+import ButtonLink from "#brand/blocks/site/button-link.astro";
+import PageIntro from "#brand/blocks/site/page-intro.astro";
+import Prose from "#brand/blocks/site/prose.astro";
+import CodeBlock from "#brand/components/code-block.astro";
+import ListRow from "#brand/components/list-row.astro";
+import Mark from "#brand/components/mark.astro";
+import Tag from "#brand/components/tag.astro";
+import TerminalBody from "#brand/components/terminal-body.astro";
+import TerminalLine from "#brand/components/terminal-line.astro";
+import TerminalWindow from "#brand/components/terminal-window.astro";
+
+type Props = Root<"div", ProjectDetailProps>;
+
+const { project, back, labels, class: className, ...rest } = Astro.props;
+const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
+const compact = (count: number) => formatNumber(count, locale, { notation: "compact", maximumFractionDigits: 1 });
+const stars = labels?.stars ?? ((count: number) => brandkit_kit_project_stars({ count: compact(count) }));
+const forks = labels?.forks ?? ((count: number) => brandkit_kit_project_forks({ count: compact(count) }));
+const lastCommit = labels?.lastCommit ?? ((date: string) => brandkit_kit_project_last_commit({ date: formatDate(date, { locale }) }));
+const topicsLabel = labels?.topicsLabel ?? brandkit_kit_project_topics_label();
+const linksLabel = labels?.linksLabel ?? brandkit_kit_project_links_label();
+const hasBody = Astro.slots.has("default");
+
+const countLabel = (phrase: string, short: string) => phrase.replace(short, "").trim();
+const kindLabel = brandkit_kit_project_kind();
+const languageLabel = brandkit_kit_project_language();
+const statusLabel = brandkit_kit_project_status();
+const lastCommitDate = project.lastCommit ? formatDate(project.lastCommit, { locale }) : "";
+const facts: { label: string; value: string; tone?: "brand" }[] = [
+  ...(project.kind ? [{ label: kindLabel, value: project.kind }] : []),
+  ...(project.language ? [{ label: languageLabel, value: project.language }] : []),
+  ...(project.status ? [{ label: statusLabel, value: project.status, tone: "brand" as const }] : []),
+  ...(project.stars !== undefined ? [{ label: countLabel(stars(project.stars), compact(project.stars)), value: compact(project.stars) }] : []),
+  ...(project.forks !== undefined ? [{ label: countLabel(forks(project.forks), compact(project.forks)), value: compact(project.forks) }] : []),
+  ...(project.lastCommit ? [{ label: countLabel(lastCommit(project.lastCommit), lastCommitDate), value: lastCommitDate }] : []),
+];
+---
+
+<div {...rest} data-slot="project-detail" class={cn("flex min-w-0 flex-col gap-8", className)}>
+  {back && <BackLink href={back.href} label={back.label} />}
+  <div class="flex items-center gap-3">
+    <Mark symbol={project.symbol} size={28} />
+    <span class="min-w-0 font-medium text-foreground [overflow-wrap:anywhere]">{project.name}</span>
+    {project.category && <span class="text-sm text-muted-foreground">{project.category}</span>}
+    {project.status && <Tag tone="brand" class="ms-auto">{project.status}</Tag>}
+  </div>
+  <PageIntro title={project.title} lede={project.body} />
+  {
+    facts.length > 0 && (
+      <div class="flex flex-col divide-y rounded-card border">
+        {facts.map((fact) => (
+          <ListRow as="span" class="px-4 py-3">
+            <span slot="title" class="text-sm text-foreground/75">{fact.label}</span>
+            <span slot="actions">{fact.tone ? <Tag tone={fact.tone}>{fact.value}</Tag> : <span class="text-sm text-foreground tabular-nums">{fact.value}</span>}</span>
+          </ListRow>
+        ))}
+      </div>
+    )
+  }
+  {
+    project.facts.length > 0 && (
+      <ul class="flex flex-wrap gap-2">
+        {project.facts.map((fact) => (
+          <li>
+            <Tag>{fact}</Tag>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  {
+    project.topics && project.topics.length > 0 && (
+      <ul aria-label={topicsLabel} class="flex flex-wrap gap-2">
+        {project.topics.map((topic) => (
+          <li>
+            <Tag>{topic}</Tag>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  {
+    project.links && project.links.length > 0 && (
+      <div aria-label={linksLabel} class="flex flex-wrap gap-2">
+        {project.links.map((link, i) => (
+          <ButtonLink href={link.href} variant={i === 0 ? "default" : "outline"} target={link.external ? "_blank" : undefined} rel={link.external ? "noopener noreferrer" : undefined}>{link.label}</ButtonLink>
+        ))}
+      </div>
+    )
+  }
+  {
+    project.panel && (
+      <div class={cn("dark w-full", recipes.measure)}>
+        {project.panel.kind === "terminal" ? (
+          <TerminalWindow title={project.panel.title}>
+            <TerminalBody class="min-h-0">
+              {project.panel.lines.map((line) => (
+                <TerminalLine line={line} />
+              ))}
+            </TerminalBody>
+          </TerminalWindow>
+        ) : (
+          <TerminalWindow title={project.panel.title}>
+            <FileCode slot="icon" class="lucide" />
+            <CodeBlock code={project.panel.code} lang="rust" copy={false} class="rounded-none border-0 bg-transparent [&_pre]:bg-transparent" />
+          </TerminalWindow>
+        )}
+      </div>
+    )
+  }
+  {hasBody && (
+    <Prose class={recipes.measure}>
+      <slot />
+    </Prose>
+  )}
+</div>

@@ -75,11 +75,11 @@ export const sidebarGroupContent = tv({
 export const sidebarGroupLabel = tv({
   base: [
     "text-sidebar-foreground/70 ring-sidebar-outline",
-    "flex h-10 shrink-0 items-center rounded-control group-data-[variant=floating]:rounded-card-inner group-data-[variant=inset]:rounded-card-inner px-2 text-sm font-medium",
+    "flex h-8 shrink-0 items-center rounded-control group-data-[variant=floating]:rounded-card-inner group-data-[variant=inset]:rounded-card-inner px-2 text-xs font-medium",
     "outline-hidden transition-[margin,opacity] duration-200 ease-linear",
     "focus-visible:ring-2",
-    "[&>svg]:size-5 [&>svg]:shrink-0",
-    "group-data-[collapsible=icon]:pointer-events-none group-data-[collapsible=icon]:-mt-12 group-data-[collapsible=icon]:opacity-0",
+    "[&>svg]:size-4 [&>svg]:shrink-0",
+    "group-data-[collapsible=icon]:pointer-events-none group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0",
   ],
 });
 
@@ -159,7 +159,7 @@ export const sidebarMenuBadge = tv({
 
 export const sidebarMenuButton = tv({
   base: [
-    "peer/menu-button flex w-full items-center gap-3 overflow-hidden rounded-control group-data-[variant=floating]:rounded-card-inner group-data-[variant=inset]:rounded-card-inner p-3 text-start",
+    "peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-control group-data-[variant=floating]:rounded-card-inner group-data-[variant=inset]:rounded-card-inner p-2 text-start",
     "ring-sidebar-outline outline-hidden transition-[width,height,padding]",
     "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
     "focus-visible:ring-2",
@@ -169,8 +169,8 @@ export const sidebarMenuButton = tv({
     "group-has-data-[sidebar=menu-action]/menu-item:pe-8",
     "data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground",
     "data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground",
-    "group-data-[collapsible=icon]:size-10! group-data-[collapsible=icon]:p-3!",
-    "[&>span:last-child]:truncate [&>svg]:size-5 [&>svg]:shrink-0",
+    "group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2!",
+    "[&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0",
   ],
   variants: {
     variant: {
@@ -181,9 +181,9 @@ export const sidebarMenuButton = tv({
       ],
     },
     size: {
-      sm: "h-8 text-sm",
-      md: "h-10 text-base",
-      lg: "h-14 text-lg group-data-[collapsible=icon]:p-0!",
+      sm: "h-7 text-xs",
+      md: "h-8 text-sm",
+      lg: "h-12 text-sm group-data-[collapsible=icon]:p-0!",
     },
   },
   defaultVariants: {
@@ -202,7 +202,7 @@ export const sidebarMenuSkeleton = tv({
 
 export const sidebarMenuSub = tv({
   base: [
-    "border-sidebar-border mx-6 flex min-w-0 translate-x-px flex-col gap-1 border-s px-3 py-1",
+    "border-sidebar-border mx-4 flex min-w-0 translate-x-px flex-col gap-1 border-s px-3 py-1",
     "group-data-[collapsible=icon]:hidden",
   ],
 });
@@ -210,7 +210,7 @@ export const sidebarMenuSub = tv({
 export const sidebarMenuSubButton = tv({
   base: [
     "text-sidebar-foreground ring-sidebar-outline",
-    "flex h-8 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-control group-data-[variant=floating]:rounded-card-inner group-data-[variant=inset]:rounded-card-inner px-3",
+    "flex h-7 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-control group-data-[variant=floating]:rounded-card-inner group-data-[variant=inset]:rounded-card-inner px-2",
     "outline-hidden",
     "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
     "focus-visible:ring-2",
@@ -222,8 +222,8 @@ export const sidebarMenuSubButton = tv({
   ],
   variants: {
     size: {
-      sm: "text-sm",
-      md: "text-base",
+      sm: "text-xs",
+      md: "text-sm",
     },
   },
   defaultVariants: {

@@ -1,8 +1,27 @@
 import type { AboutPageData } from "../about-page.ts";
 import type { ChangeRelease, ChangeSpots } from "../changelog.ts";
 import type { ContactPageData } from "../contact-page.ts";
-import type { ChangeKind, ChannelData, InstallCommand, PostSection, ReleasePictureInfo, TopicTone } from "../data.ts";
-import type { DocsBlock, DocsMenuGroup, DocsSiteData } from "../docs-reference.ts";
+import type {
+  ChangeKind,
+  ChannelData,
+  InstallCommand,
+  InstallStep,
+  PostSection,
+  ProjectRow,
+  ProviderPageData,
+  ReleaseChannel,
+  ReleaseInstaller,
+  ReleasePictureInfo,
+  TopicTone,
+} from "../data.ts";
+import type {
+  DocsBlock,
+  DocsMenuGroup,
+  DocsPageData,
+  DocsSiteData,
+  DocsTrailCrumb,
+  DocsVersion,
+} from "../docs-reference.ts";
 import type { FaqDocumentData } from "../faq-document.ts";
 import type { FaqPageData } from "../faq-search.ts";
 import type { LegalDoc, LegalDocument } from "../legal-page.ts";
@@ -12,6 +31,7 @@ import type { RichBlock } from "../rich-blocks.ts";
 import type { SocialPlatform } from "../social.ts";
 import type { Tone } from "../tones.ts";
 import type { Author, DateInput, HeadingLevel, Link, Picture, PostItem, TocItem, TopicShelf } from "../vocabulary.ts";
+import type { ProjectCardLabels, ProviderCardLabels } from "./components.ts";
 import type { NewsletterBandProps } from "./sections.ts";
 
 export type BylineLabels = {
@@ -71,7 +91,7 @@ export type DocsReferenceLabels = {
 export type DocsTitleProps = {
   title: string;
   lede?: string;
-  trail?: string[];
+  trail?: readonly (string | DocsTrailCrumb)[];
   seed?: string;
   thin?: boolean;
 };
@@ -166,14 +186,36 @@ export type DocsNavLabels = {
   noMatch: (query: string) => string;
 };
 
+export type DocsSearchItem = {
+  title: string;
+  href: string;
+  slug: string;
+  locale: string;
+  group: string | null;
+  lede?: string;
+  badge?: string;
+};
+
 export type DocsSearchProps = {
+  items?: readonly DocsSearchItem[];
   label?: string;
+  placeholder?: string;
   hotkey?: boolean;
+  slash?: boolean;
+  indexUrl?: string;
+  locale?: string;
+  value?: string;
   labels?: Partial<DocsSearchLabels>;
+  onsearch?: (detail: { query: string; locale: string; results: number }) => void;
 };
 
 export type DocsSearchLabels = {
   search: string;
+  placeholder: string;
+  loading: string;
+  nothingMatches: (query: string) => string;
+  open: string;
+  close: string;
 };
 
 export type NotFoundPageLabels = {
@@ -225,6 +267,7 @@ export type PostContentsProps = {
 
 export type PostMetaLabels = {
   updated: string;
+  minutes?: (count: number) => string;
 };
 
 export type PostMetaProps = {
@@ -370,6 +413,7 @@ export type PostArticleProps = {
   toc?: readonly TocItem[];
   author?: Author | false;
   tagHref?: (tag: string) => string;
+  topicHref?: (topic: string) => string;
   contents?: "inline" | "float";
   share?: boolean | Partial<Omit<ShareBarProps, "url" | "title">>;
   back?: Link;
@@ -383,6 +427,9 @@ export type PostArticleProps = {
   sections?: readonly PostSection[];
   quote?: { text: string; section: string; after: number };
   cta?: { title: string; line?: string; href?: string; label?: string };
+  prev?: { title: string; href: string };
+  next?: { title: string; href: string };
+  pagerLabels?: Partial<DocsPagerLabels>;
   labels?: Partial<PostArticleLabels>;
 };
 
@@ -573,5 +620,130 @@ export type InstallBlockLabels = {
 export type InstallBlockProps = {
   commands: readonly InstallCommand[];
   items: string[];
+  version?: string;
+  docs?: Link;
   labels?: Partial<InstallBlockLabels>;
+  oncopy?: (detail: { command: string; manager: string }) => void;
+};
+
+export type DocsLayoutLabels = {
+  nav: string;
+  pages: string;
+  menu: string;
+  edit: string;
+  github: (product: string) => string;
+  updated: (date: string) => string;
+  reviewed: (date: string) => string;
+  contents: string;
+  version: string;
+  copyHeadingLink: string;
+  pager?: Partial<DocsPagerLabels>;
+  search?: Partial<DocsSearchLabels>;
+  sidebar?: Partial<DocsSidebarLabels>;
+};
+
+export type DocsLayoutProps = {
+  site: DocsSiteData;
+  page: DocsPageData;
+  locale?: string;
+  toc?: readonly TocItem[];
+  trail?: DocsTrailCrumb[];
+  prev?: { title: string; href: string };
+  next?: { title: string; href: string };
+  homeHref?: string;
+  versions?: DocsVersion[];
+  searchIndexUrl?: string;
+  chrome?: boolean;
+  path?: string;
+  labels?: Partial<DocsLayoutLabels>;
+};
+
+export type DocsSidebarLabels = {
+  label: string;
+  toggle: string;
+  expandGroup: (name: string) => string;
+  collapseGroup: (name: string) => string;
+  external: string;
+};
+
+export type DocsSidebarProps = {
+  menu: DocsMenuGroup[];
+  currentSlug: string;
+  hrefForSlug: (slug: string) => string;
+  homeHref?: string;
+  versions?: DocsVersion[];
+  persistenceKey?: string;
+  labels?: Partial<DocsSidebarLabels>;
+};
+
+export type DownloadPageLabels = {
+  stable: string;
+  latest: string;
+  download: string;
+  assetsLabel: string;
+  size: string;
+  otherPlatforms: string;
+  allVersions: string;
+};
+
+export type DownloadPageProps = {
+  title: string;
+  accent?: string;
+  lede?: string;
+  channels: ReleaseChannel[];
+  detected?: ReleaseInstaller;
+  labels?: Partial<DownloadPageLabels>;
+};
+
+export type InstallPageLabels = {
+  version: (version: string) => string;
+  docs: string;
+};
+
+export type InstallPageProps = {
+  title: string;
+  accent?: string;
+  lede?: string;
+  packageName: string;
+  version?: string;
+  docs?: Link;
+  repo?: Link;
+  commands: InstallCommand[];
+  features?: string[];
+  steps?: InstallStep[];
+  labels?: Partial<InstallPageLabels>;
+};
+
+export type ProjectDetailLabels = Pick<
+  ProjectCardLabels,
+  "stars" | "forks" | "lastCommit" | "topicsLabel" | "linksLabel"
+>;
+
+export type ProjectDetailProps = {
+  project: ProjectRow;
+  back?: Link;
+  labels?: Partial<ProjectDetailLabels>;
+};
+
+export type ProjectIndexLabels = {
+  topicsLabel: string;
+  noProjects: string;
+};
+
+export type ProjectIndexProps = {
+  title: string;
+  accent?: string;
+  lede?: string;
+  projects: ProjectRow[];
+  topics?: string[];
+  value?: string;
+  href?: (p: ProjectRow) => string;
+  labels?: Partial<ProjectIndexLabels>;
+};
+
+export type ProviderPageLabels = ProviderCardLabels;
+
+export type ProviderPageProps = {
+  data: ProviderPageData;
+  labels?: Partial<ProviderPageLabels>;
 };

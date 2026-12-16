@@ -11,7 +11,8 @@ import DocsNav from "./docs-nav.astro";
 import DocsBlocks from "./docs-blocks.astro";
 import { cn } from "#brand/brand-utils.ts";
 import type { Root } from "#brand/types.ts";
-import { docsHeadings, docsLinker, docsNeighbours } from "@hmziqrs/brand-core/docs-reference";
+import { docsForLocale, docsHeadings, docsLinker, docsNeighbours } from "@hmziqrs/brand-core/docs-reference";
+import type { DocsMenuLink, DocsPageData, DocsSiteData } from "@hmziqrs/brand-core/docs-reference";
 import type { DocsReferenceProps } from "@hmziqrs/brand-core/props";
 import { brandkit_kit_docs_pages } from "$paraglide/messages/brandkit_kit_docs_pages.js";
 import { brandkit_kit_docs_menu } from "$paraglide/messages/brandkit_kit_docs_menu.js";
@@ -29,11 +30,27 @@ const editLabel = labels?.edit ?? brandkit_kit_docs_edit();
 const contentsLabel = labels?.contents ?? brandkit_kit_post_contents();
 const githubLabel = (product: string) => (labels?.github ? labels.github(product) : brandkit_kit_docs_github({ product }));
 const updatedLabel = (date: string) => (labels?.updated ? labels.updated(date) : brandkit_kit_docs_updated({ date }));
-const link = docsLinker(site, here, prefix);
-const pages = site.order.map((key) => site.pages[key]);
+const pageId = (page: DocsPageData) => page.slug ?? page.key ?? "";
+const localized = docsForLocale(site, site.locale ?? "en");
+const resolved = site.order
+  .map((entry) => localized.pages[entry] ?? Object.values(localized.pages).find((page) => page.translationKey === entry || page.slug === entry || page.key === entry))
+  .filter((page): page is DocsPageData => Boolean(page));
+const pages = resolved.map((page) => ({ ...page, key: pageId(page) }));
+const withKey = (menuLink: DocsMenuLink): DocsMenuLink => ({
+  ...menuLink,
+  key: menuLink.key ?? menuLink.slug,
+  ...(menuLink.children ? { children: menuLink.children.map(withKey) } : {}),
+});
+const view: DocsSiteData = {
+  ...localized,
+  pages: Object.fromEntries(pages.map((page) => [page.key ?? "", page])),
+  menu: (localized.menu ?? []).map((group) => ({ ...group, pages: group.pages.map(withKey) })),
+};
+const startId = pages.find((page) => page.key === site.start || page.slug === site.start || page.translationKey === site.start)?.key ?? site.start;
+const link = docsLinker(view, here, prefix);
 ---
 
-<div data-slot="docs-reference" data-here={here} data-offset={offset} data-start={site.start} style={`--docs-top:${offset + 24}px`} class={className} {...rest}>
+<div data-slot="docs-reference" data-here={here} data-offset={offset} data-start={startId} style={`--docs-top:${offset + 24}px`} class={className} {...rest}>
   <Container size="wide">
     <div class="grid gap-12 pt-12 pb-24 md:grid-cols-[14rem_minmax(0,1fr)] lg:grid-cols-[14rem_minmax(0,1fr)_12rem]">
       <nav aria-label={pagesLabel}>
@@ -48,16 +65,16 @@ const pages = site.order.map((key) => site.pages[key]);
         </button>
         <div data-docs-side class="flex-col gap-6 max-md:hidden max-md:pb-2 md:sticky md:top-(--docs-top) md:flex md:max-h-[calc(100vh-var(--docs-top)-1rem)] md:overflow-y-auto md:pe-2 md:[scrollbar-width:thin]">
           <DocsSearch class="ms-0 flex w-full min-w-0 shrink-0" labels={labels?.search} />
-          <DocsNav menu={site.menu} current={site.start} go={(key) => link.go(key)} labels={labels?.nav} />
+          <DocsNav menu={view.menu} current={startId} go={(key) => link.go(key)} labels={labels?.nav} />
         </div>
       </nav>
 
       {
         pages.map((page) => {
-          const near = docsNeighbours(site, page.key);
+          const near = docsNeighbours(view, page.key ?? "");
           const stamp = [page.reviewed, page.updated && updatedLabel(page.updated)].filter(Boolean).join(" · ");
           return (
-            <article data-docs-page-body={page.key} class={cn("max-w-[46rem] min-w-0", page.key !== site.start && "hidden")}>
+            <article data-docs-page-body={page.key} class={cn("max-w-[46rem] min-w-0", page.key !== startId && "hidden")}>
               <DocsTitle title={page.title} seed={site.product} thin />
               {page.applies && (
                 <Tag marker tone="brand" class="relative mt-6">
@@ -65,7 +82,7 @@ const pages = site.order.map((key) => site.pages[key]);
                 </Tag>
               )}
               <Prose class="docs-prose mt-8 text-sm [&_h2]:mt-8 [&>h2:first-child]:mt-0">
-                <DocsBlocks blocks={page.blocks} prefix={prefix} html={link.html} />
+                <DocsBlocks blocks={page.blocks ?? []} prefix={prefix} html={link.html} />
               </Prose>
               <div class="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t pt-6 text-sm text-muted-foreground">
                 <a href={page.edit ?? site.github} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 transition-colors hover:text-foreground">
@@ -74,7 +91,7 @@ const pages = site.order.map((key) => site.pages[key]);
                 </a>
                 {stamp && <span>{stamp}</span>}
               </div>
-              <DocsPager class="mt-8" labels={labels?.pager} prev={near.prev && { title: near.prev.title, href: link.go(near.prev.key) }} next={near.next && { title: near.next.title, href: link.go(near.next.key) }} />
+              <DocsPager class="mt-8" labels={labels?.pager} prev={near.prev && { title: near.prev.title, href: link.go(near.prev.key ?? near.prev.slug) }} next={near.next && { title: near.next.title, href: link.go(near.next.key ?? near.next.slug) }} />
             </article>
           );
         })
@@ -85,7 +102,7 @@ const pages = site.order.map((key) => site.pages[key]);
           const toc = docsHeadings(page, prefix).filter((h) => h.level === 2);
           return (
             toc.length > 0 && (
-              <aside data-docs-page-rail={page.key} aria-label={contentsLabel} class={cn("hidden", page.key === site.start ? "lg:block" : "")}>
+              <aside data-docs-page-rail={page.key} aria-label={contentsLabel} class={cn("hidden", page.key === startId ? "lg:block" : "")}>
                 <div class="sticky top-(--docs-top) max-h-[calc(100vh-var(--docs-top)-1rem)] overflow-y-auto [scrollbar-width:thin]">
                   <PostContents items={toc} variant="rail" />
                 </div>

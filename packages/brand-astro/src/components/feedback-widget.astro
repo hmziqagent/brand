@@ -1,0 +1,68 @@
+---
+import type { FeedbackWidgetProps } from "@hmziqrs/brand-core/props";
+import { cn } from "#brand/brand-utils.ts";
+import type { Root } from "#brand/types.ts";
+import { brandkit_kit_feedback_label } from "$paraglide/messages/brandkit_kit_feedback_label.js";
+import { brandkit_kit_feedback_no } from "$paraglide/messages/brandkit_kit_feedback_no.js";
+import { brandkit_kit_feedback_question } from "$paraglide/messages/brandkit_kit_feedback_question.js";
+import { brandkit_kit_feedback_thanks } from "$paraglide/messages/brandkit_kit_feedback_thanks.js";
+import { brandkit_kit_feedback_yes } from "$paraglide/messages/brandkit_kit_feedback_yes.js";
+
+type Props = Root<"div", FeedbackWidgetProps>;
+
+const { question: questionProp, options: optionsProp, thanks: thanksProp, path, value, labels, onfeedback: _onfeedback, class: className, ...rest } = Astro.props;
+const label = labels?.label ?? brandkit_kit_feedback_label();
+const question = questionProp ?? labels?.question ?? brandkit_kit_feedback_question();
+const thanksText = thanksProp ?? labels?.thanks ?? brandkit_kit_feedback_thanks();
+const options = optionsProp ?? [
+  { value: "yes", label: labels?.yes ?? brandkit_kit_feedback_yes() },
+  { value: "no", label: labels?.no ?? brandkit_kit_feedback_no() },
+];
+const voted = value !== undefined && options.some((o) => o.value === value);
+---
+
+<div {...rest} data-slot="feedback-widget" data-path={path} class={cn("flex flex-col gap-3", className)}>
+  <p class="text-sm font-medium text-foreground">{question}</p>
+  <div role="radiogroup" aria-label={label} class="flex flex-wrap gap-2">
+    {
+      options.map((option) => (
+        <button
+          type="button"
+          role="radio"
+          data-feedback-value={option.value}
+          aria-checked={value === option.value ? "true" : "false"}
+          disabled={voted || undefined}
+          class="inline-flex h-9 items-center justify-center rounded-control px-3 text-sm font-medium ring-1 ring-foreground/15 transition-colors outline-none hover:bg-foreground/5 focus-visible:ring-3 focus-visible:ring-ring/50 aria-checked:bg-primary/10 aria-checked:text-brand-ink aria-checked:ring-primary/60 disabled:pointer-events-none disabled:opacity-60"
+        >
+          {option.label}
+        </button>
+      ))
+    }
+  </div>
+  <p data-feedback-thanks hidden={!voted || undefined} aria-live="polite" class="text-sm text-muted-foreground">{thanksText}</p>
+</div>
+
+<script>
+  import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
+  import { mountEach } from "@hmziqrs/brand-core/page";
+
+  mountEach<HTMLElement>("[data-slot='feedback-widget']", (root) => {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-feedback-value]")];
+    const thanks = root.querySelector<HTMLElement>("[data-feedback-thanks]");
+    const vote = (button: HTMLButtonElement) => {
+      for (const b of buttons) {
+        b.setAttribute("aria-checked", String(b === button));
+        b.disabled = true;
+      }
+      if (thanks) thanks.hidden = false;
+      const value = button.dataset.feedbackValue ?? "";
+      root.dispatchEvent(new CustomEvent(BRAND_EVENTS.FeedbackWidget.event, { bubbles: true, detail: { value, path: root.dataset.path ?? location.pathname } }));
+    };
+    const onClick = (event: Event) => {
+      const button = (event.target as Element | null)?.closest<HTMLButtonElement>("[data-feedback-value]");
+      if (button && !button.disabled) vote(button);
+    };
+    root.addEventListener("click", onClick);
+    return () => root.removeEventListener("click", onClick);
+  });
+</script>

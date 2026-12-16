@@ -1,0 +1,105 @@
+---
+import type { ProviderCardProps } from "@hmziqrs/brand-core/props";
+import * as recipes from "@hmziqrs/brand-core/recipes";
+import { cn } from "#brand/brand-utils.ts";
+import type { Root } from "#brand/types.ts";
+import { brandkit_kit_provider_api_key } from "$paraglide/messages/brandkit_kit_provider_api_key.js";
+import { brandkit_kit_provider_base_url } from "$paraglide/messages/brandkit_kit_provider_base_url.js";
+import { brandkit_kit_provider_docs } from "$paraglide/messages/brandkit_kit_provider_docs.js";
+import { brandkit_kit_provider_models } from "$paraglide/messages/brandkit_kit_provider_models.js";
+import { brandkit_kit_provider_pricing } from "$paraglide/messages/brandkit_kit_provider_pricing.js";
+import { brandkit_kit_provider_signup } from "$paraglide/messages/brandkit_kit_provider_signup.js";
+import ButtonLink from "#brand/blocks/site/button-link.astro";
+import BrandIcon from "./brand-icon.astro";
+import IconTile from "./icon-tile.astro";
+import Tag from "./tag.astro";
+
+export type { ProviderVendor } from "@hmziqrs/brand-core/data";
+
+type Props = Root<"article", ProviderCardProps>;
+
+const { provider, labels, class: className, ...rest } = Astro.props;
+const href = provider.href ?? provider.docsHref;
+const docsLabel = labels?.docs ?? brandkit_kit_provider_docs();
+const signupLabel = labels?.signup ?? brandkit_kit_provider_signup();
+const pricingLabel = labels?.pricing ?? brandkit_kit_provider_pricing();
+const modelsLabel = labels?.models ?? brandkit_kit_provider_models();
+const baseUrlLabel = labels?.baseUrl ?? brandkit_kit_provider_base_url();
+const apiKeyLabel = labels?.apiKey ?? brandkit_kit_provider_api_key();
+const models = provider.models?.slice(0, 4) ?? [];
+const extraModels = (provider.models?.length ?? 0) - models.length;
+const external = (url: string) => /^https?:\/\//i.test(url);
+---
+
+<article {...rest} data-slot="provider-card" class={cn("group relative flex min-w-0 flex-col gap-4 rounded-card p-6 ring-1 ring-foreground/10 transition-shadow duration-300 hover:ring-foreground/25 motion-reduce:transition-none", className)}>
+  <div class="flex items-center gap-3">
+    <IconTile>
+      {provider.icon ? <BrandIcon icon={provider.icon} /> : provider.letter && <span aria-hidden="true" class="font-mono text-sm font-semibold">{provider.letter}</span>}
+    </IconTile>
+    <h3 class={recipes.type.item}>
+      {href ? <a href={href} class="decoration-brand-ink underline-offset-4 outline-none group-hover:underline after:absolute after:inset-0 after:rounded-[inherit] focus-visible:ring-3 focus-visible:ring-ring/50">{provider.name}</a> : provider.name}
+    </h3>
+  </div>
+  {provider.tagline && <p class="text-sm text-muted-foreground">{provider.tagline}</p>}
+  {
+    provider.baseUrl && (
+      <p class="min-w-0 truncate font-mono text-sm text-foreground" dir="ltr">
+        <span class="sr-only">{baseUrlLabel}: </span>
+        {provider.baseUrl}
+      </p>
+    )
+  }
+  {
+    models.length > 0 && (
+      <ul aria-label={modelsLabel} class="flex flex-wrap gap-2">
+        {models.map((model) => (
+          <li>
+            <Tag>{model}</Tag>
+          </li>
+        ))}
+        {extraModels > 0 && (
+          <li>
+            <Tag>{`+${extraModels}`}</Tag>
+          </li>
+        )}
+      </ul>
+    )
+  }
+  {
+    provider.pricing && (
+      <p class="text-sm text-muted-foreground">
+        <span>{pricingLabel}: </span>
+        <span class="text-foreground">{provider.pricing}</span>
+      </p>
+    )
+  }
+  {
+    provider.apiKeyEnv && (
+      <p class="text-sm text-muted-foreground">
+        <span>{apiKeyLabel}: </span>
+        <span class="font-mono text-foreground" dir="ltr">{provider.apiKeyEnv}</span>
+      </p>
+    )
+  }
+  {
+    provider.notes && provider.notes.length > 0 && (
+      <div class="flex flex-col gap-2">
+        {provider.notes.map((note) => (
+          <p class="text-sm text-muted-foreground">{note}</p>
+        ))}
+      </div>
+    )
+  }
+  {
+    (provider.docsHref || provider.signupHref) && (
+      <div class="mt-auto flex flex-wrap gap-2 pt-2">
+        {provider.docsHref && (
+          <ButtonLink href={provider.docsHref} variant="ghost" size="sm" class="relative z-10" target={external(provider.docsHref) ? "_blank" : undefined} rel={external(provider.docsHref) ? "noopener noreferrer" : undefined}>{docsLabel}</ButtonLink>
+        )}
+        {provider.signupHref && (
+          <ButtonLink href={provider.signupHref} variant="ghost" size="sm" class="relative z-10" target={external(provider.signupHref) ? "_blank" : undefined} rel={external(provider.signupHref) ? "noopener noreferrer" : undefined}>{signupLabel}</ButtonLink>
+        )}
+      </div>
+    )
+  }
+</article>

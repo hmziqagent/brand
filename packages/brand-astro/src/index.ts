@@ -17,6 +17,24 @@ import type ThemeTogglePiece from "./components/theme-toggle.astro";
 import type ThemedImagePiece from "./components/themed-image.astro";
 import type StatusPanelPiece from "./blocks/site/status-panel.astro";
 import type TurnstilePiece from "./components/turnstile.astro";
+import type DocsLayoutPiece from "./blocks/content/docs-layout.astro";
+import type DocsSidebarPiece from "./blocks/content/docs-sidebar.astro";
+import type FirebaseAnalyticsPiece from "./components/firebase-analytics.astro";
+import type TweaksInitPiece from "./components/tweaks-init.astro";
+import type TweaksPanelPiece from "./components/tweaks-panel.astro";
+import type ContactFormPiece from "./components/contact-form.astro";
+import type SearchModalPiece from "./components/search-modal.astro";
+import type ProjectCardPiece from "./components/project-card.astro";
+import type ProviderCardPiece from "./components/provider-card.astro";
+import type FeedbackWidgetPiece from "./components/feedback-widget.astro";
+import type MarqueePiece from "./components/marquee.astro";
+import type ProjectDetailPiece from "./blocks/content/project-detail.astro";
+import type ProjectIndexPiece from "./blocks/content/project-index.astro";
+import type ProviderPagePiece from "./blocks/content/provider-page.astro";
+import type DownloadPagePiece from "./blocks/content/download-page.astro";
+import type InstallPagePiece from "./blocks/content/install-page.astro";
+import type ServicesPagePiece from "./blocks/sections/services-page.astro";
+import type TestimonialsPiece from "./blocks/sections/testimonials.astro";
 
 export type * from "./types.ts";
 export { type BrandCnTokens, cn, mergeStyle, setBrandCn, styleText } from "./brand-utils.ts";
@@ -81,6 +99,24 @@ export type ThemeInitProps = ComponentProps<typeof ThemeInitPiece>;
 export type BrandDevCheckProps = ComponentProps<typeof BrandDevCheckPiece>;
 export type StatusPanelProps = ComponentProps<typeof StatusPanelPiece>;
 export type TurnstileProps = ComponentProps<typeof TurnstilePiece>;
+export type DocsLayoutProps = ComponentProps<typeof DocsLayoutPiece>;
+export type DocsSidebarProps = ComponentProps<typeof DocsSidebarPiece>;
+export type FirebaseAnalyticsProps = ComponentProps<typeof FirebaseAnalyticsPiece>;
+export type TweaksInitProps = ComponentProps<typeof TweaksInitPiece>;
+export type TweaksPanelProps = ComponentProps<typeof TweaksPanelPiece>;
+export type ContactFormProps = ComponentProps<typeof ContactFormPiece>;
+export type SearchModalProps = ComponentProps<typeof SearchModalPiece>;
+export type ProjectCardProps = ComponentProps<typeof ProjectCardPiece>;
+export type ProviderCardProps = ComponentProps<typeof ProviderCardPiece>;
+export type FeedbackWidgetProps = ComponentProps<typeof FeedbackWidgetPiece>;
+export type MarqueeProps = ComponentProps<typeof MarqueePiece>;
+export type ProjectDetailProps = ComponentProps<typeof ProjectDetailPiece>;
+export type ProjectIndexProps = ComponentProps<typeof ProjectIndexPiece>;
+export type ProviderPageProps = ComponentProps<typeof ProviderPagePiece>;
+export type DownloadPageProps = ComponentProps<typeof DownloadPagePiece>;
+export type InstallPageProps = ComponentProps<typeof InstallPagePiece>;
+export type ServicesPageProps = ComponentProps<typeof ServicesPagePiece>;
+export type TestimonialsProps = ComponentProps<typeof TestimonialsPiece>;
 
 export { default as BandArcs } from "./components/band-arcs.astro";
 export { default as Bento } from "./components/bento.astro";
@@ -200,9 +236,25 @@ export { default as DocsReference } from "./blocks/content/docs-reference.astro"
 export type { DocsBlock, DocsMenuGroup, DocsPageData, DocsSiteData } from "@hmziqrs/brand-core/docs-reference";
 export { default as DocsSearch } from "./blocks/content/docs-search.astro";
 export { default as DocsTitle } from "./blocks/content/docs-title.astro";
+export { default as DocsLayout } from "./blocks/content/docs-layout.astro";
+export { default as DocsSidebar } from "./blocks/content/docs-sidebar.astro";
 export { default as FaqPage } from "./blocks/content/faq-page.astro";
 export { default as FileDrop } from "./components/file-drop.astro";
+export { default as FirebaseAnalytics } from "./components/firebase-analytics.astro";
+export { default as TweaksInit } from "./components/tweaks-init.astro";
+export { default as TweaksPanel } from "./components/tweaks-panel.astro";
+export { default as ContactForm } from "./components/contact-form.astro";
+export { default as SearchModal } from "./components/search-modal.astro";
+export { default as ProjectCard } from "./components/project-card.astro";
+export { default as ProviderCard } from "./components/provider-card.astro";
+export { default as FeedbackWidget } from "./components/feedback-widget.astro";
+export { default as Marquee } from "./components/marquee.astro";
 export { default as InstallBlock } from "./blocks/content/install-block.astro";
+export { default as InstallPage } from "./blocks/content/install-page.astro";
+export { default as DownloadPage } from "./blocks/content/download-page.astro";
+export { default as ProjectDetail } from "./blocks/content/project-detail.astro";
+export { default as ProjectIndex } from "./blocks/content/project-index.astro";
+export { default as ProviderPage } from "./blocks/content/provider-page.astro";
 export type { FaqEntry, FaqPageData, FaqPageIntro } from "@hmziqrs/brand-core/faq-search";
 export { default as KindTag } from "./blocks/content/kind-tag.astro";
 export { default as LegalSection } from "./blocks/content/legal-section.astro";
@@ -320,6 +372,24 @@ export { default as PictureSection } from "./blocks/sections/picture-section.ast
 export { default as ProjectsSection } from "./blocks/sections/projects-section.astro";
 export { default as StepsSection } from "./blocks/sections/steps-section.astro";
 export { default as SurfaceBento } from "./blocks/sections/surface-bento.astro";
+export { default as ServicesPage } from "./blocks/sections/services-page.astro";
+export { default as Testimonials } from "./blocks/sections/testimonials.astro";
 export type { Surface } from "./blocks/sections/surface-bento.astro";
 export { createI18nMiddleware } from "./i18n/middleware.ts";
 export { localizedAlternates, localizedPath, localizedSitemap } from "@hmziqrs/brand-core/i18n/routing";
+export {
+  pagesMessages,
+  standardContactPage,
+  standardFaqIntro,
+  standardLegalDocs,
+  standardNotFoundPage,
+} from "./pages.ts";
+export type {
+  PagesMessages,
+  StandardContactChannel,
+  StandardContactChannelId,
+  StandardContactPageData,
+  StandardLegalExtraSection,
+  StandardPagesInput,
+  StandardSocials,
+} from "./pages.ts";

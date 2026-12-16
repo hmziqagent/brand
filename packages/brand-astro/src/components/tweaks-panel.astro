@@ -1,0 +1,184 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { TweaksPanelProps } from "@hmziqrs/brand-core/props";
+import { loadTweaks, validateTweaksState, type TweakField, type TweaksState } from "@hmziqrs/brand-core/tweaks";
+import { brandkit_kit_tweaks_label } from "$paraglide/messages/brandkit_kit_tweaks_label.js";
+import { brandkit_kit_tweaks_reset } from "$paraglide/messages/brandkit_kit_tweaks_reset.js";
+import { cn, pageId } from "#brand/brand-utils.ts";
+import { Button } from "#brand/starwind/button/index.ts";
+import { Switch } from "#brand/starwind/switch/index.ts";
+import Segmented from "#brand/components/segmented.astro";
+
+type Props = Omit<HTMLAttributes<"section">, "children" | "title"> & Omit<TweaksPanelProps, "onchange"> & { onchange?: TweaksPanelProps["onchange"] };
+
+const { config, fields: fieldsProp, value, labels, onchange: _onchange, class: className, ...rest } = Astro.props;
+const fields = (fieldsProp ?? config.fields).filter((field) => field.key !== "theme");
+const panelConfig = { ...config, fields: fieldsProp ?? config.fields };
+const state: TweaksState = { ...loadTweaks(config), ...validateTweaksState(fieldsProp ?? config.fields, value) };
+const title = labels?.label ?? brandkit_kit_tweaks_label();
+const reset = labels?.reset ?? brandkit_kit_tweaks_reset();
+const uid = pageId(Astro.locals, "tweaks");
+
+function sliderValue(field: TweakField, current: TweaksState[string] | undefined): number {
+  return typeof current === "number" ? current : (field.min ?? 0);
+}
+
+function colorInputValue(current: TweaksState[string] | undefined): string {
+  return typeof current === "string" && /^#[0-9a-f]{6}$/i.test(current) ? current : "";
+}
+
+function swatchStyle(optionValue: string): string | undefined {
+  return /^#[0-9a-f]{3,8}$/i.test(optionValue) || /^var\(--[\w-]+\)$/.test(optionValue) ? `background:${optionValue}` : undefined;
+}
+---
+
+<section data-slot="tweaks-panel" data-config={JSON.stringify(panelConfig)} aria-label={title} class={cn("flex w-full max-w-md flex-col gap-6", className)} {...rest}>
+  <div class="flex items-center justify-between gap-4">
+    <p class="text-base font-medium text-foreground">{title}</p>
+    <Button type="button" variant="ghost" size="sm" data-tweaks-reset>{reset}</Button>
+  </div>
+  {
+    fields.map((field) => {
+      const key = field.key;
+      const id = `${uid}-${key}`;
+      const current = state[key];
+      return (
+        <div data-tweak-field={key} data-tweak-kind={field.kind} class="flex flex-col gap-2">
+          {field.kind === "segmented" && (
+            <>
+              <span id={`${id}-label`} class="text-sm font-medium text-foreground">{field.label}</span>
+              <Segmented label={field.label} options={field.options ?? []} value={typeof current === "string" ? current : ""} />
+            </>
+          )}
+          {field.kind === "slider" && (
+            <>
+              <div class="flex items-center justify-between gap-4">
+                <label for={id} class="text-sm font-medium text-foreground">{field.label}</label>
+                <output data-tweak-output={key} class="text-sm text-muted-foreground tabular-nums">{sliderValue(field, current)}</output>
+              </div>
+              <input id={id} name={key} type="range" min={field.min ?? 0} max={field.max ?? 100} step={field.step ?? 1} value={sliderValue(field, current)} data-tweak-input={key} class="w-full accent-primary" />
+            </>
+          )}
+          {field.kind === "toggle" && (
+            <div class="flex items-center justify-between gap-4">
+              <label for={id} class="text-sm font-medium text-foreground">{field.label}</label>
+              <Switch id={id} checked={current === true} size="sm" aria-label={field.label} data-tweak-toggle={key} />
+            </div>
+          )}
+          {field.kind === "color" && (
+            <>
+              <label for={id} class="text-sm font-medium text-foreground">{field.label}</label>
+              <div class="flex flex-wrap items-center gap-2">
+                {(field.options ?? []).map((option) => (
+                  <button type="button" data-tweak-swatch={key} data-value={option.value} aria-pressed={current === option.value} aria-label={option.label} title={option.label} style={swatchStyle(option.value)} class="grid size-6 place-items-center rounded-control border outline-none focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:ring-2 aria-pressed:ring-foreground" />
+                ))}
+                <input id={id} name={key} type="color" value={colorInputValue(current)} data-tweak-input={key} class="size-8 cursor-pointer rounded-control border bg-transparent p-1" />
+              </div>
+            </>
+          )}
+        </div>
+      );
+    })
+  }
+</section>
+
+<script>
+  import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
+  import { mountEach } from "@hmziqrs/brand-core/page";
+  import { loadTweaks, onTweaksChange, saveTweaks, setTweakValue, type TweaksConfig, type TweaksState, type TweakValue } from "@hmziqrs/brand-core/tweaks";
+
+  function syncSegmented(wrap: HTMLElement, current: TweaksState[string]): void {
+    const group = wrap.querySelector<HTMLElement>("[data-slot='segmented']");
+    const text = typeof current === "string" ? current : "";
+    if (!group) return;
+    group.dataset.value = text;
+    for (const button of group.querySelectorAll<HTMLElement>("[data-segmented-option]")) {
+      button.setAttribute("aria-pressed", String(button.dataset.value === text));
+    }
+  }
+
+  function syncSlider(wrap: HTMLElement, current: TweaksState[string]): void {
+    const input = wrap.querySelector<HTMLInputElement>("[data-tweak-input]");
+    const fallback = input?.min ?? 0;
+    if (input) input.value = String(current ?? fallback);
+    const output = wrap.querySelector<HTMLElement>("[data-tweak-output]");
+    if (output) output.textContent = String(current ?? fallback);
+  }
+
+  function syncToggle(wrap: HTMLElement, current: TweaksState[string]): void {
+    const toggle = wrap.querySelector<HTMLElement>("[data-tweak-toggle]");
+    if (!toggle) return;
+    const on = current === true;
+    toggle.setAttribute("aria-checked", String(on));
+    toggle.dataset.state = on ? "checked" : "unchecked";
+  }
+
+  function syncColor(wrap: HTMLElement, current: TweaksState[string]): void {
+    const input = wrap.querySelector<HTMLInputElement>("[data-tweak-input]");
+    if (input && typeof current === "string" && /^#[0-9a-f]{6}$/i.test(current)) input.value = current;
+    for (const swatch of wrap.querySelectorAll<HTMLElement>("[data-tweak-swatch]")) {
+      swatch.setAttribute("aria-pressed", String(swatch.dataset.value === current));
+    }
+  }
+
+  mountEach<HTMLElement>("[data-slot='tweaks-panel']", (panel) => {
+    const config = JSON.parse(panel.dataset.config ?? "{}") as TweaksConfig;
+
+    const syncField = (wrap: HTMLElement, current: TweaksState[string]) => {
+      const kind = wrap.dataset.tweakKind ?? "";
+      if (kind === "segmented") syncSegmented(wrap, current);
+      else if (kind === "slider") syncSlider(wrap, current);
+      else if (kind === "toggle") syncToggle(wrap, current);
+      else if (kind === "color") syncColor(wrap, current);
+    };
+    const sync = (next: TweaksState) => {
+      for (const wrap of panel.querySelectorAll<HTMLElement>("[data-tweak-field]")) {
+        syncField(wrap, next[wrap.dataset.tweakField ?? ""]);
+      }
+    };
+    const write = (key: string, value: TweakValue) => {
+      if (key !== "") sync(setTweakValue(config, key, value));
+    };
+
+    const onSegmented = (event: Event) => {
+      const value = (event as CustomEvent<{ value?: unknown }>).detail?.value;
+      const wrap = (event.target as Element | null)?.closest?.<HTMLElement>("[data-tweak-field]");
+      if (typeof value !== "string" || !wrap) return;
+      write(wrap.dataset.tweakField ?? "", value);
+    };
+    const onInput = (event: Event) => {
+      const input = (event.target as Element | null)?.closest?.<HTMLInputElement>("[data-tweak-input]");
+      if (!input) return;
+      write(input.dataset.tweakInput ?? "", input.type === "range" ? Number(input.value) : input.value);
+    };
+    const onClick = (event: MouseEvent) => {
+      const target = event.target as Element | null;
+      if (target?.closest("[data-tweaks-reset]")) {
+        sync(saveTweaks(config, config.defaults ?? {}));
+        return;
+      }
+      const swatch = target?.closest<HTMLElement>("[data-tweak-swatch]");
+      if (swatch) {
+        write(swatch.dataset.tweakSwatch ?? "", swatch.dataset.value ?? "");
+        return;
+      }
+      const toggle = target?.closest<HTMLElement>("[data-tweak-toggle]");
+      if (toggle) {
+        const key = toggle.dataset.tweakToggle ?? "";
+        queueMicrotask(() => write(key, toggle.getAttribute("aria-checked") === "true"));
+      }
+    };
+
+    panel.addEventListener(BRAND_EVENTS.Segmented.event, onSegmented);
+    panel.addEventListener("input", onInput);
+    panel.addEventListener("click", onClick);
+    const off = onTweaksChange(config, (next) => sync(next));
+    sync(loadTweaks(config));
+    return () => {
+      off();
+      panel.removeEventListener(BRAND_EVENTS.Segmented.event, onSegmented);
+      panel.removeEventListener("input", onInput);
+      panel.removeEventListener("click", onClick);
+    };
+  });
+</script>

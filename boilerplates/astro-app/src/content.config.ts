@@ -1,31 +1,23 @@
 import { defineCollection } from "astro:content";
-import { z } from "astro/zod";
 import { glob } from "astro/loaders";
-import { lineArtKinds, type LineArtKind } from "@hmziqrs/brand-core/motion/line-art";
+import { createBlogSchema, createDocsSchema, type BlogSchemaOptions } from "@hmziqrs/brand-core/content-schemas";
 
 const blog = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
-  schema: z.object({
-    title: z.string(),
-    summary: z.string().optional(),
-    date: z.string(),
-    pubDate: z.coerce.date(),
-    readingTime: z.string().optional(),
-    updated: z.string().optional(),
-    topic: z.string().optional(),
-    art: z.enum(lineArtKinds as [LineArtKind, ...LineArtKind[]]).optional(),
-    author: z.string().optional(),
+  loader: glob({
+    pattern: "**/*.md",
+    base: "./src/content/blog",
+    generateId: ({ entry }) => entry.replace(/\.md$/i, ""),
   }),
+  schema: ({ image }) => createBlogSchema({ image: image() as unknown as BlogSchemaOptions["image"] }),
 });
 
 const docs = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/docs" }),
-  schema: z.object({
-    title: z.string(),
-    lede: z.string().optional(),
-    section: z.string().nullable().default(null),
-    order: z.number(),
+  loader: glob({
+    pattern: "**/*.md",
+    base: "./src/content/docs",
+    generateId: ({ entry }) => entry.replace(/\.md$/i, ""),
   }),
+  schema: createDocsSchema(),
 });
 
 export const collections = { blog, docs };

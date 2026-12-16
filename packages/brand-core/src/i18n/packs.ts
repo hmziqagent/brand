@@ -19,11 +19,12 @@ export const BRAND_PACKS = [
   "live",
   "cv",
   "pricing",
+  "pages",
 ] as const;
 
 export type BrandPack = (typeof BRAND_PACKS)[number];
 
-export const REQUIRED_PACKS: readonly BrandPack[] = ["common", "kit"];
+export const REQUIRED_PACKS: readonly BrandPack[] = ["common", "kit", "pages"];
 
 export const OPTIONAL_PACKS: readonly BrandPack[] = BRAND_PACKS.filter((pack) => !REQUIRED_PACKS.includes(pack));
 

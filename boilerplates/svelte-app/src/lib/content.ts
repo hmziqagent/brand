@@ -1,124 +1,314 @@
-import { slug } from "@hmziqrs/brand-core/scroll-spy";
-import type { LineArtKind } from "@hmziqrs/brand-core/motion/line-art";
+import {
+  blogSchema,
+  docsSchema,
+  type BlogFrontmatter,
+  type DocsFrontmatter,
+} from "@hmziqrs/brand-core/content-schemas";
+import { groupTranslations, parseLocaleSuffix, prevNext, toPostItem } from "@hmziqrs/brand-core/content";
+import {
+  docsForLocale,
+  docsSiteFromEntries,
+  docsTrail,
+  type DocsEntryInput,
+  type DocsPageData,
+  type DocsSiteData,
+} from "@hmziqrs/brand-core/docs-reference";
+import type { PostItem, TocItem } from "@hmziqrs/brand-core/vocabulary";
 import type { Component } from "svelte";
-import type { DocsPageData, DocsSiteData } from "@hmziqrs/brand-core/docs-reference";
-import { docsBlocks } from "./docs-blocks.js";
+import { localizeHref } from "$brand/i18n/href.js";
+import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
+import siteConfig from "./site.ts";
 
-export type Post = {
+export { groupTranslations, parseLocaleSuffix };
+
+export type RawEntry<T> = {
+  id: string;
+  slug: string;
+  locale: string;
+  filePath: string;
+  relativePath: string;
+  metadata: T;
+  body: string;
+  Content: Component;
+};
+
+export type BlogEntry = RawEntry<BlogFrontmatter>;
+export type DocsEntry = RawEntry<DocsFrontmatter>;
+
+export type BlogPostItem = {
+  id: string;
+  slug: string;
+  locale: string;
   title: string;
   summary?: string;
+  description?: string;
   date: string;
-  pubDate: string;
-  readingTime?: string;
   updated?: string;
+  minutes?: number;
   topic?: string;
-  art?: LineArtKind;
+  category?: string;
+  tags?: readonly string[];
+  href?: string;
+  cover?: PostItem["cover"];
+  art?: PostItem["art"];
   author?: string;
 };
 
-export type Docs = {
-  title: string;
-  lede?: string;
-  section?: string | null;
-  order: number;
-};
+export type Toc = TocItem;
 
-type Entry<T> = { slug: string; metadata: T; body: string; Content: Component };
+const LOCALES: readonly string[] = locales;
 
-const modules = import.meta.glob("/src/content/posts/*.md");
-const sources = import.meta.glob("/src/content/posts/*.md", { query: "?raw", import: "default" });
-const docModules = import.meta.glob("/src/content/docs/*.md");
-const docSources = import.meta.glob("/src/content/docs/*.md", { query: "?raw", import: "default" });
+function currentLocale(locale?: string): string {
+  if (locale && LOCALES.includes(locale)) return locale;
+  try {
+    const found = getLocale();
+    if (found && LOCALES.includes(found)) return found;
+  } catch {
+    return baseLocale;
+  }
+  return baseLocale;
+}
 
-function entries<T>(
+type ParseResult<T> =
+  | { success: true; data: T }
+  | { success: false; error: { issues: Array<{ path: Array<PropertyKey>; message: string }> } };
+
+function parseMetadata<T>(
+  schema: { safeParse: (value: unknown) => ParseResult<T> },
+  metadata: unknown,
+  filePath: string,
+): T {
+  const result = schema.safeParse(metadata);
+  if (!result.success)
+    throw new Error(
+      `${filePath}: ${result.error.issues.map((issue) => `${issue.path.join(".") || "metadata"}: ${issue.message}`).join("; ")}`,
+    );
+  return result.data;
+}
+
+function identity(relativeNoExt: string): { slug: string; locale: string } {
+  const segments = relativeNoExt.split("/").filter(Boolean);
+  let folderLocale: string | undefined;
+  const first = segments[0] ?? "";
+  if (LOCALES.includes(first)) folderLocale = segments.shift();
+  const parsed = parseLocaleSuffix(segments.join("/"), LOCALES);
+  return { slug: parsed.slug, locale: parsed.locale ?? folderLocale ?? baseLocale };
+}
+
+function afterRoot(path: string, marker: string): string {
+  const at = path.indexOf(`/${marker}/`);
+  return at === -1 ? path : path.slice(at + marker.length + 2);
+}
+
+function loadEntries<T>(
   mods: Record<string, () => Promise<unknown>>,
   raws: Record<string, () => Promise<string>>,
-): Promise<Entry<T>[]> {
+  marker: string,
+  parse: (metadata: unknown, filePath: string) => T,
+): Promise<Array<RawEntry<T>>> {
   return Promise.all(
     Object.keys(mods).map(async (path) => {
-      const [mod, body] = await Promise.all([mods[path](), raws[path]()]);
+      const [mod, body] = await Promise.all([mods[path]?.(), raws[path]?.()]);
+      const relativeNoExt = afterRoot(path, marker).replace(/\.md$/, "");
+      const { slug, locale } = identity(relativeNoExt);
       return {
-        slug: (path.split("/").pop() ?? path).replace(/\.md$/, ""),
-        metadata: (mod as { metadata: T }).metadata,
-        body,
+        id: `${slug}.${locale}`,
+        slug,
+        locale,
+        filePath: path,
+        relativePath: `${relativeNoExt}.md`,
+        metadata: parse((mod as { metadata: unknown }).metadata, path),
+        body: body ?? "",
         Content: (mod as { default: Component }).default,
       };
     }),
   );
 }
 
-export async function posts(): Promise<(Entry<Post> & { href: string })[]> {
-  const list = await entries<Post>(modules, sources);
-  return list
-    .sort((a, b) => new Date(b.metadata.pubDate).getTime() - new Date(a.metadata.pubDate).getTime())
-    .map((p) => ({ ...p, href: `/blog/${p.slug}` }));
+const blogModules = import.meta.glob("/src/content/blog/**/*.md");
+const blogSources = import.meta.glob("/src/content/blog/**/*.md", { query: "?raw", import: "default" });
+const docsModules = import.meta.glob("/src/content/docs/**/*.md");
+const docsSources = import.meta.glob("/src/content/docs/**/*.md", { query: "?raw", import: "default" });
+
+let blogCache: Promise<BlogEntry[]> | undefined;
+let docsCache: Promise<DocsEntry[]> | undefined;
+
+export function blogEntries(): Promise<BlogEntry[]> {
+  blogCache ??= loadEntries(blogModules, blogSources, "blog", (metadata, filePath) =>
+    parseMetadata(blogSchema, metadata, filePath),
+  );
+  return blogCache;
 }
 
-export async function post(slugOf: string): Promise<(Entry<Post> & { href: string }) | undefined> {
-  return (await posts()).find((p) => p.slug === slugOf);
+export function docsEntries(): Promise<DocsEntry[]> {
+  docsCache ??= loadEntries(docsModules, docsSources, "docs", (metadata, filePath) =>
+    parseMetadata(docsSchema, metadata, filePath),
+  );
+  return docsCache;
 }
 
-export async function docs(): Promise<(Entry<Docs> & { href: string })[]> {
-  const list = await entries<Docs>(docModules, docSources);
-  return list.sort((a, b) => a.metadata.order - b.metadata.order).map((p) => ({ ...p, href: `/docs/${p.slug}` }));
-}
+export const allBlogEntries = blogEntries;
+export const allDocsEntries = docsEntries;
 
-export async function doc(slugOf: string): Promise<(Entry<Docs> & { href: string }) | undefined> {
-  return (await docs()).find((p) => p.slug === slugOf);
-}
-
-export async function docsSite(): Promise<DocsSiteData> {
-  const list = await docs();
-  const pages: DocsPageData[] = list.map((p) => ({
-    key: p.slug,
-    title: p.metadata.title,
-    group: p.metadata.section ?? null,
-    desc: p.metadata.lede,
-    blocks: docsBlocks(p.body),
-  }));
-  const menu: DocsSiteData["menu"] = [];
-  for (const page of pages) {
-    const entry = { title: page.title, key: page.key };
-    const group = menu.find((g) => g.group === page.group);
-    if (group) group.pages.push(entry);
-    else menu.push({ group: page.group, pages: [entry] });
-  }
+function toItem(entry: BlogEntry, locale: string, minutes?: number): BlogPostItem {
+  const item = toPostItem(
+    {
+      id: entry.slug,
+      slug: entry.slug,
+      title: entry.metadata.title,
+      description: entry.metadata.description,
+      date: entry.metadata.date,
+      updated: entry.metadata.updated,
+      category: entry.metadata.category,
+      topic: entry.metadata.category,
+      tags: entry.metadata.tags,
+      cover: typeof entry.metadata.cover === "string" ? entry.metadata.cover : undefined,
+      cover_alt: entry.metadata.cover_alt,
+      cover_line_art: entry.metadata.cover_line_art,
+      art: entry.metadata.art,
+      minutes,
+    },
+    { locale, href: (candidate) => localizeHref(`/blog/${candidate.slug ?? entry.slug}`, locale) },
+  );
   return {
-    product: "example",
-    base: "https://example.com",
-    github: "https://github.com",
-    start: pages[0].key,
-    menu,
-    pages: Object.fromEntries(pages.map((p) => [p.key, p])),
-    order: pages.map((p) => p.key),
+    id: entry.slug,
+    slug: entry.slug,
+    locale,
+    title: item.title,
+    summary: item.summary,
+    description: entry.metadata.description,
+    date: item.date,
+    updated: item.updated,
+    minutes: item.minutes,
+    topic: item.topic,
+    category: entry.metadata.category,
+    tags: item.tags,
+    href: item.href,
+    cover: item.cover,
+    art: item.art as PostItem["art"],
+    author: entry.metadata.author,
   };
 }
 
-const heading = /^#{2,3}\s+(.+?)\s*$/;
+export async function posts(options: { locale?: string; includeDrafts?: boolean } = {}): Promise<BlogPostItem[]> {
+  const locale = currentLocale(options.locale);
+  const entries = await blogEntries();
+  const groups = groupTranslations(entries, LOCALES);
+  return groups
+    .flatMap((group) => {
+      const entry = group.byLocale[locale];
+      return entry ? [entry] : [];
+    })
+    .filter((entry) => options.includeDrafts ?? !entry.metadata.draft)
+    .sort((a, b) => new Date(b.metadata.date).getTime() - new Date(a.metadata.date).getTime())
+    .map((entry) => toItem(entry, locale));
+}
 
-const plain = (text: string) =>
-  text
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
-    .replace(/`([^`]*)`/g, "$1")
-    .replace(/\*\*([^*]+)\*\*/g, "$1")
-    .replace(/\*([^*]*)\*/g, "$1")
-    .trim();
+export type PostDetail = {
+  entry: BlogEntry;
+  item: BlogPostItem;
+};
 
-export function headingsOf(body: string): { id: string; label: string }[] {
-  const items: { id: string; label: string }[] = [];
-  const lines = body.split("\n");
-  let fenced = false;
-  for (const line of lines) {
-    if (line.startsWith("```")) {
-      fenced = !fenced;
-      continue;
-    }
-    if (fenced) continue;
-    const match = heading.exec(line);
-    if (!match) continue;
-    const label = plain(match[1]);
-    const id = slug(label);
-    if (id) items.push({ id, label });
-  }
-  return items;
+export async function post(localeOrSlug: string, slugArg?: string): Promise<PostDetail | undefined> {
+  const slug = slugArg ?? localeOrSlug;
+  const locale = slugArg === undefined ? currentLocale() : currentLocale(localeOrSlug);
+  const entries = (await blogEntries()).filter((entry) => entry.slug === slug && !entry.metadata.draft);
+  const entry = entries.find((item) => item.locale === locale);
+  if (!entry) return undefined;
+  return { entry, item: toItem(entry, locale) };
+}
+
+function docsBuilderInput(entry: DocsEntry): DocsEntryInput {
+  return {
+    id: `${entry.locale}/${entry.slug}`,
+    locale: entry.locale,
+    slugPath: entry.slug,
+    filePath: entry.relativePath,
+    data: {
+      title: entry.metadata.title,
+      lede: entry.metadata.lede,
+      section: entry.metadata.group ?? undefined,
+      order: entry.metadata.order,
+      updated: entry.metadata.updated,
+      reviewed: entry.metadata.reviewed,
+      edit: entry.metadata.edit === true ? undefined : entry.metadata.edit,
+      applies: entry.metadata.applies,
+      badge: entry.metadata.badge,
+      translationKey: entry.metadata.translationKey,
+      draft: entry.metadata.draft,
+    },
+  };
+}
+
+function docsBuilt(entries: DocsEntry[]): DocsSiteData {
+  return docsSiteFromEntries(entries.map(docsBuilderInput), {
+    product: siteConfig.wordmark ?? siteConfig.name,
+    base: siteConfig.url,
+    github: siteConfig.github ?? "",
+    contentDir: "src/content/docs",
+    docsRoot: "/docs",
+    locales: [...LOCALES],
+  });
+}
+
+export async function docsSite(locale?: string): Promise<DocsSiteData> {
+  const resolved = currentLocale(locale);
+  const built = docsBuilt(await docsEntries());
+  return docsForLocale(built, resolved);
+}
+
+export type DocDetail = {
+  entry: DocsEntry;
+  page: DocsPageData;
+  site: DocsSiteData;
+  locale: string;
+  prev?: { id: string; title: string; href: string };
+  next?: { id: string; title: string; href: string };
+  trail: Array<{ label: string; href?: string }>;
+  path: string;
+};
+
+function stripIndexSlug(slug: string): string {
+  if (slug === "index") return "";
+  return slug.endsWith("/index") ? slug.slice(0, -"/index".length) : slug;
+}
+
+export async function doc(localeOrSlug: string, slugArg?: string): Promise<DocDetail | undefined> {
+  const locale = slugArg === undefined ? currentLocale() : currentLocale(localeOrSlug);
+  const rawSlug = (slugArg ?? localeOrSlug).replace(/^\/+/, "").replace(/\/+$/, "");
+  const entries = await docsEntries();
+  const built = docsBuilt(entries);
+  const view = docsForLocale(built, locale);
+  const startKey = built.pages[built.start]?.translationKey ?? built.start;
+  const wanted = rawSlug === "" ? startKey : rawSlug;
+  const page = Object.values(built.pages).find(
+    (candidate) =>
+      !candidate.draft &&
+      candidate.locale === locale &&
+      (candidate.slug === wanted || candidate.translationKey === wanted),
+  );
+  if (!page) return undefined;
+  const entry =
+    entries.find((item) => item.locale === page.locale && stripIndexSlug(item.slug) === page.slug) ??
+    entries.find((item) => item.locale === page.locale && item.slug === wanted);
+  if (!entry) return undefined;
+  const ordered = built.order.flatMap((key) => {
+    const found = Object.values(built.pages).find(
+      (item) => !item.draft && item.translationKey === key && item.locale === locale,
+    );
+    return found
+      ? [{ id: key, title: found.title, href: localizeHref(found.slug ? `/docs/${found.slug}` : "/docs", locale) }]
+      : [];
+  });
+  const { prev, next } = prevNext(ordered, page.translationKey);
+  return {
+    entry,
+    page,
+    site: view,
+    locale,
+    prev,
+    next,
+    trail: docsTrail(view, page),
+    path: localizeHref(page.slug ? `/docs/${page.slug}` : "/docs", locale),
+  };
 }

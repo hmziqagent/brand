@@ -1,0 +1,21 @@
+---
+import {
+  firebaseAnalyticsCode,
+  firebaseAnalyticsEnabled,
+  resolveFirebaseConfig,
+  type FirebaseAnalyticsCodeOptions,
+  type FirebaseAnalyticsEnv,
+} from "@hmziqrs/brand-core/firebase-analytics";
+import type { FirebaseAnalyticsProps } from "@hmziqrs/brand-core/props";
+import { site } from "#brand/site.ts";
+
+type Props = FirebaseAnalyticsProps;
+
+const { config: configProp, enabled, version, performance, consent, ...rest } = Astro.props;
+const env = import.meta.env as FirebaseAnalyticsEnv & { PROD?: boolean; PUBLIC_ANALYTICS?: string };
+const resolved = resolveFirebaseConfig(configProp ?? site.firebase, env);
+const active = resolved !== null && (enabled ?? firebaseAnalyticsEnabled(env.PROD === true, env.PUBLIC_ANALYTICS));
+const analyticsOptions: FirebaseAnalyticsCodeOptions & { consent?: boolean } = { version, performance, consent };
+---
+
+{active && resolved && <script is:inline type="module" data-slot="firebase-analytics" {...rest} set:html={firebaseAnalyticsCode(resolved, analyticsOptions)} />}

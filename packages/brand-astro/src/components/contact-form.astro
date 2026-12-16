@@ -1,0 +1,387 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { ContactMessage } from "@hmziqrs/brand-core/data";
+import type { ContactFormLabels, ContactFormProps } from "@hmziqrs/brand-core/props";
+import type { ContactConfig } from "@hmziqrs/brand-core/vocabulary";
+import { cn, pageId } from "#brand/brand-utils.ts";
+import { site } from "#brand/site.ts";
+import { Input } from "#brand/starwind/input/index.ts";
+import { Button } from "#brand/starwind/button/index.ts";
+import { Textarea } from "#brand/starwind/textarea/index.ts";
+import Turnstile from "#brand/components/turnstile.astro";
+import { getLocale } from "$paraglide/runtime.js";
+import { brandkit_kit_contact_form_name_label } from "$paraglide/messages/brandkit_kit_contact_form_name_label.js";
+import { brandkit_kit_contact_form_email_label } from "$paraglide/messages/brandkit_kit_contact_form_email_label.js";
+import { brandkit_kit_contact_form_message_label } from "$paraglide/messages/brandkit_kit_contact_form_message_label.js";
+import { brandkit_kit_contact_form_message_placeholder } from "$paraglide/messages/brandkit_kit_contact_form_message_placeholder.js";
+import { brandkit_kit_contact_form_submit } from "$paraglide/messages/brandkit_kit_contact_form_submit.js";
+import { brandkit_kit_contact_form_sending } from "$paraglide/messages/brandkit_kit_contact_form_sending.js";
+import { brandkit_kit_contact_form_done } from "$paraglide/messages/brandkit_kit_contact_form_done.js";
+import { brandkit_kit_contact_form_invalid } from "$paraglide/messages/brandkit_kit_contact_form_invalid.js";
+import { brandkit_kit_contact_form_required } from "$paraglide/messages/brandkit_kit_contact_form_required.js";
+import { brandkit_kit_contact_form_captcha } from "$paraglide/messages/brandkit_kit_contact_form_captcha.js";
+import { brandkit_kit_contact_form_busy } from "$paraglide/messages/brandkit_kit_contact_form_busy.js";
+import { brandkit_kit_contact_form_failed } from "$paraglide/messages/brandkit_kit_contact_form_failed.js";
+import { brandkit_kit_contact_form_offline } from "$paraglide/messages/brandkit_kit_contact_form_offline.js";
+
+type Props = Omit<HTMLAttributes<"form">, "children" | "action" | "method"> &
+  Omit<ContactFormProps, "labels"> & {
+    labels?: Partial<ContactFormLabels> & { subjectLabel?: string };
+  };
+
+const RETRY_AFTER = 600;
+
+const {
+  config: configProp,
+  fields,
+  honeypot: honeypotProp,
+  turnstile: turnstileProp,
+  retryAfter,
+  uid = pageId(Astro.locals, "contact"),
+  messages: messagesProp,
+  labels,
+  onsubmitted: _onsubmitted,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const config: ContactConfig | undefined = configProp ?? site.contact;
+const method = config?.method ?? (config?.mode === "form" ? "get" : "post");
+const mode = config?.mode ?? (method === "get" ? "form" : "json");
+const rename = config?.rename ?? {};
+const fieldName = (key: string) => (mode === "form" ? (rename[key] ?? key) : key);
+
+const showName = fields?.name !== false;
+const showSubject = fields?.subject === true;
+const honeypotValue = honeypotProp !== undefined ? honeypotProp : config?.honeypot;
+const honeypot = honeypotValue === false ? undefined : typeof honeypotValue === "string" ? honeypotValue : "website";
+const turnstileValue = turnstileProp !== undefined ? turnstileProp : config?.turnstile;
+const turnstileOptions = turnstileValue && turnstileValue.sitekey ? turnstileValue : undefined;
+const hasCaptcha = Astro.slots.has("captcha");
+
+const nameLabel = labels?.nameLabel ?? brandkit_kit_contact_form_name_label();
+const emailLabel = labels?.emailLabel ?? brandkit_kit_contact_form_email_label();
+const subjectLabel = labels?.subjectLabel ?? "Subject";
+const messageLabel = labels?.messageLabel ?? brandkit_kit_contact_form_message_label();
+const messagePlaceholder = labels?.messagePlaceholder ?? brandkit_kit_contact_form_message_placeholder();
+const submit = labels?.submit ?? brandkit_kit_contact_form_submit();
+const locale = getLocale();
+const messages: Record<ContactMessage, string> = {
+  invalid: messagesProp?.invalid ?? labels?.invalid ?? brandkit_kit_contact_form_invalid(),
+  required: messagesProp?.required ?? labels?.required ?? brandkit_kit_contact_form_required(),
+  captcha: messagesProp?.captcha ?? labels?.captcha ?? brandkit_kit_contact_form_captcha(),
+  sending: messagesProp?.sending ?? labels?.sending ?? brandkit_kit_contact_form_sending(),
+  done: messagesProp?.done ?? labels?.done ?? brandkit_kit_contact_form_done(),
+  busy: messagesProp?.busy ?? labels?.busy ?? brandkit_kit_contact_form_busy({ time: "{time}" }),
+  failed: messagesProp?.failed ?? labels?.failed ?? brandkit_kit_contact_form_failed(),
+  offline: messagesProp?.offline ?? labels?.offline ?? brandkit_kit_contact_form_offline(),
+};
+const retry = Math.max(1, Math.round(retryAfter ?? config?.retryAfter ?? RETRY_AFTER));
+---
+
+{
+  config?.action && (
+    <form
+      data-slot="contact-form"
+      data-mode={mode}
+      data-rename={mode === "json" && config?.rename ? JSON.stringify(config.rename) : undefined}
+      data-messages={JSON.stringify(messages)}
+      data-retry={retry}
+      data-locale={locale}
+      data-uid={uid}
+      action={config?.action}
+      method={method}
+      id={`${uid}-form`}
+      class={cn("flex w-full max-w-md flex-col gap-4", className)}
+      {...rest}
+    >
+        {showName && (
+          <div class="flex flex-col gap-2">
+            <label for={`${uid}-name`} class="text-sm font-medium text-foreground">{nameLabel}</label>
+            <Input id={`${uid}-name`} name={fieldName("name")} type="text" required data-field="name" autocomplete="name" class="h-10 text-base md:text-sm" />
+          </div>
+        )}
+        <div class="flex flex-col gap-2">
+          <label for={`${uid}-email`} class="text-sm font-medium text-foreground">{emailLabel}</label>
+          <Input id={`${uid}-email`} name={fieldName("email")} type="email" required data-field="email" autocomplete="email" class="h-10 text-base md:text-sm" />
+        </div>
+        {showSubject && (
+          <div class="flex flex-col gap-2">
+            <label for={`${uid}-subject`} class="text-sm font-medium text-foreground">{subjectLabel}</label>
+            <Input id={`${uid}-subject`} name={fieldName("subject")} type="text" data-field="subject" class="h-10 text-base md:text-sm" />
+          </div>
+        )}
+        <div class="flex flex-col gap-2">
+          <label for={`${uid}-message`} class="text-sm font-medium text-foreground">{messageLabel}</label>
+          <Textarea id={`${uid}-message`} name={fieldName("message")} required data-field="message" rows={5} placeholder={messagePlaceholder} class="text-base md:text-sm" />
+        </div>
+        <slot name="extra" />
+        {hasCaptcha ? (
+          <div data-contact-captcha><slot name="captcha" /></div>
+        ) : (
+          turnstileOptions && (
+            <div data-contact-captcha>
+              <Turnstile {...turnstileOptions} />
+            </div>
+          )
+        )}
+        {honeypot !== undefined && <input name={honeypot} type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />}
+        <Button type="submit" size="lg" class="w-full" data-contact-submit>{submit}</Button>
+        <p id={`${uid}-status`} data-contact-message role="status" aria-live="polite" class="text-sm empty:hidden"></p>
+    </form>
+  )
+}
+
+<script>
+  import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
+  import { mountEach } from "@hmziqrs/brand-core/page";
+  import { formatDuration } from "@hmziqrs/brand-core/i18n/format";
+
+  type Messages = Record<"invalid" | "required" | "captcha" | "sending" | "done" | "busy" | "failed" | "offline", string>;
+  type Tone = "info" | "success" | "error";
+  type TurnstileWindow = Window & { turnstile?: { reset?: (target?: Element) => void } };
+  type Fields = {
+    name?: HTMLInputElement;
+    email: HTMLInputElement;
+    subject?: HTMLInputElement;
+    message: HTMLTextAreaElement;
+  };
+  type Detail = { name?: string; email: string; subject?: string; message: string };
+  type SubmitContext = {
+    form: HTMLFormElement;
+    fields: Fields;
+    json: boolean;
+    rename: Record<string, string>;
+    messages: Messages;
+    lock: (locked: boolean) => void;
+    resetCaptcha: () => void;
+    show: (text: string, tone: Tone) => void;
+    mark: (elements: HTMLElement[]) => void;
+    clearMarks: () => void;
+    countdown: (until: number) => void;
+    readJson: (response: Response) => Promise<{ error?: unknown; message?: unknown; retryAfter?: unknown }>;
+    fallbackRetry: number;
+    retryKey: string;
+  };
+
+  const tones: Record<Tone, string> = { info: "text-muted-foreground", success: "text-success", error: "text-destructive" };
+
+  const wait = (seconds: number, locale: string) => {
+    if (seconds < 60) return formatDuration(seconds, locale, "second");
+    const minutes = Math.ceil(seconds / 60);
+    if (minutes < 60) return formatDuration(minutes * 60, locale, "minute");
+    return formatDuration(Math.ceil(minutes / 60) * 3600, locale, "hour");
+  };
+
+  const readJson = async (response: Response): Promise<{ error?: unknown; message?: unknown; retryAfter?: unknown }> => {
+    try {
+      const data: unknown = await response.json();
+      return data && typeof data === "object" ? (data as Record<string, unknown>) : {};
+    } catch {
+      return {};
+    }
+  };
+
+  function captchaProblem({ form, messages, show }: SubmitContext): boolean {
+    const captcha = form.querySelector("[data-contact-captcha]");
+    if (!captcha) return false;
+    const answers = [...captcha.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input[name], textarea[name]")];
+    if (answers.some((input) => input.value)) return false;
+    show(messages.captcha, "error");
+    return true;
+  }
+
+  function formBody({ form, fields, rename }: SubmitContext): Record<string, string> {
+    const body: Record<string, string> = {};
+    for (const [name, value] of new FormData(form)) {
+      if (typeof value === "string") body[rename[name] ?? name] = name === fields.email.name ? value.trim() : value;
+    }
+    return body;
+  }
+
+  function detailFrom({ name, email, subject, message }: Fields): Detail {
+    const detail: Detail = { email: email.value.trim(), message: message.value.trim() };
+    const nameValue = name?.value.trim() ?? "";
+    if (nameValue !== "") detail.name = nameValue;
+    const subjectValue = subject?.value.trim() ?? "";
+    if (subjectValue !== "") detail.subject = subjectValue;
+    return detail;
+  }
+
+  function emailProblem(ctx: SubmitContext): boolean {
+    const { fields, messages, show, mark } = ctx;
+    if (!fields.email.checkValidity() || !fields.email.value.trim()) {
+      show(messages.invalid, "error");
+      mark([fields.email]);
+      fields.email.focus();
+      return true;
+    }
+    return false;
+  }
+
+  function requiredMissing(ctx: SubmitContext): HTMLElement[] {
+    const missing: HTMLElement[] = [];
+    if (ctx.fields.name && !ctx.fields.name.value.trim()) missing.push(ctx.fields.name);
+    if (!ctx.fields.message.value.trim()) missing.push(ctx.fields.message);
+    return missing;
+  }
+
+  function rateLimited(ctx: SubmitContext, response: Response, data: { retryAfter?: unknown }): boolean {
+    if (response.status !== 429) return false;
+    const header = Number(response.headers.get("Retry-After"));
+    const seconds = Number(data.retryAfter) || (header > 0 ? header : ctx.fallbackRetry);
+    const until = Date.now() + seconds * 1000;
+    try {
+      localStorage.setItem(ctx.retryKey, String(until));
+    } catch {}
+    ctx.resetCaptcha();
+    ctx.countdown(until);
+    return true;
+  }
+
+  async function submitContact(ctx: SubmitContext, event: SubmitEvent) {
+    const { form, fields, json, messages, lock, resetCaptcha, show, mark, clearMarks, readJson: parseJson } = ctx;
+    if (emailProblem(ctx)) {
+      event.preventDefault();
+      return;
+    }
+    const missing = requiredMissing(ctx);
+    if (missing.length > 0) {
+      event.preventDefault();
+      show(messages.required, "error");
+      mark(missing);
+      (missing[0] as HTMLElement | undefined)?.focus();
+      return;
+    }
+    if (captchaProblem(ctx)) {
+      event.preventDefault();
+      return;
+    }
+    if (!json) return;
+    event.preventDefault();
+    const detail = detailFrom(fields);
+    lock(true);
+    clearMarks();
+    show(messages.sending, "info");
+    let response: Response;
+    try {
+      response = await fetch(form.action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(formBody(ctx)),
+      });
+    } catch {
+      lock(false);
+      show(messages.offline, "error");
+      return;
+    }
+    const data = await parseJson(response);
+    if (response.ok) {
+      lock(false);
+      form.reset();
+      resetCaptcha();
+      clearMarks();
+      show(messages.done, "success");
+      form.dispatchEvent(new CustomEvent(BRAND_EVENTS.ContactForm.event, { bubbles: true, detail: detail }));
+      return;
+    }
+    if (rateLimited(ctx, response, data)) return;
+    lock(false);
+    resetCaptcha();
+    const text = typeof data.error === "string" ? data.error : typeof data.message === "string" ? data.message : messages.failed;
+    show(text, "error");
+  }
+
+  mountEach<HTMLFormElement>("form[data-slot='contact-form']", (form) => {
+    const email = form.querySelector<HTMLInputElement>("[data-field='email']");
+    const message = form.querySelector<HTMLTextAreaElement>("[data-field='message']");
+    const status = form.querySelector<HTMLElement>("[data-contact-message]");
+    if (!email || !message || !status) return;
+    const fields: Fields = {
+      name: form.querySelector<HTMLInputElement>("[data-field='name']") ?? undefined,
+      email: email,
+      subject: form.querySelector<HTMLInputElement>("[data-field='subject']") ?? undefined,
+      message: message,
+    };
+    const controls = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLButtonElement>("input, textarea, button")];
+    const messages = JSON.parse(form.dataset.messages ?? "{}") as Messages;
+    const rename = JSON.parse(form.dataset.rename ?? "{}") as Record<string, string>;
+    const json = form.dataset.mode === "json";
+    const locale = form.dataset.locale ?? "en";
+    const retryKey = `contact:retry:${form.dataset.uid ?? form.id}:${form.action}`;
+    const fallbackRetry = Number(form.dataset.retry) || 600;
+    let timer = 0;
+
+    form.noValidate = true;
+
+    const show = (text: string, tone: Tone) => {
+      status.textContent = text;
+      status.classList.remove(...Object.values(tones));
+      status.classList.add(tones[tone]);
+    };
+    const clear = () => {
+      status.textContent = "";
+    };
+    const clearMarks = () => {
+      for (const control of controls) {
+        control.removeAttribute("aria-invalid");
+        control.removeAttribute("aria-describedby");
+      }
+    };
+    const mark = (elements: HTMLElement[]) => {
+      clearMarks();
+      for (const element of elements) {
+        element.setAttribute("aria-invalid", "true");
+        element.setAttribute("aria-describedby", status.id);
+      }
+    };
+    const lock = (locked: boolean) => {
+      for (const control of controls) control.disabled = locked;
+    };
+    const resetCaptcha = () => {
+      const turnstile = (window as TurnstileWindow).turnstile;
+      for (const widget of form.querySelectorAll(".cf-turnstile")) turnstile?.reset?.(widget);
+    };
+    const countdown = (until: number) => {
+      window.clearTimeout(timer);
+      const tick = () => {
+        const left = Math.ceil((until - Date.now()) / 1000);
+        if (left <= 0) {
+          timer = 0;
+          try {
+            localStorage.removeItem(retryKey);
+          } catch {}
+          lock(false);
+          clear();
+          clearMarks();
+          return;
+        }
+        lock(true);
+        show(messages.busy.replace("{time}", wait(left, locale)), "error");
+        timer = window.setTimeout(tick, 1000);
+      };
+      tick();
+    };
+
+    try {
+      const saved = Number(localStorage.getItem(retryKey));
+      if (saved > Date.now()) countdown(saved);
+    } catch {}
+
+    const onSubmit = (event: SubmitEvent) => submitContact({ form, fields, json, rename, messages, lock, resetCaptcha, show, mark, clearMarks, countdown, readJson, fallbackRetry, retryKey }, event);
+    const onInput = () => {
+      if (!timer && status.classList.contains(tones.error)) {
+        clear();
+        clearMarks();
+      }
+    };
+
+    form.addEventListener("submit", onSubmit);
+    form.addEventListener("input", onInput);
+    return () => {
+      window.clearTimeout(timer);
+      form.removeEventListener("submit", onSubmit);
+      form.removeEventListener("input", onInput);
+    };
+  });
+</script>

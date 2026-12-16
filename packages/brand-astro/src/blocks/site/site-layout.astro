@@ -10,6 +10,7 @@ import SiteFooter, { type Props as SiteFooterProps } from "#brand/components/sit
 import SiteHead from "./site-head.astro";
 import BrandDevCheck from "./brand-dev-check.astro";
 import ThemeInit from "#brand/components/theme-init.astro";
+import FirebaseAnalytics from "#brand/components/firebase-analytics.astro";
 
 const rhythms = {
   landing: "flex flex-col gap-24 py-16 md:gap-32 md:py-24",
@@ -91,6 +92,7 @@ const footerProps: Partial<SiteFooterProps> | false = footer === false ? false :
         )
       }
       <slot name="after" />
+      <FirebaseAnalytics />
     </div>
     {import.meta.env.DEV && <BrandDevCheck />}
   </body>

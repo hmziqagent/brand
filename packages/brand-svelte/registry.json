@@ -1297,6 +1297,31 @@
 			]
 		},
 		{
+			"name": "contact-form",
+			"type": "registry:lib",
+			"title": "contact-form",
+			"description": "Brand piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:crypto-donate",
+				"local:mark",
+				"local:turnstile",
+				"local:ui-button",
+				"local:ui-input",
+				"local:ui-textarea",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/contact-form.svelte",
+					"type": "registry:file",
+					"target": "components/contact-form.svelte"
+				}
+			]
+		},
+		{
 			"name": "contact-page",
 			"type": "registry:lib",
 			"title": "contact-page",
@@ -1789,6 +1814,47 @@
 			]
 		},
 		{
+			"name": "docs-layout",
+			"type": "registry:lib",
+			"title": "docs-layout",
+			"description": "Content piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7",
+				"@lucide/svelte@^1.52.0"
+			],
+			"registryDependencies": [
+				"local:copy-button",
+				"local:crypto-donate",
+				"local:docs-pager",
+				"local:docs-search",
+				"local:docs-sidebar",
+				"local:docs-title",
+				"local:localized-head",
+				"local:post-contents",
+				"local:prose",
+				"local:site-footer",
+				"local:site-layout",
+				"local:social-icon",
+				"local:tag",
+				"local:theme-toggle",
+				"local:ui-sidebar",
+				"local:utils",
+				"local:wordmark"
+			],
+			"files": [
+				{
+					"path": "src/lib/blocks/content/docs-header.svelte",
+					"type": "registry:file",
+					"target": "blocks/content/docs-header.svelte"
+				},
+				{
+					"path": "src/lib/blocks/content/docs-layout.svelte",
+					"type": "registry:file",
+					"target": "blocks/content/docs-layout.svelte"
+				}
+			]
+		},
+		{
 			"name": "docs-nav",
 			"type": "registry:lib",
 			"title": "docs-nav",
@@ -1840,6 +1906,7 @@
 			],
 			"registryDependencies": [
 				"local:container",
+				"local:crypto-donate",
 				"local:docs-blocks",
 				"local:docs-nav",
 				"local:docs-pager",
@@ -1865,9 +1932,13 @@
 			"description": "Content piece from the hmziq brand kit.",
 			"dependencies": [
 				"@hmziqrs/brand-core@0.2.7",
-				"@lucide/svelte@^1.52.0"
+				"@lucide/svelte@^1.52.0",
+				"bits-ui@^2.18.0"
 			],
 			"registryDependencies": [
+				"local:crypto-donate",
+				"local:glass",
+				"local:ui-kbd",
 				"local:utils"
 			],
 			"files": [
@@ -1875,6 +1946,27 @@
 					"path": "src/lib/blocks/content/docs-search.svelte",
 					"type": "registry:file",
 					"target": "blocks/content/docs-search.svelte"
+				}
+			]
+		},
+		{
+			"name": "docs-sidebar",
+			"type": "registry:lib",
+			"title": "docs-sidebar",
+			"description": "Content piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7",
+				"@lucide/svelte@^1.52.0"
+			],
+			"registryDependencies": [
+				"local:ui-sidebar",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/blocks/content/docs-sidebar.svelte",
+					"type": "registry:file",
+					"target": "blocks/content/docs-sidebar.svelte"
 				}
 			]
 		},
@@ -1995,6 +2087,32 @@
 					"path": "src/lib/components/dot-name.svelte",
 					"type": "registry:file",
 					"target": "components/dot-name.svelte"
+				}
+			]
+		},
+		{
+			"name": "download-page",
+			"type": "registry:lib",
+			"title": "download-page",
+			"description": "Content piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7",
+				"@lucide/svelte@^1.52.0"
+			],
+			"registryDependencies": [
+				"local:button-link",
+				"local:crypto-donate",
+				"local:list-row",
+				"local:page-intro",
+				"local:segmented",
+				"local:tag",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/blocks/content/download-page.svelte",
+					"type": "registry:file",
+					"target": "blocks/content/download-page.svelte"
 				}
 			]
 		},
@@ -2189,6 +2307,25 @@
 			]
 		},
 		{
+			"name": "feedback-widget",
+			"type": "registry:lib",
+			"title": "feedback-widget",
+			"description": "Brand piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/feedback-widget.svelte",
+					"type": "registry:file",
+					"target": "components/feedback-widget.svelte"
+				}
+			]
+		},
+		{
 			"name": "field-row",
 			"type": "registry:lib",
 			"title": "field-row",
@@ -2250,6 +2387,25 @@
 					"path": "src/lib/blocks/app/collection/filter-chip.svelte",
 					"type": "registry:file",
 					"target": "blocks/app/collection/filter-chip.svelte"
+				}
+			]
+		},
+		{
+			"name": "firebase-analytics",
+			"type": "registry:lib",
+			"title": "firebase-analytics",
+			"description": "Brand piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:mark"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/firebase-analytics.svelte",
+					"type": "registry:file",
+					"target": "components/firebase-analytics.svelte"
 				}
 			]
 		},
@@ -2931,9 +3087,11 @@
 				"@hmziqrs/brand-core@0.2.7"
 			],
 			"registryDependencies": [
+				"local:button-link",
 				"local:checks",
 				"local:command-bar",
 				"local:segmented",
+				"local:tag",
 				"local:utils"
 			],
 			"files": [
@@ -2941,6 +3099,30 @@
 					"path": "src/lib/blocks/content/install-block.svelte",
 					"type": "registry:file",
 					"target": "blocks/content/install-block.svelte"
+				}
+			]
+		},
+		{
+			"name": "install-page",
+			"type": "registry:lib",
+			"title": "install-page",
+			"description": "Content piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:button-link",
+				"local:code-block",
+				"local:install-block",
+				"local:page-intro",
+				"local:tag",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/blocks/content/install-page.svelte",
+					"type": "registry:file",
+					"target": "blocks/content/install-page.svelte"
 				}
 			]
 		},
@@ -2970,7 +3152,6 @@
 			"description": "The kit barrel and stylesheet. Depends on every other item, so installing it installs the whole kit.",
 			"dependencies": [
 				"@hmziqrs/brand-core@0.2.7",
-				"shadcn-svelte@^1.7.0",
 				"shiki@4.4.3"
 			],
 			"registryDependencies": [
@@ -3032,6 +3213,7 @@
 				"local:consent-banner",
 				"local:contact-channels",
 				"local:contact-direct",
+				"local:contact-form",
 				"local:contact-page",
 				"local:container",
 				"local:content-blocks-shared",
@@ -3051,15 +3233,18 @@
 				"local:dither-name",
 				"local:docs",
 				"local:docs-blocks",
+				"local:docs-layout",
 				"local:docs-nav",
 				"local:docs-pager",
 				"local:docs-reference",
 				"local:docs-search",
+				"local:docs-sidebar",
 				"local:docs-title",
 				"local:donate-components",
 				"local:dot-field",
 				"local:dot-footer",
 				"local:dot-name",
+				"local:download-page",
 				"local:drag-window",
 				"local:empty-note",
 				"local:empty-state",
@@ -3068,9 +3253,11 @@
 				"local:faq-document",
 				"local:faq-page",
 				"local:faq-section",
+				"local:feedback-widget",
 				"local:field-row",
 				"local:file-drop",
 				"local:filter-chip",
+				"local:firebase-analytics",
 				"local:fit-wordmark",
 				"local:flow-steps",
 				"local:footer-bottom",
@@ -3103,6 +3290,7 @@
 				"local:inline-code",
 				"local:inline-confirm",
 				"local:install-block",
+				"local:install-page",
 				"local:kind-tag",
 				"local:lattice-tweaker",
 				"local:legal-document",
@@ -3125,6 +3313,7 @@
 				"local:magazine-index",
 				"local:mark",
 				"local:marker",
+				"local:marquee",
 				"local:material-card",
 				"local:material-footer",
 				"local:material-grid",
@@ -3166,10 +3355,15 @@
 				"local:pricing-page",
 				"local:product-hero",
 				"local:product-window",
+				"local:project-card",
+				"local:project-detail",
+				"local:project-index",
 				"local:project-rows",
 				"local:projects-section",
 				"local:prose",
 				"local:provider-buttons",
+				"local:provider-card",
+				"local:provider-page",
 				"local:pull-quote",
 				"local:question",
 				"local:questions",
@@ -3197,12 +3391,14 @@
 				"local:scene",
 				"local:scene-stage",
 				"local:search-box",
+				"local:search-modal",
 				"local:section",
 				"local:section-block",
 				"local:section-head",
 				"local:segmented",
 				"local:segmented-meter",
 				"local:select-all-checkbox",
+				"local:services-page",
 				"local:setting-row",
 				"local:settings-app-blocks",
 				"local:settings-block",
@@ -3250,6 +3446,7 @@
 				"local:terminal-body",
 				"local:terminal-line",
 				"local:terminal-window",
+				"local:testimonials",
 				"local:theme-init",
 				"local:theme-toggle",
 				"local:themed-image",
@@ -3258,6 +3455,9 @@
 				"local:toc",
 				"local:topic-cards",
 				"local:topic-chips",
+				"local:turnstile",
+				"local:tweaks-init",
+				"local:tweaks-panel",
 				"local:typography",
 				"local:ui-accordion",
 				"local:ui-alert",
@@ -3379,6 +3579,11 @@
 					"path": "src/lib/index.ts",
 					"type": "registry:file",
 					"target": "index.ts"
+				},
+				{
+					"path": "src/lib/pages.ts",
+					"type": "registry:file",
+					"target": "pages.ts"
 				},
 				{
 					"path": "src/lib/site.ts",
@@ -3945,6 +4150,26 @@
 					"path": "src/lib/components/marker.svelte",
 					"type": "registry:file",
 					"target": "components/marker.svelte"
+				}
+			]
+		},
+		{
+			"name": "marquee",
+			"type": "registry:lib",
+			"title": "marquee",
+			"description": "Brand piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:brand-icon",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/marquee.svelte",
+					"type": "registry:file",
+					"target": "components/marquee.svelte"
 				}
 			]
 		},
@@ -4633,6 +4858,7 @@
 				"local:byline",
 				"local:code-block",
 				"local:cta-panel",
+				"local:docs-pager",
 				"local:mark",
 				"local:marker",
 				"local:newsletter-band",
@@ -4898,6 +5124,83 @@
 			]
 		},
 		{
+			"name": "project-card",
+			"type": "registry:lib",
+			"title": "project-card",
+			"description": "Brand piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:button-link",
+				"local:crypto-donate",
+				"local:mark",
+				"local:tag",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/project-card.svelte",
+					"type": "registry:file",
+					"target": "components/project-card.svelte"
+				}
+			]
+		},
+		{
+			"name": "project-detail",
+			"type": "registry:lib",
+			"title": "project-detail",
+			"description": "Content piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7",
+				"@lucide/svelte@^1.52.0"
+			],
+			"registryDependencies": [
+				"local:back-link",
+				"local:button-link",
+				"local:code-block",
+				"local:crypto-donate",
+				"local:list-row",
+				"local:mark",
+				"local:page-intro",
+				"local:prose",
+				"local:tag",
+				"local:terminal-body",
+				"local:terminal-line",
+				"local:terminal-window",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/blocks/content/project-detail.svelte",
+					"type": "registry:file",
+					"target": "blocks/content/project-detail.svelte"
+				}
+			]
+		},
+		{
+			"name": "project-index",
+			"type": "registry:lib",
+			"title": "project-index",
+			"description": "Content piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:empty-note",
+				"local:project-card",
+				"local:section-head",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/blocks/content/project-index.svelte",
+					"type": "registry:file",
+					"target": "blocks/content/project-index.svelte"
+				}
+			]
+		},
+		{
 			"name": "project-rows",
 			"type": "registry:lib",
 			"title": "project-rows",
@@ -4986,6 +5289,52 @@
 					"path": "src/lib/blocks/app/auth/provider-buttons.svelte",
 					"type": "registry:file",
 					"target": "blocks/app/auth/provider-buttons.svelte"
+				}
+			]
+		},
+		{
+			"name": "provider-card",
+			"type": "registry:lib",
+			"title": "provider-card",
+			"description": "Brand piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:brand-icon",
+				"local:button-link",
+				"local:icon-tile",
+				"local:tag",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/provider-card.svelte",
+					"type": "registry:file",
+					"target": "components/provider-card.svelte"
+				}
+			]
+		},
+		{
+			"name": "provider-page",
+			"type": "registry:lib",
+			"title": "provider-page",
+			"description": "Content piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:data-table",
+				"local:faq-section",
+				"local:page-intro",
+				"local:provider-card",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/blocks/content/provider-page.svelte",
+					"type": "registry:file",
+					"target": "blocks/content/provider-page.svelte"
 				}
 			]
 		},
@@ -5625,6 +5974,28 @@
 			]
 		},
 		{
+			"name": "search-modal",
+			"type": "registry:lib",
+			"title": "search-modal",
+			"description": "Brand piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7",
+				"bits-ui@^2.18.0"
+			],
+			"registryDependencies": [
+				"local:glass",
+				"local:ui-kbd",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/search-modal.svelte",
+					"type": "registry:file",
+					"target": "components/search-modal.svelte"
+				}
+			]
+		},
+		{
 			"name": "section",
 			"type": "registry:lib",
 			"title": "section",
@@ -5746,6 +6117,29 @@
 					"path": "src/lib/blocks/app/table/select-all-checkbox.svelte",
 					"type": "registry:file",
 					"target": "blocks/app/table/select-all-checkbox.svelte"
+				}
+			]
+		},
+		{
+			"name": "services-page",
+			"type": "registry:lib",
+			"title": "services-page",
+			"description": "Site block from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:catalog-card",
+				"local:page-intro",
+				"local:prose",
+				"local:section-block",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/blocks/sections/services-page.svelte",
+					"type": "registry:file",
+					"target": "blocks/sections/services-page.svelte"
 				}
 			]
 		},
@@ -6121,6 +6515,7 @@
 			],
 			"registryDependencies": [
 				"local:brand-dev-check",
+				"local:firebase-analytics",
 				"local:nav-bar",
 				"local:site-footer",
 				"local:site-head",
@@ -6906,6 +7301,30 @@
 			]
 		},
 		{
+			"name": "testimonials",
+			"type": "registry:lib",
+			"title": "testimonials",
+			"description": "Site block from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7",
+				"@lucide/svelte@^1.52.0"
+			],
+			"registryDependencies": [
+				"local:list-row",
+				"local:pull-quote",
+				"local:section-head",
+				"local:ui-avatar",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/blocks/sections/testimonials.svelte",
+					"type": "registry:file",
+					"target": "blocks/sections/testimonials.svelte"
+				}
+			]
+		},
+		{
 			"name": "theme-init",
 			"type": "registry:lib",
 			"title": "theme-init",
@@ -7062,6 +7481,66 @@
 					"path": "src/lib/blocks/site/topic-chips.svelte",
 					"type": "registry:file",
 					"target": "blocks/site/topic-chips.svelte"
+				}
+			]
+		},
+		{
+			"name": "turnstile",
+			"type": "registry:lib",
+			"title": "turnstile",
+			"description": "Brand piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/turnstile.svelte",
+					"type": "registry:file",
+					"target": "components/turnstile.svelte"
+				}
+			]
+		},
+		{
+			"name": "tweaks-init",
+			"type": "registry:lib",
+			"title": "tweaks-init",
+			"description": "Brand piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:mark"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/tweaks-init.svelte",
+					"type": "registry:file",
+					"target": "components/tweaks-init.svelte"
+				}
+			]
+		},
+		{
+			"name": "tweaks-panel",
+			"type": "registry:lib",
+			"title": "tweaks-panel",
+			"description": "Brand piece from the hmziq brand kit.",
+			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7"
+			],
+			"registryDependencies": [
+				"local:segmented",
+				"local:ui-button",
+				"local:ui-switch",
+				"local:utils"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/tweaks-panel.svelte",
+					"type": "registry:file",
+					"target": "components/tweaks-panel.svelte"
 				}
 			]
 		},
@@ -9753,8 +10232,8 @@
 			"title": "ui-sonner",
 			"description": "shadcn-svelte's sonner, vendored with the brand's changes (packages/brand-svelte/README.md).",
 			"dependencies": [
+				"@hmziqrs/brand-core@0.2.7",
 				"@lucide/svelte@^1.52.0",
-				"mode-watcher@^1.1.0",
 				"svelte-sonner@^1.2.1"
 			],
 			"registryDependencies": [],

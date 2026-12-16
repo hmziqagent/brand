@@ -17,10 +17,19 @@ import StepDemo from "../components/step-demo.astro";
 import { install, landing } from "../lib/example";
 import siteConfig from "../site";
 import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
+import { docsForLocale } from "@hmziqrs/brand-core/docs-reference";
+import { docsSite } from "../lib/docs-site";
 import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
 
 const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
-const go = (href: string) => localizedPath(href, locale, { locales, baseLocale, basePath: siteConfig.basePath });
+const docsView = docsForLocale(await docsSite(), locale);
+const go = (href: string) => {
+  if (href === "/docs" || href.startsWith("/docs/")) {
+    const slug = href.slice("/docs".length).replace(/^\/|\/$/g, "");
+    if (slug && !docsView.pages[slug]) return localizedPath(href, baseLocale, { locales, baseLocale, basePath: siteConfig.basePath });
+  }
+  return localizedPath(href, locale, { locales, baseLocale, basePath: siteConfig.basePath });
+};
 ---
 
 <Site head={{ title: landing.head.title, description: landing.head.description }}>

@@ -1,42 +1,79 @@
 ---
-import { getCollection, render } from "astro:content";
+import { render } from "astro:content";
 import Site from "../../layouts/Site.astro";
 import PostArticle from "#brand/blocks/content/post-article.astro";
-import { site } from "#brand/site.ts";
-import type { PostItem } from "#brand/types.ts";
-import { headingsOf } from "../../lib/headings";
+import { blogGroups, blogItemFor, blogItems } from "../../lib/site-index";
+import siteConfig from "../../site";
+import { prevNext, relatedPosts } from "@hmziqrs/brand-core/content";
+import { parseMarkdown } from "@hmziqrs/brand-core/markdown/extract";
+import { ogPathFor } from "@hmziqrs/brand-core/og";
+import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
+import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
+import { brandkit_pages_head_title } from "$paraglide/messages/brandkit_pages_head_title.js";
+import { brandkit_pages_nav_blog } from "$paraglide/messages/brandkit_pages_nav_blog.js";
+
+type Props = Record<string, never>;
 
 export const prerender = true;
 
 export async function getStaticPaths() {
-  const posts = await getCollection("blog");
-  return posts.map((post) => ({ params: { id: post.id } }));
+  const groups = await blogGroups();
+  return groups.map((group) => ({ params: { id: group.slug } }));
 }
 
-const { id } = Astro.params;
-const all = (await getCollection("blog")).toSorted((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-const entry = all.find((e) => e.id === id);
-if (!entry) return Astro.redirect("/404");
+const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
+const go = (href: string) => localizedPath(href, locale, { locales, baseLocale, basePath: siteConfig.basePath });
+const slug = Astro.params.id ?? "";
+const groups = await blogGroups();
+const group = groups.find((entry) => entry.slug === slug);
+const entry = group?.byLocale[locale];
+if (!entry) return Astro.redirect(go("/404"));
 
 const { Content } = await render(entry);
-const { data } = entry;
-const url = new URL(`/blog/${entry.id}`, site.url).href;
-const item = (e: (typeof all)[number]): PostItem => ({
-  title: e.data.title,
-  summary: e.data.summary,
-  date: e.data.date,
-  updated: e.data.updated,
-  readingTime: e.data.readingTime,
-  topic: e.data.topic,
-  art: e.data.art,
-  href: `/blog/${e.id}`,
-});
-const related = all.filter((e) => e.id !== entry.id).slice(0, 3).map(item);
-const author = site.author && data.author ? { ...site.author, name: data.author } : site.author;
+const parsed = await parseMarkdown(entry.body ?? "");
+const toc = parsed.headings.map((heading) => ({
+  id: heading.id,
+  label: heading.text,
+  depth: heading.depth === 3 ? (3 as const) : (2 as const),
+}));
+const item = { ...blogItemFor(entry, locale, go("/blog/" + slug + "/")), minutes: parsed.minutes };
+const all = await blogItems(locale, (entrySlug) => go("/blog/" + entrySlug + "/"));
+const refOf = (post: (typeof all)[number]) => post.href ?? post.title;
+const relatedRefs = relatedPosts(
+  all.map((post) => ({ id: refOf(post), tags: post.tags, category: post.topic, date: post.date })),
+  { id: item.href ?? slug, tags: item.tags, category: item.topic },
+);
+const related = relatedRefs.map((ref) => all.find((post) => refOf(post) === ref.id)).filter((post) => post !== undefined);
+const neighbours = prevNext(
+  all.map((post) => ({ id: refOf(post), title: post.title, href: post.href ?? "" })),
+  item.href ?? slug,
+);
+const url = new URL(go("/blog/" + slug + "/"), siteConfig.url).href;
+const author = siteConfig.author && entry.data.author ? { ...siteConfig.author, name: entry.data.author } : siteConfig.author;
 ---
 
-<Site head={{ title: `${data.title} · astro-app`, description: data.summary ?? "An example post.", canonical: url, type: "article", published: data.pubDate }}>
-  <PostArticle post={item(entry)} url={url} toc={headingsOf(entry.body ?? "")} author={author} back={{ label: "All posts", href: "/blog" }} related={related}>
+<Site
+  locales={Object.keys(group.byLocale)}
+  head={{
+    title: brandkit_pages_head_title({ page: entry.data.title, siteName: siteConfig.name }),
+    description: entry.data.description,
+    type: "article",
+    published: entry.data.date,
+    image: { src: ogPathFor(go("/blog/" + slug + "/")), width: 1200, height: 630, alt: entry.data.title },
+  }}
+>
+  <PostArticle
+    post={item}
+    url={url}
+    toc={toc}
+    author={author}
+    back={{ label: brandkit_pages_nav_blog(), href: go("/blog/") }}
+    related={related}
+    prev={neighbours.prev ? { title: neighbours.prev.title, href: neighbours.prev.href } : undefined}
+    next={neighbours.next ? { title: neighbours.next.title, href: neighbours.next.href } : undefined}
+    tagHref={(tag) => go("/tags/" + encodeURIComponent(tag) + "/")}
+    topicHref={(topic) => go("/category/" + encodeURIComponent(topic) + "/")}
+  >
     <Content />
   </PostArticle>
 </Site>

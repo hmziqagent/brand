@@ -3736,6 +3736,604 @@
       "slots": {
         "default": "<p>Your changes are saved.</p>"
       }
+    },
+    "DocsLayout": {
+      "skip": "Svelte twin composes FirebaseAnalytics, whose $app/navigation import the markup renderer cannot resolve, so there is no Svelte render to compare"
+    },
+    "DocsSidebar": {
+      "props": {
+        "menu": [
+          {
+            "group": "Getting started",
+            "pages": [
+              {
+                "title": "Install",
+                "slug": "install",
+                "badge": "New"
+              },
+              {
+                "title": "Configuration",
+                "slug": "configuration"
+              },
+              {
+                "title": "Guides",
+                "slug": "guides",
+                "children": [
+                  {
+                    "title": "First query",
+                    "slug": "guides/first-query"
+                  },
+                  {
+                    "title": "Caching",
+                    "slug": "guides/caching"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              {
+                "title": "API",
+                "slug": "reference/api"
+              }
+            ]
+          },
+          {
+            "group": null,
+            "pages": [
+              {
+                "title": "GitHub",
+                "href": "https://github.com/example/example"
+              }
+            ]
+          }
+        ],
+        "currentSlug": "guides/first-query",
+        "persistenceKey": "example"
+      },
+      "functions": {
+        "hrefForSlug": "docsHrefForSlug"
+      }
+    },
+    "FirebaseAnalytics": {
+      "skip": "Svelte twin imports $app/navigation for afterNavigate, which the markup renderer cannot resolve, so there is no Svelte render to compare"
+    },
+    "TweaksInit": {
+      "props": {
+        "config": {
+          "fields": [
+            {
+              "key": "density",
+              "kind": "segmented",
+              "label": "Density",
+              "options": [
+                {
+                  "value": "comfortable",
+                  "label": "Comfortable"
+                },
+                {
+                  "value": "compact",
+                  "label": "Compact"
+                }
+              ]
+            }
+          ],
+          "defaults": {
+            "density": "comfortable"
+          }
+        }
+      }
+    },
+    "TweaksPanel": {
+      "props": {
+        "config": {
+          "fields": [
+            {
+              "key": "density",
+              "kind": "segmented",
+              "label": "Density",
+              "options": [
+                {
+                  "value": "comfortable",
+                  "label": "Comfortable"
+                },
+                {
+                  "value": "compact",
+                  "label": "Compact"
+                }
+              ]
+            },
+            {
+              "key": "glow",
+              "kind": "slider",
+              "label": "Glow",
+              "min": 0,
+              "max": 100,
+              "step": 5
+            },
+            {
+              "key": "reduceMotion",
+              "kind": "toggle",
+              "label": "Reduce motion"
+            },
+            {
+              "key": "accent",
+              "kind": "color",
+              "label": "Accent",
+              "options": [
+                {
+                  "value": "#3b82f6",
+                  "label": "Blue"
+                },
+                {
+                  "value": "#16a34a",
+                  "label": "Green"
+                },
+                {
+                  "value": "#dc2626",
+                  "label": "Red"
+                }
+              ]
+            }
+          ],
+          "defaults": {
+            "density": "comfortable",
+            "glow": 40,
+            "reduceMotion": false,
+            "accent": "#3b82f6"
+          }
+        }
+      }
+    },
+    "Turnstile": {
+      "props": {
+        "sitekey": "1x00000000000000000000AA"
+      }
+    },
+    "ContactForm": {
+      "props": {
+        "config": {
+          "action": "/api/contact",
+          "turnstile": {
+            "sitekey": "1x00000000000000000000AA"
+          }
+        },
+        "fields": {
+          "subject": true
+        }
+      }
+    },
+    "SearchModal": {
+      "props": {
+        "results": [
+          {
+            "id": "install",
+            "title": "Install the cli",
+            "excerpt": "One command sets up the tunnel on your machine.",
+            "kind": "Guide",
+            "meta": "4 min",
+            "keywords": ["setup", "download"]
+          },
+          {
+            "id": "changelog",
+            "title": "Changelog",
+            "subtitle": "What changed in every release",
+            "kind": "Page",
+            "keywords": ["releases", "versions"]
+          },
+          {
+            "id": "theme",
+            "title": "Switch light and dark",
+            "excerpt": "Your choice is saved on this device.",
+            "kind": "Command",
+            "shortcut": ["⌘", "D"]
+          }
+        ]
+      }
+    },
+    "ProjectCard": {
+      "props": {
+        "project": {
+          "id": "gpui-query",
+          "name": "gpui-query",
+          "symbol": "Gq",
+          "preset": "mineral-fault",
+          "category": "Data loading for GPUI",
+          "title": "Load data in GPUI apps without writing the plumbing.",
+          "body": "Typed keys, one shared cache and refetch in the background. A write shows at once and rolls back if the server says no.",
+          "facts": ["Rust", "GPUI", "MIT / Apache-2.0"],
+          "href": "#gpui-query",
+          "stars": 1240,
+          "forks": 86,
+          "lastCommit": "2026-08-14",
+          "topics": ["Rust", "GPUI", "Async", "Cache", "SQLite"],
+          "status": "Shipped",
+          "links": [
+            {
+              "label": "Repository",
+              "href": "#",
+              "external": true
+            },
+            {
+              "label": "Documentation",
+              "href": "#"
+            }
+          ]
+        }
+      }
+    },
+    "ProviderCard": {
+      "props": {
+        "provider": {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "href": "#deepseek",
+          "tagline": "Run Claude Code with DeepSeek V4 models, pay per token.",
+          "icon": {
+            "path": "M3 3h18v18H3z"
+          },
+          "baseUrl": "https://api.deepseek.com/anthropic",
+          "models": ["deepseek-v4-pro", "deepseek-v4-flash"],
+          "apiKeyEnv": "DEEPSEEK_API_KEY",
+          "pricing": "Pay per token",
+          "docsHref": "https://api-docs.deepseek.com",
+          "signupHref": "https://platform.deepseek.com"
+        }
+      }
+    },
+    "FeedbackWidget": {
+      "props": {}
+    },
+    "Marquee": {
+      "props": {
+        "items": [
+          {
+            "label": "GitHub",
+            "href": "#github",
+            "icon": {
+              "path": "M3 3h18v18H3z"
+            }
+          },
+          {
+            "label": "Rust",
+            "href": "#rust",
+            "icon": {
+              "path": "M3 3h18v18H3z"
+            }
+          },
+          {
+            "label": "Svelte",
+            "href": "#svelte",
+            "letter": "S"
+          }
+        ]
+      }
+    },
+    "ProjectDetail": {
+      "props": {
+        "project": {
+          "id": "tunnel",
+          "name": "tunnel",
+          "symbol": "Tn",
+          "preset": "liquid-chrome",
+          "category": "Share from your computer",
+          "title": "A public link for a folder on your computer.",
+          "body": "One command puts a folder at a public link. Stop it, and the link is gone.",
+          "facts": ["Rust", "CLI", "MIT / Apache-2.0"],
+          "stars": 842,
+          "forks": 31,
+          "lastCommit": "2026-07-30",
+          "topics": ["Rust", "CLI", "Networking"],
+          "status": "Shipped",
+          "kind": "Command-line tool",
+          "language": "Rust",
+          "links": [
+            {
+              "label": "Repository",
+              "href": "#",
+              "external": true
+            },
+            {
+              "label": "Documentation",
+              "href": "#"
+            }
+          ],
+          "panel": {
+            "kind": "terminal",
+            "title": "tunnel",
+            "lines": [
+              ["cmd", "cargo install tunnel"],
+              ["cmd", "tunnel ./dist"],
+              ["step", "Sharing", "./dist"],
+              ["ok", "Live. Ctrl+C takes it down."]
+            ]
+          }
+        },
+        "back": {
+          "label": "All projects",
+          "href": "#"
+        }
+      },
+      "slots": {
+        "default": "<p>tunnel binds a local folder to a short-lived public address. The link only exists while the process runs, so closing the terminal is the whole off switch.</p>"
+      }
+    },
+    "ProjectIndex": {
+      "props": {
+        "title": "Projects",
+        "lede": "Tools built to be picked up and finished by someone else.",
+        "projects": [
+          {
+            "id": "gpui-starter",
+            "name": "gpui-starter",
+            "symbol": "Gs",
+            "preset": "copper-sweep",
+            "category": "Desktop app starter",
+            "title": "Start a desktop app with the boring parts done.",
+            "body": "Routing, 24 themes, translations, SQLite, keyring, tray and signed updates are built and tested.",
+            "facts": ["Rust", "GPUI", "MIT"],
+            "topics": ["Rust", "GPUI", "Desktop"],
+            "stars": 2100,
+            "status": "Shipped"
+          },
+          {
+            "id": "gpui-query",
+            "name": "gpui-query",
+            "symbol": "Gq",
+            "preset": "mineral-fault",
+            "category": "Data loading for GPUI",
+            "title": "Load data in GPUI apps without writing the plumbing.",
+            "body": "Typed keys, one shared cache and refetch in the background. A write shows at once and rolls back if the server says no.",
+            "facts": ["Rust", "GPUI", "MIT / Apache-2.0"],
+            "href": "#gpui-query",
+            "stars": 1240,
+            "forks": 86,
+            "lastCommit": "2026-08-14",
+            "topics": ["Rust", "GPUI", "Async", "Cache", "SQLite"],
+            "status": "Shipped",
+            "links": [
+              {
+                "label": "Repository",
+                "href": "#",
+                "external": true
+              },
+              {
+                "label": "Documentation",
+                "href": "#"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ProviderPage": {
+      "props": {
+        "data": {
+          "title": "Provider pages",
+          "lede": "Endpoints and model mappings for every template, in one place.",
+          "providers": [
+            {
+              "id": "deepseek",
+              "name": "DeepSeek",
+              "href": "#deepseek",
+              "tagline": "Run Claude Code with DeepSeek V4 models, pay per token.",
+              "icon": {
+                "path": "M3 3h18v18H3z"
+              },
+              "baseUrl": "https://api.deepseek.com/anthropic",
+              "models": ["deepseek-v4-pro", "deepseek-v4-flash"],
+              "apiKeyEnv": "DEEPSEEK_API_KEY",
+              "pricing": "Pay per token",
+              "docsHref": "https://api-docs.deepseek.com",
+              "signupHref": "https://platform.deepseek.com"
+            },
+            {
+              "id": "glm",
+              "name": "GLM Coding Plan",
+              "tagline": "Run Claude Code with GLM-5.3 via the Z.ai Coding Plan.",
+              "letter": "Z",
+              "baseUrl": "https://api.z.ai/api/anthropic",
+              "models": ["glm-5.3", "glm-5-turbo"],
+              "pricing": "Coding Plan subscription",
+              "docsHref": "#glm-docs"
+            }
+          ],
+          "compare": {
+            "columns": ["Provider", "Base URL", "Pricing"],
+            "rows": [
+              ["DeepSeek", "api.deepseek.com/anthropic", "Pay per token"],
+              ["GLM Coding Plan", "api.z.ai/api/anthropic", "Coding Plan subscription"]
+            ]
+          },
+          "faq": {
+            "title": "Provider questions",
+            "items": [
+              {
+                "q": "Can I use local models?",
+                "a": "Yes, as long as your local server exposes an Anthropic-compatible endpoint."
+              },
+              {
+                "q": "Where does my API key go?",
+                "a": "Into the instance settings on your machine. Nothing leaves your computer."
+              }
+            ]
+          }
+        }
+      }
+    },
+    "DownloadPage": {
+      "props": {
+        "title": "Download",
+        "lede": "Signed installers for every platform.",
+        "channels": [
+          {
+            "id": "stable",
+            "version": "1.4.0",
+            "date": "2026-08-20",
+            "notesHref": "#release-notes",
+            "assets": [
+              {
+                "os": "mac",
+                "target": "aarch64-apple-darwin",
+                "file": "Fieldnotes-1.4.0-arm64.dmg",
+                "sign": "signed + notarized",
+                "size": "11.8 MB",
+                "href": "#download-mac-arm"
+              },
+              {
+                "os": "windows",
+                "target": "x86_64-pc-windows-msvc",
+                "file": "Fieldnotes-1.4.0-x64.msi",
+                "sign": "Authenticode",
+                "size": "9.6 MB",
+                "href": "#download-win-x64"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "InstallPage": {
+      "props": {
+        "title": "Install claude-multi",
+        "lede": "Use the package manager you already have.",
+        "packageName": "claude-multi",
+        "version": "0.12.0",
+        "docs": {
+          "label": "Documentation",
+          "href": "#"
+        },
+        "repo": {
+          "label": "Repository",
+          "href": "#",
+          "external": true
+        },
+        "commands": [
+          ["bun", "bun add -g claude-multi"],
+          ["npm", "npm install -g claude-multi"]
+        ],
+        "features": ["Node 18+ or Bun 1+", "macOS, Linux, Windows", "Runs without sudo"],
+        "steps": [
+          {
+            "title": "Install claude-multi",
+            "body": "Use the package manager you already have.",
+            "commands": [["bun", "bun add -g claude-multi"]]
+          },
+          {
+            "title": "Add a provider",
+            "body": "Give it a name, a provider and your key.",
+            "command": "claude-multi add deepseek --provider deepseek --api-key sk-your-key"
+          }
+        ]
+      }
+    },
+    "ServicesPage": {
+      "props": {
+        "title": "Services",
+        "accent": "Services",
+        "lede": "Fixed-scope projects or a monthly retainer.",
+        "sections": [
+          {
+            "id": "design",
+            "title": "Design",
+            "accent": "Design",
+            "lede": "Screens you can click through before a line of app code exists.",
+            "paragraphs": ["Every engagement starts with real screens in the real product shell, not slide decks."],
+            "items": [
+              {
+                "id": "work",
+                "title": "Anthropic",
+                "line": "Your Anthropic plan",
+                "tag": "claude-work",
+                "rows": [
+                  {
+                    "label": "Opus slot",
+                    "value": "opus-4.7"
+                  },
+                  {
+                    "label": "Fast slot",
+                    "value": "haiku-4.5"
+                  }
+                ],
+                "label": "Anthropic: show claude-work in the switcher",
+                "icon": {
+                  "path": "M3 3h18v18H3z"
+                }
+              },
+              {
+                "id": "glm",
+                "title": "GLM Coding Plan",
+                "line": "Coding Plan via z.ai",
+                "tag": "claude-glm",
+                "rows": [
+                  {
+                    "label": "Opus slot",
+                    "value": "glm-5.3[1m]"
+                  },
+                  {
+                    "label": "Fast slot",
+                    "value": "glm-5-turbo"
+                  }
+                ],
+                "label": "GLM Coding Plan: show claude-glm in the switcher",
+                "letter": "Z"
+              }
+            ]
+          },
+          {
+            "id": "build",
+            "title": "Build",
+            "lede": "A working build every week, with a short written update.",
+            "paragraphs": ["The engineer on your first call writes your code."],
+            "items": [
+              {
+                "id": "ds",
+                "title": "DeepSeek",
+                "line": "Per token via deepseek.com",
+                "tag": "claude-ds",
+                "rows": [
+                  {
+                    "label": "Opus slot",
+                    "value": "deepseek-v4-pro[1m]"
+                  },
+                  {
+                    "label": "Fast slot",
+                    "value": "deepseek-v4-flash"
+                  }
+                ],
+                "label": "DeepSeek: show claude-ds in the switcher",
+                "icon": {
+                  "path": "M3 3h18v18H3z"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Testimonials": {
+      "props": {
+        "title": "Kind words",
+        "lede": "Teams who shipped with a weekly build.",
+        "items": [
+          {
+            "quote": "The weekly build made review easy. I commented on a screen on Monday and the fix was in Friday’s build.",
+            "name": "Adaeze Okafor",
+            "role": "Founder",
+            "company": "Northwind Studio",
+            "rating": 5
+          },
+          {
+            "quote": "It still holds up after the third feature. The tokens and spacing survived every change we made.",
+            "name": "Jonas Lindqvist",
+            "role": "CTO",
+            "company": "Fjord Labs",
+            "rating": 5
+          }
+        ]
+      }
     }
   }
 }

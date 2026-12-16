@@ -1,4 +1,4 @@
-import type { Channel, Picture } from "./vocabulary.ts";
+import type { Channel, DateInput, Picture } from "./vocabulary.ts";
 import type { HeadImage } from "./head.ts";
 import type { LineArtKind } from "./motion/line-art.ts";
 import type { EmblemShape } from "./motion/scenes/emblem.ts";
@@ -62,7 +62,7 @@ export type ReleasePictureInfo = { tag: string; caption: string; drawing?: boole
 
 export type SpotState = { current: string | null };
 
-/** @deprecated */
+/** @deprecated use Site.topicTone */
 export type TopicTone = (topic: string) => Tone | undefined;
 
 export type Crumb = { label: string; href?: string };
@@ -172,6 +172,8 @@ export type Surface = {
   href?: string;
 };
 
+export type ProjectLink = { label: string; href: string; external?: boolean };
+
 export type ProjectRow = {
   id: string;
   name: string;
@@ -181,7 +183,52 @@ export type ProjectRow = {
   title: string;
   body: string;
   facts: string[];
-  panel: { kind: "terminal"; title: string; lines: TerminalLineData[] } | { kind: "code"; title: string; code: string };
+  href?: string;
+  stars?: number;
+  forks?: number;
+  lastCommit?: string;
+  topics?: string[];
+  links?: ProjectLink[];
+  status?: string;
+  kind?: string;
+  language?: string;
+  panel?:
+    | { kind: "terminal"; title: string; lines: TerminalLineData[] }
+    | { kind: "code"; title: string; code: string };
+};
+
+export type ProviderVendor = {
+  id: string;
+  name: string;
+  href?: string;
+  tagline?: string;
+  icon?: { path: string };
+  letter?: string;
+  baseUrl?: string;
+  models?: string[];
+  apiKeyEnv?: string;
+  pricing?: string;
+  docsHref?: string;
+  signupHref?: string;
+  notes?: string[];
+};
+
+export type ProviderPageData = {
+  title: string;
+  accent?: string;
+  lede?: string;
+  providers: ProviderVendor[];
+  compare?: { columns: string[]; rows: string[][] };
+  faq?: PricingFaqData;
+};
+
+export type ServiceSection = {
+  id: string;
+  title: string;
+  accent?: string;
+  lede?: string;
+  paragraphs?: string[];
+  items?: CatalogItem[];
 };
 
 export type ReleaseStep = {
@@ -196,6 +243,16 @@ export type ReleaseInstaller = {
   file: string;
   sign: string;
   size: string;
+  href?: string;
+  label?: string;
+};
+
+export type ReleaseChannel = {
+  id: string;
+  version: string;
+  date?: DateInput;
+  assets: ReleaseInstaller[];
+  notesHref?: string;
 };
 
 export type PersonLink = { label: string; href: string; icon: { path: string } };
@@ -273,6 +330,25 @@ export type PictureItem = {
 
 export type NewsletterMessage = "invalid" | "captcha" | "sending" | "done" | "busy" | "failed" | "offline";
 
+export type ContactMessage = "invalid" | "required" | "captcha" | "sending" | "done" | "busy" | "failed" | "offline";
+
+export type TestimonialItem = {
+  quote: string;
+  name: string;
+  role?: string;
+  company?: string;
+  rating?: number;
+  avatar?: Picture;
+  href?: string;
+};
+
+export type MarqueeItem = {
+  label: string;
+  href?: string;
+  icon?: { path: string };
+  letter?: string;
+};
+
 export type AuthProvider = {
   id: string;
   label: string;
@@ -330,6 +406,8 @@ export type CommandPaletteItem = {
   id: string;
   title: string;
   subtitle?: string;
+  excerpt?: string;
+  meta?: string;
   kind?: string;
   shortcut?: string[];
   keywords?: string[];

@@ -1,0 +1,389 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { ArrowUpRight, ChevronDown, X } from "@lucide/astro";
+import type { DocsMenuLink } from "@hmziqrs/brand-core/docs-reference";
+import type { DocsSidebarProps } from "@hmziqrs/brand-core/props";
+import { cn } from "#brand/brand-utils.ts";
+import { brandkit_kit_contact_opens_new_tab } from "$paraglide/messages/brandkit_kit_contact_opens_new_tab.js";
+import { brandkit_kit_docs_collapse_group } from "$paraglide/messages/brandkit_kit_docs_collapse_group.js";
+import { brandkit_kit_docs_expand_group } from "$paraglide/messages/brandkit_kit_docs_expand_group.js";
+import { brandkit_kit_docs_menu } from "$paraglide/messages/brandkit_kit_docs_menu.js";
+import { brandkit_kit_sheet_close } from "$paraglide/messages/brandkit_kit_sheet_close.js";
+import Sidebar from "#brand/starwind/sidebar/index.ts";
+
+interface Props extends DocsSidebarProps, Omit<HTMLAttributes<"nav">, keyof DocsSidebarProps | "class"> {
+  class?: string;
+}
+
+const {
+  menu,
+  currentSlug,
+  hrefForSlug,
+  homeHref: _homeHref,
+  versions: _versions,
+  persistenceKey,
+  labels,
+  class: className,
+  ...rest
+} = Astro.props as Props;
+
+const labelText = labels?.label ?? brandkit_kit_docs_menu();
+const externalText = labels?.external ?? brandkit_kit_contact_opens_new_tab();
+const closeText = brandkit_kit_sheet_close();
+const storageKey = "brand:docs-groups:" + (persistenceKey ?? "docs");
+const expandText = (name: string) => (labels?.expandGroup ? labels.expandGroup(name) : brandkit_kit_docs_expand_group({ name }));
+const collapseText = (name: string) => (labels?.collapseGroup ? labels.collapseGroup(name) : brandkit_kit_docs_collapse_group({ name }));
+
+const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "group";
+const linkKey = (link: DocsMenuLink) => link.key ?? link.slug ?? link.href ?? link.title;
+const containsCurrent = (link: DocsMenuLink): boolean =>
+  link.slug === currentSlug || (link.children?.some(containsCurrent) ?? false);
+const linkHref = (link: DocsMenuLink) => (link.slug ? hrefForSlug(link.slug) : link.href);
+
+const forced: string[] = [];
+for (const group of menu) {
+  if (group.group && group.pages.some(containsCurrent)) forced.push("g:" + group.group);
+  for (const link of group.pages) {
+    if (link.children?.length && containsCurrent(link)) forced.push("p:" + linkKey(link));
+  }
+}
+---
+
+<Sidebar.Root class="contents" style="--sidebar-width: 16rem" data-slot="docs-sidebar-provider">
+  <nav
+    {...rest}
+    aria-label={labelText}
+    data-slot="docs-sidebar"
+    data-pagefind-ignore
+    data-storage-key={storageKey}
+    data-forced={JSON.stringify(forced)}
+    class={cn("text-sidebar-foreground", className)}
+  >
+    <div class="hidden h-full md:block">
+      <Sidebar.Sidebar collapsible="none" class="h-full">
+        <div class="no-scrollbar flex min-h-0 flex-1 flex-col gap-2 overflow-auto group-data-[collapsible=icon]:overflow-hidden">
+        {
+          menu.map((group) => {
+            const gname = group.group;
+            const gkey = "g:" + (gname ?? slugify(group.pages[0]?.title ?? "root"));
+            const controls = "d-group-" + slugify(gname ?? group.pages[0]?.title ?? "root");
+            return (
+              <Sidebar.Group>
+                {!!gname &&
+                  (group.pages.length ? (
+                    <button
+                      type="button"
+                      aria-expanded="true"
+                      aria-controls={controls}
+                      aria-label={collapseText(gname)}
+                      data-toggle-name={gname}
+                      data-expand-label={expandText(gname)}
+                      data-collapse-label={collapseText(gname)}
+                      data-docs-toggle={gkey}
+                      class="flex h-8 w-full shrink-0 items-center gap-2 rounded-control px-2 text-start text-xs font-medium text-sidebar-foreground/70 outline-hidden transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring motion-reduce:transition-none"
+                    >
+                      <span class="truncate">{gname}</span>
+                      {group.badge && <span class="shrink-0 rounded-pill bg-sidebar-accent px-1 text-xs font-medium">{group.badge}</span>}
+                      <ChevronDown class="lucide ms-auto shrink-0 rotate-180 transition-transform motion-reduce:transition-none" aria-hidden="true" />
+                    </button>
+                  ) : (
+                    <Sidebar.GroupLabel>
+                      <span class="truncate">{gname}</span>
+                      {group.badge && <span class="ms-auto shrink-0 rounded-pill bg-sidebar-accent px-1 text-xs font-medium">{group.badge}</span>}
+                    </Sidebar.GroupLabel>
+                  ))}
+                <div id={controls} data-docs-panel={gname ? gkey : undefined}>
+                  <Sidebar.GroupContent>
+                    <Sidebar.Menu>
+                      {group.pages.map((link) => {
+                        const active = link.slug === currentSlug;
+                        const external = !link.slug && !!link.href;
+                        const pkey = "p:" + linkKey(link);
+                        const subId = "d-sub-" + slugify(linkKey(link));
+                        return (
+                          <Sidebar.MenuItem>
+                            <Sidebar.MenuButton
+                              href={linkHref(link)}
+                              isActive={active}
+                              aria-current={active ? "page" : undefined}
+                              target={external ? "_blank" : undefined}
+                              rel={external ? "noopener noreferrer" : undefined}
+                            >
+                              <span class="truncate">{link.title}</span>
+                              {external && (
+                                <span class="ms-auto inline-flex shrink-0 items-center gap-1">
+                                  <ArrowUpRight class="lucide" aria-hidden="true" />
+                                  <span class="sr-only">{externalText}</span>
+                                </span>
+                              )}
+                            </Sidebar.MenuButton>
+                            {link.badge && <Sidebar.MenuBadge>{link.badge}</Sidebar.MenuBadge>}
+                            {!!link.children?.length && (
+                              <>
+                                <Sidebar.MenuAction
+                                  aria-expanded="true"
+                                  aria-controls={subId}
+                                  aria-label={collapseText(link.title)}
+                                  data-toggle-name={link.title}
+                                  data-expand-label={expandText(link.title)}
+                                  data-collapse-label={collapseText(link.title)}
+                                  data-docs-toggle={pkey}
+                                >
+                                  <ChevronDown class="lucide rotate-180 transition-transform motion-reduce:transition-none" aria-hidden="true" />
+                                </Sidebar.MenuAction>
+                                <Sidebar.MenuSub id={subId} data-docs-panel={pkey}>
+                                  {link.children.map((child) => {
+                                    const childActive = child.slug === currentSlug;
+                                    const childExternal = !child.slug && !!child.href;
+                                    return (
+                                      <Sidebar.MenuSubItem>
+                                        <Sidebar.MenuSubButton
+                                          href={linkHref(child)}
+                                          isActive={childActive}
+                                          aria-current={childActive ? "page" : undefined}
+                                          target={childExternal ? "_blank" : undefined}
+                                          rel={childExternal ? "noopener noreferrer" : undefined}
+                                        >
+                                          <span class="truncate">{child.title}</span>
+                                          {childExternal && (
+                                            <span class="inline-flex shrink-0 items-center">
+                                              <ArrowUpRight class="lucide" aria-hidden="true" />
+                                              <span class="sr-only">{externalText}</span>
+                                            </span>
+                                          )}
+                                          {child.badge && (
+                                            <span class="ms-auto shrink-0 rounded-pill bg-sidebar-accent px-1 text-xs font-medium">{child.badge}</span>
+                                          )}
+                                        </Sidebar.MenuSubButton>
+                                      </Sidebar.MenuSubItem>
+                                    );
+                                  })}
+                                </Sidebar.MenuSub>
+                              </>
+                            )}
+                          </Sidebar.MenuItem>
+                        );
+                      })}
+                    </Sidebar.Menu>
+                  </Sidebar.GroupContent>
+                </div>
+              </Sidebar.Group>
+            );
+          })
+        }
+        </div>
+      </Sidebar.Sidebar>
+    </div>
+    <dialog
+      id="docs-sidebar-mobile"
+      aria-label={labelText}
+      style="--sidebar-width: 18rem"
+      class="fixed inset-y-0 start-0 m-0 h-full w-72 max-w-[85vw] border-e bg-sidebar p-0 text-sidebar-foreground backdrop:bg-background/50 md:hidden"
+    >
+      <div class="flex h-full flex-col">
+        <div class="flex items-center justify-end p-2">
+          <form method="dialog">
+            <button type="submit" aria-label={closeText} class="inline-flex size-8 items-center justify-center rounded-control outline-none transition-colors hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-sidebar-ring">
+              <X class="lucide" aria-hidden="true" />
+            </button>
+          </form>
+        </div>
+        <Sidebar.Sidebar collapsible="none" class="min-h-0 flex-1">
+          <div class="no-scrollbar flex min-h-0 flex-1 flex-col gap-2 overflow-auto group-data-[collapsible=icon]:overflow-hidden">
+          {
+          menu.map((group) => {
+            const gname = group.group;
+            const gkey = "g:" + (gname ?? slugify(group.pages[0]?.title ?? "root"));
+            const controls = "m-group-" + slugify(gname ?? group.pages[0]?.title ?? "root");
+            return (
+              <Sidebar.Group>
+                {!!gname &&
+                  (group.pages.length ? (
+                    <button
+                      type="button"
+                      aria-expanded="true"
+                      aria-controls={controls}
+                      aria-label={collapseText(gname)}
+                      data-toggle-name={gname}
+                      data-expand-label={expandText(gname)}
+                      data-collapse-label={collapseText(gname)}
+                      data-docs-toggle={gkey}
+                      class="flex h-8 w-full shrink-0 items-center gap-2 rounded-control px-2 text-start text-xs font-medium text-sidebar-foreground/70 outline-hidden transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring motion-reduce:transition-none"
+                    >
+                      <span class="truncate">{gname}</span>
+                      {group.badge && <span class="shrink-0 rounded-pill bg-sidebar-accent px-1 text-xs font-medium">{group.badge}</span>}
+                      <ChevronDown class="lucide ms-auto shrink-0 rotate-180 transition-transform motion-reduce:transition-none" aria-hidden="true" />
+                    </button>
+                  ) : (
+                    <Sidebar.GroupLabel>
+                      <span class="truncate">{gname}</span>
+                      {group.badge && <span class="ms-auto shrink-0 rounded-pill bg-sidebar-accent px-1 text-xs font-medium">{group.badge}</span>}
+                    </Sidebar.GroupLabel>
+                  ))}
+                <div id={controls} data-docs-panel={gname ? gkey : undefined}>
+                  <Sidebar.GroupContent>
+                    <Sidebar.Menu>
+                      {group.pages.map((link) => {
+                        const active = link.slug === currentSlug;
+                        const external = !link.slug && !!link.href;
+                        const pkey = "p:" + linkKey(link);
+                        const subId = "m-sub-" + slugify(linkKey(link));
+                        return (
+                          <Sidebar.MenuItem>
+                            <Sidebar.MenuButton
+                              href={linkHref(link)}
+                              isActive={active}
+                              aria-current={active ? "page" : undefined}
+                              target={external ? "_blank" : undefined}
+                              rel={external ? "noopener noreferrer" : undefined}
+                            >
+                              <span class="truncate">{link.title}</span>
+                              {external && (
+                                <span class="ms-auto inline-flex shrink-0 items-center gap-1">
+                                  <ArrowUpRight class="lucide" aria-hidden="true" />
+                                  <span class="sr-only">{externalText}</span>
+                                </span>
+                              )}
+                            </Sidebar.MenuButton>
+                            {link.badge && <Sidebar.MenuBadge>{link.badge}</Sidebar.MenuBadge>}
+                            {!!link.children?.length && (
+                              <>
+                                <Sidebar.MenuAction
+                                  aria-expanded="true"
+                                  aria-controls={subId}
+                                  aria-label={collapseText(link.title)}
+                                  data-toggle-name={link.title}
+                                  data-expand-label={expandText(link.title)}
+                                  data-collapse-label={collapseText(link.title)}
+                                  data-docs-toggle={pkey}
+                                >
+                                  <ChevronDown class="lucide rotate-180 transition-transform motion-reduce:transition-none" aria-hidden="true" />
+                                </Sidebar.MenuAction>
+                                <Sidebar.MenuSub id={subId} data-docs-panel={pkey}>
+                                  {link.children.map((child) => {
+                                    const childActive = child.slug === currentSlug;
+                                    const childExternal = !child.slug && !!child.href;
+                                    return (
+                                      <Sidebar.MenuSubItem>
+                                        <Sidebar.MenuSubButton
+                                          href={linkHref(child)}
+                                          isActive={childActive}
+                                          aria-current={childActive ? "page" : undefined}
+                                          target={childExternal ? "_blank" : undefined}
+                                          rel={childExternal ? "noopener noreferrer" : undefined}
+                                        >
+                                          <span class="truncate">{child.title}</span>
+                                          {childExternal && (
+                                            <span class="inline-flex shrink-0 items-center">
+                                              <ArrowUpRight class="lucide" aria-hidden="true" />
+                                              <span class="sr-only">{externalText}</span>
+                                            </span>
+                                          )}
+                                          {child.badge && (
+                                            <span class="ms-auto shrink-0 rounded-pill bg-sidebar-accent px-1 text-xs font-medium">{child.badge}</span>
+                                          )}
+                                        </Sidebar.MenuSubButton>
+                                      </Sidebar.MenuSubItem>
+                                    );
+                                  })}
+                                </Sidebar.MenuSub>
+                              </>
+                            )}
+                          </Sidebar.MenuItem>
+                        );
+                      })}
+                    </Sidebar.Menu>
+                  </Sidebar.GroupContent>
+                </div>
+              </Sidebar.Group>
+            );
+          })
+        }
+          </div>
+        </Sidebar.Sidebar>
+      </div>
+    </dialog>
+  </nav>
+</Sidebar.Root>
+
+<script>
+  import { mountEach } from "@hmziqrs/brand-core/page";
+
+  const expandLabel = (el: HTMLElement, open: boolean) => {
+    const name = el.dataset.toggleName ?? "";
+    const expand = el.dataset.expandLabel ?? "";
+    const collapse = el.dataset.collapseLabel ?? "";
+    if (name) el.setAttribute("aria-label", (open ? collapse : expand).replace("{name}", () => name));
+    const icon = el.querySelector("svg");
+    if (icon) icon.classList.toggle("rotate-180", open);
+  };
+
+  mountEach<HTMLElement>("[data-slot='docs-sidebar']", (root) => {
+    const storageKey = root.dataset.storageKey ?? "brand:docs-groups:docs";
+    let saved: Record<string, boolean> = {};
+    try {
+      saved = { ...JSON.parse(localStorage.getItem(storageKey) ?? "{}") };
+    } catch {}
+    let forced: string[] = [];
+    try {
+      forced = JSON.parse(root.dataset.forced ?? "[]");
+    } catch {}
+    for (const key of forced) saved[key] = true;
+
+    const apply = (key: string, open: boolean) => {
+      for (const panel of root.querySelectorAll<HTMLElement>("[data-docs-panel]")) {
+        if (panel.dataset.docsPanel !== key) continue;
+        panel.hidden = !open;
+      }
+      for (const toggle of root.querySelectorAll<HTMLElement>("[data-docs-toggle]")) {
+        if (toggle.dataset.docsToggle !== key) continue;
+        toggle.setAttribute("aria-expanded", String(open));
+        expandLabel(toggle, open);
+      }
+    };
+    const save = () => {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(saved));
+      } catch {}
+    };
+
+    for (const panel of root.querySelectorAll<HTMLElement>("[data-docs-panel]")) {
+      const key = panel.dataset.docsPanel ?? "";
+      apply(key, saved[key] ?? true);
+    }
+    if (forced.length) save();
+
+    const onClick = (event: Event) => {
+      const toggle = (event.target as Element | null)?.closest<HTMLElement>("[data-docs-toggle]");
+      if (toggle && root.contains(toggle)) {
+        const key = toggle.dataset.docsToggle ?? "";
+        const next = !(saved[key] ?? true);
+        saved[key] = next;
+        apply(key, next);
+        save();
+        return;
+      }
+      const dialog = root.querySelector<HTMLDialogElement>("#docs-sidebar-mobile");
+      if (dialog?.open && (event.target as Element | null)?.closest("a")) dialog.close();
+    };
+    root.addEventListener("click", onClick);
+
+    const dialog = root.querySelector<HTMLDialogElement>("#docs-sidebar-mobile");
+    const onDialogClick = (event: Event) => {
+      if (event.target === dialog) dialog?.close();
+    };
+    dialog?.addEventListener("click", onDialogClick);
+
+    const actives = [...root.querySelectorAll<HTMLElement>('[aria-current="page"]')];
+    const active = actives.find((el) => el.offsetParent !== null) ?? actives[0];
+    active?.scrollIntoView({
+      block: "nearest",
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
+
+    return () => {
+      root.removeEventListener("click", onClick);
+      dialog?.removeEventListener("click", onDialogClick);
+    };
+  });
+</script>

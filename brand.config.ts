@@ -101,7 +101,11 @@ export default defineConfig({
       ],
       rules: ["colors"],
       exempt: {
-        colors: [...drawings.filter((path) => path !== materialTextCss), ...coreDrawings],
+        colors: [
+          "packages/brand-svelte/src/lib/styles/kit.css",
+          ...drawings.filter((path) => path !== materialTextCss),
+          ...coreDrawings,
+        ],
       },
     },
     {

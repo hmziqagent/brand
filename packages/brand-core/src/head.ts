@@ -11,7 +11,7 @@ export interface HeadImage {
   type?: string;
 }
 
-export type HeadFeedKind = "rss" | "atom" | "json";
+export type HeadFeedKind = "rss" | "atom" | "json" | "markdown" | "text";
 export interface HeadFeed {
   href: string;
   kind: HeadFeedKind;
@@ -40,6 +40,8 @@ export interface HeadPage {
   locale?: string;
   twitter?: HeadTwitter | false;
   feeds?: readonly HeadFeed[] | false;
+  twins?: { md?: string; txt?: string } | false;
+  sitemap?: boolean;
   structuredData?: object | readonly object[];
 }
 
@@ -50,6 +52,7 @@ export interface HeadSite {
   twitter?: HeadTwitter;
   og?: { image?: HeadImage; xImage?: HeadImage };
   feeds?: readonly HeadFeed[];
+  sitemap?: string | false;
 }
 
 export interface HeadContext {
@@ -73,6 +76,8 @@ const feedTypes: Record<HeadFeedKind, string> = {
   rss: "application/rss+xml",
   atom: "application/atom+xml",
   json: "application/feed+json",
+  markdown: "text/markdown",
+  text: "text/plain",
 };
 
 export function themeColors(themeCss: string): { dark: string; light: string } {
@@ -110,11 +115,11 @@ export function imageType(src: string): string | undefined {
 }
 
 export function feedList(
-  feeds: { rss?: string; atom?: string; json?: string; title?: string } | undefined,
+  feeds: { rss?: string; atom?: string; json?: string; markdown?: string; text?: string; title?: string } | undefined,
 ): HeadFeed[] {
   if (!feeds) return [];
   const out: HeadFeed[] = [];
-  for (const kind of ["rss", "atom", "json"] as const) {
+  for (const kind of ["rss", "atom", "json", "markdown", "text"] as const) {
     const href = feeds[kind];
     if (href) out.push({ href, kind, ...(feeds.title ? { title: feeds.title } : {}) });
   }
@@ -181,6 +186,23 @@ function feedLinks(page: HeadPage, site: HeadSite, fromPage: Absolute, fromSite:
   if (page.feeds === false) return [];
   if (page.feeds) return page.feeds.map((feed) => ({ ...feed, href: fromPage(feed.href) }));
   return (site.feeds ?? []).map((feed) => ({ ...feed, href: fromSite(feed.href) }));
+}
+
+function twinLinks(page: HeadPage, fromPage: Absolute): HeadTag[] {
+  if (!page.twins) return [];
+  const out: HeadTag[] = [];
+  if (page.twins.md)
+    out.push({ tag: "link", attrs: { rel: "alternate", type: "text/markdown", href: fromPage(page.twins.md) } });
+  if (page.twins.txt)
+    out.push({ tag: "link", attrs: { rel: "alternate", type: "text/plain", href: fromPage(page.twins.txt) } });
+  return out;
+}
+
+function sitemapHref(page: HeadPage, site: HeadSite, fromSite: Absolute): string | undefined {
+  if (page.sitemap === false) return undefined;
+  if (site.sitemap === false && page.sitemap !== true) return undefined;
+  const raw = typeof site.sitemap === "string" ? site.sitemap : page.sitemap === true ? "/sitemap.xml" : undefined;
+  return raw ? fromSite(raw) : undefined;
 }
 
 const pick = <T>(value: T | null | undefined, fallback: T): T => value ?? fallback;
@@ -279,6 +301,11 @@ export function headTags(page: HeadPage, site: HeadSite, ctx: HeadContext): Head
   for (const feed of feedLinks(page, site, fromPage, fromSite)) {
     link({ rel: "alternate", type: feedTypes[feed.kind], title: pick(feed.title, site.name), href: feed.href });
   }
+
+  for (const twin of twinLinks(page, fromPage)) link(twin.attrs);
+
+  const sitemap = sitemapHref(page, site, fromSite);
+  if (sitemap) link({ rel: "sitemap", type: "application/xml", href: sitemap });
 
   return { title: page.title, tags, jsonLd: structured(page).map((item) => serializeJsonLd(item)) };
 }

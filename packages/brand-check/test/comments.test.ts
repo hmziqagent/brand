@@ -359,6 +359,16 @@ describe("comments rule", () => {
     expect(comments("a.astro", astro, { bin: false })).toEqual([]);
   });
 
+  test("allows the exact @vite-ignore pragma and flags suffixed forms", () => {
+    const source = [
+      "const a = import(/* @vite-ignore */ url)",
+      "const b = import(/* @vite-ignore because reasons */ url)",
+      "// @vite-ignore",
+    ].join("\n");
+
+    expect(comments("a.ts", source, { bin: false }).map((finding) => finding.line)).toEqual([2, 3]);
+  });
+
   test("allows triple-slash reference directives", () => {
     const source = ['/// <reference types="bun" />', '/// <reference path="./env.d.ts" />', "// plain note"].join("\n");
 

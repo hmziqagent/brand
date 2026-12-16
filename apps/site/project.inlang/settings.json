@@ -15,6 +15,7 @@
       "./node_modules/@hmziqrs/brand-core/messages/live/{locale}.json",
       "./node_modules/@hmziqrs/brand-core/messages/cv/{locale}.json",
       "./node_modules/@hmziqrs/brand-core/messages/pricing/{locale}.json",
+      "./node_modules/@hmziqrs/brand-core/messages/pages/{locale}.json",
       "./messages/brand/{locale}.json",
       "./messages/{locale}.json"
     ]

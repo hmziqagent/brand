@@ -1,0 +1,42 @@
+---
+import Site from "../../layouts/Site.astro";
+import Container from "#brand/blocks/site/container.astro";
+import PageIntro from "#brand/blocks/site/page-intro.astro";
+import { blogItems } from "../../lib/site-index";
+import siteConfig from "../../site";
+import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
+import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
+import { brandkit_pages_head_title } from "$paraglide/messages/brandkit_pages_head_title.js";
+
+const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
+const go = (href: string) => localizedPath(href, locale, { locales, baseLocale, basePath: siteConfig.basePath });
+const posts = await blogItems(locale, (slug) => go("/blog/" + slug + "/"));
+const counts = new Map<string, number>();
+for (const post of posts) {
+  if (post.topic) counts.set(post.topic, (counts.get(post.topic) ?? 0) + 1);
+}
+const categories = [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0], locale));
+const heading = locale === "ar" ? "التصنيفات" : "Categories";
+---
+
+<Site head={{ title: brandkit_pages_head_title({ page: heading, siteName: siteConfig.name }), description: siteConfig.description }}>
+  <section class="pt-16 pb-32 md:pt-24">
+    <Container size="wide">
+      <PageIntro title={heading} />
+    </Container>
+    <Container size="wide" class="mt-12">
+      <ul class="flex flex-col border-t">
+        {
+          categories.map(([label, count]) => (
+            <li>
+              <a href={go("/category/" + encodeURIComponent(label) + "/")} class="group flex items-baseline justify-between gap-4 border-b py-4 text-base">
+                <span class="font-medium decoration-brand-ink decoration-1 underline-offset-4 group-hover:underline">{label}</span>
+                <span class="text-sm text-muted-foreground">{count}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </Container>
+  </section>
+</Site>

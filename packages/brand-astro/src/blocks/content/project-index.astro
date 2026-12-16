@@ -1,0 +1,68 @@
+---
+import type { ProjectIndexProps } from "@hmziqrs/brand-core/props";
+import { cn } from "#brand/brand-utils.ts";
+import type { Root } from "#brand/types.ts";
+import { brandkit_common_all } from "$paraglide/messages/brandkit_common_all.js";
+import { brandkit_kit_project_no_projects } from "$paraglide/messages/brandkit_kit_project_no_projects.js";
+import { brandkit_kit_project_topics_label } from "$paraglide/messages/brandkit_kit_project_topics_label.js";
+import EmptyNote from "#brand/blocks/site/empty-note.astro";
+import SectionHead from "#brand/blocks/sections/section-head.astro";
+import ProjectCard from "#brand/components/project-card.astro";
+
+type Props = Root<"div", ProjectIndexProps>;
+
+const { title, accent, lede, projects, topics: topicsProp, value, href, labels, class: className, ...rest } = Astro.props;
+const topicsLabel = labels?.topicsLabel ?? brandkit_kit_project_topics_label();
+const noProjects = labels?.noProjects ?? brandkit_kit_project_no_projects();
+const all = brandkit_common_all();
+const topics = topicsProp ?? [...new Set(projects.flatMap((p) => p.topics ?? []))];
+const selected = value && topics.includes(value) ? value : all;
+const chip = "inline-flex h-8 items-center justify-center rounded-pill px-3 text-sm font-medium text-muted-foreground ring-1 ring-foreground/15 transition-colors outline-none hover:bg-foreground/5 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-primary/10 aria-pressed:text-brand-ink aria-pressed:ring-primary/60";
+const visible = (p: (typeof projects)[number]) => selected === all || (p.topics?.includes(selected) ?? false);
+const shown = projects.filter(visible);
+---
+
+<div {...rest} data-slot="project-index" data-value={selected} data-all={all} class={cn("flex min-w-0 flex-col gap-8", className)}>
+  <SectionHead title={title} accent={accent} lede={lede} layout="stack" />
+  {
+    topics.length > 0 && (
+      <div role="group" aria-label={topicsLabel} class="flex flex-wrap gap-2">
+        <button type="button" data-topic-filter={all} aria-pressed={selected === all ? "true" : "false"} class={chip}>{all}</button>
+        {topics.map((topic) => (
+          <button type="button" data-topic-filter={topic} aria-pressed={selected === topic ? "true" : "false"} class={chip}>{topic}</button>
+        ))}
+      </div>
+    )
+  }
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {projects.map((p) => (
+      <ProjectCard project={p} href={href?.(p)} data-topics={(p.topics ?? []).join(" ")} hidden={!visible(p) || undefined} />
+    ))}
+  </div>
+  <EmptyNote data-empty hidden={shown.length > 0 || undefined}>{noProjects}</EmptyNote>
+</div>
+
+<script>
+  function set(root: HTMLElement, value: string) {
+    root.dataset.value = value;
+    for (const b of root.querySelectorAll<HTMLElement>("[data-topic-filter]")) {
+      b.setAttribute("aria-pressed", String(b.dataset.topicFilter === value));
+    }
+    let shown = 0;
+    for (const card of root.querySelectorAll<HTMLElement>("[data-slot='project-card']")) {
+      const on = value === root.dataset.all || (card.dataset.topics ?? "").split(" ").includes(value);
+      card.toggleAttribute("hidden", !on);
+      if (on) shown += 1;
+    }
+    root.querySelector<HTMLElement>("[data-empty]")?.toggleAttribute("hidden", shown > 0);
+  }
+
+  document.addEventListener("click", (event) => {
+    const button = (event.target as Element | null)?.closest<HTMLElement>("[data-slot='project-index'] [data-topic-filter]");
+    const root = button?.closest<HTMLElement>("[data-slot='project-index']");
+    if (!button || !root) return;
+    const value = root.dataset.value === button.dataset.topicFilter ? (root.dataset.all ?? "") : (button.dataset.topicFilter ?? "");
+    set(root, value);
+    root.dispatchEvent(new CustomEvent("topic-change", { detail: { value }, bubbles: true }));
+  });
+</script>

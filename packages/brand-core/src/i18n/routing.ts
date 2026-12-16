@@ -30,7 +30,59 @@ export type SitemapEntry = {
   path: string;
   lastmod?: string;
   locales?: readonly string[];
+  priority?: number;
+  changefreq?: string;
+  mdTwin?: boolean;
 };
+
+export type RobotsTextInput = {
+  sitemapUrl?: string;
+  sitemap?: string;
+  disallow?: string | readonly string[];
+  allow?: string | readonly string[];
+  extra?: string | readonly string[];
+};
+
+function robotList(value: string | readonly string[] | undefined): string[] {
+  if (!value) return [];
+  const list: readonly string[] = Array.isArray(value) ? (value as readonly string[]) : ([value] as string[]);
+  return list
+    .flatMap((item) => item.split(/\r?\n/))
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
+function robotExtraLines(extra: string | readonly string[] | undefined): string[] {
+  if (!extra) return [];
+  const extras: readonly string[] = Array.isArray(extra) ? (extra as readonly string[]) : ([extra] as string[]);
+  return extras.flatMap((item) => item.split(/\r?\n/)).filter((line) => line.trim() !== "");
+}
+
+export function robotsText(input: RobotsTextInput): string {
+  const lines = ["User-agent: *"];
+  const allow = robotList(input.allow);
+  if (allow.length > 0) lines.push(...allow.map((value) => `Allow: ${value}`));
+  else lines.push("Allow: /");
+  lines.push(...robotList(input.disallow).map((value) => `Disallow: ${value}`));
+  lines.push(...robotExtraLines(input.extra));
+  const sitemapUrl = input.sitemapUrl ?? input.sitemap;
+  if (sitemapUrl) lines.push(`Sitemap: ${sitemapUrl}`);
+  return `${lines.join("\n")}\n`;
+}
+
+function markdownTwinHref(href: string): string {
+  try {
+    const url = new URL(href);
+    const clean = url.pathname.replace(/\/+$/, "");
+    url.pathname =
+      clean === "" ? "/index.md" : /\.[a-z\d]+$/i.test(clean) ? clean.replace(/\.[a-z\d]+$/i, ".md") : `${clean}.md`;
+    url.search = "";
+    url.hash = "";
+    return url.href;
+  } catch {
+    return href;
+  }
+}
 
 const SUFFIX = /[?#]/;
 
@@ -131,8 +183,16 @@ export function localizedSitemap(
             `    <xhtml:link rel="alternate" hreflang="${alternate.hreflang}" href="${escapeXml(alternate.href)}" />`,
         ),
         `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(group.xDefault)}" />`,
+        ...(entry.mdTwin
+          ? group.alternates.map(
+              (alternate) =>
+                `    <xhtml:link rel="alternate" type="text/markdown" hreflang="${alternate.hreflang}" href="${escapeXml(markdownTwinHref(alternate.href))}" />`,
+            )
+          : []),
       ];
       if (entry.lastmod) lines.push(`    <lastmod>${escapeXml(entry.lastmod)}</lastmod>`);
+      if (entry.changefreq) lines.push(`    <changefreq>${escapeXml(entry.changefreq)}</changefreq>`);
+      if (entry.priority !== undefined) lines.push(`    <priority>${escapeXml(String(entry.priority))}</priority>`);
       lines.push("  </url>");
       return lines.join("\n");
     });

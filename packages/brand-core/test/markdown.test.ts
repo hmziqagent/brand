@@ -7,9 +7,13 @@ import remarkGfm from "remark-gfm";
 import remarkRehype from "remark-rehype";
 import rehypeStringify from "rehype-stringify";
 import { callout } from "../src/markdown/callout";
-import { codeMeta } from "../src/markdown/code-meta";
-import { headingAnchor } from "../src/markdown/heading-anchor";
+import { codeMeta, parseFenceMeta } from "../src/markdown/code-meta";
+import { assignHeadingIds, headingAnchor } from "../src/markdown/heading-anchor";
 import { table } from "../src/markdown/table";
+import { figure } from "../src/markdown/figure";
+import { createMarkdownProcessor } from "../src/markdown/processor";
+import { parseMarkdown, headingsFromHast } from "../src/markdown/extract";
+import { canonicalLang, brandLangs } from "../src/markdown/langs";
 import { el, text } from "../src/markdown/hast";
 import type { Root } from "hast";
 
@@ -24,6 +28,7 @@ const render = (source: string) =>
     .use(callout)
     .use(codeMeta)
     .use(table)
+    .use(figure)
     .use(rehypeStringify)
     .process(source)
     .then(String);
@@ -33,13 +38,19 @@ beforeAll(async () => {
 });
 
 describe("headingAnchor", () => {
-  it("anchors h2 and h3 with the slug of their text", () => {
-    expect(sample).toContain('<h2 id="framework">Framework</h2>');
-    expect(sample).toContain('<h3 id="why-not-the-others">Why not the others</h3>');
+  it("anchors h2 and h3 with the slug of their text and a permalink", () => {
+    expect(sample).toContain(
+      '<h2 id="framework">Framework<a class="heading-anchor" href="#framework"><span class="sr-only"></span>#</a></h2>',
+    );
+    expect(sample).toContain(
+      '<h3 id="why-not-the-others">Why not the others<a class="heading-anchor" href="#why-not-the-others"><span class="sr-only"></span>#</a></h3>',
+    );
   });
 
   it("slugs the whole heading, inline code included", () => {
-    expect(sample).toContain('<h3 id="what-a-text-fence-is-for">What a <code>text</code> fence is for</h3>');
+    expect(sample).toContain(
+      '<h3 id="what-a-text-fence-is-for">What a <code>text</code> fence is for<a class="heading-anchor" href="#what-a-text-fence-is-for"><span class="sr-only"></span>#</a></h3>',
+    );
   });
 
   it("leaves the page's own title alone", () => {
@@ -48,10 +59,11 @@ describe("headingAnchor", () => {
   });
 
   it("numbers repeated texts the github-slugger way, so no two anchors share an id", async () => {
-    const html = await render("## Setup\nfirst\n\n## Setup\nsecond\n\n### Setup\nthird\n");
-    expect(html).toContain('<h2 id="setup">Setup</h2>');
-    expect(html).toContain('<h2 id="setup-1">Setup</h2>');
-    expect(html).toContain('<h3 id="setup-2">Setup</h3>');
+    const html = await render("## Setup\nfirst\n\n## Setup\nsecond\n\n### Setup\nthird\n\n#### Setup\nfourth\n");
+    expect(html).toContain('<h2 id="setup">Setup<a class="heading-anchor" href="#setup">');
+    expect(html).toContain('<h2 id="setup-1">Setup<a class="heading-anchor" href="#setup-1">');
+    expect(html).toContain('<h3 id="setup-2">Setup<a class="heading-anchor" href="#setup-2">');
+    expect(html).toContain('<h4 id="setup-3">Setup<a class="heading-anchor" href="#setup-3">');
   });
 });
 
@@ -102,22 +114,70 @@ describe("callout", () => {
 });
 
 describe("codeMeta", () => {
-  it("renders a titled fence as the CodeBlock: the label bar, then highlighted tokens", () => {
+  it("renders a titled fence as the CodeBlock: the label bar with a copy button, then highlighted lines", () => {
     expect(sample).toContain(
-      '<div data-slot="code-block" class="relative overflow-hidden rounded-card border"><div class="flex h-10 items-center justify-between gap-4 border-b pe-2 ps-4"><span class="text-xs text-muted-foreground">Deploy the blog</span></div><pre tabindex="0" class="overflow-x-auto px-4 py-4 font-mono outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset text-code text-(--code-foreground)"><code><span style="color:var(--code-token-function)">bun</span><span style="color:var(--code-foreground)"> </span><span style="color:var(--code-token-string)">run</span><span style="color:var(--code-foreground)"> </span><span style="color:var(--code-token-string)">deploy</span></code></pre></div>',
+      '<span class="text-xs text-muted-foreground">Deploy the blog</span><button type="button" data-slot="copy-button" aria-label="Copy code" data-copy-text="bun run deploy" class="shrink-0"><svg',
+    );
+    expect(sample).toContain(
+      '<span class="code-line" data-line="1"><span style="color:var(--code-token-function)">bun</span><span style="color:var(--code-foreground)"> </span><span style="color:var(--code-token-string)">run</span><span style="color:var(--code-foreground)"> </span><span style="color:var(--code-token-string)">deploy</span></span></code></pre></div>',
     );
   });
 
-  it("renders an untitled fence without the bar, colors from the --code-* tokens", () => {
+  it("renders an untitled fence with an empty-label bar, per-line spans and --code-* colors", () => {
+    expect(sample).toContain('<span></span><button type="button" data-slot="copy-button" aria-label="Copy code"');
     expect(sample).toContain(
-      '<div data-slot="code-block" class="relative overflow-hidden rounded-card border"><pre tabindex="0" class="overflow-x-auto px-4 py-4 font-mono outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset text-code text-(--code-foreground)"><code><span style="color:var(--code-token-keyword)">fn</span><span style="color:var(--code-foreground)"> </span><span style="color:var(--code-token-function)">main</span><span style="color:var(--code-foreground)">() {</span>\n<span style="color:var(--code-foreground)">    #[cfg(debug_assertions)]</span>\n<span style="color:var(--code-foreground)">    </span><span style="color:var(--code-token-function)">println!</span><span style="color:var(--code-foreground)">(</span><span style="color:var(--code-token-string-expression)">"hello from the lab"</span><span style="color:var(--code-foreground)">);</span>\n<span style="color:var(--code-foreground)">}</span></code></pre></div>',
+      '<span class="code-line" data-line="1"><span style="color:var(--code-token-keyword)">fn</span><span style="color:var(--code-foreground)"> </span><span style="color:var(--code-token-function)">main</span><span style="color:var(--code-foreground)">() {</span></span>',
+    );
+    expect(sample).toContain(
+      '<span class="code-line" data-line="4"><span style="color:var(--code-foreground)">}</span></span></code></pre></div>',
     );
   });
 
   it("renders a text fence as unhighlighted lines", () => {
     expect(sample).toContain(
-      '<div data-slot="code-block" class="relative overflow-hidden rounded-card border"><pre tabindex="0" class="overflow-x-auto px-4 py-4 font-mono outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset text-code text-(--code-foreground)"><code><span>hello from the lab</span></code></pre></div>',
+      '<span class="code-line" data-line="1"><span>hello from the lab</span></span></code></pre></div>',
     );
+  });
+
+  it("marks highlighted source lines from the fence meta", async () => {
+    const html = await render("```ts {1,3}\nconst a = 1;\nconst b = 2;\nconst c = 3;\n```\n");
+    expect(html).toContain('<span class="code-line" data-line="1" data-highlighted="true">');
+    expect(html).toContain('<span class="code-line" data-line="2">');
+    expect(html).toContain('<span class="code-line" data-line="3" data-highlighted="true">');
+  });
+
+  it("marks added and removed lines in a diff fence", async () => {
+    const html = await render("```diff\n+added\n-removed\n context\n```\n");
+    expect(html).toContain('<span class="code-line" data-line="1" data-diff="add">');
+    expect(html).toContain('<span class="code-line" data-line="2" data-diff="remove">');
+    expect(html).toContain('<span class="code-line" data-line="3">');
+  });
+
+  it("falls back to plain lines for an unknown language and canonicalizes aliases", async () => {
+    const html = await render("```watlang\nplain here\n```\n\n```sh\necho hi\n```\n");
+    expect(html).toContain('<span class="code-line" data-line="1"><span>plain here</span></span>');
+    expect(html).toContain('<span class="code-line" data-line="1"><span style="color:');
+  });
+
+  it("parses fence meta titles and line ranges", () => {
+    expect(parseFenceMeta('title="Deploy the blog" {1,3}')).toEqual({
+      title: "Deploy the blog",
+      highlight: [1, 3],
+      ranges: [
+        [1, 1],
+        [3, 3],
+      ],
+    });
+    expect(parseFenceMeta("{2-4} title='X y'")).toEqual({ title: "X y", highlight: [2, 3, 4], ranges: [[2, 4]] });
+    expect(parseFenceMeta(undefined)).toEqual({ highlight: [], ranges: [] });
+    expect(parseFenceMeta("title=plain {3-1, 2}")).toEqual({
+      title: "plain",
+      highlight: [2, 3],
+      ranges: [
+        [3, 3],
+        [2, 2],
+      ],
+    });
   });
 });
 
@@ -199,12 +259,12 @@ describe("table", () => {
 });
 
 describe("the rows that need no plugin", () => {
-  it("renders text, links and images for the Prose to dress", () => {
+  it("renders text and links for the Prose to dress, and a lone image as a figure", () => {
     expect(sample).toContain(
       '<p>A link to <a href="https://blog.hmziq.rs">the lab</a> and an image for the cover:</p>',
     );
     expect(sample).toContain(
-      '<p><img src="/covers/desk-at-night.png" alt="Monochrome line art of a desk at night"></p>',
+      '<figure data-slot="prose-figure"><img src="/covers/desk-at-night.png" alt="Monochrome line art of a desk at night" loading="lazy" decoding="async"></figure>',
     );
   });
 
@@ -218,5 +278,122 @@ describe("the rows that need no plugin", () => {
   it("leaves no marker or fence language behind", () => {
     expect(sample).not.toContain("[!");
     expect(sample).not.toContain("language-");
+  });
+});
+describe("assignHeadingIds", () => {
+  it("dedups repeated texts the github-slugger way", () => {
+    expect(assignHeadingIds(["Setup", "Setup", "Other", "Setup"])).toEqual(["setup", "setup-1", "other", "setup-2"]);
+  });
+
+  it("leaves empty texts without an id", () => {
+    expect(assignHeadingIds(["", "  "] as string[])).toEqual(["", ""]);
+    expect(assignHeadingIds(["Café"])).toEqual(["cafe"]);
+  });
+});
+
+describe("canonicalLang", () => {
+  it("maps the known aliases and keeps canonical names", () => {
+    expect(canonicalLang("sh")).toBe("bash");
+    expect(canonicalLang("shell")).toBe("bash");
+    expect(canonicalLang("zsh")).toBe("bash");
+    expect(canonicalLang("yml")).toBe("yaml");
+    expect(canonicalLang("md")).toBe("markdown");
+    expect(canonicalLang("ts")).toBe("typescript");
+    expect(canonicalLang("js")).toBe("javascript");
+    expect(canonicalLang("py")).toBe("python");
+    expect(canonicalLang("rs")).toBe("rust");
+    expect(canonicalLang("bat")).toBe("batch");
+    expect(canonicalLang("cmd")).toBe("batch");
+    expect(canonicalLang("ps1")).toBe("powershell");
+    expect(canonicalLang("txt")).toBe("plaintext");
+    expect(canonicalLang("text")).toBe("plaintext");
+    expect(canonicalLang("")).toBe("plaintext");
+    expect(canonicalLang("BASH")).toBe("bash");
+    expect(canonicalLang("svelte")).toBe("svelte");
+  });
+
+  it("ships the brand grammars", () => {
+    expect(brandLangs.length).toBeGreaterThanOrEqual(25);
+  });
+});
+
+describe("createMarkdownProcessor", () => {
+  const renderBrand = (source: string, options?: Parameters<typeof createMarkdownProcessor>[0]) =>
+    createMarkdownProcessor(options).use(rehypeStringify, { allowDangerousHtml: true }).process(source).then(String);
+
+  it("sanitizes raw html out of the input", async () => {
+    const html = await renderBrand("Before.\n\n<script>alert(1)</script>\n\nAfter <b>bold</b> text.\n");
+    expect(html).not.toContain("<script>");
+    expect(html).not.toContain("alert(1)");
+    expect(html).toContain("After bold text.");
+  });
+
+  it("escapes braces in text to entities", async () => {
+    const html = await renderBrand("Some {braces} here.\n");
+    expect(html).toContain("Some &#123;braces&#125; here.");
+    expect(html).not.toContain("{braces}");
+  });
+
+  it("renders directives as alerts, steps and plain containers", async () => {
+    const html = await renderBrand(
+      ":::note[Custom note]\nBody **bold**.\n:::\n\n:::warning\nCareful now.\n:::\n\n:::steps\n- first step\n- second step\n:::\n\n:::customthing\nKeep me.\n:::\n",
+    );
+    expect(html).toContain('data-slot="alert"');
+    expect(html).toContain(">Custom note</div>");
+    expect(html).toContain(">Warning</div>");
+    expect(html).toContain('<ol data-slot="steps"><li>first step</li><li>second step</li></ol>');
+    expect(html).toContain('<div data-directive="customthing"><p>Keep me.</p></div>');
+  });
+
+  it("does not let a directive label leak into an alert body twice", async () => {
+    const html = await renderBrand(":::tip[Only here]\nThe body.\n:::\n");
+    expect((html.match(/Only here/g) ?? []).length).toBe(1);
+    expect(html).toContain("<p>The body.</p>");
+  });
+
+  it("turns an image title into a figcaption and lazy-loads lone images", async () => {
+    const html = await renderBrand('![Alt text](/cover.png "A caption")\n\nText with ![inline](/small.png) image.\n');
+    expect(html).toContain(
+      '<figure data-slot="prose-figure"><img src="/cover.png" alt="Alt text" loading="lazy" decoding="async"><figcaption>A caption</figcaption></figure>',
+    );
+    expect(html).toContain('<p>Text with <img src="/small.png" alt="inline"> image.</p>');
+  });
+
+  it("uses the copy and heading labels from its options", async () => {
+    const html = await renderBrand('## Part\n\n```bash title="Run"\necho hi\n```\n', {
+      copyLabel: "Copy snippet",
+      headingLabel: "Section link",
+    });
+    expect(html).toContain('aria-label="Copy snippet"');
+    expect(html).toContain('<span class="sr-only">Section link</span>#</a>');
+  });
+});
+
+describe("parseMarkdown", () => {
+  it("strips frontmatter and extracts headings, excerpt, words and minutes", async () => {
+    const parsed = await parseMarkdown(
+      '---\ntitle: Hidden\n---\n# Hello\n\n## Part one\n\nSome words here {with} braces.\n\n```bash title="Run first"\nsecret fence words\n```\n\n## Part one\n\nMore prose follows.\n',
+    );
+    expect(parsed.headings).toEqual([
+      { depth: 2, id: "part-one", slug: "part-one", text: "Part one" },
+      { depth: 2, id: "part-one-1", slug: "part-one-1", text: "Part one" },
+    ]);
+    expect(parsed.excerpt).not.toContain("Hidden");
+    expect(parsed.excerpt).not.toContain("secret");
+    expect(parsed.words).toBe(13);
+    expect(parsed.minutes).toBe(1);
+    expect(parsed.hast.type).toBe("root");
+  });
+
+  it("keeps headingsFromHast to the requested depths", async () => {
+    const parsed = await parseMarkdown("# Top\n\n## Second\n\n### Third\n\n#### Fourth\n");
+    expect(headingsFromHast(parsed.hast).map((h) => h.depth)).toEqual([2, 3]);
+    expect(headingsFromHast(parsed.hast, [2, 3, 4]).map((h) => h.id)).toEqual(["second", "third", "fourth"]);
+  });
+
+  it("caps the excerpt at 160 characters", async () => {
+    const parsed = await parseMarkdown(`${"word ".repeat(80)}\n`);
+    expect(parsed.excerpt.length).toBeLessThanOrEqual(160);
+    expect(parsed.excerpt.endsWith("\u2026")).toBe(true);
   });
 });

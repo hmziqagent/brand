@@ -205,6 +205,7 @@ function skippable(spec: string): boolean {
     spec.startsWith("astro:") ||
     spec.startsWith("astro/") ||
     spec.startsWith("virtual:") ||
+    spec.startsWith("$app/") ||
     spec.startsWith("$paraglide/")
   );
 }

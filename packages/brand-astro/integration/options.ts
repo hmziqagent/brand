@@ -33,6 +33,18 @@ export const optionsSchema = z
     icons: z.boolean().default(true),
     check: z.union([z.literal(false), z.enum(["warn", "error"])]).default("warn"),
     extensions: z.array(extension).default([]),
+    search: z
+      .union([
+        z.literal(false),
+        z.literal(true).transform(() => ({})),
+        z
+          .object({
+            siteDir: z.string().min(1).optional(),
+            outputPath: z.string().min(1).optional(),
+          })
+          .strict(),
+      ])
+      .default(false),
     i18n: z
       .union([
         z.literal(false),

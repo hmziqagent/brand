@@ -14,6 +14,14 @@ const NO_ELEMENT_ROOT: Record<string, { kit: Kit | "both"; reason: string }> = {
   AlertDialog: { kit: "svelte", reason: "bits-ui provider: the Svelte file renders only a Root context, no element" },
   DropdownMenu: { kit: "svelte", reason: "bits-ui provider: the Svelte file renders only a Root context, no element" },
   Tooltip: { kit: "svelte", reason: "bits-ui provider: the Svelte file renders only a Root context, no element" },
+  FirebaseAnalytics: {
+    kit: "svelte",
+    reason: "analytics bootstrap: the Svelte twin initializes in onMount and renders no element to carry rest",
+  },
+  TweaksInit: {
+    kit: "svelte",
+    reason: "tweaks bootstrap: the Svelte twin renders only a head script string, no element to carry rest",
+  },
   Combobox: {
     kit: "svelte",
     reason: "bits-ui provider: the Svelte file renders only a Popover Root context, no element",

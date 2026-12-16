@@ -4,6 +4,7 @@
 	import PanelLeft from "@lucide/svelte/icons/panel-left";
 	import Pencil from "@lucide/svelte/icons/pencil";
 	import { cn, delegateClicks } from "$brand/brand-utils.js";
+	import { brandLocale } from "$brand/i18n.js";
 	import Container from "$brand/blocks/site/container.svelte";
 	import Prose from "$brand/blocks/site/prose.svelte";
 	import Tag from "$brand/components/tag.svelte";
@@ -13,7 +14,8 @@
 	import DocsNav from "./docs-nav.svelte";
 	import DocsBlocks from "./docs-blocks.svelte";
 	import DocsPager from "./docs-pager.svelte";
-	import { docsFollow, docsHeadings, docsJump, docsLinker, docsNeighbours } from "@hmziqrs/brand-core/docs-reference";
+	import { docsFollow, docsForLocale, docsHeadings, docsJump, docsLinker, docsNeighbours } from "@hmziqrs/brand-core/docs-reference";
+	import type { DocsPageData } from "@hmziqrs/brand-core/docs-reference";
 	import type { DocsReferenceProps } from "@hmziqrs/brand-core/props";
 	import { brandkit_kit_docs_pages } from "$paraglide/messages/brandkit_kit_docs_pages.js";
 	import { brandkit_kit_docs_menu } from "$paraglide/messages/brandkit_kit_docs_menu.js";
@@ -44,11 +46,19 @@
 	let open = $state(false);
 	let root = $state<HTMLElement>();
 
-	const link = $derived(docsLinker(site, here, prefix));
-	const pages = $derived(site.order.map((k) => site.pages[k]));
+	const view = $derived(docsForLocale(site, site.locale || brandLocale()));
+	const pageId = (page: DocsPageData) => page.slug || page.key || page.translationKey;
+	const link = $derived(docsLinker(view, here, prefix));
+	const pages = $derived(
+		view.order.flatMap((entry) => {
+			const page = view.pages[entry] ?? Object.values(view.pages).find((p) => pageId(p) === entry || p.translationKey === entry || p.key === entry);
+			return page ? [page] : [];
+		}),
+	);
+	const menu = $derived(view.menu.map((group) => ({ ...group, pages: group.pages.map((item) => ({ ...item, key: item.key ?? item.slug })) })));
 
 	async function show(next: string, anchor?: string) {
-		if (!site.pages[next]) return;
+		if (!pages.some((page) => pageId(page) === next)) return;
 		key = next;
 		open = false;
 		await tick();
@@ -72,18 +82,18 @@
 				</button>
 				<div class={cn("flex-col gap-6 max-md:pb-2 md:sticky md:top-(--docs-top) md:flex md:max-h-[calc(100vh-var(--docs-top)-1rem)] md:overflow-y-auto md:pe-2 md:[scrollbar-width:thin]", !open && "max-md:hidden")}>
 					<DocsSearch bind:value={query} class="ms-0 flex w-full min-w-0 shrink-0" labels={labels?.search} />
-					<DocsNav menu={site.menu} current={key} go={link.go} {query} labels={labels?.nav} />
+					<DocsNav menu={menu} current={key} go={link.go} {query} labels={labels?.nav} />
 				</div>
 			</nav>
 
-			{#each pages as page (page.key)}
-				{@const near = docsNeighbours(site, page.key)}
+			{#each pages as page (pageId(page))}
+				{@const near = docsNeighbours(view, pageId(page))}
 				{@const stamp = [page.reviewed, page.updated && updatedLabel(page.updated)].filter(Boolean).join(" · ")}
-				<article data-docs-page-body={page.key} class={cn("max-w-[46rem] min-w-0", page.key !== key && "hidden")}>
+				<article data-docs-page-body={pageId(page)} class={cn("max-w-[46rem] min-w-0", pageId(page) !== key && "hidden")}>
 					<DocsTitle title={page.title} seed={site.product} thin />
 					{#if page.applies}<Tag marker tone="brand" class="relative mt-6">{page.applies}</Tag>{/if}
 					<Prose class="docs-prose mt-8 text-sm [&_h2]:mt-8 [&>h2:first-child]:mt-0">
-						<DocsBlocks blocks={page.blocks} {prefix} html={link.html} />
+						<DocsBlocks blocks={page.blocks ?? []} {prefix} html={link.html} />
 					</Prose>
 					<div class="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t pt-6 text-sm text-muted-foreground">
 						<a href={page.edit ?? site.github} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 transition-colors hover:text-foreground">
@@ -92,14 +102,14 @@
 						</a>
 						{#if stamp}<span>{stamp}</span>{/if}
 					</div>
-					<DocsPager class="mt-8" labels={labels?.pager} prev={near.prev && { title: near.prev.title, href: link.go(near.prev.key) }} next={near.next && { title: near.next.title, href: link.go(near.next.key) }} />
+					<DocsPager class="mt-8" labels={labels?.pager} prev={near.prev && { title: near.prev.title, href: link.go(pageId(near.prev)) }} next={near.next && { title: near.next.title, href: link.go(pageId(near.next)) }} />
 				</article>
 			{/each}
 
-			{#each pages as page (page.key)}
+			{#each pages as page (pageId(page))}
 				{@const toc = docsHeadings(page, prefix).filter((h) => h.level === 2)}
 				{#if toc.length > 0}
-					<aside data-docs-page-rail={page.key} aria-label={contentsLabel} class={cn("hidden", page.key === key && "lg:block")}>
+					<aside data-docs-page-rail={pageId(page)} aria-label={contentsLabel} class={cn("hidden", pageId(page) === key && "lg:block")}>
 						<div class="sticky top-(--docs-top) max-h-[calc(100vh-var(--docs-top)-1rem)] overflow-y-auto [scrollbar-width:thin]">
 							<PostContents items={toc} variant="rail" />
 						</div>

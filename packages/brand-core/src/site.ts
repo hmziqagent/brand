@@ -4,8 +4,11 @@ import { applyTrailingSlash, joinBase, stripBase, type TrailingSlash } from "./p
 import type { SocialPlatform } from "./social.ts";
 import { deepMerge, resolveStrings, type DeepPartial, type KitStrings } from "./strings.ts";
 import { toneFor, type CategoryTone } from "./tones.ts";
+import type { FirebaseAnalyticsInput } from "./firebase-analytics.ts";
+import type { TweaksConfig } from "./tweaks.ts";
 import type {
   Author,
+  ContactConfig,
   DateInput,
   FamilyEntry,
   FooterColumn,
@@ -26,6 +29,15 @@ export type FamilyInput = readonly FamilyEntry[] | { title?: string; sites: read
 export type SitePreset = Partial<Omit<SiteInput, "id" | "url" | "preset">>;
 
 export type FooterVariant = "calm" | "columns" | "simple" | "minimal";
+
+export interface SiteSoftware {
+  applicationCategory?: string;
+  operatingSystem?: string;
+  downloadUrl?: string;
+  softwareVersion?: string;
+  offers?: { price: string | number; priceCurrency: string };
+  image?: string;
+}
 
 export interface SiteInput {
   id: string;
@@ -65,6 +77,15 @@ export interface SiteInput {
   og?: { image?: HeadImage; xImage?: HeadImage };
   icons?: boolean | { dir: string };
   theme?: { default?: ThemeMode; storageKey?: string };
+  firebase?: FirebaseAnalyticsInput;
+  contactEmail?: string;
+  contact?: ContactConfig;
+  tweaks?: TweaksConfig;
+  software?: SiteSoftware;
+  searchUrlTemplate?: string;
+  llmsFull?: boolean;
+  ogFonts?: string[];
+  sitemap?: string | false;
 }
 
 export interface Site {
@@ -97,6 +118,15 @@ export interface Site {
   og: NonNullable<SiteInput["og"]>;
   icons: boolean | { dir: string };
   theme: { default: ThemeMode; storageKey: string };
+  firebase: FirebaseAnalyticsInput | undefined;
+  contactEmail?: string;
+  contact?: ContactConfig;
+  tweaks: TweaksConfig;
+  software?: SiteSoftware;
+  searchUrlTemplate?: string;
+  llmsFull?: boolean;
+  ogFonts?: string[];
+  sitemap?: string | false;
   copyright: { holder: string; href?: string };
   year: number;
   legal: string;
@@ -176,6 +206,15 @@ function tagHref(tags: NonNullable<SiteInput["tags"]>, link: (path: string) => s
   const href = tags.href;
   if (!href) return undefined;
   return (tag: string) => link(href(tag));
+}
+
+function contactConfig(contact: ContactConfig | undefined, link: (path: string) => string): ContactConfig | undefined {
+  if (!contact) return undefined;
+  return { ...contact, action: link(contact.action) };
+}
+
+function tweaksConfig(tweaks: TweaksConfig | undefined): TweaksConfig {
+  return { ...pick(tweaks, { fields: [] }), fields: pick(tweaks?.fields, []) };
 }
 
 function socialHandle(socials: readonly Social[], platform: SocialPlatform): string | undefined {
@@ -262,6 +301,15 @@ export function defineSite(siteInput: SiteInput): Site {
     og: pick(input.og, {}),
     icons: pick(input.icons, Boolean(entry)),
     theme: { default: pick(input.theme?.default, "dark"), storageKey: pick(input.theme?.storageKey, "theme") },
+    firebase: input.firebase,
+    contactEmail: input.contactEmail,
+    contact: contactConfig(input.contact, link),
+    tweaks: tweaksConfig(input.tweaks),
+    software: input.software,
+    searchUrlTemplate: input.searchUrlTemplate,
+    llmsFull: input.llmsFull,
+    ogFonts: input.ogFonts,
+    sitemap: input.sitemap,
     copyright: { holder, href: input.copyright?.href },
     year,
     legal: `© ${year} ${holder}.`,

@@ -1,24 +1,19 @@
-import { latest } from "./release";
 import { siGithub, siX } from "simple-icons";
-import Mail from "@lucide/svelte/icons/mail";
 import Rocket from "@lucide/svelte/icons/rocket";
 import Database from "@lucide/svelte/icons/database";
 import Braces from "@lucide/svelte/icons/braces";
 import Gauge from "@lucide/svelte/icons/gauge";
 import PenLine from "@lucide/svelte/icons/pen-line";
 import Tent from "@lucide/svelte/icons/tent";
-import type { FaqPageData } from "@hmziqrs/brand-core/faq-search";
-import type { LegalDoc } from "@hmziqrs/brand-core/legal-page";
-import type { NotFoundPageData } from "@hmziqrs/brand-core/not-found-page";
+import type { FaqEntry } from "@hmziqrs/brand-core/faq-search";
 import type { Tone } from "@hmziqrs/brand-core/tones";
-import type { FooterColumn } from "$brand/components/footer-columns.svelte";
 import type { CatalogItem } from "$brand/components/catalog-card.svelte";
 import type { TerminalLineData } from "$brand/components/terminal-line.js";
 import type { StepCard } from "$brand/components/step-cards.svelte";
-import type { NavLink } from "$brand/components/nav-bar.svelte";
 import { shareIcons } from "$brand/blocks/content/share-icons.js";
 import type { Release } from "$brand/blocks/content/types.js";
-import type { AboutEssayData, ContactDirectData, ContactPerson } from "$brand/blocks/site/company-types.js";
+import type { AboutEssayData, ContactPerson } from "$brand/blocks/site/company-types.js";
+import site from "./site.ts";
 import type {
   PricingBilling,
   PricingCompareData,
@@ -27,67 +22,7 @@ import type {
   PricingTier,
 } from "$brand/blocks/site/pricing-types.js";
 
-export const site = {
-  name: "example",
-  maker: "by Example author",
-  install: "bun add -g example-tool",
-  url: "https://example.com",
-};
-
-export const install = site.install;
-
-export const navLinks: NavLink[] = [
-  { label: "Docs", href: "/docs" },
-  { label: "Blog", href: "/blog" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "Changelog", href: "/changelog" },
-  { label: "FAQ", href: "/faq" },
-];
-
-export const announcement = {
-  text: latest
-    ? `Example announcement: v${latest.v} is out, read what changed`
-    : "Example announcement: read what changed",
-  href: "/changelog",
-  preset: "copper-sweep",
-};
-
-export const footerColumns: FooterColumn[] = [
-  {
-    title: "Docs",
-    links: [
-      { label: "Introduction", href: "/docs/introduction" },
-      { label: "Installation", href: "/docs/installation" },
-      { label: "Quick start", href: "/docs/quick-start" },
-      { label: "Pricing", href: "/pricing" },
-    ],
-  },
-  {
-    title: "Project",
-    links: [
-      { label: "Changelog", href: "/changelog", tag: "New" },
-      { label: "Blog", href: "/blog" },
-      { label: "FAQ", href: "/faq" },
-      { label: "About", href: "/about" },
-    ],
-  },
-  {
-    title: "Legal",
-    links: [
-      { label: "Privacy", href: "/privacy" },
-      { label: "Terms", href: "/terms" },
-      { label: "Contact", href: "/contact" },
-    ],
-  },
-];
-
-export const footerSocials = [
-  { label: "GitHub", href: "https://github.com/example" },
-  { label: "X", href: "https://x.com/example" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/example" },
-];
-
-export const footerCopy = { license: "MIT licensed.", aside: "Example footer" };
+export const install = "bun add -g example-tool";
 
 export const landing = {
   head: {
@@ -209,20 +144,6 @@ export const landing = {
     docs: "Read the docs",
     contact: "Get in touch",
   },
-};
-
-const tones: Record<string, Tone> = { Engineering: "blue", Design: "purple", Notes: "teal", "Deep dive": "pink" };
-export const topicTone = (topic: string): Tone | undefined => tones[topic];
-
-export const topics = ["Engineering", "Design", "Notes", "Deep dive"];
-
-export const author = {
-  name: "Example author",
-  symbol: "Ex",
-  links: [
-    { label: "GitHub", href: "https://github.com" },
-    { label: "X", href: "https://x.com" },
-  ],
 };
 
 export const releases: Release[] = [
@@ -377,269 +298,64 @@ export const pricing = {
   href: "/contact",
 };
 
-export const faqData: FaqPageData = {
-  intro: {
-    reviewed: "2026-10-31",
-    title: ["Frequently asked ", "questions."],
-    close: {
-      title: "Open an issue",
-      primary: { label: "Ask on GitHub", href: "https://github.com" },
-      secondary: { label: "Browse docs", href: "/docs" },
-    },
-  },
-  entries: [
-    {
-      id: "what-is-it",
-      topic: "Getting started",
-      q: "What is this, in one sentence?",
-      blocks: [
-        [
-          "p",
-          "Example content: answer the question in two or three sentences, the way you would out loud. Link to the [docs](/docs) page that covers the rest.",
-        ],
+export const faqEntries: FaqEntry[] = [
+  {
+    id: "what-is-it",
+    topic: "Getting started",
+    q: "What is this, in one sentence?",
+    blocks: [
+      [
+        "p",
+        "Example content: answer the question in two or three sentences, the way you would out loud. Link to the [docs](/docs) page that covers the rest.",
       ],
-    },
-    {
-      id: "how-to-install",
-      topic: "Getting started",
-      q: "How do I install it?",
-      blocks: [
-        ["p", "Pick the package manager you use. Every word in this answer is example copy to replace:"],
-        ["code", "bash", "# bun\nbun add -g example-tool\n\n# npm\nnpm install -g example-tool"],
-      ],
-    },
-    {
-      id: "more-than-one",
-      topic: "Usage",
-      q: "Can I run more than one at a time?",
-      blocks: [
-        ["p", "Yes. Example copy: describe what actually happens, and what stays separate when it does."],
-        ["ul", ["Each one has its own config", "Nothing is shared unless you share it"]],
-      ],
-    },
-    {
-      id: "undo",
-      topic: "Usage",
-      q: "How do I undo a change?",
-      blocks: [
-        ["p", "Example copy: name the command that undoes it, and what it leaves behind."],
-        ["code", "bash", "example-tool remove work"],
-      ],
-    },
-    {
-      id: "phone-home",
-      topic: "Architecture",
-      q: "Does it phone home?",
-      blocks: [["p", "No. Example copy: say what the tool does and does not send, in plain words."]],
-    },
-    {
-      id: "data",
-      topic: "Architecture",
-      q: "Where does my data live?",
-      blocks: [["p", "Example copy: one sentence on where, one on what happens when you delete it."]],
-    },
-    {
-      id: "cost",
-      topic: "Pricing",
-      q: "Does it cost anything?",
-      blocks: [["p", "Example copy: the free plan and the paid ones are on the [pricing](/pricing) page."]],
-    },
-  ],
-};
-
-const issues = "https://github.com";
-
-export const privacy: LegalDoc = {
-  id: "privacy",
-  tab: "Privacy policy",
-  title: ["Privacy ", "Policy."],
-  updated: "2026-09-01",
-  short: "Example content: one paragraph saying what this site collects, what it does not, and how to opt out.",
-  other: "Read the terms",
-  history: issues,
-  close: { label: "Open an issue", href: issues },
-  sections: [
-    {
-      id: "scope",
-      title: "Scope",
-      blocks: [
-        ["p", "Example copy: what this policy covers, the website, and what it does not."],
-        ["p", "Say plainly which parts of the product are outside it."],
-      ],
-    },
-    {
-      id: "data-we-collect",
-      title: "Data we collect",
-      blocks: [
-        ["p", "Example copy: introduce the list."],
-        [
-          "ul",
-          [
-            "The pages visited on this site",
-            "Approximate location, derived from IP",
-            "Device type, operating system, and browser",
-            "Referrer URL, session duration and bounce events",
-          ],
-        ],
-      ],
-    },
-    {
-      id: "data-we-dont",
-      title: "Data we don’t collect",
-      blocks: [
-        [
-          "ul",
-          [
-            "Names, email addresses, or anything that identifies a person",
-            "Keys, credentials, or data from local tooling",
-            "Cross-site behavior: no third-party advertising trackers",
-          ],
-        ],
-      ],
-    },
-    {
-      id: "cookies",
-      title: "Cookies",
-      blocks: [["p", "Example copy: which first-party cookies exist, how long they last, and how to remove them."]],
-    },
-    {
-      id: "third-party",
-      title: "Third-party services",
-      blocks: [
-        ["p", "Example copy: introduce the list."],
-        [
-          "defs",
-          [
-            ["Analytics", "Page and session counts. See their privacy policy."],
-            ["Fonts", "Type loaded from a CDN. See their FAQ."],
-            ["GitHub", "Links out to it; their practices apply from there."],
-          ],
-        ],
-      ],
-    },
-    {
-      id: "your-rights",
-      title: "Your rights",
-      blocks: [["p", "Example copy: the rights a reader has, and the practical way to exercise them here."]],
-    },
-    {
-      id: "opt-out",
-      title: "How to opt out",
-      blocks: [
-        [
-          "ul",
-          [
-            "Browse in a private window",
-            "Install a content blocker",
-            "Use the analytics provider’s own opt-out add-on",
-          ],
-        ],
-      ],
-    },
-    {
-      id: "changes",
-      title: "Changes to this policy",
-      blocks: [["p", "Example copy: what happens to this page when the policy changes, and where the history lives."]],
-    },
-  ],
-};
-
-export const terms: LegalDoc = {
-  id: "terms",
-  tab: "Terms of use",
-  title: ["Terms of ", "Use."],
-  updated: "2026-09-01",
-  short:
-    "Example content: the software is free and open source, provided as-is; you are responsible for how you use it.",
-  other: "Read the privacy policy",
-  history: issues,
-  close: { label: "View source on GitHub", href: issues },
-  sections: [
-    {
-      id: "acceptance",
-      title: "Acceptance",
-      blocks: [["p", "Example copy: by using the software or the site you agree to these terms."]],
-    },
-    {
-      id: "software",
-      title: "The software",
-      blocks: [
-        ["p", "Example copy: the license it ships under, and what that permits."],
-        ["ul", ["Use for any purpose, commercial or not", "Modify and redistribute", "Bundle into your own products"]],
-      ],
-    },
-    {
-      id: "no-warranty",
-      title: "No warranty",
-      blocks: [
-        [
-          "caps",
-          "As-is",
-          "EXAMPLE COPY IN CAPS: THE SOFTWARE IS PROVIDED AS IS, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.",
-        ],
-        ["p", "Example copy: the same in plain words, and what to test first."],
-      ],
-    },
-    {
-      id: "third-party",
-      title: "Third-party services",
-      blocks: [
-        ["p", "Example copy: the product talks to services run by other companies."],
-        [
-          "defs",
-          [
-            ["One", "their-terms.example"],
-            ["Two", "their-terms.example"],
-          ],
-        ],
-      ],
-    },
-    {
-      id: "responsibilities",
-      title: "Your responsibilities",
-      blocks: [
-        ["p", "Example copy: introduce the list."],
-        ["ul", ["Keep your keys secure", "Follow each provider’s acceptable-use policy", "Back up anything important"]],
-      ],
-    },
-    { id: "contact", title: "Contact", blocks: [["p", "Example copy: where legal questions go."]] },
-  ],
-};
-
-export const notFoundData: NotFoundPageData = {
-  status: "404",
-  host: "example.com",
-  title: "Page not found",
-  home: { label: "Back to home", href: "/" },
-  docs: { label: "Read the docs", href: "/docs" },
-  hint: "Point at the 404. It scatters.",
-  next: {
-    title: "Try one of these.",
-    command: "example-tool doctor",
-    line: "fixes broken setups, not broken links. These four pages answer most of what brings people here.",
-    pages: [
-      {
-        title: "Introduction",
-        dek: "Example copy: what the tool is and who it is for.",
-        meta: "Docs",
-        href: "/docs/introduction",
-      },
-      {
-        title: "Installation",
-        dek: "Example copy: add the dependency and verify it is reachable.",
-        meta: "Docs",
-        href: "/docs/installation",
-      },
-      {
-        title: "Pricing",
-        dek: "Example copy: the plans, what each one adds and what they cost.",
-        meta: "Plans",
-        href: "/pricing",
-      },
-      { title: "FAQ", dek: "Example copy: straight answers with links to the docs.", meta: "Questions", href: "/faq" },
     ],
   },
-};
+  {
+    id: "how-to-install",
+    topic: "Getting started",
+    q: "How do I install it?",
+    blocks: [
+      ["p", "Pick the package manager you use. Every word in this answer is example copy to replace:"],
+      ["code", "bash", "# bun\nbun add -g example-tool\n\n# npm\nnpm install -g example-tool"],
+    ],
+  },
+  {
+    id: "more-than-one",
+    topic: "Usage",
+    q: "Can I run more than one at a time?",
+    blocks: [
+      ["p", "Yes. Example copy: describe what actually happens, and what stays separate when it does."],
+      ["ul", ["Each one has its own config", "Nothing is shared unless you share it"]],
+    ],
+  },
+  {
+    id: "undo",
+    topic: "Usage",
+    q: "How do I undo a change?",
+    blocks: [
+      ["p", "Example copy: name the command that undoes it, and what it leaves behind."],
+      ["code", "bash", "example-tool remove work"],
+    ],
+  },
+  {
+    id: "phone-home",
+    topic: "Architecture",
+    q: "Does it phone home?",
+    blocks: [["p", "No. Example copy: say what the tool does and does not send, in plain words."]],
+  },
+  {
+    id: "data",
+    topic: "Architecture",
+    q: "Where does my data live?",
+    blocks: [["p", "Example copy: one sentence on where, one on what happens when you delete it."]],
+  },
+  {
+    id: "cost",
+    topic: "Pricing",
+    q: "Does it cost anything?",
+    blocks: [["p", "Example copy: the free plan and the paid ones are on the [pricing](/pricing) page."]],
+  },
+];
 
 const linkedin = { path: shareIcons.linkedin };
 
@@ -647,90 +363,13 @@ const person: ContactPerson = {
   name: "Example author",
   role: "Example role",
   years: "Example years",
-  cv: "https://example.com",
+  cv: site.url,
   status: "Available · example status",
   links: [
     { label: "GitHub", href: "https://github.com", icon: siGithub },
     { label: "X", href: "https://x.com", icon: siX },
     { label: "LinkedIn", href: "https://linkedin.com", icon: linkedin },
   ],
-};
-
-const how: ContactDirectData["how"] = {
-  title: "Three steps. Tight loop.",
-  accent: "Tight loop.",
-  seed: "example how we work",
-  back: {
-    title: "We write things down.",
-    body: "Example copy: the one habit that makes the work outlast whoever did it.",
-  },
-  steps: [
-    {
-      n: "01",
-      label: "discover",
-      title: "Example first step.",
-      body: "Example copy: what happens first and what you get out of it.",
-      meta: ["~1 week", "written plan"],
-      doc: { title: "The first document", art: "plan", tone: "oxide" },
-    },
-    {
-      n: "02",
-      label: "plan",
-      title: "Example second step.",
-      body: "Example copy: what happens second and what you get out of it.",
-      meta: ["in-repo", "reviewed"],
-      doc: { title: "The second document", art: "modules", tone: "ink" },
-    },
-    {
-      n: "03",
-      label: "ship",
-      title: "Example third step.",
-      body: "Example copy: what happens last and what you get out of it.",
-      meta: ["weekly", "handoff"],
-      doc: { title: "The third document", art: "pipeline", tone: "paper" },
-    },
-  ],
-};
-
-export const contactData: ContactDirectData = {
-  title: "Get in touch.",
-  replies: "Replies from a person · weekdays",
-  person,
-  channels: [
-    { name: "Email", note: "The most direct line", href: "mailto:hello@example.com", icon: Mail, oxide: true },
-    {
-      name: "GitHub",
-      note: "Open source and issues",
-      handle: "github.com/example",
-      href: "https://github.com",
-      icon: siGithub,
-    },
-    { name: "X", note: "Thoughts and updates", handle: "@example", href: "https://x.com", icon: siX },
-    {
-      name: "LinkedIn",
-      note: "Professional network",
-      handle: "in/example",
-      href: "https://linkedin.com",
-      icon: linkedin,
-    },
-  ],
-  how,
-  facts: {
-    seed: "example taking new work",
-    items: [
-      { value: "Remote", label: "async-first" },
-      { value: "Fixed projects", label: "or retainer" },
-      { value: "Taking new work", label: "example status", oxide: true },
-    ],
-  },
-  faq: {
-    title: "Good questions, short answers.",
-    items: [
-      { q: "How do I start?", a: "Example copy: email is the most direct line; every message gets a real reply." },
-      { q: "Do you work remotely?", a: "Example copy: yes, async by default, with a written update each week." },
-      { q: "What does a reply look like?", a: "Example copy: a person, on a weekday, usually within a business day." },
-    ],
-  },
 };
 
 export const aboutData: AboutEssayData = {

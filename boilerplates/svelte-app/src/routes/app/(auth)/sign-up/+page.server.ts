@@ -11,7 +11,7 @@ export const actions = {
     if (!parsed.success) {
       return fail(400, { values: keep, form: invalid(parsed.error) });
     }
-    if (parsed.data.email === "taken@example.com") {
+    if (parsed.data.email === "taken@lovelace.dev") {
       return fail(400, {
         values: keep,
         form: { field: "email", message: "There's already an account with this email. Sign in instead." },

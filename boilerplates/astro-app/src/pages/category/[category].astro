@@ -1,0 +1,47 @@
+---
+import Site from "../../layouts/Site.astro";
+import Container from "#brand/blocks/site/container.astro";
+import PageIntro from "#brand/blocks/site/page-intro.astro";
+import PostList from "#brand/blocks/content/post-list.astro";
+import { blogGroups, blogItems } from "../../lib/site-index";
+import siteConfig from "../../site";
+import { localizedPath } from "@hmziqrs/brand-core/i18n/routing";
+import { baseLocale, getLocale, locales } from "$paraglide/runtime.js";
+import { brandkit_pages_head_title } from "$paraglide/messages/brandkit_pages_head_title.js";
+
+type Props = Record<string, never>;
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const groups = await blogGroups();
+  const labels = new Set<string>();
+  for (const group of groups) {
+    for (const entry of group.entries) {
+      if (entry.data.category) labels.add(entry.data.category);
+    }
+  }
+  return [...labels].map((category) => ({ params: { category } }));
+}
+
+const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
+const go = (href: string) => localizedPath(href, locale, { locales, baseLocale, basePath: siteConfig.basePath });
+const label = decodeURIComponent(Astro.params.category ?? "");
+const posts = (await blogItems(locale, (slug) => go("/blog/" + slug + "/"))).filter((post) => post.topic === label);
+const groups = await blogGroups();
+const presentLocales = locales.filter((candidate) =>
+  groups.some((group) => group.byLocale[candidate]?.data.category === label),
+);
+if (!posts.length) return Astro.redirect(go("/404"));
+---
+
+<Site locales={presentLocales} head={{ title: brandkit_pages_head_title({ page: label, siteName: siteConfig.name }), description: siteConfig.description }}>
+  <section class="pt-16 pb-32 md:pt-24">
+    <Container size="wide">
+      <PageIntro title={label} />
+    </Container>
+    <Container size="wide" class="mt-12">
+      <PostList posts={posts} variant="list" />
+    </Container>
+  </section>
+</Site>

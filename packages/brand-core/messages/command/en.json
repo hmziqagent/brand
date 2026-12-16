@@ -8,5 +8,8 @@
   "brandkit_command_palette_placeholder": "Search pages, projects and commands…",
   "brandkit_command_palette_search_actions": "Search actions…",
   "brandkit_command_palette_suggestions": "Suggestions",
-  "brandkit_command_palette_title": "Command palette"
+  "brandkit_command_palette_title": "Command palette",
+  "brandkit_command_search_hint": "Press ↑↓ to move, Enter to open",
+  "brandkit_command_search_loading": "Searching…",
+  "brandkit_command_search_results_label": "Results"
 }

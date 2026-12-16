@@ -1,8 +1,6 @@
 <script lang="ts">
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import { siGithub } from 'simple-icons';
-	import { page } from '$app/state';
-	import SiteHead from '$brand/blocks/site/site-head.svelte';
 	import ButtonLink from '$brand/blocks/site/button-link.svelte';
 	import SectionBlock from '$brand/blocks/site/section-block.svelte';
 	import ProductHero from '$brand/blocks/sections/product-hero.svelte';
@@ -15,23 +13,26 @@
 	import TerminalBody from '$brand/components/terminal-body.svelte';
 	import TerminalLine from '$brand/components/terminal-line.svelte';
 	import { localizeHref } from '$brand/i18n/href.js';
+	import { baseLocale } from '$paraglide/runtime.js';
 	import StepDemo from '#lib/step-demo.svelte';
-	import { landing, site } from '#lib/example.js';
+	import { install, landing } from '#lib/example.js';
+
+	let { data } = $props();
+
+	const docAware = (href: string): string => {
+		if (href === '/docs' || href.startsWith('/docs/')) {
+			const slug = href.slice('/docs'.length).replace(/^\/|\/$/g, '');
+			if (slug && !data.docSlugs.includes(slug)) return localizeHref(href, baseLocale);
+		}
+		return localizeHref(href);
+	};
 
 	let picked = $state(landing.catalog.picked);
 </script>
 
-<SiteHead
-	title={landing.head.title}
-	description={landing.head.description}
-	pathname={page.url.pathname}
-	canonical={false}
-	theme={false}
-/>
-
-<ProductHero layout="centered" title={landing.hero.title} accent={landing.hero.accent} install={site.install}>
+<ProductHero layout="centered" title={landing.hero.title} accent={landing.hero.accent} {install}>
 	{#snippet actions()}
-		<ButtonLink href={localizeHref('/docs/installation')} size="lg">{landing.hero.primary}<ArrowRight class="lucide" data-icon="inline-end" /></ButtonLink>
+		<ButtonLink href={docAware('/docs/installation')} size="lg">{landing.hero.primary}<ArrowRight class="lucide" data-icon="inline-end" /></ButtonLink>
 		<ButtonLink href="https://github.com" size="lg" variant="outline"><BrandIcon icon={siGithub} data-icon="inline-start" />{landing.hero.github}</ButtonLink>
 	{/snippet}
 	{#snippet stage()}<MaterialWash preset="white-sweep" />{/snippet}
@@ -59,13 +60,13 @@
 </CatalogSection>
 
 <StepsSection title={landing.steps.title} steps={landing.steps.items}>
-	{#snippet actions()}<ButtonLink href={localizeHref('/docs/quick-start')} size="lg">{landing.steps.cta}<ArrowRight class="lucide" data-icon="inline-end" /></ButtonLink>{/snippet}
+	{#snippet actions()}<ButtonLink href={docAware('/docs/quick-start')} size="lg">{landing.steps.cta}<ArrowRight class="lucide" data-icon="inline-end" /></ButtonLink>{/snippet}
 	{#snippet demo(i)}<StepDemo {i} />{/snippet}
 </StepsSection>
 
 <SectionBlock title={landing.closing.title} layout="center" pad="none" class="pb-24 sm:pb-32 [&>div]:gap-8">
 	<div class="flex flex-wrap justify-center gap-3">
-		<ButtonLink href={localizeHref('/docs/installation')} size="lg">{landing.closing.docs}</ButtonLink>
+		<ButtonLink href={docAware('/docs/installation')} size="lg">{landing.closing.docs}</ButtonLink>
 		<ButtonLink href={localizeHref('/contact')} size="lg" variant="outline">{landing.closing.contact}</ButtonLink>
 	</div>
 </SectionBlock>

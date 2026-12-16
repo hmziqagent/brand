@@ -1,9 +1,14 @@
 ---
 import Site from "../layouts/Site.astro";
 import NotFoundPage from "#brand/blocks/content/not-found-page.astro";
-import { notFoundData } from "../lib/example";
+import { notFoundPage } from "../lib/pages";
+import siteConfig from "../site";
+import { brandkit_pages_head_not_found_description } from "$paraglide/messages/brandkit_pages_head_not_found_description.js";
+import { brandkit_pages_head_title } from "$paraglide/messages/brandkit_pages_head_title.js";
+
+const page = notFoundPage();
 ---
 
-<Site head={{ title: "Page not found · astro-app", description: "This URL doesn't point to anything.", canonical: "https://example.com/404" }}>
-  <NotFoundPage data={notFoundData} />
+<Site head={{ title: brandkit_pages_head_title({ page: page.title, siteName: siteConfig.name }), description: brandkit_pages_head_not_found_description({ siteName: siteConfig.name }) }}>
+  <NotFoundPage data={page} />
 </Site>

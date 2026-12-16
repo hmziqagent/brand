@@ -1,0 +1,234 @@
+---
+import { ArrowDownToLine } from "@lucide/astro";
+import type { DownloadPageProps } from "@hmziqrs/brand-core/props";
+import type { ReleaseChannel, ReleaseInstaller } from "@hmziqrs/brand-core/data";
+import { formatDate } from "@hmziqrs/brand-core/format";
+import * as recipes from "@hmziqrs/brand-core/recipes";
+import { cn } from "#brand/brand-utils.ts";
+import type { Root } from "#brand/types.ts";
+import { getLocale } from "$paraglide/runtime.js";
+import { brandkit_kit_download_all_versions } from "$paraglide/messages/brandkit_kit_download_all_versions.js";
+import { brandkit_kit_download_assets_label } from "$paraglide/messages/brandkit_kit_download_assets_label.js";
+import { brandkit_kit_download_download } from "$paraglide/messages/brandkit_kit_download_download.js";
+import { brandkit_kit_download_latest } from "$paraglide/messages/brandkit_kit_download_latest.js";
+import { brandkit_kit_download_other_platforms } from "$paraglide/messages/brandkit_kit_download_other_platforms.js";
+import { brandkit_kit_download_size } from "$paraglide/messages/brandkit_kit_download_size.js";
+import { brandkit_kit_download_stable } from "$paraglide/messages/brandkit_kit_download_stable.js";
+import ButtonLink from "#brand/blocks/site/button-link.astro";
+import PageIntro from "#brand/blocks/site/page-intro.astro";
+import { ButtonVariants } from "#brand/starwind/button/index.ts";
+import ListRow from "#brand/components/list-row.astro";
+import Segmented from "#brand/components/segmented.astro";
+import Tag from "#brand/components/tag.astro";
+
+type Props = Root<"div", DownloadPageProps>;
+
+const { title, accent, lede, channels, detected, labels, class: className, ...rest } = Astro.props;
+const locale = (Astro.locals as { locale?: string }).locale ?? getLocale();
+const stableLabel = labels?.stable ?? brandkit_kit_download_stable();
+const latestLabel = labels?.latest ?? brandkit_kit_download_latest();
+const downloadLabel = labels?.download ?? brandkit_kit_download_download();
+const assetsLabel = labels?.assetsLabel ?? brandkit_kit_download_assets_label();
+const sizeLabel = labels?.size ?? brandkit_kit_download_size();
+const otherPlatformsLabel = labels?.otherPlatforms ?? brandkit_kit_download_other_platforms();
+const allVersionsLabel = labels?.allVersions ?? brandkit_kit_download_all_versions();
+const channelLabel = (channel: ReleaseChannel) => (channel.id === "stable" ? stableLabel : channel.id === "latest" ? latestLabel : channel.version);
+const isDetected = (asset: ReleaseInstaller) => Boolean(detected && asset.file === detected.file && asset.target === detected.target);
+const external = (url: string) => /^https?:\/\//i.test(url);
+const assetMeta = (asset: ReleaseInstaller) => [asset.target, asset.sign, `${sizeLabel}: ${asset.size}`].filter(Boolean).join(" · ");
+const detectedMeta = detected ? assetMeta(detected) : "";
+---
+
+<div
+  {...rest}
+  data-slot="download-page"
+  data-assets-label={assetsLabel}
+  data-size-label={sizeLabel}
+  data-other-label={otherPlatformsLabel}
+  data-detected-preset={detected ? "true" : undefined}
+  class={cn("flex min-w-0 flex-col gap-8", className)}
+>
+  <PageIntro title={title} accent={accent} lede={lede} />
+  <div data-detected-panel hidden={!detected || undefined} inert={!detected || undefined} aria-hidden={!detected || undefined} class="flex flex-col gap-4 rounded-card p-6 ring-1 ring-foreground/10">
+    <p class="min-w-0 truncate font-mono text-sm text-foreground" dir="ltr" data-detected-label>{detected?.label ?? detected?.file}</p>
+    <p class="text-sm text-muted-foreground" dir="ltr" data-detected-meta>{detectedMeta}</p>
+    <div>
+      {
+        detected ? (
+          <ButtonLink href={detected.href ?? "#"} data-detected-link target={detected.href && external(detected.href) ? "_blank" : undefined} rel={detected.href && external(detected.href) ? "noopener noreferrer" : undefined}>
+            <ArrowDownToLine class="lucide" data-icon="inline-start" />{downloadLabel}
+          </ButtonLink>
+        ) : (
+          <a href="#" data-detected-link class={ButtonVariants.button({})}>
+            <ArrowDownToLine class="lucide" data-icon="inline-start" />{downloadLabel}
+          </a>
+        )
+      }
+    </div>
+    <slot name="cta" />
+  </div>
+  <Segmented
+    label={assetsLabel}
+    value={channels[0]?.id ?? ""}
+    options={channels.map((channel) => ({ value: channel.id, label: channelLabel(channel) }))}
+  />
+  <div data-channel-slot class="contents">
+    {
+      channels[0] && (
+        <div data-channel-panel={channels[0].id} class="flex flex-col gap-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <h2 class={recipes.type.section} data-channel-heading>{channels[0].assets.some(isDetected) ? otherPlatformsLabel : assetsLabel}</h2>
+            <Tag tone="brand">{channels[0].version}</Tag>
+            {channels[0].date && <span class="text-sm text-muted-foreground">{formatDate(channels[0].date, { locale })}</span>}
+            {channels[0].notesHref && <ButtonLink href={channels[0].notesHref} variant="ghost" size="sm" class="ms-auto">{allVersionsLabel}</ButtonLink>}
+          </div>
+          <div class="flex flex-col divide-y rounded-card border">
+            {
+              channels[0].assets.filter((asset) => !isDetected(asset)).map((asset) => (
+                <ListRow
+                  as="span"
+                  class="px-4 py-3"
+                  data-asset-file={asset.file}
+                  data-asset-os={asset.os}
+                  data-asset-target={asset.target}
+                  data-asset-size={asset.size}
+                  data-asset-sign={asset.sign}
+                  data-asset-label={asset.label ?? asset.file}
+                  data-asset-href={asset.href}
+                  data-detected={isDetected(asset) ? "true" : undefined}
+                >
+                  <span slot="title" class="font-mono text-sm [overflow-wrap:anywhere]">{asset.label ?? asset.file}</span>
+                  <span slot="meta" class="text-sm text-muted-foreground" dir="ltr">{assetMeta(asset)}</span>
+                  <Fragment slot="actions">
+                    {asset.href && <ButtonLink href={asset.href} size="sm" target={external(asset.href) ? "_blank" : undefined} rel={external(asset.href) ? "noopener noreferrer" : undefined}>{downloadLabel}</ButtonLink>}
+                  </Fragment>
+                </ListRow>
+              ))
+            }
+          </div>
+        </div>
+      )
+    }
+  </div>
+  {
+    channels.map((channel) => (
+      <template data-channel-template={channel.id}>
+        <div data-channel-panel={channel.id} class="flex flex-col gap-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <h2 class={recipes.type.section} data-channel-heading>{channel.assets.some(isDetected) ? otherPlatformsLabel : assetsLabel}</h2>
+            <Tag tone="brand">{channel.version}</Tag>
+            {channel.date && <span class="text-sm text-muted-foreground">{formatDate(channel.date, { locale })}</span>}
+            {channel.notesHref && <ButtonLink href={channel.notesHref} variant="ghost" size="sm" class="ms-auto">{allVersionsLabel}</ButtonLink>}
+          </div>
+          <div class="flex flex-col divide-y rounded-card border">
+            {
+              channel.assets.filter((asset) => !isDetected(asset)).map((asset) => (
+                <ListRow
+                  as="span"
+                  class="px-4 py-3"
+                  data-asset-file={asset.file}
+                  data-asset-os={asset.os}
+                  data-asset-target={asset.target}
+                  data-asset-size={asset.size}
+                  data-asset-sign={asset.sign}
+                  data-asset-label={asset.label ?? asset.file}
+                  data-asset-href={asset.href}
+                  data-detected={isDetected(asset) ? "true" : undefined}
+                >
+                  <span slot="title" class="font-mono text-sm [overflow-wrap:anywhere]">{asset.label ?? asset.file}</span>
+                  <span slot="meta" class="text-sm text-muted-foreground" dir="ltr">{assetMeta(asset)}</span>
+                  <Fragment slot="actions">
+                    {asset.href && <ButtonLink href={asset.href} size="sm" target={external(asset.href) ? "_blank" : undefined} rel={external(asset.href) ? "noopener noreferrer" : undefined}>{downloadLabel}</ButtonLink>}
+                  </Fragment>
+                </ListRow>
+              ))
+            }
+          </div>
+        </div>
+      </template>
+    ))
+  }
+</div>
+
+<script>
+  import { pickAsset } from "@hmziqrs/brand-core/download";
+  import { mountEach } from "@hmziqrs/brand-core/page";
+
+  type AssetRow = HTMLElement & { dataset: DOMStringMap };
+
+  function hintFromUserAgent(ua: string): { platform?: string; arch?: string } {
+    const platform = /macintosh|mac os/i.test(ua) ? "macOS" : /windows/i.test(ua) ? "Windows" : /linux/i.test(ua) ? "Linux" : undefined;
+    const arch = /arm64|aarch64/i.test(ua) ? "arm64" : /x86_64|win64|amd64/i.test(ua) ? "x64" : /i386|i686/i.test(ua) ? "x86" : undefined;
+    return { platform, arch };
+  }
+
+  mountEach<HTMLElement>("[data-slot='download-page']", (root) => {
+    const slot = root.querySelector<HTMLElement>("[data-channel-slot]");
+    const panel = root.querySelector<HTMLElement>("[data-detected-panel]");
+    const link = panel?.querySelector<HTMLAnchorElement>("[data-detected-link]");
+    const rows = () => [
+      ...root.querySelectorAll<AssetRow>("[data-asset-file]"),
+      ...[...root.querySelectorAll<HTMLTemplateElement>("template[data-channel-template]")].flatMap((t) => [...t.content.querySelectorAll<AssetRow>("[data-asset-file]")]),
+    ];
+    const apply = (asset: { file: string; target: string; size: string; sign: string; label?: string; href?: string }) => {
+      if (!panel) return;
+      const label = panel.querySelector<HTMLElement>("[data-detected-label]");
+      const meta = panel.querySelector<HTMLElement>("[data-detected-meta]");
+      if (label) label.textContent = asset.label ?? asset.file;
+      if (meta) meta.textContent = [asset.target, asset.sign, `${root.dataset.sizeLabel ?? ""}: ${asset.size}`].filter(Boolean).join(" · ");
+      if (link && asset.href) link.href = asset.href;
+      panel.hidden = false;
+      panel.removeAttribute("inert");
+      panel.removeAttribute("aria-hidden");
+      for (const row of rows()) {
+        const hit = row.dataset.assetFile === asset.file && row.dataset.assetTarget === asset.target;
+        row.toggleAttribute("hidden", hit);
+        row.toggleAttribute("data-detected", hit);
+      }
+      const heading = slot?.querySelector<HTMLElement>("[data-channel-heading]");
+      if (heading && root.dataset.otherLabel) heading.textContent = root.dataset.otherLabel;
+    };
+    const resolveHint = async () => {
+      const nav = navigator as Navigator & { userAgentData?: { getHighEntropyValues?: (hints: string[]) => Promise<{ platform?: string; architecture?: string }> } };
+      const fallback = hintFromUserAgent(navigator.userAgent);
+      try {
+        const high = nav.userAgentData?.getHighEntropyValues ? await nav.userAgentData.getHighEntropyValues(["platform", "architecture"]) : undefined;
+        return { platform: high?.platform ?? fallback.platform, arch: high?.architecture ?? fallback.arch };
+      } catch {
+        return fallback;
+      }
+    };
+    const collectAssets = () => {
+      const seen = new Map<string, { os: "mac" | "windows" | "linux"; target: string; file: string; sign: string; size: string; label?: string; href?: string }>();
+      for (const row of rows()) {
+        const file = row.dataset.assetFile ?? "";
+        const target = row.dataset.assetTarget ?? "";
+        const key = file + "|" + target;
+        if (!seen.has(key)) {
+          seen.set(key, {
+            os: (row.dataset.assetOs as "mac" | "windows" | "linux" | undefined) ?? "linux",
+            target,
+            file,
+            sign: row.dataset.assetSign ?? "",
+            size: row.dataset.assetSize ?? "",
+            label: row.dataset.assetLabel,
+            href: row.dataset.assetHref || undefined,
+          });
+        }
+      }
+      return [...seen.values()];
+    };
+    const sniff = async () => {
+      const picked = pickAsset(collectAssets(), await resolveHint());
+      if (picked) apply(picked);
+    };
+    if (!root.dataset.detectedPreset) void sniff();
+    const onChange = (event: Event) => {
+      const channel = (event as CustomEvent<{ value: string }>).detail.value;
+      const template = [...root.querySelectorAll<HTMLTemplateElement>("template[data-channel-template]")].find((t) => t.dataset.channelTemplate === channel);
+      if (template && slot) slot.replaceChildren(template.content.cloneNode(true));
+    };
+    root.addEventListener("segmented-change", onChange);
+    return () => root.removeEventListener("segmented-change", onChange);
+  });
+</script>

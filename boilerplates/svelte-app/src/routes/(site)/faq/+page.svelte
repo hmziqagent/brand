@@ -1,9 +1,9 @@
 <script lang="ts">
-	import SiteHead from '$brand/blocks/site/site-head.svelte';
 	import FaqPage from '$brand/blocks/content/faq-page.svelte';
-	import { faqData } from '#lib/example.js';
+	import { faqIntro } from '#lib/pages.js';
+	import { faqEntries } from '#lib/example.js';
+
+	const data = { intro: faqIntro(), entries: faqEntries };
 </script>
 
-<SiteHead theme={false} title="FAQ · svelte-app" description="Straight answers, all on one page. Example content." url="https://example.com/faq" canonical={false} />
-
-<FaqPage data={faqData} class="[--pages-top:4rem]" />
+<FaqPage {data} class="[--pages-top:4rem]" />

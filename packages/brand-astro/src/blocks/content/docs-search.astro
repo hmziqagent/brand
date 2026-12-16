@@ -1,54 +1,439 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { Search } from "@lucide/astro";
-import { cn } from "#brand/brand-utils.ts";
+import { CornerDownLeft, Search, X } from "@lucide/astro";
+import { pageId } from "#brand/brand-utils.ts";
+import { Kbd } from "#brand/starwind/kbd/index.ts";
 import type { DocsSearchProps } from "@hmziqrs/brand-core/props";
 import { getLocale } from "$paraglide/runtime.js";
+import { brandkit_command_palette_nothing_matches } from "$paraglide/messages/brandkit_command_palette_nothing_matches.js";
+import { brandkit_common_open } from "$paraglide/messages/brandkit_common_open.js";
 import { brandkit_kit_docs_search } from "$paraglide/messages/brandkit_kit_docs_search.js";
+import { brandkit_kit_docs_search_loading } from "$paraglide/messages/brandkit_kit_docs_search_loading.js";
+import { brandkit_kit_docs_search_placeholder } from "$paraglide/messages/brandkit_kit_docs_search_placeholder.js";
+import { brandkit_kit_sheet_close } from "$paraglide/messages/brandkit_kit_sheet_close.js";
+import Glass from "#brand/components/glass.astro";
 
 interface Props extends DocsSearchProps, Omit<HTMLAttributes<"div">, keyof DocsSearchProps | "class"> {
   class?: string;
 }
 
-const { label, labels, hotkey = true, class: className, ...rest } = Astro.props;
+const {
+  items = [],
+  label,
+  placeholder,
+  hotkey = true,
+  slash = true,
+  indexUrl,
+  locale,
+  value: valueProp = "",
+  onsearch: _onsearch,
+  labels,
+  class: className,
+  ...rest
+} = Astro.props as Props;
+
 const text = label ?? labels?.search ?? brandkit_kit_docs_search();
-const locale = getLocale();
+const placeholderText = placeholder ?? labels?.placeholder ?? brandkit_kit_docs_search_placeholder();
+const loadingText = labels?.loading ?? brandkit_kit_docs_search_loading();
+const nothingText = labels?.nothingMatches ? labels.nothingMatches("{search}") : brandkit_command_palette_nothing_matches({ search: "{search}" });
+const openText = brandkit_common_open();
+const closeText = labels?.close ?? brandkit_kit_sheet_close();
+const resolvedLocale = locale ?? getLocale();
+const resolvedIndex = indexUrl ?? `${import.meta.env.BASE_URL}pagefind/pagefind.js`;
+const uid = pageId(Astro.locals, "docs-search");
 ---
 
-<div {...rest} data-slot="docs-search" class={cn("flex h-9 min-w-56 items-center gap-2 rounded-control border border-input pe-2 ps-3 text-sm transition-colors focus-within:border-foreground/30", className)}>
-  <Search class="size-3.75 shrink-0 text-muted-foreground" />
-  <input type="search" data-docs-search data-locale={locale} data-hotkey={hotkey ? undefined : "false"} aria-label={text} placeholder={text} class="h-auto w-full rounded-none border-0 bg-transparent p-0 [font:inherit] text-foreground shadow-none outline-none placeholder:text-muted-foreground" />
-  {hotkey && <kbd class="ms-auto hidden h-5 shrink-0 items-center rounded-chip border px-2 py-0 font-sans text-xs text-muted-foreground lg:inline-flex">⌘K</kbd>}
+<div {...rest} data-slot="docs-search" class={className}>
+  <button
+    type="button"
+    data-docs-search-trigger
+    aria-haspopup="dialog"
+    aria-expanded="false"
+    aria-label={text}
+    class="flex h-9 w-full items-center gap-2 rounded-control border border-input pe-2 ps-3 text-sm text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+  >
+    <Search class="size-3.75 shrink-0" aria-hidden="true" />
+    <span class="hidden min-w-0 flex-1 truncate text-start sm:inline">{text}</span>
+    {
+      (hotkey || slash) && (
+        <span class="ms-auto hidden shrink-0 items-center gap-1 sm:flex" aria-hidden="true">
+          {hotkey && <Kbd>⌘K</Kbd>}
+          {slash && <Kbd>/</Kbd>}
+        </span>
+      )
+    }
+  </button>
+
+  <dialog
+    data-docs-search-dialog
+    aria-label={text}
+    class="fixed top-[14vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 bg-transparent p-0 outline-none backdrop:bg-background/50 open:animate-in open:fade-in-0 motion-reduce:animate-none"
+  >
+    <Glass
+      variant="smoke"
+      data-docs-search-panel
+      data-locale={resolvedLocale}
+      data-index-url={resolvedIndex}
+      data-hotkey={hotkey ? undefined : "false"}
+      data-slash={slash ? undefined : "false"}
+      data-items={JSON.stringify(items)}
+      data-label-loading={loadingText}
+      data-label-nothing={nothingText}
+      data-label-open={openText}
+      data-uid={uid}
+      class="relative flex flex-col overflow-hidden rounded-overlay shadow-overlay"
+    >
+      <label for={`${uid}-input`} class="sr-only">{text}</label>
+      <div class="flex h-14 items-center gap-3 px-6">
+        <input
+          id={`${uid}-input`}
+          type="text"
+          role="combobox"
+          aria-expanded="true"
+          aria-autocomplete="list"
+          aria-controls={`${uid}-list`}
+          data-docs-search-input
+          placeholder={placeholderText}
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+          value={valueProp}
+          class="h-full min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground"
+        />
+        <span class="flex shrink-0 gap-1" aria-hidden="true"><Kbd class="bg-foreground/8">esc</Kbd></span>
+        <button
+          type="button"
+          data-docs-search-close
+          aria-label={closeText}
+          class="inline-flex size-8 shrink-0 items-center justify-center rounded-control outline-none transition-colors hover:bg-foreground/8 focus-visible:ring-3 focus-visible:ring-ring/50"
+        >
+          <X aria-hidden="true" />
+        </button>
+      </div>
+      <div
+        id={`${uid}-list`}
+        role="listbox"
+        aria-label={text}
+        data-docs-search-list
+        class="max-h-[22rem] overflow-y-auto border-t px-2 py-2 [scrollbar-width:thin]"
+      >
+      </div>
+      <div class="flex h-11 items-center gap-3 border-t px-4 text-xs">
+        <span data-docs-search-status aria-live="polite" class="min-w-0 flex-1 truncate text-muted-foreground"></span>
+        <button
+          type="button"
+          data-docs-search-open
+          hidden
+          class="ms-auto flex shrink-0 items-center gap-2 rounded-control px-2 py-1 font-medium transition-colors outline-none hover:bg-foreground/8 focus-visible:ring-3 focus-visible:ring-ring/50"
+        >
+          <span data-docs-search-open-label>{openText}</span>
+          <Kbd class="bg-foreground/8"><CornerDownLeft aria-hidden="true" /></Kbd>
+        </button>
+      </div>
+    </Glass>
+  </dialog>
 </div>
 
 <script>
+  import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
   import { matchesSearch } from "@hmziqrs/brand-core/i18n/format";
+  import { mountEach } from "@hmziqrs/brand-core/page";
 
-  const filter = (field: HTMLInputElement) => {
-    const query = field.value;
-    const locale = field.dataset.locale ?? "en";
-    const scope: ParentNode = field.closest("nav") ?? document;
-    for (const menu of scope.querySelectorAll<HTMLElement>("[data-slot='docs-menu']")) {
-      for (const item of menu.querySelectorAll<HTMLElement>("[data-docs-page]")) {
-        item.toggleAttribute("hidden", !matchesSearch(item.textContent ?? "", query, locale));
-      }
-      for (const group of menu.querySelectorAll<HTMLElement>("[data-docs-group]")) {
-        const any = [...group.querySelectorAll<HTMLElement>("[data-docs-page]")].some((item) => !item.hidden);
-        group.toggleAttribute("hidden", !any);
-      }
-    }
+  interface SearchItem {
+    title: string;
+    href: string;
+    slug: string;
+    locale: string;
+    group: string | null;
+    lede?: string;
+  }
+  interface SearchResult {
+    titleHtml: string;
+    excerptHtml: string;
+    url: string;
+    group: string;
+  }
+  interface PagefindData {
+    url: string;
+    excerpt: string;
+    meta?: Record<string, string>;
+  }
+  interface PagefindApi {
+    search(query: string): Promise<{ results: { data(): Promise<PagefindData> }[] }>;
+  }
+
+  const escapeHtml = (text: string) =>
+    text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const highlight = (text: string, query: string) => {
+    const escaped = escapeHtml(text);
+    const needle = query.trim();
+    if (!needle) return escaped;
+    const pattern = escapeHtml(needle).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return escaped.replace(new RegExp("(" + pattern + ")", "gi"), "<mark>$1</mark>");
+  };
+  const editable = (event: KeyboardEvent) => {
+    const target = event.target;
+    return target instanceof Element && Boolean(target.closest("input, textarea, select, [contenteditable]:not([contenteditable='false'])"));
   };
 
-  document.addEventListener("input", (event) => {
-    const field = (event.target as HTMLElement | null)?.closest<HTMLInputElement>("[data-docs-search]");
-    if (field) filter(field);
-  });
+  let hotkeyOwner: HTMLElement | null = null;
 
-  document.addEventListener("keydown", (event) => {
-    if (event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey)) return;
-    const field = document.querySelector<HTMLInputElement>("[data-docs-search]");
-    if (!field || field.dataset.hotkey === "false") return;
-    event.preventDefault();
-    field.focus();
-  });
+  class DocsSearch {
+    private readonly ac = new AbortController();
+    private readonly root: HTMLElement;
+    private readonly panel: HTMLElement;
+    private readonly dialog: HTMLDialogElement;
+    private readonly trigger: HTMLButtonElement;
+    private readonly input: HTMLInputElement;
+    private readonly list: HTMLElement;
+    private readonly status: HTMLElement;
+    private readonly openButton: HTMLButtonElement;
+    private readonly locale: string;
+    private readonly uid: string;
+    private readonly hotkey: boolean;
+    private readonly slash: boolean;
+    private readonly items: SearchItem[];
+    private results: SearchResult[] = [];
+    private active = 0;
+    private timer: ReturnType<typeof setTimeout> | undefined;
+    private pagefindPromise: Promise<PagefindApi> | undefined;
+    private indexFailed = false;
+
+    constructor(root: HTMLElement) {
+      this.root = root;
+      const need = <T extends Element>(selector: string): T => {
+        const found = root.querySelector<T>(selector);
+        if (!found) throw new Error("Missing " + selector);
+        return found;
+      };
+      this.panel = need("[data-docs-search-panel]");
+      this.dialog = need<HTMLDialogElement>("[data-docs-search-dialog]");
+      this.trigger = need<HTMLButtonElement>("[data-docs-search-trigger]");
+      this.input = need<HTMLInputElement>("[data-docs-search-input]");
+      this.list = need<HTMLElement>("[data-docs-search-list]");
+      this.status = need("[data-docs-search-status]");
+      this.openButton = need<HTMLButtonElement>("[data-docs-search-open]");
+      this.locale = this.panel.dataset.locale ?? "en";
+      this.uid = this.panel.dataset.uid ?? "docs-search";
+      this.hotkey = this.panel.dataset.hotkey !== "false";
+      this.slash = this.panel.dataset.slash !== "false";
+      try {
+        this.items = JSON.parse(this.panel.dataset.items ?? "[]") as SearchItem[];
+      } catch {
+        this.items = [];
+      }
+    }
+
+    private dispatch() {
+      window.dispatchEvent(
+        new CustomEvent(BRAND_EVENTS.DocsSearch.event, {
+          detail: { query: this.input.value, locale: this.locale, results: this.results.length },
+        }),
+      );
+    }
+
+    private nothingText() {
+      return (this.panel.dataset.labelNothing ?? "").replace("{search}", () => this.input.value);
+    }
+
+    private setStatus(text: string) {
+      this.status.textContent = text;
+    }
+
+    private fallback(query: string): SearchResult[] {
+      return this.items
+        .filter((item) => item.locale === this.locale)
+        .filter((item) => matchesSearch(item.title + " " + (item.lede ?? ""), query, this.locale))
+        .map((item) => ({
+          titleHtml: highlight(item.title, query),
+          excerptHtml: highlight(item.lede ?? "", query),
+          url: item.href,
+          group: item.group ?? "",
+        }));
+    }
+
+    private loadPagefind(): Promise<PagefindApi> {
+      this.pagefindPromise ??= (async () => {
+        const url = this.panel.dataset.indexUrl ?? "/pagefind/pagefind.js";
+        const mod = (await import(/* @vite-ignore */ url)) as { default?: PagefindApi } & Partial<PagefindApi>;
+        const api = mod.default ?? (mod as PagefindApi);
+        if (typeof api.search !== "function") throw new Error("pagefind search unavailable");
+        return api;
+      })();
+      return this.pagefindPromise;
+    }
+
+    private async runSearch() {
+      const query = this.input.value;
+      if (query.trim().length < 2) {
+        this.results = [];
+        this.render();
+        return;
+      }
+      this.setStatus(this.panel.dataset.labelLoading ?? "");
+      try {
+        if (this.indexFailed) throw new Error("pagefind index unavailable");
+        const pagefind = await this.loadPagefind();
+        const response = await pagefind.search(query.trim());
+        const found: SearchResult[] = [];
+        for (const hit of response.results.slice(0, 12)) {
+          const data = await hit.data();
+          if (data.meta?.locale && data.meta.locale !== this.locale) continue;
+          found.push({
+            titleHtml: highlight(data.meta?.title ?? data.url, query),
+            excerptHtml: data.excerpt,
+            url: data.url,
+            group: data.meta?.group ?? "",
+          });
+        }
+        this.results = found;
+      } catch {
+        this.indexFailed = true;
+        this.results = this.fallback(query);
+      }
+      this.active = 0;
+      this.render();
+    }
+
+    private render() {
+      const query = this.input.value;
+      this.list.replaceChildren();
+      if (query.trim().length >= 2 && !this.results.length) {
+        const empty = document.createElement("p");
+        empty.className = "px-3 py-12 text-center text-sm text-muted-foreground";
+        empty.textContent = this.nothingText();
+        this.list.append(empty);
+      }
+      this.results.forEach((result, i) => {
+        const anchor = document.createElement("a");
+        anchor.id = `${this.uid}-option-${i}`;
+        anchor.href = result.url;
+        anchor.setAttribute("role", "option");
+        anchor.setAttribute("aria-selected", String(i === this.active));
+        if (i === this.active) anchor.dataset.selected = "";
+        anchor.className =
+          "flex min-h-11 flex-col justify-center gap-1 rounded-card-inner px-3 py-2 text-sm outline-none data-selected:bg-foreground/8 [&_mark]:bg-primary/20 [&_mark]:text-inherit";
+        const heading = document.createElement("span");
+        heading.className = "flex min-w-0 items-baseline gap-2";
+        const title = document.createElement("span");
+        title.className = "truncate font-medium";
+        title.innerHTML = result.titleHtml;
+        heading.append(title);
+        if (result.group) {
+          const group = document.createElement("span");
+          group.className = "shrink-0 truncate text-xs text-muted-foreground";
+          group.textContent = result.group;
+          heading.append(group);
+        }
+        anchor.append(heading);
+        if (result.excerptHtml) {
+          const excerpt = document.createElement("span");
+          excerpt.className = "line-clamp-2 text-muted-foreground";
+          excerpt.innerHTML = result.excerptHtml;
+          anchor.append(excerpt);
+        }
+        anchor.addEventListener("pointermove", () => this.setActive(i), { signal: this.ac.signal });
+        anchor.addEventListener("click", (event) => {
+          event.preventDefault();
+          this.choose(i);
+        }, { signal: this.ac.signal });
+        this.list.append(anchor);
+      });
+      this.openButton.hidden = !this.results[this.active];
+      this.setStatus(
+        query.trim().length >= 2 && !this.results.length ? this.nothingText() : "",
+      );
+      const activeId = this.results[this.active] ? `${this.uid}-option-${this.active}` : undefined;
+      if (activeId) this.input.setAttribute("aria-activedescendant", activeId);
+      else this.input.removeAttribute("aria-activedescendant");
+    }
+
+    private setActive(index: number) {
+      this.active = index;
+      this.list.querySelectorAll<HTMLElement>("[role='option']").forEach((el, i) => {
+        el.toggleAttribute("data-selected", i === index);
+        el.setAttribute("aria-selected", String(i === index));
+      });
+      this.openButton.hidden = !this.results[index];
+      document.getElementById(`${this.uid}-option-${index}`)?.scrollIntoView({ block: "nearest" });
+      const activeId = this.results[index] ? `${this.uid}-option-${index}` : undefined;
+      if (activeId) this.input.setAttribute("aria-activedescendant", activeId);
+      else this.input.removeAttribute("aria-activedescendant");
+    }
+
+    private schedule() {
+      clearTimeout(this.timer);
+      this.timer = setTimeout(() => void this.runSearch(), 150);
+    }
+
+    private openDialog() {
+      if (this.dialog.open) return;
+      this.dialog.showModal();
+      this.trigger.setAttribute("aria-expanded", "true");
+      this.dispatch();
+      this.render();
+      this.input.focus();
+      if (this.input.value.trim().length >= 2) this.schedule();
+    }
+
+    private closeDialog() {
+      if (this.dialog.open) this.dialog.close();
+    }
+
+    private choose(index: number) {
+      const result = this.results[index];
+      if (!result) return;
+      this.dispatch();
+      this.closeDialog();
+      location.assign(result.url);
+    }
+
+    mount() {
+      const { signal } = this.ac;
+      if (hotkeyOwner === null) hotkeyOwner = this.root;
+      const ownsHotkeys = hotkeyOwner === this.root;
+      this.trigger.addEventListener("click", () => this.openDialog(), { signal });
+      this.panel.querySelector("[data-docs-search-close]")?.addEventListener("click", () => this.closeDialog(), { signal });
+      this.openButton.addEventListener("click", () => this.choose(this.active), { signal });
+      this.input.addEventListener("input", () => this.schedule(), { signal });
+      this.input.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+          if (!this.results.length) return;
+          event.preventDefault();
+          const dir = event.key === "ArrowDown" ? 1 : -1;
+          this.setActive((this.active + dir + this.results.length) % this.results.length);
+        } else if (event.key === "Enter" && this.results[this.active]) {
+          event.preventDefault();
+          this.choose(this.active);
+        }
+      }, { signal });
+      this.dialog.addEventListener("click", (event) => {
+        if (event.target === this.dialog) this.closeDialog();
+      }, { signal });
+      this.dialog.addEventListener("close", () => {
+        this.trigger.setAttribute("aria-expanded", "false");
+        this.trigger.focus();
+        this.root.querySelectorAll("input").forEach((field) => {
+          if (field !== this.input) field.value = this.input.value;
+        });
+      }, { signal });
+      if (ownsHotkeys) {
+        window.addEventListener("keydown", (event) => {
+          if (this.hotkey && event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey)) {
+            event.preventDefault();
+            if (this.dialog.open) this.closeDialog();
+            else this.openDialog();
+            return;
+          }
+          if (this.slash && event.key === "/" && !event.metaKey && !event.ctrlKey && !event.altKey && !editable(event)) {
+            event.preventDefault();
+            this.openDialog();
+          }
+        }, { signal });
+      }
+      return () => this.ac.abort();
+    }
+  }
+
+  mountEach<HTMLElement>("[data-slot='docs-search']", (root) => new DocsSearch(root).mount());
 </script>

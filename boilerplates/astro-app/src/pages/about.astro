@@ -2,8 +2,12 @@
 import Site from "../layouts/Site.astro";
 import AboutEssay from "#brand/blocks/site/about-essay.astro";
 import { aboutData } from "../lib/example";
+import siteConfig from "../site";
+import { brandkit_pages_head_about_description } from "$paraglide/messages/brandkit_pages_head_about_description.js";
+import { brandkit_pages_head_title } from "$paraglide/messages/brandkit_pages_head_title.js";
+import { brandkit_pages_nav_about } from "$paraglide/messages/brandkit_pages_nav_about.js";
 ---
 
-<Site head={{ title: "About · astro-app", description: "Why this exists and who is behind it. Example content.", canonical: "https://example.com/about" }}>
+<Site head={{ title: brandkit_pages_head_title({ page: brandkit_pages_nav_about(), siteName: siteConfig.name }), description: brandkit_pages_head_about_description({ siteName: siteConfig.name }) }}>
   <AboutEssay data={aboutData} class="[--company-top:4rem]" />
 </Site>

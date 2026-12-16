@@ -1,8 +1,10 @@
+import { spawnSync } from "node:child_process";
 import { createReadStream, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { rosterSiteModule } from "./presets/legacy.ts";
+import { REQUIRED_PACKS } from "./i18n/packs.ts";
 export { brandLucide, loadLucideIcons, rewriteLucideImports, type LucidePackage } from "./vite-lucide.ts";
 import { brandSources, type BrandSourcesOptions } from "./vite-sources.ts";
 export { brandSources, type BrandSourcesOptions };
@@ -100,6 +102,7 @@ interface DevServer {
 interface ResolvedConfig {
   base: string;
   root: string;
+  build?: { outDir?: string };
   logger: { warn(message: string): void; info(message: string): void };
 }
 interface PluginEnvironment {
@@ -124,6 +127,7 @@ export interface BrandVitePlugin {
   resolveId?(this: HookContext, id: string): string | null;
   load?(this: HookContext, id: string, options?: { ssr?: boolean }): string | null;
   generateBundle?(this: HookContext): void;
+  closeBundle?(this: HookContext): void;
 }
 
 export interface ResolvedIcons {
@@ -313,7 +317,7 @@ export function inlangSettingsIssues(settings: InlangSettings | undefined, proje
     );
     return issues;
   }
-  for (const pack of ["common", "kit"])
+  for (const pack of REQUIRED_PACKS)
     if (!patterns.some((pattern) => pattern.endsWith(`/brand-core/messages/${pack}/{locale}.json`)))
       issues.push(`${project}: "pathPattern" is missing the brand "${pack}" pack.`);
   return [...issues, ...orderIssues(patterns, project)];
@@ -433,6 +437,88 @@ export function brandTextures(options: BrandTexturesOptions = {}): BrandVitePlug
           fileName: `${texturesPath}${name}`,
           source: readFileSync(join(texturesDir, name)),
         });
+    },
+  };
+}
+
+export interface BrandPagefindOptions {
+  siteDir?: string;
+  outputPath?: string;
+  binary?: string;
+}
+
+function pagefindSiteDir(options: BrandPagefindOptions, config: ResolvedConfig | undefined): string {
+  const root = config?.root ?? process.cwd();
+  if (options.siteDir) return isAbsolute(options.siteDir) ? options.siteDir : resolve(root, options.siteDir);
+  if (config?.build?.outDir)
+    return isAbsolute(config.build.outDir) ? config.build.outDir : resolve(root, config.build.outDir);
+  return resolve(root, "dist");
+}
+
+function pagefindOutputPath(options: BrandPagefindOptions, root: string, siteDir: string): string {
+  if (options.outputPath)
+    return isAbsolute(options.outputPath) ? options.outputPath : resolve(root, options.outputPath);
+  return join(siteDir, "pagefind");
+}
+
+function pagefindBinary(options: BrandPagefindOptions, root: string): string {
+  if (options.binary) return isAbsolute(options.binary) ? options.binary : resolve(root, options.binary);
+  const local = join(root, "node_modules/.bin/pagefind");
+  return existsSync(local) ? local : "pagefind";
+}
+
+export function brandPagefind(options: BrandPagefindOptions = {}): BrandVitePlugin {
+  let config: ResolvedConfig | undefined;
+  let finished = false;
+  let deferred = false;
+  const run = (): void => {
+    if (finished) return;
+    finished = true;
+    const root = config?.root ?? process.cwd();
+    const warn = (message: string) => {
+      if (config) config.logger.warn(message);
+      else console.warn(message);
+    };
+    const siteDir = pagefindSiteDir(options, config);
+    if (!existsSync(siteDir)) {
+      warn(`brandPagefind: site directory ${siteDir} does not exist, so no search index was built.`);
+      return;
+    }
+    const outputPath = pagefindOutputPath(options, root, siteDir);
+    try {
+      const result = spawnSync(pagefindBinary(options, root), ["--site", siteDir, "--output-path", outputPath], {
+        stdio: "inherit",
+      });
+      if (result.error) {
+        warn(`brandPagefind: pagefind could not run (${result.error.message}), so no search index was built.`);
+        return;
+      }
+      if (result.status !== 0)
+        warn(
+          `brandPagefind: pagefind exited with ${result.status ?? "an unknown status"}, so the index may be incomplete.`,
+        );
+    } catch (error) {
+      warn(
+        `brandPagefind: pagefind could not run (${error instanceof Error ? error.message : String(error)}), so no search index was built.`,
+      );
+    }
+  };
+  return {
+    name: "hmziq:brand:pagefind",
+    enforce: "post",
+    configResolved(resolved) {
+      config = resolved;
+    },
+    closeBundle() {
+      if (finished || deferred) return;
+      const siteDir = pagefindSiteDir(options, config);
+      if (existsSync(siteDir)) {
+        run();
+        return;
+      }
+      deferred = true;
+      // why: SvelteKit adapters write the served output after Vite's closeBundle in the same process, so a missing site dir must be retried at exit.
+      process.once("beforeExit", run);
     },
   };
 }

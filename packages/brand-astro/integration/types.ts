@@ -14,6 +14,12 @@ export interface BrandOptions {
   check?: false | "warn" | "error";
   extensions?: readonly BrandExtension[];
   i18n?: false | "auto" | BrandI18nSetting;
+  search?: boolean | BrandSearchOptions;
+}
+
+export interface BrandSearchOptions {
+  siteDir?: string;
+  outputPath?: string;
 }
 
 export interface BrandI18nSetting {
@@ -36,6 +42,7 @@ export interface ResolvedBrandOptions {
   check: false | "warn" | "error";
   extensions: readonly BrandExtension[];
   i18n: false | "auto" | BrandI18nSetting;
+  search: false | BrandSearchOptions;
 }
 
 export interface BrandSetupContext {

@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
@@ -24,7 +24,7 @@ if (kind !== "svelte" && kind !== "astro") {
   process.exit(1);
 }
 const keep = parsed.values.keep;
-const isStatic = parsed.values.static;
+const isStatic = true;
 
 console.log("== Building the registries");
 run("bun", [join(root, "scripts/generator/build-registries.ts")], root);
@@ -58,6 +58,8 @@ try {
       "--core",
       coreSpec,
       "--keep-failed",
+      "--url",
+      "https://fresh-copy.test",
       ...(isStatic ? ["--static"] : []),
     ],
     root,
@@ -72,6 +74,7 @@ try {
     run("bun", ["run", "check"], dest);
   }
   if (isStatic) checkLocales(join(dest, kind === "astro" ? "dist" : "build"));
+  checkGeneratedCopy(dest, kind);
   console.log(`\ncheck:fresh-copy ${kind}: PASS`);
   console.log(
     `(registry served from the local dist/registries build; core: ${coreNote}; the live registry is ${REGISTRY_BASE}/r/${kind}/)`,
@@ -85,6 +88,50 @@ try {
 } finally {
   server.kill();
   packed?.cleanup();
+}
+
+function checkGeneratedCopy(copy: string, copyKind: string): void {
+  const out = join(copy, copyKind === "astro" ? "dist" : "build");
+  const requiredHere = ["cloudflare.config.ts"];
+  const requiredOut = [
+    "_headers",
+    "_redirects",
+    "404.html",
+    join("about", "index.html"),
+    "sitemap.xml",
+    "feed.xml",
+    "llms.txt",
+    "index.md",
+  ];
+  for (const file of requiredHere)
+    if (!existsSync(join(copy, file))) throw new Error(`generated copy is missing ${file}`);
+  for (const file of requiredOut)
+    if (!existsSync(join(out, file)))
+      throw new Error(`generated copy is missing ${join(copyKind === "astro" ? "dist" : "build", file)}`);
+  const pkg = JSON.parse(readFileSync(join(copy, "package.json"), "utf8")) as {
+    dependencies?: Record<string, string>;
+    devDependencies?: Record<string, string>;
+  };
+  const deps = { ...pkg.dependencies, ...pkg.devDependencies };
+  if (!("cf" in deps)) throw new Error("generated copy package.json has no cf dependency");
+  if ("@astrojs/node" in deps || "@sveltejs/adapter-bun" in deps)
+    throw new Error("generated copy still depends on a server adapter (@astrojs/node or @sveltejs/adapter-bun)");
+  for (const file of collectHtml(out)) {
+    const html = readFileSync(file, "utf8");
+    for (const tag of html.match(/<link\b[^>]*>/g) ?? [])
+      if (tag.includes('rel="canonical"') && tag.includes("example.com"))
+        throw new Error(`canonical in ${file} points at example.com: ${tag}`);
+  }
+  console.log(
+    "== Generated copy has Workers config, headers, redirects and infra endpoints, with no example.com canonicals",
+  );
+}
+
+function collectHtml(dir: string): string[] {
+  return readdirSync(dir).flatMap((entry) => {
+    const path = join(dir, entry);
+    return statSync(path).isDirectory() ? collectHtml(path) : path.endsWith(".html") ? [path] : [];
+  });
 }
 
 function checkLocales(out: string): void {

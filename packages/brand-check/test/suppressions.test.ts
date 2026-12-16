@@ -20,6 +20,15 @@ describe("suppressions rule", () => {
     expect(found("a.ts", source).map((finding) => finding.line)).toEqual([1, 2, 3, 4]);
   });
 
+  test("allows the exact @vite-ignore pragma and flags suffixed forms", () => {
+    const source = [
+      "const a = import(/* @vite-ignore */ url)",
+      "const b = import(/* @vite-ignore because reasons */ url)",
+    ].join("\n");
+
+    expect(found("a.ts", source).map((finding) => finding.line)).toEqual([2]);
+  });
+
   test("points at the consumer brand config", () => {
     expect(message).toContain('brand.config.ts or package.json "brand"');
   });

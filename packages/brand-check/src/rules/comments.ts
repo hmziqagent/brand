@@ -9,6 +9,7 @@ const invariant = /^why:\s+\S/;
 const deprecated = /^@deprecated(?:\s+[\s\S]*\S)?$/;
 const reference = /^\/\/\/\s*<reference\b/;
 const type = /^@type\s+\{[\s\S]*\}$/;
+const viteIgnore = /^@vite-ignore$/;
 const js = new Set([".js", ".mjs", ".cjs"]);
 const blockWhy = new Set([".css", ".html", ".astro", ".svelte", ".jsx", ".tsx"]);
 
@@ -20,9 +21,12 @@ function exportFollows(source: string, from: number) {
 
 const isJsdoc = (comment: Comment) => comment.kind === "block" && comment.text.startsWith("/**");
 
+const isViteIgnore = (comment: Comment, text: string) => comment.kind === "block" && viteIgnore.test(text);
+
 function allowed(comment: Comment, source: string, context: GateContext, file: string) {
   if (comment.kind === "shebang") return context.bin;
   const text = normalizeComment(comment.text);
+  if (isViteIgnore(comment, text)) return true;
   if (comment.kind === "line" && (invariant.test(text) || reference.test(comment.text))) return true;
   if (
     comment.kind === "block" &&

@@ -6,10 +6,56 @@ import Prose from "#brand/blocks/site/prose.astro";
 import DocsReference from "#brand/blocks/content/docs-reference.astro";
 import DocsNav from "#brand/blocks/content/docs-nav.astro";
 import DocsBlocks from "#brand/blocks/content/docs-blocks.astro";
+import DocsLayout from "#brand/blocks/content/docs-layout.astro";
+import DocsSidebar from "#brand/blocks/content/docs-sidebar.astro";
 import "../../styles/app.css";
 import { relayDocs, queryKitDocs } from "../../components/kit/docs-data";
 
 const same = (s: string) => s;
+const docsHrefForSlug = (slug: string) => `/docs/${slug}`;
+const layoutPage = {
+  slug: "install",
+  translationKey: "install",
+  locale: "en",
+  title: "Install",
+  lede: "Add the crate and register the client.",
+  groupPath: ["Getting started"],
+  group: "Getting started",
+  updated: "2026-11-02",
+};
+const layoutSite = {
+  product: "Example",
+  base: "",
+  github: "https://github.com/example/example",
+  locale: "en",
+  locales: ["en"],
+  homeHref: "/docs",
+  start: "install",
+  menu: [
+    {
+      group: "Getting started",
+      pages: [
+        { title: "Install", slug: "install", badge: "New" },
+        { title: "Guides", slug: "guides", children: [{ title: "First query", slug: "guides/first-query" }] },
+      ],
+    },
+    { group: null, pages: [{ title: "GitHub", href: "https://github.com/example/example" }] },
+  ],
+  pages: { install: layoutPage },
+  order: ["install"],
+};
+const sidebarMenu = [
+  {
+    group: "Getting started",
+    pages: [
+      { title: "Install", slug: "install", badge: "New" },
+      { title: "Configuration", slug: "configuration" },
+      { title: "Guides", slug: "guides", children: [{ title: "First query", slug: "guides/first-query" }, { title: "Caching", slug: "guides/caching" }] },
+    ],
+  },
+  { group: "Reference", pages: [{ title: "API", slug: "reference/api" }] },
+  { group: null, pages: [{ title: "GitHub", href: "https://github.com/example/example" }] },
+];
 ---
 
 <SiteLayout rhythm="page" nav={{ maker: "the kit" }} head={{ title: "Docs pages · the kit", description: "The docs reference page and its parts from the Astro kit.", canonical: "https://example.com/kit/docs" }}>
@@ -32,12 +78,28 @@ const same = (s: string) => s;
     </Container>
   </section>
 
+  <section id="piece-docs-sidebar" class="flex flex-col gap-4 border-t pt-8">
+    <Container size="wide">
+      <h2 class="mb-4 text-lg font-medium">DocsSidebar</h2>
+      <div class="w-64 border-e">
+        <DocsSidebar menu={sidebarMenu} currentSlug="guides/first-query" hrefForSlug={docsHrefForSlug} persistenceKey="example" />
+      </div>
+    </Container>
+  </section>
+
+  <section id="piece-docs-layout" class="flex flex-col gap-4 border-t pt-8">
+    <Container size="wide"><h2 class="text-lg font-medium">DocsLayout</h2></Container>
+    <DocsLayout site={layoutSite} page={layoutPage} chrome={false}>
+      <p>Add the dependency, then register the global client in your app entry point.</p>
+    </DocsLayout>
+  </section>
+
   <section id="piece-docs-blocks" class="flex flex-col gap-4 border-t pt-8">
     <Container size="wide">
       <h2 class="mb-4 text-lg font-medium">DocsBlocks</h2>
       <Prose size="compact" class="max-w-[46rem]">
-        <DocsBlocks blocks={queryKitDocs.pages["getting-started/installation"].blocks} prefix="blocks" html={same} />
-        <DocsBlocks blocks={relayDocs.pages["getting-started"].blocks} prefix="blocks-install" html={same} />
+        <DocsBlocks blocks={queryKitDocs.pages["getting-started/installation"]?.blocks ?? []} prefix="blocks" html={same} />
+        <DocsBlocks blocks={relayDocs.pages["getting-started"]?.blocks ?? []} prefix="blocks-install" html={same} />
       </Prose>
     </Container>
   </section>

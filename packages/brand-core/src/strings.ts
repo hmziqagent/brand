@@ -162,10 +162,10 @@ export const kitStrings: KitStrings = {
   },
   consent: {
     title: "Cookies",
-    lede: "We use essential cookies to make the site work. With your yes, we'd also use a few to understand visits.",
+    lede: "This site uses essential cookies and analytics to work and to see which pages help. Both are always on; turn analytics off in your browser settings if you don't want it. No account is needed.",
     policy: "How we use them",
     essential: "Essential",
-    essentialNote: "Sign-in and security. Always on.",
+    essentialNote: "Theme and site essentials. Always on, no account needed.",
     essentialLabel: "Essential, always on",
     decline: "Only essential",
     accept: "Accept all",
@@ -173,7 +173,7 @@ export const kitStrings: KitStrings = {
     save: "Save my choices",
     back: "Back",
     analytics: "Analytics",
-    analyticsNote: "Counts visits so we can see which pages help.",
+    analyticsNote: "Counts visits so we can see which pages help. Always on; turn it off in your browser settings.",
   },
   post: {
     contents: "On this page",

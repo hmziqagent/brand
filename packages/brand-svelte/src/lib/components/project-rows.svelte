@@ -128,21 +128,23 @@
 					<span aria-hidden="true" class="absolute -inset-[7%] -z-10 transition-transform duration-700 ease-[cubic-bezier(.2,.7,.2,1)]" style:transform={over === i ? `translate3d(${(-px * 2.5).toFixed(2)}%, ${(-py * 2.5).toFixed(2)}%, 0) scale(1.04)` : "none"}>
 						<ShaderMaterial preset={p.preset} rendering="image" controls={false} sizes="(min-width: 1280px) 40vw, 100vw" class="absolute inset-0" />
 					</span>
-					<div class="dark w-full max-w-[34rem] shadow-overlay">
-						{#if p.panel.kind === "terminal"}
-							<TerminalWindow title={p.panel.title} class="bg-background/90 backdrop-blur-md">
-								<TerminalBody class="min-h-0">
-									{#each p.panel.lines as line, k (k)}
-										<div class="opacity-0 transition-opacity duration-500 group-data-seen/row:opacity-100 motion-reduce:transition-none" style:transition-delay={`${300 + k * 160}ms`}><TerminalLine {line} /></div>
-									{/each}
-								</TerminalBody>
-							</TerminalWindow>
-						{:else}
-							<TerminalWindow title={p.panel.title} icon={fileIcon} class="bg-background/90 backdrop-blur-md">
-								<CodeBlock code={p.panel.code} lang="rust" copy={false} class="rounded-none border-0 bg-transparent [&_pre]:bg-transparent" />
-							</TerminalWindow>
-						{/if}
-					</div>
+					{#if p.panel}
+						<div class="dark w-full max-w-[34rem] shadow-overlay">
+							{#if p.panel.kind === "terminal"}
+								<TerminalWindow title={p.panel.title} class="bg-background/90 backdrop-blur-md">
+									<TerminalBody class="min-h-0">
+										{#each p.panel.lines as line, k (k)}
+											<div class="opacity-0 transition-opacity duration-500 group-data-seen/row:opacity-100 motion-reduce:transition-none" style:transition-delay={`${300 + k * 160}ms`}><TerminalLine {line} /></div>
+										{/each}
+									</TerminalBody>
+								</TerminalWindow>
+							{:else}
+								<TerminalWindow title={p.panel.title} icon={fileIcon} class="bg-background/90 backdrop-blur-md">
+									<CodeBlock code={p.panel.code} lang="rust" copy={false} class="rounded-none border-0 bg-transparent [&_pre]:bg-transparent" />
+								</TerminalWindow>
+							{/if}
+						</div>
+					{/if}
 				</div>
 			</article>
 		{/each}

@@ -1,9 +1,15 @@
 ---
 import Site from "../layouts/Site.astro";
 import FaqPage from "#brand/blocks/content/faq-page.astro";
-import { faqData } from "../lib/example";
+import { faqEntries } from "../lib/example";
+import { faqIntro } from "../lib/pages";
+import siteConfig from "../site";
+import { brandkit_pages_head_faq_description } from "$paraglide/messages/brandkit_pages_head_faq_description.js";
+import { brandkit_pages_head_title } from "$paraglide/messages/brandkit_pages_head_title.js";
+
+const intro = faqIntro();
 ---
 
-<Site head={{ title: "FAQ · astro-app", description: "Straight answers, all on one page. Example content.", canonical: "https://example.com/faq" }}>
-  <FaqPage data={faqData} class="[--pages-top:4rem]" />
+<Site head={{ title: brandkit_pages_head_title({ page: `${intro.title[0]}${intro.title[1]}`.trim(), siteName: siteConfig.name }), description: brandkit_pages_head_faq_description({ siteName: siteConfig.name }) }}>
+  <FaqPage data={{ intro, entries: faqEntries }} class="[--pages-top:4rem]" />
 </Site>

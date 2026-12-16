@@ -1,0 +1,308 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { Pencil } from "@lucide/astro";
+import { formatDate, isoDate } from "@hmziqrs/brand-core/format";
+import { docsForLocale, docsHref, docsNeighboursV2, docsTrail } from "@hmziqrs/brand-core/docs-reference";
+import type { DocsLayoutProps, DocsSearchItem } from "@hmziqrs/brand-core/props";
+import { measure } from "@hmziqrs/brand-core/recipes";
+import { cn } from "#brand/brand-utils.ts";
+import { getLocale } from "$paraglide/runtime.js";
+import { brandkit_kit_docs_copy_heading_link } from "$paraglide/messages/brandkit_kit_docs_copy_heading_link.js";
+import { brandkit_kit_docs_edit } from "$paraglide/messages/brandkit_kit_docs_edit.js";
+import { brandkit_kit_docs_github } from "$paraglide/messages/brandkit_kit_docs_github.js";
+import { brandkit_kit_docs_reviewed } from "$paraglide/messages/brandkit_kit_docs_reviewed.js";
+import { brandkit_kit_docs_updated } from "$paraglide/messages/brandkit_kit_docs_updated.js";
+import { brandkit_kit_post_contents } from "$paraglide/messages/brandkit_kit_post_contents.js";
+import CopyButton from "#brand/components/copy-button.astro";
+import LocalizedHead from "#brand/components/localized-head.astro";
+import SiteFooter from "#brand/components/site-footer.astro";
+import Tag from "#brand/components/tag.astro";
+import SiteLayout from "#brand/blocks/site/site-layout.astro";
+import Prose from "#brand/blocks/site/prose.astro";
+import DocsHeader from "./docs-header.astro";
+import DocsPager from "./docs-pager.astro";
+import PostContents from "./post-contents.astro";
+import DocsSidebar from "./docs-sidebar.astro";
+import DocsTitle from "./docs-title.astro";
+
+interface Props extends Omit<DocsLayoutProps, "trail" | "prev" | "next">, Omit<HTMLAttributes<"div">, keyof DocsLayoutProps | "class"> {
+  trail?: DocsLayoutProps["trail"];
+  prev?: DocsLayoutProps["prev"];
+  next?: DocsLayoutProps["next"];
+  class?: string;
+}
+
+const {
+  site,
+  page,
+  locale,
+  toc,
+  trail,
+  prev,
+  next,
+  homeHref,
+  versions,
+  searchIndexUrl,
+  chrome = true,
+  path,
+  labels,
+  class: className,
+  ...rest
+} = Astro.props as Props;
+
+const resolvedLocale = locale ?? page.locale ?? getLocale();
+const localized = docsForLocale(site, resolvedLocale);
+const hrefForSlug = (slug: string) => docsHref(localized, resolvedLocale, slug);
+const home = homeHref ?? site.homeHref ?? hrefForSlug("");
+const versionsResolved = versions ?? site.versions;
+const trailResolved = trail ?? docsTrail(localized, page);
+const neighbours = prev || next ? { prev, next } : docsNeighboursV2(localized, page);
+const tocResolved = [...(toc ?? [])];
+const groupText = page.group ?? (page.groupPath?.length ? page.groupPath.join(" / ") : "");
+const searchItems: DocsSearchItem[] = localized.order
+  .map((slug) => localized.pages[slug])
+  .filter(Boolean)
+  .filter((entry) => !entry.draft)
+  .map((entry) => ({
+    title: entry.title,
+    href: hrefForSlug(entry.slug),
+    slug: entry.slug,
+    locale: resolvedLocale,
+    group: entry.group ?? (entry.groupPath?.length ? entry.groupPath.join(" / ") : null),
+    lede: entry.lede,
+  }));
+const persistence = site.product.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "docs";
+const updatedText = page.updated
+  ? (labels?.updated?.(formatDate(page.updated, { locale: resolvedLocale })) ??
+    brandkit_kit_docs_updated({ date: formatDate(page.updated, { locale: resolvedLocale }) }))
+  : undefined;
+const reviewedText = page.reviewed
+  ? (labels?.reviewed?.(formatDate(page.reviewed, { locale: resolvedLocale })) ??
+    brandkit_kit_docs_reviewed({ date: formatDate(page.reviewed, { locale: resolvedLocale }) }))
+  : undefined;
+const editHref = page.edit ?? (site.github ? site.github : undefined);
+const editText = page.edit
+  ? (labels?.edit ?? brandkit_kit_docs_edit())
+  : (labels?.github?.(site.product) ?? brandkit_kit_docs_github({ product: site.product }));
+const contentsLabel = labels?.contents ?? brandkit_kit_post_contents();
+const copyHeadingLabel = labels?.copyHeadingLink ?? brandkit_kit_docs_copy_heading_link();
+const pathResolved = path ?? Astro.url.pathname;
+const alternateLocales = page.alternates?.map((alternate) => alternate.locale);
+---
+
+<SiteLayout
+  head={{ title: page.title, description: page.lede ?? page.desc, canonical: false, pathname: pathResolved }}
+  path={pathResolved}
+  rhythm="flush"
+  nav={false}
+  footer={false}
+>
+  <Fragment slot="head">
+    <LocalizedHead path={pathResolved} locale={resolvedLocale} locales={alternateLocales} />
+    {Astro.slots.has("head") && <slot name="head" />}
+  </Fragment>
+  {
+    chrome &&
+      (Astro.slots.has("header") ? (
+        <slot name="header" slot="header" />
+      ) : (
+        <DocsHeader
+          slot="header"
+          product={site.product}
+          homeHref={home}
+          github={site.github}
+          versions={versionsResolved}
+          locale={resolvedLocale}
+          searchItems={searchItems}
+          searchIndexUrl={searchIndexUrl}
+          labels={{ version: labels?.version, github: labels?.github, search: labels?.search }}
+        >
+          {Astro.slots.has("product") && <slot name="product" slot="product" />}
+          {Astro.slots.has("search") && <slot name="search" slot="search" />}
+          {Astro.slots.has("nav-end") && <slot name="nav-end" slot="nav-end" />}
+        </DocsHeader>
+      ))
+  }
+  {
+    chrome && (
+      <Fragment slot="footer">
+        <div data-slot="docs-footer" data-pagefind-ignore>
+          {Astro.slots.has("footer") ? <slot name="footer" /> : <SiteFooter />}
+        </div>
+      </Fragment>
+    )
+  }
+  {Astro.slots.has("after") && <slot name="after" slot="after" />}
+
+  <div {...rest} data-slot="docs-layout" data-copy-heading-label={copyHeadingLabel} class={cn("relative", className)} style="--docs-top: calc(var(--nav-h, 3.5rem) + 1rem)">
+    <div
+      data-docs-grid
+      class={cn(
+        "mx-auto grid w-full max-w-[90rem] gap-8 px-4 py-8 md:px-6",
+        chrome && tocResolved.length
+          ? "lg:grid-cols-[16rem_minmax(0,1fr)_13rem]"
+          : chrome
+            ? "lg:grid-cols-[16rem_minmax(0,1fr)]"
+            : "lg:grid-cols-[minmax(0,1fr)]",
+      )}
+    >
+      {
+        chrome && (
+          <aside class="hidden min-w-0 md:block">
+            <div class="sticky top-(--docs-top) max-h-[calc(100dvh-var(--docs-top)-2rem)] overflow-y-auto overscroll-contain [scrollbar-width:thin]">
+              <DocsSidebar
+                menu={localized.menu}
+                currentSlug={page.slug}
+                hrefForSlug={hrefForSlug}
+                homeHref={home}
+                versions={versionsResolved}
+                persistenceKey={persistence}
+                labels={labels?.sidebar}
+              />
+            </div>
+          </aside>
+        )
+      }
+      <article data-pagefind-body data-slot="docs-article" class="min-w-0">
+        {groupText && <span class="sr-only" data-pagefind-meta="group">{groupText}</span>}
+        <span class="sr-only" data-pagefind-meta="locale" data-pagefind-filter={`locale:${resolvedLocale}`}>{resolvedLocale}</span>
+        <div class={cn("mx-auto w-full", measure)}>
+          <DocsTitle title={page.title} lede={page.lede} trail={trailResolved} />
+          {
+            (page.applies || updatedText || reviewedText) && (
+              <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+                {page.applies && (
+                  <Tag tone="brand" marker>
+                    {page.applies}
+                  </Tag>
+                )}
+                {updatedText && <span>{page.updated ? <time datetime={isoDate(page.updated)}>{updatedText}</time> : updatedText}</span>}
+                {reviewedText && <span>{page.reviewed ? <time datetime={isoDate(page.reviewed)}>{reviewedText}</time> : reviewedText}</span>}
+              </div>
+            )
+          }
+          {
+            tocResolved.length > 0 && (
+              <details class="mt-8 lg:hidden" data-pagefind-ignore>
+                <summary class="flex cursor-pointer list-none items-center gap-2 rounded-control text-sm font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
+                  {contentsLabel}
+                </summary>
+                <div class="mt-4">
+                  <PostContents items={tocResolved} variant="inline" />
+                </div>
+              </details>
+            )
+          }
+          <Prose class="mt-8">
+            <div data-docs-prose>
+              <slot />
+            </div>
+          </Prose>
+          <div data-docs-copy-holder hidden>
+            <CopyButton text="" />
+          </div>
+          {Astro.slots.has("after-body") && (
+            <div class="mt-8">
+              <slot name="after-body" />
+            </div>
+          )}
+          <div class="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t pt-6 text-sm text-muted-foreground">
+            {
+              editHref ? (
+                <a href={editHref} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-control outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
+                  <Pencil class="size-4" aria-hidden="true" />
+                  {editText}
+                </a>
+              ) : (
+                <span />
+              )
+            }
+            <span class="flex flex-wrap items-center gap-x-4 gap-y-2">
+              {updatedText && <span>{page.updated ? <time datetime={isoDate(page.updated)}>{updatedText}</time> : updatedText}</span>}
+              {reviewedText && <span>{page.reviewed ? <time datetime={isoDate(page.reviewed)}>{reviewedText}</time> : reviewedText}</span>}
+            </span>
+          </div>
+          <DocsPager class="mt-8" prev={neighbours.prev} next={neighbours.next} labels={labels?.pager} />
+          {
+            Astro.slots.has("related") && (
+              <div class="mt-8">
+                <slot name="related" />
+              </div>
+            )
+          }
+        </div>
+      </article>
+      {
+        chrome && tocResolved.length > 0 && (
+          <aside data-slot="docs-toc-rail" data-pagefind-ignore class="hidden min-w-0 lg:block">
+            <div class="sticky top-(--docs-top) max-h-[calc(100dvh-var(--docs-top)-2rem)] overflow-y-auto overscroll-contain [scrollbar-width:thin]">
+              <PostContents items={tocResolved} variant="rail" labels={{ contents: contentsLabel }} />
+            </div>
+          </aside>
+        )
+      }
+    </div>
+  </div>
+</SiteLayout>
+
+<style is:global>
+  @media print {
+    [data-slot="docs-header"],
+    [data-slot="docs-sidebar"],
+    [data-slot="docs-toc-rail"],
+    [data-slot="docs-footer"] {
+      display: none !important;
+    }
+    [data-docs-grid] {
+      display: block !important;
+    }
+    [data-slot="docs-article"] :is(h2, h3) {
+      break-after: avoid;
+    }
+    [data-slot="docs-article"] :is(pre, table, [data-slot="code-block"]) {
+      break-inside: avoid;
+    }
+    [data-slot="docs-article"] :is(pre, code) {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+
+<script>
+  import { mountEach } from "@hmziqrs/brand-core/page";
+
+  mountEach<HTMLElement>("[data-slot='docs-layout']", (root) => {
+    const holder = root.querySelector<HTMLElement>("[data-docs-copy-holder]");
+    const source = holder
+      ? [...holder.children].find((el) => el.matches("[data-slot='copy-button']") || el.querySelector("[data-slot='copy-button']"))
+      : undefined;
+    if (!source) return;
+    const label = root.dataset.copyHeadingLabel ?? "";
+    const wraps: HTMLElement[] = [];
+    const headings: HTMLElement[] = [];
+    const prose = root.querySelector<HTMLElement>("[data-docs-prose]");
+    for (const heading of prose?.querySelectorAll<HTMLElement>("h2[id], h3[id]") ?? []) {
+      heading.classList.add("group", "relative");
+      headings.push(heading);
+      if (heading.querySelector("[data-docs-heading-copy]")) continue;
+      const wrap = document.createElement("span");
+      wrap.dataset.docsHeadingCopy = "";
+      wrap.className =
+        "absolute top-1 start-0 -ms-8 inline-flex opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100 motion-reduce:transition-none print:hidden";
+      const clone = source.cloneNode(true) as HTMLElement;
+      const target = clone.matches("[data-slot='copy-button']") ? clone : clone.querySelector<HTMLElement>("[data-slot='copy-button']");
+      if (!target) continue;
+      target.dataset.copyText = location.origin + location.pathname + "#" + heading.id;
+      target.dataset.copyLabel = label;
+      target.setAttribute("aria-label", label);
+      wrap.append(clone);
+      heading.append(wrap);
+      wraps.push(wrap);
+    }
+    return () => {
+      for (const wrap of wraps) wrap.remove();
+      for (const heading of headings) heading.classList.remove("group", "relative");
+    };
+  });
+</script>

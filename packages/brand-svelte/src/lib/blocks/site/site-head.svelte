@@ -65,6 +65,7 @@
 				twitter: xHandle || creator ? { site: xHandle, creator } : undefined,
 				og: config.og,
 				feeds: feedList(config.feeds),
+				sitemap: config.sitemap === false ? false : typeof config.sitemap === "string" ? config.sitemap : "/sitemap.xml",
 			},
 			{
 				origin: config.url,

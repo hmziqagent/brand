@@ -1,9 +1,15 @@
 ---
 import Site from "../layouts/Site.astro";
 import LegalPage from "#brand/blocks/content/legal-page.astro";
-import { privacy, terms } from "../lib/example";
+import { legalDocs } from "../lib/pages";
+import siteConfig from "../site";
+import { brandkit_pages_head_terms_description } from "$paraglide/messages/brandkit_pages_head_terms_description.js";
+import { brandkit_pages_head_title } from "$paraglide/messages/brandkit_pages_head_title.js";
+
+const docs = legalDocs();
+const termsDoc = docs[1];
 ---
 
-<Site head={{ title: "Terms of use · astro-app", description: "The terms of using this software and site. Example content.", canonical: "https://example.com/terms" }}>
-  <LegalPage docs={[terms, privacy]} class="[--pages-top:4rem]" />
+<Site head={{ title: brandkit_pages_head_title({ page: termsDoc?.tab ?? "Terms", siteName: siteConfig.name }), description: brandkit_pages_head_terms_description({ siteName: siteConfig.name }) }}>
+  <LegalPage docs={[...docs].reverse()} class="[--pages-top:4rem]" />
 </Site>

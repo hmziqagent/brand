@@ -4,12 +4,13 @@ import * as recipes from "@hmziqrs/brand-core/recipes";
 import { cn } from "#brand/brand-utils.ts";
 import { site } from "#brand/site.ts";
 import type { DateInput, Root } from "#brand/types.ts";
-import type { PostMetaProps } from "@hmziqrs/brand-core/props";
+import type { PostMetaLabels, PostMetaProps } from "@hmziqrs/brand-core/props";
 import { getLocale } from "$paraglide/runtime.js";
 import Tag from "#brand/components/tag.astro";
+import { brandkit_kit_post_reading_time } from "$paraglide/messages/brandkit_kit_post_reading_time.js";
 import { brandkit_kit_post_updated } from "$paraglide/messages/brandkit_kit_post_updated.js";
 
-type Props = Root<"p", PostMetaProps>;
+type Props = Root<"p", Omit<PostMetaProps, "labels"> & { labels?: Partial<PostMetaLabels> & { minutes?: (minutes: number) => string } }>;
 
 const { post, topicHref, link = true, tone, labels, class: className, ...rest } = Astro.props;
 const updatedLabel = labels?.updated ?? brandkit_kit_post_updated();
@@ -25,13 +26,14 @@ const when = (input: DateInput) => {
 };
 const date = when(post.date);
 const updated = post.updated ? when(post.updated) : undefined;
+const reading = post.minutes != null ? (labels?.minutes?.(post.minutes) ?? brandkit_kit_post_reading_time({ count: post.minutes })) : post.readingTime;
 ---
 
 <p {...rest} data-slot="post-meta" class={cn("relative flex flex-wrap items-center gap-x-3 gap-y-2", recipes.type.small, className)}>
   {topic && <Tag tone={topicTone} href={href}>{site.topicLabel(topic)}</Tag>}
   <span>
     <bdi><time datetime={date.iso}>{date.text}</time></bdi>
-    {post.readingTime && <Fragment>{` · ${post.readingTime}`}</Fragment>}
+    {reading && <Fragment>{` · ${reading}`}</Fragment>}
     {
       updated && (
         <Fragment>

@@ -227,3 +227,68 @@ describe("headTags", () => {
     expect(value(t, "twitter:card")).toBe("summary");
   });
 });
+describe("head twins and sitemap", () => {
+  it("emits markdown and text twins after feeds, then the sitemap link", () => {
+    const out = headTags(
+      { title: "Hello", twins: { md: "/notes/hello.md", txt: "/notes/hello.txt" } },
+      { ...site, sitemap: "/sitemap.xml" },
+      ctx,
+    );
+    const twins = out.tags.filter((t) => t.attrs.type === "text/markdown" || t.attrs.type === "text/plain");
+    expect(twins.map((t) => t.attrs)).toEqual([
+      { rel: "alternate", type: "text/markdown", href: "https://blog.hmziq.rs/notes/hello.md" },
+      { rel: "alternate", type: "text/plain", href: "https://blog.hmziq.rs/notes/hello.txt" },
+    ]);
+    const keys = out.tags.map(key);
+    expect(keys.indexOf("link:alternate:text/markdown")).toBeLessThan(keys.indexOf("link:sitemap"));
+    expect(must(out.tags.find((t) => t.attrs.rel === "sitemap")).attrs).toEqual({
+      rel: "sitemap",
+      type: "application/xml",
+      href: "https://blog.hmziq.rs/notes/sitemap.xml",
+    });
+  });
+
+  it("suppresses twins with false and honours page and site sitemap flags", () => {
+    const suppressed = headTags(
+      { title: "A", twins: false, sitemap: false },
+      { ...site, sitemap: "/sitemap.xml" },
+      ctx,
+    );
+    expect(suppressed.tags.some((t) => t.attrs.type === "text/markdown")).toBe(false);
+    expect(suppressed.tags.some((t) => t.attrs.rel === "sitemap")).toBe(false);
+
+    const siteOff = headTags({ title: "A" }, { ...site, sitemap: false }, ctx);
+    expect(siteOff.tags.some((t) => t.attrs.rel === "sitemap")).toBe(false);
+
+    const pageOn = headTags({ title: "A", sitemap: true }, { ...site, sitemap: false }, ctx);
+    expect(must(pageOn.tags.find((t) => t.attrs.rel === "sitemap")).attrs.href).toBe(
+      "https://blog.hmziq.rs/notes/sitemap.xml",
+    );
+
+    const plain = headTags({ title: "A" }, site, ctx);
+    expect(plain.tags.some((t) => t.attrs.rel === "sitemap")).toBe(false);
+  });
+
+  it("lists markdown and text feeds from feedList", () => {
+    expect(feedList({ rss: "/rss.xml", markdown: "/blog.md", text: "/blog.txt" }).map((feed) => feed.kind)).toEqual([
+      "rss",
+      "markdown",
+      "text",
+    ]);
+    const out = headTags(
+      {
+        title: "A",
+        feeds: [
+          { kind: "markdown", href: "/blog.md" },
+          { kind: "text", href: "/blog.txt" },
+        ],
+      },
+      site,
+      ctx,
+    );
+    expect(out.tags.filter((t) => t.attrs.rel === "alternate").map((t) => t.attrs.type)).toEqual([
+      "text/markdown",
+      "text/plain",
+    ]);
+  });
+});

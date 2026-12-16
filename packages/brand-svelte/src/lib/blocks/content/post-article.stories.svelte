@@ -19,3 +19,16 @@
 <Story name="Product blog" asChild>
 	<PostArticle {...productArticle} tone={blogTone} author={blogAuthor} {back} {tagHref} relatedTitle="Related posts" />
 </Story>
+
+<Story name="With pager" asChild>
+	<PostArticle
+		{...blogArticle}
+		tone={blogTone}
+		author={blogAuthor}
+		{back}
+		{tagHref}
+		relatedTitle="More from the blog"
+		prev={{ title: 'GLM-5.2 for Claude Code', href: '#' }}
+		next={{ title: 'Kimi K2.7 Code in Claude Code', href: '#' }}
+	/>
+</Story>

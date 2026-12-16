@@ -3,19 +3,30 @@ import type { InstallBlockProps } from "@hmziqrs/brand-core/props";
 import { cn } from "#brand/brand-utils.ts";
 import type { Root } from "#brand/types.ts";
 import { brandkit_kit_install_package_manager } from "$paraglide/messages/brandkit_kit_install_package_manager.js";
+import { brandkit_kit_install_version } from "$paraglide/messages/brandkit_kit_install_version.js";
 import Segmented from "#brand/components/segmented.astro";
 import CommandBar from "#brand/components/command-bar.astro";
+import Tag from "#brand/components/tag.astro";
+import ButtonLink from "#brand/blocks/site/button-link.astro";
 import Checks from "./checks.astro";
 
 type Props = Root<"div", InstallBlockProps>;
 
-const { commands, items, labels, class: className, ...rest } = Astro.props;
+const { commands, items, version, docs, labels, oncopy: _oncopy, class: className, ...rest } = Astro.props;
 const packageManager = labels?.packageManager ?? brandkit_kit_install_package_manager();
+const versionText = version ? brandkit_kit_install_version({ version }) : undefined;
+const external = (href: string) => /^https?:\/\//i.test(href);
 const [first] = commands;
 ---
 
 <div {...rest} data-slot="install-block" class={cn("flex max-w-[52rem] flex-col gap-4", className)}>
-  <Segmented label={packageManager} value={first[0]} options={commands.map(([manager]) => ({ value: manager, label: manager }))} />
+  <div class="flex flex-wrap items-center gap-3">
+    <Segmented label={packageManager} value={first[0]} options={commands.map(([manager]) => ({ value: manager, label: manager }))} />
+    {versionText && <Tag tone="brand">{versionText}</Tag>}
+    {docs && (
+      <ButtonLink href={docs.href} variant="ghost" size="sm" target={docs.external || external(docs.href) ? "_blank" : undefined} rel={docs.external || external(docs.href) ? "noopener noreferrer" : undefined}>{docs.label}</ButtonLink>
+    )}
+  </div>
   <div data-install-command class="contents">
     <CommandBar command={first[1]} />
   </div>
@@ -30,6 +41,7 @@ const [first] = commands;
 </div>
 
 <script>
+  import { BRAND_EVENTS } from "@hmziqrs/brand-core/events";
   import { mountEach } from "@hmziqrs/brand-core/page";
 
   mountEach<HTMLElement>("[data-slot='install-block']", (root) => {
@@ -42,7 +54,16 @@ const [first] = commands;
       );
       if (template) slot.replaceChildren(template.content.cloneNode(true));
     };
+    const onCopied = (event: Event) => {
+      const command = (event as CustomEvent<{ text: string }>).detail.text;
+      const manager = root.querySelector<HTMLElement>("[data-slot='segmented']")?.dataset.value ?? "";
+      root.dispatchEvent(new CustomEvent(BRAND_EVENTS.InstallBlock.event, { bubbles: true, detail: { command, manager } }));
+    };
     root.addEventListener("segmented-change", onChange);
-    return () => root.removeEventListener("segmented-change", onChange);
+    root.addEventListener(BRAND_EVENTS.CopyButton.event, onCopied);
+    return () => {
+      root.removeEventListener("segmented-change", onChange);
+      root.removeEventListener(BRAND_EVENTS.CopyButton.event, onCopied);
+    };
   });
 </script>
